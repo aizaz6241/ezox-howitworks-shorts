@@ -57,7 +57,7 @@ viewer into the moment in 2–3 words (see RUNBOOK step 4), e.g. "CLICK! Aap ki 
 - ATM ko kaise pata ke note asli hai ya naqli?
 - Card "tap" karne se payment kaise ho jati hai? (NFC)
 - Nayi note mein woh chamakti patti kya hai?
-- Barcode scan karte hi cheez ki qeemat kaise aa jati hai?
+- Barcode scan karte hi cheez ki qeemat kaise aa jati hai? (done 2026-11-28)
 - Mobile balance "credit" kaise transfer hota hai?
 
 ## Nature & weather

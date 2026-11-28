@@ -126,5 +126,17 @@
   "social": {
    "tiktok": "ok"
   }
+ },
+ {
+  "date": "2026-11-28",
+  "topic": "Barcode scan — the price is not in the barcode: red light bounces off white gaps, black bars swallow it, the pattern becomes a product number (896 = GS1 Pakistan), and the shop's computer looks the price up in its list",
+  "category": "money/everyday systems",
+  "title": "Barcode Mein Qeemat Hai Hi Nahi! 😳 #shorts",
+  "title_en": "There's No Price in the Barcode! 😳 #shorts",
+  "video_id": "SHjbc0WmsW8",
+  "duration": 37.8,
+  "voice": "Aizaz (own clone, ElevenLabs)",
+  "slot": 2,
+  "social": "skipped (slot 2)"
  }
 ]
