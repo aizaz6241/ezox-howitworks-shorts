@@ -1,0 +1,33 @@
+{
+ "title": "Barrier Khud Khul Gaya… Par Kaise?",
+ "hook_roman": "BARRIER KHUD KHUL GAYA?!",
+ "takes": [
+  {"take": "T01_hook", "lines": [
+   {"id": 1, "text": "ٹول پلازہ… آپ رکے بھی نہیں، اور بیریئر خود کھل گیا!", "spoken": "ٹول پلازہ… آپ رکے بھی نہیں، اور بیریئر خود کھل گیا!",
+    "hero": "POV through the windscreen: motorway toll lane, the red-white barrier lifts as you roll in", "typed": "", "gap_after": 0.2},
+   {"id": 2, "text": "سارا کام شیشے پر لگے اس چھوٹے سے اسٹیکر نے کیا۔", "spoken": "سارا کام شیشے پر لگے اس چھوٹے سے اسٹیکر نے کیا۔",
+    "hero": "camera pushes into the M-Tag sticker on the windscreen", "typed": "M-TAG"},
+   {"id": 3, "text": "لیکن حیرت کی بات… اس میں کوئی بیٹری ہی نہیں!", "spoken": "لیکن حیرت کی بات… اس میں کوئی بیٹری ہی نہیں!",
+    "hero": "x-ray of the sticker: thin wire loops and a dot chip, a battery icon crossed out", "typed": "NO BATTERY"}
+  ]},
+  {"take": "T02_story", "lines": [
+   {"id": 4, "text": "تو یہ بولتا کیسے ہے؟ اوپر لگا ایک ڈبہ لہریں پھینکتا ہے۔", "spoken": "تو یہ بولتا کیسے ہے؟ اوپر لگا ایک ڈبہ لہریں پھینکتا ہے۔",
+    "hero": "overhead reader box on the gantry sends invisible wave rings down at the car", "typed": "READER"},
+   {"id": 5, "text": "اسٹیکر کی پتلی تار یہ لہریں پکڑتی ہے… اور ذرا سی بجلی بن جاتی ہے۔", "spoken": "اسٹیکر کی پتلی تار یہ لہریں پکڑتی ہے… اور ذرا سی بجلی بن جاتی ہے۔",
+    "hero": "the wire loops glow as waves hit, sparks flow to the chip, the chip wakes up", "typed": "WAVES = POWER"},
+   {"id": 6, "text": "چپ جاگتی ہے، اور اپنا نمبر واپس بھیج دیتی ہے — پلک جھپکنے سے بھی جلدی۔", "spoken": "چپ جاگتی ہے، اور اپنا نمبر واپس بھیج دیتی ہے — پلک جھپکنے سے بھی جلدی۔",
+    "hero": "a glowing ID number flies from the sticker up to the reader", "typed": "ID SENT"}
+  ]},
+  {"take": "T03_payoff", "lines": [
+   {"id": 7, "text": "کمپیوٹر اس نمبر سے آپ کا کھاتہ ڈھونڈتا ہے، پیسے کاٹتا ہے… اور بیریئر اوپر!", "spoken": "کمپیوٹر اس نمبر سے آپ کا کھاتہ ڈھونڈتا ہے، پیسے کاٹتا ہے… اور بیریئر اوپر!",
+    "hero": "account card found, balance ticks down, TOLL PAID, the barrier swings up", "typed": "TOLL PAID"},
+   {"id": 8, "text": "اگلی بار بیریئر خود کھلے… تو یاد رکھنا، اسٹیکر بولا تھا!", "spoken": "اگلی بار بیریئر خود کھلے… تو یاد رکھنا، اسٹیکر بولا تھا!",
+    "hero": "back to the first frame: the windscreen and the lifting barrier; small FOLLOW tag", "typed": "FOLLOW"}
+  ]}
+ ],
+ "fact_notes": [
+  "M-Tag is Pakistan's motorway electronic toll collection: a prepaid RFID chip stuck on the windscreen; the toll is deducted from the linked prepaid balance (PakWheels, ProPakistani, Wikipedia M-Tag).",
+  "Passive RFID tags have no battery: the reader's radio waves induce enough power in the tag's antenna to run the chip, which replies with its ID by backscattering the signal; a read takes milliseconds, faster than a blink (~100-400 ms).",
+  "The reader is mounted on the lane gantry; the toll system matches the ID to the account, deducts the toll and lifts the barrier."
+ ]
+}
