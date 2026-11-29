@@ -51,7 +51,7 @@ viewer into the moment in 2–3 words (see RUNBOOK step 4), e.g. "CLICK! Aap ki 
 - Train ki patriyon ke beech khaali jagah kyun chhori jati hai?
 - Motorcycle chalti hui girti kyun nahi?
 - Petrol pump ka nozzle tank bharte hi khud kaise ruk jata hai?
-- Toll plaza ka M-Tag gaadi ko bina ruke kaise pehchanta hai?
+- Toll plaza ka M-Tag gaadi ko bina ruke kaise pehchanta hai? (done 2026-11-29)
 
 ## Money & everyday systems
 - ATM ko kaise pata ke note asli hai ya naqli?

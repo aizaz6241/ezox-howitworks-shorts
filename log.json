@@ -152,5 +152,17 @@
   "social": {
    "tiktok": "ok"
   }
+ },
+ {
+  "date": "2026-11-29",
+  "topic": "M-Tag toll barrier — the windscreen sticker has no battery: the reader's radio waves power its thin wire antenna (passive RFID), the chip wakes and sends back its ID number faster than a blink; the computer finds the prepaid account, cuts the toll and lifts the barrier",
+  "category": "vehicles/roads",
+  "title": "Barrier Khud Khul Gaya… Par Kaise? 😳 #shorts",
+  "title_en": "The Toll Barrier Opened By Itself… How? 😳 #shorts",
+  "video_id": "qixB-yo19HY",
+  "duration": 37.8,
+  "voice": "Aizaz (own clone, ElevenLabs)",
+  "slot": 2,
+  "social": "skipped (slot 2)"
  }
 ]
