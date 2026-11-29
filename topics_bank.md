@@ -33,7 +33,7 @@ viewer into the moment in 2–3 words (see RUNBOOK step 4), e.g. "CLICK! Aap ki 
 - Bijli ka meter kaise jaanta hai aap ne kitni bijli use ki?
 
 ## Body
-- Neend mein jhatka kyun lagta hai jaise gir rahe hon?
+- Neend mein jhatka kyun lagta hai jaise gir rahe hon? (done 2026-11-29)
 - Ungliyan paani mein der tak rehne se jhurriyaan kyun ho jati hain? (done 2026-11-27)
 - Pyaz kaatne par aansoo kyun aate hain?
 - Kaan mein "seeti" ki awaaz kahan se aati hai?
