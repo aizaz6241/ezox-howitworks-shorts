@@ -15,7 +15,7 @@ viewer into the moment in 2–3 words (see RUNBOOK step 4), e.g. "CLICK! Aap ki 
 - QR code ko phone itni jaldi kaise parh leta hai — aadha phat bhi jaye tab bhi?
 - GPS bina internet ke aap ki location kaise jaanta hai?
 - Phone ka camera raat ko "Night mode" mein roshni kahan se laata hai?
-- Fingerprint sensor aap ki ungli ki lakeerein kaise "dekhta" hai?
+- Fingerprint sensor aap ki ungli ki lakeerein kaise "dekhta" hai? (done 2026-11-30)
 - Delete ki hui photos waapas kaise aa jati hain?
 - Wireless charging mein taar ke bina bijli kaise jati hai?
 

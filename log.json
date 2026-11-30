@@ -164,5 +164,19 @@
   "voice": "Aizaz (own clone, ElevenLabs)",
   "slot": 2,
   "social": "skipped (slot 2)"
+ },
+ {
+  "date": "2026-11-30",
+  "topic": "In-display fingerprint unlock — the glow under your thumb is the light for a tiny camera under the screen (optical sensor); ridges touching the glass bounce light back differently from the air gaps, so the pattern shows up; the phone keeps only the points where ridges end or split (minutiae) and unlocks when they match the map saved at setup",
+  "category": "phone/tech",
+  "title": "Ungli Rakhi… Screen Ke Neeche Camera! 😳 #shorts",
+  "title_en": "Your Phone Secretly Photographs Your Finger! 😳 #shorts",
+  "video_id": "qs-y71PXSI8",
+  "duration": 38.2,
+  "voice": "Aizaz (own clone, ElevenLabs)",
+  "slot": 1,
+  "social": {
+   "tiktok": "ok"
+  }
  }
 ]
