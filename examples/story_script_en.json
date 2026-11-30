@@ -1,0 +1,80 @@
+{
+ "title": "Your Phone Ignores Gloves… But Why? 🤯",
+ "hook_text": "GLOVES MAKE YOU INVISIBLE?!",
+ "style_note": "English story style (from 2026-11-30): viewer inside the moment, hook in the first 2-3 words, a loop at every line, plain spoken words, ~30 s.",
+ "takes": [
+  {
+   "take": "T01_hook",
+   "lines": [
+    {
+     "id": 1,
+     "text": "Tap. Tap. TAP. Your phone just ignores you.",
+     "spoken": "Tap. Tap. TAP. Your phone just ignores you.",
+     "hero": "POV: a gloved finger stabbing a phone screen in the cold, nothing happens, red X",
+     "typed": "",
+     "gap_after": 0.25
+    },
+    {
+     "id": 2,
+     "text": "Take the glove off… and it works instantly. So what's going on?",
+     "spoken": "Take the glove off… and it works instantly. So what's going on?",
+     "hero": "glove slides off, bare finger taps, screen lights up",
+     "typed": ""
+    }
+   ]
+  },
+  {
+   "take": "T02_story",
+   "lines": [
+    {
+     "id": 3,
+     "text": "Under the glass, there's a hidden net of tiny wires.",
+     "spoken": "Under the glass, there's a hidden net of tiny wires.",
+     "hero": "glass lifts away; a glowing grid of thin lines",
+     "typed": "TOUCH GRID"
+    },
+    {
+     "id": 4,
+     "text": "A tiny bit of electricity hums through it, all the time.",
+     "spoken": "A tiny bit of electricity hums through it, all the time.",
+     "hero": "pulses race along the grid",
+     "typed": ""
+    },
+    {
+     "id": 5,
+     "text": "Your body carries electricity too… so your finger steals a little.",
+     "spoken": "Your body carries electricity too… so your finger steals a little.",
+     "hero": "bare finger lands; sparks flow up into it",
+     "typed": ""
+    },
+    {
+     "id": 6,
+     "text": "The phone checks the net over a hundred times a second — and finds the gap.",
+     "spoken": "The phone checks the net over a hundred times a second — and finds the gap.",
+     "hero": "scan line sweeps; crosshair locks on the touch",
+     "typed": "120+ / SEC"
+    },
+    {
+     "id": 7,
+     "text": "But a glove blocks that path. To your phone… you're not there.",
+     "spoken": "But a glove blocks that path. To your phone… you're not there.",
+     "hero": "glove layer, sparks bounce off red; NO TOUCH",
+     "typed": "NO TOUCH"
+    },
+    {
+     "id": 8,
+     "text": "Tap. Tap. Now you know why.",
+     "spoken": "Tap. Tap. Now you know why.",
+     "hero": "back to the first frame: gloved finger, phone, loop",
+     "typed": ""
+    }
+   ]
+  }
+ ],
+ "fact_notes": [
+  "Projected capacitive touch: grid of transparent electrodes under the glass with a small changing signal.",
+  "A bare finger is conductive and changes the capacitance at that crossing; the controller detects it.",
+  "Touch sampling rates on modern phones are roughly 120-240 Hz.",
+  "Ordinary gloves insulate and keep the finger too far away; touchscreen gloves add conductive thread."
+ ]
+}

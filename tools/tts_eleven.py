@@ -1,9 +1,10 @@
-"""Urdu voice for one Short, line by line, with ElevenLabs (word timings included).
+"""Voice-over (English by default: Jon) for one Short, line by line, with ElevenLabs (word timings included).
 
     ELEVEN_API_KEY=... python3 tts_eleven.py --project <dir> [--voice ID] [--model eleven_v4]
 
-Default voice: Aizaz (the owner's own cloned voice). Falls back to Saira if the clone is gone, and to
-the premade George voice if the plan refuses paid voices.
+Default voice: Jon (English storyteller, since 2026-11-30). If a voice is missing from the account it falls back
+Jon -> James -> Michael -> George (premade); George is also used if the plan refuses library voices.
+Older Urdu voices (Aizaz clone, Saira) still work with --voice.
 
 Reads <project>/script.json (takes -> lines with "spoken"), writes:
   audio/lines/segNN.wav       one trimmed clip per line (48 kHz mono)
@@ -15,14 +16,20 @@ import argparse, base64, json, os, pathlib, subprocess, sys, time, urllib.error,
 
 import numpy as np
 
+JON = "MFZUKuGQUsGJPQjTS4wC"        # Jon - Warm & Grounded Storyteller (English, male, hyper-real); default since 2026-11-30
+JAMES = "EkK5I93UQWFDigLMpZcX"      # James - Husky, Engaging and Bold (English alternative)
+MICHAEL = "uju3wxzG5OhpWcoi3SMy"    # Michael C. Vincent - Confident, Expressive (English alternative)
 AIZAZ = "s4UUaKxuBYSzNp8rr3tk"      # Aizaz - the channel owner's own cloned Urdu voice (male); default since 2026-11-27
 SAIRA = "hA0RyxVmITMttngSpcOF"      # Saira - Rich, Poetic Urdu Storyteller (needs a paid plan via API)
 FALLBACK = "JBFqnCBsd6RMkjVDRZzb"   # George (premade; works on the free plan)
 SR = 48000
 
 
+VOICE_SETTINGS = {"stability": 0.45, "similarity_boost": 0.8, "style": 0.3, "use_speaker_boost": True}
+
+
 def tts(key, voice, model, text, prev_text=None, next_text=None):
-    body = {"text": text, "model_id": model, "voice_settings": {"stability": 0.5, "similarity_boost": 0.75}}
+    body = {"text": text, "model_id": model, "voice_settings": VOICE_SETTINGS}
     if prev_text: body["previous_text"] = prev_text
     if next_text: body["next_text"] = next_text
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128"
@@ -78,7 +85,7 @@ def word_times(text, alignment, offset):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--project", required=True)
-    ap.add_argument("--voice", default=AIZAZ)
+    ap.add_argument("--voice", default=JON)
     ap.add_argument("--model", default="eleven_v4")
     a = ap.parse_args()
     key = os.environ.get("ELEVEN_API_KEY") or sys.exit("set ELEVEN_API_KEY")
@@ -94,9 +101,10 @@ def main():
         try:
             d = tts(key, voice, a.model, l["spoken"], prev_t, next_t)
         except RuntimeError as e:
-            if voice == AIZAZ and ("404" in str(e) or "voice_not_found" in str(e)):
-                print("Aizaz's cloned voice not found on this account -> falling back to Saira", file=sys.stderr)
-                return main_with_voice(a, SAIRA)
+            nxt = {JON: JAMES, JAMES: MICHAEL, MICHAEL: FALLBACK, AIZAZ: SAIRA}.get(voice)
+            if nxt and ("404" in str(e) or "voice_not_found" in str(e)):
+                print(f"voice {voice} not found on this account -> falling back to {nxt}", file=sys.stderr)
+                return main_with_voice(a, nxt)
             if "402" in str(e) and voice != FALLBACK:
                 print("paid voice refused on this plan -> falling back to premade voice for the whole Short", file=sys.stderr)
                 voice = FALLBACK

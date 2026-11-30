@@ -317,7 +317,8 @@ def build_film(doc):
 
     def W(i, word, nth=0):
         """When `word` is spoken in line i: measured word timings if present, else its letter share of the line."""
-        hits = [x["t"] for x in word_times.get(str(i), []) if x["w"].strip("،۔؟?,.") == word]
+        clean = lambda w: w.strip("،۔؟?,.!;:…—\"'()").lower()       # works for English and Urdu words
+        hits = [x["t"] for x in word_times.get(str(i), []) if clean(x["w"]) == clean(word)]
         if len(hits) > nth:
             return L(i) + hits[nth] + 0.03
         vo = doc.seg[i]["vo"]; idx, start = -1, 0
