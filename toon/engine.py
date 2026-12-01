@@ -286,7 +286,7 @@ def render(story_dir, project, out, workers=2, audio=None):
     from multiprocessing import Pool
     C = Ctx(story_dir, project)            # builds assets once, before the workers start
     n = int(round(C.T.dur * FPS))
-    parts_dir = pathlib.Path(out).parent / "parts"; parts_dir.mkdir(parents=True, exist_ok=True)
+    parts_dir = pathlib.Path(out).resolve().parent / "parts"; parts_dir.mkdir(parents=True, exist_ok=True)
     k = max(1, workers * 2)
     cuts = [round(n * j / k) for j in range(k + 1)]
     jobs = [(story_dir, project, cuts[j], cuts[j + 1], str(parts_dir / f"p{j:02d}.mp4")) for j in range(k)]

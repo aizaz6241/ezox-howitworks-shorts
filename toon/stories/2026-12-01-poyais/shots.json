@@ -1,0 +1,206 @@
+[
+ {
+  "start": 0.0,
+  "shot": "sh_arrive",
+  "line": 1,
+  "hero": "settler steps off rowboat onto jungle beach, bag in hand, looks up"
+ },
+ {
+  "start": 2.71,
+  "shot": "sh_arrive_close",
+  "line": 1,
+  "hero": "settler steps off rowboat onto jungle beach, bag in hand, looks up"
+ },
+ {
+  "start": 4.57,
+  "shot": "sh_nocity",
+  "line": 2,
+  "hero": "close-up settler shock; rain, mosquitoes swarm"
+ },
+ {
+  "start": 6.65,
+  "shot": "sh_rain_close",
+  "line": 2,
+  "hero": "close-up settler shock; rain, mosquitoes swarm"
+ },
+ {
+  "start": 10.11,
+  "shot": "sh_rain_med",
+  "line": 3,
+  "hero": "whip to London salon wide, chandelier, crowd"
+ },
+ {
+  "start": 11.87,
+  "shot": "sh_salon_wide",
+  "line": 3,
+  "hero": "whip to London salon wide, chandelier, crowd"
+ },
+ {
+  "start": 14.74,
+  "shot": "sh_mac_intro",
+  "line": 4,
+  "hero": "MacGregor medium, plumed hat, smug chin up"
+ },
+ {
+  "start": 17.3,
+  "shot": "sh_mac_medals",
+  "line": 4,
+  "hero": "MacGregor medium, plumed hat, smug chin up"
+ },
+ {
+  "start": 19.46,
+  "shot": "sh_walk_in",
+  "line": 4,
+  "hero": "MacGregor medium, plumed hat, smug chin up"
+ },
+ {
+  "start": 22.14,
+  "shot": "sh_map",
+  "line": 5,
+  "hero": "map insert of Poyais, arm points"
+ },
+ {
+  "start": 23.92,
+  "shot": "sh_point_map",
+  "line": 5,
+  "hero": "map insert of Poyais, arm points"
+ },
+ {
+  "start": 26.26,
+  "shot": "sh_book_up",
+  "line": 6,
+  "hero": "guidebook insert, gold nuggets sparkle, MacGregor joy"
+ },
+ {
+  "start": 28.42,
+  "shot": "sh_book_open",
+  "line": 6,
+  "hero": "guidebook insert, gold nuggets sparkle, MacGregor joy"
+ },
+ {
+  "start": 31.32,
+  "shot": "sh_investors",
+  "line": 7,
+  "hero": "bonds rain on crowd, MacGregor chuckle"
+ },
+ {
+  "start": 33.33,
+  "shot": "sh_mac_loan",
+  "line": 7,
+  "hero": "bonds rain on crowd, MacGregor chuckle"
+ },
+ {
+  "start": 35.24,
+  "shot": "sh_families",
+  "line": 8,
+  "hero": "settler at counter swaps coins for banknotes, joy"
+ },
+ {
+  "start": 37.42,
+  "shot": "sh_swap",
+  "line": 8,
+  "hero": "settler at counter swaps coins for banknotes, joy"
+ },
+ {
+  "start": 39.88,
+  "shot": "sh_note",
+  "line": 8,
+  "hero": "settler at counter swaps coins for banknotes, joy"
+ },
+ {
+  "start": 41.05,
+  "shot": "sh_sail",
+  "line": 9,
+  "hero": "ship on waves, birds"
+ },
+ {
+  "start": 44.24,
+  "shot": "sh_lie",
+  "line": 10,
+  "hero": "MacGregor smug wink close-up, then empty jungle"
+ },
+ {
+  "start": 46.96,
+  "shot": "sh_map_gone",
+  "line": 10,
+  "hero": "MacGregor smug wink close-up, then empty jungle"
+ },
+ {
+  "start": 48.6,
+  "shot": "sh_fever",
+  "line": 11,
+  "hero": "settler grief in rain, rescue ship on horizon"
+ },
+ {
+  "start": 51.96,
+  "shot": "sh_rescue",
+  "line": 11,
+  "hero": "settler grief in rain, rescue ship on horizon"
+ },
+ {
+  "start": 54.11,
+  "shot": "sh_twist",
+  "line": 12,
+  "hero": "settler angry fist up defending; MacGregor smug reacts"
+ },
+ {
+  "start": 55.43,
+  "shot": "sh_defend",
+  "line": 12,
+  "hero": "settler angry fist up defending; MacGregor smug reacts"
+ },
+ {
+  "start": 57.66,
+  "shot": "sh_blame",
+  "line": 12,
+  "hero": "settler angry fist up defending; MacGregor smug reacts"
+ },
+ {
+  "start": 59.15,
+  "shot": "sh_france",
+  "line": 13,
+  "hero": "prison bars slam over MacGregor shock, lift, smug"
+ },
+ {
+  "start": 60.79,
+  "shot": "sh_sells_again",
+  "line": 13,
+  "hero": "prison bars slam over MacGregor shock, lift, smug"
+ },
+ {
+  "start": 63.15,
+  "shot": "sh_jailed",
+  "line": 13,
+  "hero": "prison bars slam over MacGregor shock, lift, smug"
+ },
+ {
+  "start": 63.95,
+  "shot": "sh_free",
+  "line": 13,
+  "hero": "prison bars slam over MacGregor shock, lift, smug"
+ },
+ {
+  "start": 65.47,
+  "shot": "sh_old",
+  "line": 14,
+  "hero": "tomb with plumed hat, sword, sparkle"
+ },
+ {
+  "start": 69.47,
+  "shot": "sh_tomb",
+  "line": 14,
+  "hero": "tomb with plumed hat, sword, sparkle"
+ },
+ {
+  "start": 72.11,
+  "shot": "sh_never",
+  "line": 15,
+  "hero": "settler on beach, Poyais note blows away; loop"
+ },
+ {
+  "start": 73.71,
+  "shot": "sh_end",
+  "line": 15,
+  "hero": "settler on beach, Poyais note blows away; loop"
+ }
+]
