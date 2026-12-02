@@ -1,0 +1,194 @@
+[
+ {
+  "start": 0.0,
+  "shot": "sh_open",
+  "line": 1,
+  "hero": "wide street, Troffea dancing alone, neighbours stare"
+ },
+ {
+  "start": 3.72,
+  "shot": "sh_open2",
+  "line": 1,
+  "hero": "medium: she spins, a lad stares"
+ },
+ {
+  "start": 5.88,
+  "shot": "sh_cant",
+  "line": 1,
+  "hero": "medium: she can't stop, punch-in on 'can't'"
+ },
+ {
+  "start": 7.04,
+  "shot": "sh_face",
+  "line": 2,
+  "hero": "close-up blank exhausted face"
+ },
+ {
+  "start": 9.36,
+  "shot": "sh_feet",
+  "line": 2,
+  "hero": "clogs hammering cobbles, dust"
+ },
+ {
+  "start": 11.0,
+  "shot": "sh_name",
+  "line": 3,
+  "hero": "medium, old man watches, joy flash on her name"
+ },
+ {
+  "start": 13.24,
+  "shot": "sh_days",
+  "line": 3,
+  "hero": "days and nights fly by, sun/moon arc, then heat"
+ },
+ {
+  "start": 16.71,
+  "shot": "sh_neigh",
+  "line": 4,
+  "hero": "neighbours step in and start jigging"
+ },
+ {
+  "start": 19.27,
+  "shot": "sh_explain",
+  "line": 4,
+  "hero": "two-shot: Troffea shock + old man dancing"
+ },
+ {
+  "start": 20.6,
+  "shot": "sh_crowd",
+  "line": 5,
+  "hero": "crane down onto a street full of dancers"
+ },
+ {
+  "start": 24.22,
+  "shot": "sh_chron",
+  "line": 6,
+  "hero": "chronicle insert, 400 glows"
+ },
+ {
+  "start": 27.36,
+  "shot": "sh_mayor",
+  "line": 7,
+  "hero": "council chamber: mayor panics, sweat"
+ },
+ {
+  "start": 29.68,
+  "shot": "sh_doc_in",
+  "line": 7,
+  "hero": "the Doktor waddles in"
+ },
+ {
+  "start": 30.84,
+  "shot": "sh_flask",
+  "line": 8,
+  "hero": "Doktor inspects flask; smug 'hot blood'"
+ },
+ {
+  "start": 34.28,
+  "shot": "sh_cure",
+  "line": 9,
+  "hero": "finger up: MORE DANCING; mayor shock"
+ },
+ {
+  "start": 36.93,
+  "shot": "sh_build",
+  "line": 10,
+  "hero": "square: planks drop, stage springs up"
+ },
+ {
+  "start": 40.69,
+  "shot": "sh_band",
+  "line": 10,
+  "hero": "band marches onto the stage"
+ },
+ {
+  "start": 41.63,
+  "shot": "sh_drum",
+  "line": 11,
+  "hero": "drummer close"
+ },
+ {
+  "start": 42.63,
+  "shot": "sh_pipe",
+  "line": 11,
+  "hero": "piper close"
+ },
+ {
+  "start": 43.37,
+  "shot": "sh_fiddle",
+  "line": 11,
+  "hero": "fiddler close"
+ },
+ {
+  "start": 44.33,
+  "shot": "sh_stage_dance",
+  "line": 11,
+  "hero": "stage wide: band, dancers, Troffea, crowd"
+ },
+ {
+  "start": 46.86,
+  "shot": "sh_backfire",
+  "line": 12,
+  "hero": "Doktor smug -> shock"
+ },
+ {
+  "start": 48.3,
+  "shot": "sh_join",
+  "line": 12,
+  "hero": "onlookers start dancing"
+ },
+ {
+  "start": 51.44,
+  "shot": "sh_flip",
+  "line": 13,
+  "hero": "mayor flips, stomps"
+ },
+ {
+  "start": 53.79,
+  "shot": "sh_down",
+  "line": 13,
+  "hero": "stage collapses in dust"
+ },
+ {
+  "start": 55.2,
+  "shot": "sh_banned",
+  "line": 13,
+  "hero": "decree slams in: no music"
+ },
+ {
+  "start": 56.55,
+  "shot": "sh_wagon",
+  "line": 14,
+  "hero": "wagon up the hill road to the shrine at dusk"
+ },
+ {
+  "start": 59.67,
+  "shot": "sh_shoes",
+  "line": 14,
+  "hero": "little red shoes"
+ },
+ {
+  "start": 61.42,
+  "shot": "sh_over",
+  "line": 15,
+  "hero": "quiet street, Troffea still at last"
+ },
+ {
+  "start": 63.78,
+  "shot": "sh_why",
+  "line": 15,
+  "hero": "close: her tired face, nobody knows why"
+ },
+ {
+  "start": 65.28,
+  "shot": "sh_end_doc",
+  "line": 16,
+  "hero": "Doktor smug finger: keep dancing"
+ },
+ {
+  "start": 67.68,
+  "shot": "sh_end",
+  "line": 16,
+  "hero": "her clog taps... she dances again (loops)"
+ }
+]
