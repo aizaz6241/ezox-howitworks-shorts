@@ -1,0 +1,116 @@
+{
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "Strasbourg, July 1518. A woman is dancing in the street… and she can't stop.",
+   "vo": "Strasbourg, July 1518. A woman is dancing in the street… and she can't stop.",
+   "gap_after": 0.15
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "No music. No smile. Just feet that won't quit.",
+   "vo": "No music. No smile. Just feet that won't quit.",
+   "gap_after": 0.15
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "Her name is Frau Troffea. She dances for days, all through the summer heat.",
+   "vo": "Her name is Frau Troffea. She dances for days, all through the summer heat.",
+   "gap_after": 0.15
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "Then her neighbours start dancing too. Nobody can explain it.",
+   "vo": "Then her neighbours start dancing too. Nobody can explain it.",
+   "gap_after": 0.15
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "Within a week, more than thirty people are hopping through the city.",
+   "vo": "Within a week, more than thirty people are hopping through the city.",
+   "gap_after": 0.15
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "By August, one chronicle counts four hundred.",
+   "vo": "By August, one chronicle counts four hundred.",
+   "gap_after": 0.15
+  },
+  {
+   "id": 7,
+   "scene": "T02",
+   "caption": "The town council panics… and calls in the doctors.",
+   "vo": "The town council panics… and calls in the doctors.",
+   "gap_after": 0.15
+  },
+  {
+   "id": 8,
+   "scene": "T02",
+   "caption": "The doctors take one look and say: it's hot blood.",
+   "vo": "The doctors take one look and say: it's hot blood.",
+   "gap_after": 0.15
+  },
+  {
+   "id": 9,
+   "scene": "T02",
+   "caption": "And the cure for hot blood? More dancing.",
+   "vo": "And the cure for hot blood? More dancing.",
+   "gap_after": 0.15
+  },
+  {
+   "id": 10,
+   "scene": "T02",
+   "caption": "So the city clears its guild halls, builds a wooden stage, and hires a band.",
+   "vo": "So the city clears its guild halls, builds a wooden stage, and hires a band.",
+   "gap_after": 0.15
+  },
+  {
+   "id": 11,
+   "scene": "T02",
+   "caption": "Drums. Pipes. Fiddles. Even strong, healthy dancers to keep them going.",
+   "vo": "Drums. Pipes. Fiddles. Even strong, healthy dancers to keep them going.",
+   "gap_after": 0.15
+  },
+  {
+   "id": 12,
+   "scene": "T02",
+   "caption": "It backfires. Crowds come to watch… and more of them start dancing.",
+   "vo": "It backfires. Crowds come to watch… and more of them start dancing.",
+   "gap_after": 0.15
+  },
+  {
+   "id": 13,
+   "scene": "T03",
+   "caption": "Finally the council flips. The stage comes down. Music is banned.",
+   "vo": "Finally the council flips. The stage comes down. Music is banned.",
+   "gap_after": 0.15
+  },
+  {
+   "id": 14,
+   "scene": "T03",
+   "caption": "The dancers are carried to a shrine in the hills… and given little red shoes.",
+   "vo": "The dancers are carried to a shrine in the hills… and given little red shoes.",
+   "gap_after": 0.15
+  },
+  {
+   "id": 15,
+   "scene": "T03",
+   "caption": "By September, it's over. Nobody knows why it started…",
+   "vo": "By September, it's over. Nobody knows why it started…",
+   "gap_after": 0.15
+  },
+  {
+   "id": 16,
+   "scene": "T03",
+   "caption": "but the doctors' cure was simple: keep dancing.",
+   "vo": "but the doctors' cure was simple: keep dancing.",
+   "gap_after": 0.15
+  }
+ ]
+}
