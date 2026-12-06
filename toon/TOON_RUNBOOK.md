@@ -1,5 +1,7 @@
 # EZOXIFY TOON STORIES — daily runbook (one 60–90 s hand-inked cartoon Short a day)
 
+> **Since 2026-12-07 the daily Toon Story uses the 3D pipeline: follow `../toon3d/TOON3D_RUNBOOK.md` instead.** This 2D runbook is kept for reference.
+
 One run = one new vertical Short (1080x1920, 30 fps, **60–90 s**): ONE true story with a twist, told as an old
 hand-inked cartoon cel, drawn entirely in code (Python → SVG → rsvg-convert → Pillow/numpy → ffmpeg). No AI image
 or video generators, no stock art, no photos. English voice (ElevenLabs "Jon"), English captions, English title.

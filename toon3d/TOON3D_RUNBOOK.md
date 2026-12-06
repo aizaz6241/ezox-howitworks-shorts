@@ -1,0 +1,112 @@
+# EZOXIFY 3D TOON STORIES — daily runbook (one 15–30 s cute 3D Short a day)
+
+Since 2026-12-07 the daily Toon Story is a **cute 3D Short** (chibi clay characters, dot eyes, soft cinematic
+light, a camera that never stops), rendered free in Blender from a small JSON file. Owner's standing instruction:
+no approval, never stop to ask, take the most reasonable choice and keep going.
+
+**Save credits:** do NOT read `scene3d.py` or `make3d.py` — everything you need is in this file. Write one
+`script.json`, run the commands, look at ONE contact sheet, wait for the render with long sleeps. No other work.
+
+## 0. Setup (fresh machine)
+```bash
+W=/home/claude/run; mkdir -p $W && cd $W
+git clone -q --depth 1 https://github.com/aizaz6241/ezox-howitworks-shorts.git repo   # after add_repo (push)
+git -C repo fetch -q --depth 1 origin media-toon:media-toon 2>/dev/null || true
+R=$W/repo; S=$R/vendor/cinematic-skill/skills/cinematic-film/scripts; T=$R/toon3d
+pip install --break-system-packages -q bpy numpy pillow     # bpy = Blender 5.x as a Python module (~2 min)
+mkdir -p $R/fonts && curl -sL -o $R/fonts/Poppins-ExtraBold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-ExtraBold.ttf
+P=$W/proj; mkdir -p $P/audio $P/out
+```
+
+## 1. Resume / don't double-post
+- `git -C $R show media-toon:pending.json` with `"stage":"rendered"` → go to step 6 (upload) and stop after it.
+  `"stage":"voiced"` → restore `media-toon:pending/` (script.json + audio/) into `$P` and skip steps 2–3.
+- `toon/log.json` already has an entry with a `video_id` for today's Asia/Karachi date → stop.
+
+## 2. Story — cute, warm, surprising, TRUE (15–30 s)
+Shapes that work: a loyal/clever animal; a kind stranger; a kid who did something huge; an unlikely friendship;
+a tiny act with a giant result; a funny moment in history; a "wait, that really happened?" fact.
+Examples of the level: Greyfriars Bobby (done), Wojtek the soldier bear, the cat who ran a railway station
+(Tama), the boy who kept a lighthouse lit, the dog who rode the train alone every day (Owney the postal dog).
+Dead historical people and animals only — no living private people, no gore/politics/religion.
+Don't repeat anything in `toon/log.json`. **Check facts with 2–3 web searches max** (keep notes short).
+
+## 3. Script + shots → `$P/script.json`, then voice
+- **6–8 lines, 60–80 words total** (≈ 22–29 s). Line 1 = the hook (the strangest/cutest moment, one line).
+  Last line calls back to line 1 so it loops. Short words a 10-year-old gets. "…" before a reveal.
+- Title ≤ 60 chars + 1 emoji + `#shorts`. Format (exactly):
+```json
+{"title": "...", "description": "2 lines, no spoiler", "tags": ["8-12 tags"],
+ "takes": [{"take": "T01", "lines": [
+   {"id": 1, "text": "...", "spoken": "...", "hero": "...", "typed": "", "gap_after": 0.2,
+    "shot": { ...see menu... }} ]}]}
+```
+- Voice (guarded, ElevenLabs "Jon" default — don't pass --voice):
+```bash
+cd $P && ELEVEN_API_KEY=... python3 $R/tools/credits.py --project $P   # exit 3/4 → captions-only video, tell Aizaz
+ELEVEN_API_KEY=... python3 $R/tools/tts_eleven.py --project $P
+python3 $S/build_narration.py --project $P --lead 0.3 --tail 0.7 --target 29   # only add --target if > 30 s
+```
+  Right after voicing push `script.json` + `audio/` to `media-toon:pending/` with `pending.json {"stage":"voiced"}`.
+
+### Shot menu (one `"shot"` per line)
+```json
+{"set": "park", "time": "day",
+ "chars": [{"look": "kid", "pos": [x, y], "face": 0, "pose": "stand", "to_pose": "cheer", "at": 0.5,
+            "walk_to": [x2, y2], "style": {"top": "#hex"}, "scale": 1.0}],
+ "props": [{"type": "bench", "pos": [x, y, z], "rot": 0, "scale": 1, "color": "#hex"}],
+ "cam": {"target": [x, y, z], "dist": 3, "height": 1.1, "angle": 15, "move": "push", "amount": 1, "lens": 32}}
+```
+- **Coordinates:** metres. Ground z = 0, x = left/right, **y = depth (bigger y = further from camera)**.
+  Characters are ~1.1 m tall (kid 0.8). A dog is ~0.5 m.
+- **face** (degrees): `0` = looks at camera, `90` = looks to screen-right (+x), `-90` = screen-left,
+  `180` = back to camera. **Two characters facing each other: the left one gets +60…+90, the right one −60…−90.**
+- **sets** (`time` = day | sunset | night for outdoor sets):
+  - `park` — grass, path along y≈1.2, trees, flowers. Act around x −2…2, y 0…2.
+  - `street` — road at y≈0, sidewalk y≈2.0–3.8 (stand at **y≈2.6**), houses behind. night = street lamps.
+  - `station` — platform top z = 0 for y ≥ −0.4 (stand at y 0.5–3), tracks in front, bench, sign.
+  - `graveyard` — graves at y 1.8 and 3.6 (x −3.2…3.1), old kirk behind, iron fence at y −2.2.
+  - `village` — houses at y ≥ 6, dirt road y≈1.  `sea` — sand y < 1, water behind, boat, rocks.
+  - `room_night` / `room_day` — room x −2.6…4, back wall y = 2.2, window with blinds on the left wall.
+  - `classroom`, `kitchen`, `lab` — rooms (same walls) with desks / counter / glowing flasks at y≈1.6–1.8.
+  - `studio` + `"bg": "#hex"` — clean coloured backdrop for dramatic/abstract moments (laws, numbers, "BUT…").
+- **looks:** man, woman, kid, old (beard), hacker (hood), police, chef, king, scientist (glasses), dog.
+  `style` overrides: skin, top, bottom, hair, hairstyle (short|long|messy|bald|hood|cap|chef|crown), beard: true,
+  glasses: true, hat: "#hex" (top hat), eyes: false. Dog style: fur, ears.
+- **poses:** stand, happy (bounces), wave, cheer (both arms up, bounces), point, think, sad, shock, hold, give,
+  hug, facepalm, angry, sit (on a chair/bench seat ≈0.45 m: put the char ON the prop's x,y), sit_type, sit_sad,
+  kneel, lie, walk, run (with `walk_to`). Dog: sit, sit_sad, happy (tail wags fast), walk, run, stand.
+  `to_pose` + `at` (0–1) = pose change during the shot (e.g. stand → shock on the reveal word).
+- **props:** table, chair, laptop, book, letter, coins, money, gift, crate, tree, pine, bush, flower, lamp,
+  streetlamp, bench, house, car, phone, trophy, sign, bowl, bed, train, boat, rock, candle, board, heart, flask,
+  collar, gravestone, statue. Props on a table: z = 0.755.
+- **cam moves:** push (slow in), pull (slow out), orbit / orbit_left, rise, drop, pan_left / pan_right, punch
+  (fast spring in — use on reveals), follow (tracks the FIRST char while it walks). `angle` = orbit position
+  (0 = straight in front, + = camera moves to the right). Close-up: dist 2–2.6; medium 3–3.5; wide 4.5–6.
+  `target` z ≈ 0.6 for adults' chests, 0.4 for dogs/kids.
+- **Rhythm:** never the same set + framing twice in a row; alternate close / wide; every shot has movement.
+
+## 4. Check (once), then render
+```bash
+python3 $T/make3d.py --project $P --stills        # ~2 min → $P/out3d/contact.png
+```
+LOOK at the contact sheet once. Fix only real problems (character off-frame or cut by the edge, two characters
+facing away from each other, a prop floating, a face hidden). Re-check single shots with `--stills --only 3,5`.
+```bash
+nohup python3 $T/make3d.py --project $P --render --font $R/fonts/Poppins-ExtraBold.ttf > $P/render.log 2>&1 &
+```
+Render ≈ 2 min per second of video (30 s ≈ 60 min; street/park ~16 s per frame, rooms ~8 s). **Wait with `sleep 540` calls** (cheap) and read only
+the last line of render.log. Resumable: rerun the same command after a crash. Output `$P/out/short.mp4`
+(1080x1920, 30 fps, voice + yellow word captions). Check: duration 15–31 s, audio present, 3 frames look right.
+Thumbnail: `python3 $R/tools/thumbnail.py` on a strong frame with ONE big word (e.g. `LOYAL`, `14 YEARS`).
+
+## 5–6. Publish, upload, post — same as toon/TOON_RUNBOOK.md step 8 (branch `media-toon`, one YouTube
+`upload_video` call, one Buffer call to TikTok, Zapier free plan: retry a failed call once only).
+YouTube: category `24`, public, not for kids, `default_language`/`default_audio_language` `en`, description =
+the 2 lines + blank line + `#truestory #cute #history #storytime #shorts #EZOXIFY`.
+
+## 7. Log + save
+Append to `toon/log.json`: `{"date","story","shape":"3d","title","video_id","duration","tiktok","fact_notes"}`.
+Copy `$P/script.json` to `toon3d/stories/<date>-<slug>.json`. Commit + push `main` (git -c user.name="aizaz6241"
+-c user.email="aizaz6241@users.noreply.github.com"); push `media-toon` with pending.json removed.
+Never write the API key into any file, commit, log or message.
