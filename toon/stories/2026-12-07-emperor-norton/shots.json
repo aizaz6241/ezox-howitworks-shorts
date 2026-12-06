@@ -1,0 +1,226 @@
+[
+ {
+  "line": "1",
+  "start_word": "A broke man",
+  "set": "office",
+  "action": "Norton (merchant, battered top hat) walks in with a proclamation; editor reads behind desk",
+  "camera": "push-in"
+ },
+ {
+  "line": "1",
+  "start_word": "declares",
+  "set": "office",
+  "action": "slams proclamation on desk, anger->smug; desk jolts, puff",
+  "camera": "punch-in"
+ },
+ {
+  "line": "1",
+  "start_word": "Emperor",
+  "set": "office",
+  "action": "editor close-up: jaw drops, hands fly up",
+  "camera": "punch-in x2"
+ },
+ {
+  "line": "2",
+  "start_word": "San Francisco",
+  "set": "street",
+  "action": "1859 street, townsfolk stroll, birds",
+  "camera": "tilt down from sky"
+ },
+ {
+  "line": "2",
+  "start_word": "His name",
+  "set": "street",
+  "action": "Norton walks in, smug at 'Joshua'",
+  "camera": "push-in, punch on 'Norton'"
+ },
+ {
+  "line": "3",
+  "start_word": "Years earlier",
+  "set": "wharf",
+  "action": "rich Norton with money bag, coins spring out on 'rich'",
+  "camera": "punch-in"
+ },
+ {
+  "line": "3",
+  "start_word": "bet it all on rice",
+  "set": "wharf",
+  "action": "points at rice sacks, grains burst",
+  "camera": "drift + punch"
+ },
+ {
+  "line": "4",
+  "start_word": "whole ship",
+  "set": "wharf",
+  "action": "Norton holds the deed before the docked rice clipper",
+  "camera": "tilt up masts"
+ },
+ {
+  "line": "4",
+  "start_word": "sure the price",
+  "set": "wharf",
+  "action": "price board RICE arrow up, Norton chuckles",
+  "camera": "punch on 'soar'"
+ },
+ {
+  "line": "5",
+  "start_word": "Then more ships",
+  "set": "wharf",
+  "action": "close-up: smug -> shock",
+  "camera": "push-in"
+ },
+ {
+  "line": "5",
+  "start_word": "full of rice",
+  "set": "wharf",
+  "action": "three ships sail in, Norton in shock",
+  "camera": "wide drift"
+ },
+ {
+  "line": "5",
+  "start_word": "price crashes",
+  "set": "wharf",
+  "action": "board flips to arrow crashing down, shake",
+  "camera": "punch-in"
+ },
+ {
+  "line": "5",
+  "start_word": "loses everything",
+  "set": "wharf",
+  "action": "grief, coins float away, colour drains",
+  "camera": "push-in"
+ },
+ {
+  "line": "6",
+  "start_word": "army coat",
+  "set": "street",
+  "action": "puff: merchant coat becomes blue army coat",
+  "camera": "punch-in"
+ },
+ {
+  "line": "6",
+  "start_word": "grabs a sword",
+  "set": "insert",
+  "action": "sabre rises with glint over rays",
+  "camera": "spring up"
+ },
+ {
+  "line": "6",
+  "start_word": "Emperor Norton the First",
+  "set": "street",
+  "action": "plume hat appears in a puff, sword raised, rays",
+  "camera": "punch-in x2"
+ },
+ {
+  "line": "7",
+  "start_word": "as a joke",
+  "set": "office",
+  "action": "editor with EMPEROR! headline, bursts out laughing",
+  "camera": "punch-in"
+ },
+ {
+  "line": "7",
+  "start_word": "plays along",
+  "set": "street",
+  "action": "townsfolk bow as Norton passes",
+  "camera": "drift"
+ },
+ {
+  "line": "8",
+  "start_word": "shops take the money",
+  "set": "street",
+  "action": "shopkeeper takes Norton's note, smiles",
+  "camera": "punch-in"
+ },
+ {
+  "line": "8",
+  "start_word": "census",
+  "set": "insert",
+  "action": "1870 census ledger, quill writes 'Emperor'",
+  "camera": "punch on 'Emperor'"
+ },
+ {
+  "line": "9",
+  "start_word": "arrests",
+  "set": "street",
+  "action": "huge patrolman grabs him; shock -> anger on 'insane'",
+  "camera": "punch-in"
+ },
+ {
+  "line": "10",
+  "start_word": "frees him",
+  "set": "cell",
+  "action": "cell door slides open, chief with keys",
+  "camera": "push-in"
+ },
+ {
+  "line": "10",
+  "start_word": "salute",
+  "set": "street",
+  "action": "officers salute, Norton salutes back",
+  "camera": "punch-in"
+ },
+ {
+  "line": "11",
+  "start_word": "Build a bridge",
+  "set": "wharf",
+  "action": "Norton points across the bay",
+  "camera": "punch-in"
+ },
+ {
+  "line": "11",
+  "start_word": "to Oakland",
+  "set": "wharf",
+  "action": "dream bridge sketch draws itself across the bay",
+  "camera": "wide drift"
+ },
+ {
+  "line": "12",
+  "start_word": "Everyone laughs",
+  "set": "street",
+  "action": "crowd laughing, Norton fumes",
+  "camera": "punch-in"
+ },
+ {
+  "line": "13",
+  "start_word": "collapses",
+  "set": "street night",
+  "action": "walks slowly under the moon and topples",
+  "camera": "push + impact"
+ },
+ {
+  "line": "13",
+  "start_word": "few dollars",
+  "set": "insert night",
+  "action": "open hand, coins and note roll on cobbles",
+  "camera": "punch-in"
+ },
+ {
+  "line": "14",
+  "start_word": "ten thousand",
+  "set": "street",
+  "action": "coffin with plume hat, crowd with hats off",
+  "camera": "pull-out"
+ },
+ {
+  "line": "15",
+  "start_word": "that bridge?",
+  "set": "wharf",
+  "action": "faint sketch bridge",
+  "camera": "push-in"
+ },
+ {
+  "line": "15",
+  "start_word": "opened 1936",
+  "set": "wharf",
+  "action": "real suspension bridge rises over the sketch",
+  "camera": "pull-out"
+ },
+ {
+  "line": "16",
+  "start_word": "Not bad",
+  "set": "office",
+  "action": "Norton bows to the laughing editor; loop framing",
+  "camera": "pull-out"
+ }
+]
