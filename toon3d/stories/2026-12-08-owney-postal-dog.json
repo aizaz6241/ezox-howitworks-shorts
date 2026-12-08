@@ -1,0 +1,618 @@
+{
+ "title": "This Dog Had a REAL Job on the Mail Train 🐶 #shorts",
+ "description": "In 1888, a scruffy little dog walked into a post office.\nWhat he did next made him famous across the whole world.",
+ "tags": [
+  "owney",
+  "postal dog",
+  "true story",
+  "cute dog",
+  "history",
+  "mail train",
+  "railway mail service",
+  "animal story",
+  "storytime",
+  "3d animation",
+  "shorts"
+ ],
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "This little dog had a real job… riding mail trains!",
+     "spoken": "This little dog had a real job... riding mail trains!",
+     "hero": "JOB",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "station",
+      "time": "day",
+      "chars": [
+       {
+        "look": "dog",
+        "pos": [
+         0,
+         1.0
+        ],
+        "face": 0,
+        "pose": "happy",
+        "style": {
+         "fur": "#a08462",
+         "ears": "#5b4532"
+        }
+       },
+       {
+        "look": "man",
+        "pos": [
+         0.9,
+         1.6
+        ],
+        "face": -40,
+        "pose": "wave",
+        "style": {
+         "top": "#2f4a7a",
+         "hairstyle": "cap"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "crate",
+        "pos": [
+         -0.9,
+         1.5,
+         0
+        ],
+        "rot": 10,
+        "scale": 1,
+        "color": "#8a6a45"
+       },
+       {
+        "type": "letter",
+        "pos": [
+         -0.5,
+         0.8,
+         0
+        ],
+        "rot": 20,
+        "scale": 1.5
+       }
+      ],
+      "cam": {
+       "target": [
+        0.2,
+        1.1,
+        0.4
+       ],
+       "dist": 2.4,
+       "height": 0.8,
+       "angle": 10,
+       "move": "push",
+       "amount": 1,
+       "lens": 35
+      }
+     }
+    },
+    {
+     "id": 2,
+     "text": "In 1888, Owney wandered into a post office in Albany.",
+     "spoken": "In eighteen eighty-eight, Owney wandered into a post office in Albany.",
+     "hero": "OWNEY",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "room_day",
+      "chars": [
+       {
+        "look": "dog",
+        "pos": [
+         -1.2,
+         0.8
+        ],
+        "face": 90,
+        "pose": "walk",
+        "walk_to": [
+         -0.35,
+         0.8
+        ],
+        "style": {
+         "fur": "#a08462",
+         "ears": "#5b4532"
+        }
+       },
+       {
+        "look": "man",
+        "pos": [
+         0.45,
+         1.1
+        ],
+        "face": -70,
+        "pose": "stand",
+        "to_pose": "happy",
+        "at": 0.6,
+        "style": {
+         "top": "#2f4a7a",
+         "hairstyle": "cap"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "table",
+        "pos": [
+         0.9,
+         1.75,
+         0
+        ],
+        "rot": 0,
+        "scale": 1
+       },
+       {
+        "type": "letter",
+        "pos": [
+         0.8,
+         1.7,
+         0.755
+        ],
+        "rot": 10,
+        "scale": 1
+       },
+       {
+        "type": "crate",
+        "pos": [
+         -0.4,
+         1.8,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "color": "#8a6a45"
+       }
+      ],
+      "cam": {
+       "target": [
+        -0.15,
+        0.9,
+        0.5
+       ],
+       "dist": 3.6,
+       "height": 1.3,
+       "angle": 0,
+       "move": "push",
+       "amount": 1,
+       "lens": 32
+      }
+     }
+    },
+    {
+     "id": 3,
+     "text": "He loved the mail bags… so he slept on them.",
+     "spoken": "He loved the mail bags... so he slept on them.",
+     "hero": "SLEPT",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "room_night",
+      "chars": [
+       {
+        "look": "dog",
+        "pos": [
+         0,
+         1.0
+        ],
+        "face": 20,
+        "pose": "lie",
+        "style": {
+         "fur": "#a08462",
+         "ears": "#5b4532"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "crate",
+        "pos": [
+         -0.6,
+         1.5,
+         0
+        ],
+        "rot": 15,
+        "scale": 0.9,
+        "color": "#c9b48a"
+       },
+       {
+        "type": "letter",
+        "pos": [
+         0.5,
+         0.8,
+         0
+        ],
+        "rot": -30,
+        "scale": 1.5
+       },
+       {
+        "type": "letter",
+        "pos": [
+         -0.3,
+         0.6,
+         0
+        ],
+        "rot": 40,
+        "scale": 1.5
+       },
+       {
+        "type": "lamp",
+        "pos": [
+         1.2,
+         1.6,
+         0
+        ],
+        "rot": 0,
+        "scale": 1
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        1.0,
+        0.25
+       ],
+       "dist": 2.1,
+       "height": 0.7,
+       "angle": -15,
+       "move": "orbit",
+       "amount": 1,
+       "lens": 38
+      }
+     }
+    },
+    {
+     "id": 4,
+     "text": "Then he hopped on a mail train… and kept riding.",
+     "spoken": "Then he hopped on a mail train... and kept riding.",
+     "hero": "TRAIN",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "station",
+      "time": "day",
+      "chars": [
+       {
+        "look": "dog",
+        "pos": [
+         -2.0,
+         1.2
+        ],
+        "face": 90,
+        "pose": "run",
+        "walk_to": [
+         1.1,
+         1.4
+        ],
+        "style": {
+         "fur": "#a08462",
+         "ears": "#5b4532"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "train",
+        "pos": [
+         2.4,
+         4.5,
+         0
+        ],
+        "rot": 0,
+        "scale": 1
+       },
+       {
+        "type": "crate",
+        "pos": [
+         1.8,
+         1.6,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "color": "#8a6a45"
+       }
+      ],
+      "cam": {
+       "target": [
+        0.3,
+        1.6,
+        0.6
+       ],
+       "dist": 5.5,
+       "height": 1.5,
+       "angle": -15,
+       "move": "pan_right",
+       "amount": 1,
+       "lens": 30
+      }
+     }
+    },
+    {
+     "id": 5,
+     "text": "In every town, clerks clipped a tag to his collar.",
+     "spoken": "In every town, clerks clipped a tag to his collar.",
+     "hero": "TAG",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "station",
+      "time": "sunset",
+      "chars": [
+       {
+        "look": "dog",
+        "pos": [
+         -0.35,
+         1.0
+        ],
+        "face": 70,
+        "pose": "sit",
+        "style": {
+         "fur": "#a08462",
+         "ears": "#5b4532"
+        }
+       },
+       {
+        "look": "old",
+        "pos": [
+         0.4,
+         1.1
+        ],
+        "face": -70,
+        "pose": "kneel",
+        "to_pose": "give",
+        "at": 0.4,
+        "style": {
+         "top": "#2f4a7a"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "coins",
+        "pos": [
+         0.05,
+         0.8,
+         0
+        ],
+        "rot": 0,
+        "scale": 1
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        1.0,
+        0.4
+       ],
+       "dist": 2.5,
+       "height": 0.9,
+       "angle": -10,
+       "move": "push",
+       "amount": 1,
+       "lens": 35
+      }
+     }
+    },
+    {
+     "id": 6,
+     "text": "Soon he needed a tiny jacket to hold them all!",
+     "spoken": "Soon he needed a tiny jacket to hold them all!",
+     "hero": "JACKET",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "studio",
+      "bg": "#f6c445",
+      "chars": [
+       {
+        "look": "dog",
+        "pos": [
+         0,
+         0
+        ],
+        "face": 0,
+        "pose": "happy",
+        "style": {
+         "fur": "#a08462",
+         "ears": "#5b4532"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "coins",
+        "pos": [
+         -0.5,
+         0.2,
+         0
+        ],
+        "rot": 0,
+        "scale": 1.2
+       },
+       {
+        "type": "coins",
+        "pos": [
+         0.5,
+         0.1,
+         0
+        ],
+        "rot": 30,
+        "scale": 1.2
+       },
+       {
+        "type": "trophy",
+        "pos": [
+         0.7,
+         0.6,
+         0
+        ],
+        "rot": 0,
+        "scale": 0.8
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0,
+        0.35
+       ],
+       "dist": 2.2,
+       "height": 0.6,
+       "angle": 0,
+       "move": "punch",
+       "amount": 1,
+       "lens": 35
+      }
+     }
+    },
+    {
+     "id": 7,
+     "text": "In 1895, he even rode all the way around the world.",
+     "spoken": "In eighteen ninety-five, he even rode all the way around the world.",
+     "hero": "WORLD",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "sea",
+      "time": "sunset",
+      "chars": [
+       {
+        "look": "dog",
+        "pos": [
+         0,
+         0.5
+        ],
+        "face": 20,
+        "pose": "happy",
+        "style": {
+         "fur": "#a08462",
+         "ears": "#5b4532"
+        }
+       },
+       {
+        "look": "man",
+        "pos": [
+         0.8,
+         0.7
+        ],
+        "face": -50,
+        "pose": "wave",
+        "style": {
+         "top": "#2f4a7a",
+         "hairstyle": "cap"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "boat",
+        "pos": [
+         -1.2,
+         2.5,
+         0
+        ],
+        "rot": 20,
+        "scale": 1
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.8,
+        0.5
+       ],
+       "dist": 5.0,
+       "height": 1.2,
+       "angle": -20,
+       "move": "orbit_left",
+       "amount": 1,
+       "lens": 30
+      }
+     }
+    },
+    {
+     "id": 8,
+     "text": "140,000 miles… one little dog with a real job.",
+     "spoken": "A hundred and forty thousand miles... one little dog with a real job.",
+     "hero": "140,000",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "station",
+      "time": "night",
+      "chars": [
+       {
+        "look": "dog",
+        "pos": [
+         0,
+         1.6
+        ],
+        "face": 0,
+        "pose": "sit",
+        "style": {
+         "fur": "#a08462",
+         "ears": "#5b4532"
+        }
+       },
+       {
+        "look": "man",
+        "pos": [
+         0.7,
+         1.6
+        ],
+        "face": -30,
+        "pose": "sit",
+        "style": {
+         "top": "#2f4a7a",
+         "hairstyle": "cap"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "bench",
+        "pos": [
+         0.35,
+         1.6,
+         0
+        ],
+        "rot": 0,
+        "scale": 1
+       },
+       {
+        "type": "streetlamp",
+        "pos": [
+         -1.2,
+         2.0,
+         0
+        ],
+        "rot": 0,
+        "scale": 1
+       }
+      ],
+      "cam": {
+       "target": [
+        0.3,
+        1.6,
+        0.5
+       ],
+       "dist": 3.4,
+       "height": 1.0,
+       "angle": 10,
+       "move": "pull",
+       "amount": 1,
+       "lens": 32
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
