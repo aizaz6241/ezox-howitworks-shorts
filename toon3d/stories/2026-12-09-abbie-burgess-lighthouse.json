@@ -1,0 +1,623 @@
+{
+ "title": "The 16-Year-Old Who Kept the Lighthouse Lit \ud83c\udf0a #shorts",
+ "description": "1856. A tiny rock island off Maine. Her dad is gone, a monster storm hits...\nand a 16-year-old girl has to keep the lights burning.",
+ "tags": [
+  "abbie burgess",
+  "lighthouse",
+  "true story",
+  "history",
+  "cute",
+  "3d animation",
+  "storytime",
+  "maine",
+  "brave girl",
+  "matinicus rock",
+  "shorts",
+  "ezoxify"
+ ],
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "In 1856, a 16-year-old girl ran a lighthouse\u2026 through a monster storm.",
+     "spoken": "In eighteen fifty-six, a sixteen-year-old girl ran a lighthouse... through a monster storm.",
+     "hero": "16-year-old",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "sea",
+      "time": "night",
+      "chars": [
+       {
+        "look": "woman",
+        "pos": [
+         0,
+         0.4
+        ],
+        "face": 15,
+        "pose": "hold",
+        "to_pose": "point",
+        "at": 0.6,
+        "scale": 0.9,
+        "style": {
+         "hairstyle": "long",
+         "hair": "#7a4a2a",
+         "top": "#2f6db5",
+         "bottom": "#3a3a4a"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "crate",
+        "pos": [
+         0.55,
+         0.45,
+         0
+        ],
+        "scale": 0.8
+       },
+       {
+        "type": "candle",
+        "pos": [
+         0.55,
+         0.45,
+         0.4
+        ],
+        "scale": 1.4
+       },
+       {
+        "type": "rock",
+        "pos": [
+         -1.4,
+         0.9,
+         0
+        ],
+        "scale": 1.2
+       },
+       {
+        "type": "rock",
+        "pos": [
+         1.6,
+         1.2,
+         0
+        ],
+        "scale": 1.5
+       }
+      ],
+      "cam": {
+       "target": [
+        0.1,
+        0.4,
+        0.6
+       ],
+       "dist": 2.4,
+       "height": 1.0,
+       "angle": 10,
+       "move": "push",
+       "amount": 1,
+       "lens": 35
+      }
+     }
+    },
+    {
+     "id": 2,
+     "text": "Abbie Burgess lived on a tiny rock island off Maine.",
+     "spoken": "Abbie Burgess lived on a tiny rock island off Maine.",
+     "hero": "Abbie Burgess",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "sea",
+      "time": "day",
+      "chars": [
+       {
+        "look": "woman",
+        "pos": [
+         -0.6,
+         0.4
+        ],
+        "face": 20,
+        "pose": "wave",
+        "scale": 0.9,
+        "style": {
+         "hairstyle": "long",
+         "hair": "#7a4a2a",
+         "top": "#2f6db5",
+         "bottom": "#3a3a4a"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "rock",
+        "pos": [
+         -2.0,
+         0.8,
+         0
+        ],
+        "scale": 1.6
+       },
+       {
+        "type": "rock",
+        "pos": [
+         1.4,
+         0.9,
+         0
+        ],
+        "scale": 1.3
+       },
+       {
+        "type": "rock",
+        "pos": [
+         2.4,
+         0.5,
+         0
+        ],
+        "scale": 0.9
+       },
+       {
+        "type": "boat",
+        "pos": [
+         1.8,
+         3.2,
+         0
+        ],
+        "rot": 20
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.6,
+        0.6
+       ],
+       "dist": 5.5,
+       "height": 1.7,
+       "angle": -10,
+       "move": "pan_right",
+       "amount": 1,
+       "lens": 30
+      }
+     }
+    },
+    {
+     "id": 3,
+     "text": "Dad sailed off for lamp oil. Then the storm hit.",
+     "spoken": "Her dad sailed off for lamp oil. Then... the storm hit.",
+     "hero": "storm",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "sea",
+      "time": "sunset",
+      "chars": [
+       {
+        "look": "man",
+        "pos": [
+         0.4,
+         0.4
+        ],
+        "face": 60,
+        "pose": "walk",
+        "walk_to": [
+         1.1,
+         0.8
+        ],
+        "style": {
+         "beard": true,
+         "top": "#8a5a3a",
+         "hairstyle": "cap"
+        }
+       },
+       {
+        "look": "woman",
+        "pos": [
+         -0.7,
+         0.4
+        ],
+        "face": 60,
+        "pose": "wave",
+        "to_pose": "shock",
+        "at": 0.7,
+        "scale": 0.9,
+        "style": {
+         "hairstyle": "long",
+         "hair": "#7a4a2a",
+         "top": "#2f6db5",
+         "bottom": "#3a3a4a"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "boat",
+        "pos": [
+         2.0,
+         1.8,
+         0
+        ],
+        "rot": 30
+       },
+       {
+        "type": "rock",
+        "pos": [
+         -2.0,
+         1.0,
+         0
+        ],
+        "scale": 1.3
+       }
+      ],
+      "cam": {
+       "target": [
+        0.2,
+        0.6,
+        0.6
+       ],
+       "dist": 4.4,
+       "height": 1.1,
+       "angle": 10,
+       "move": "orbit",
+       "amount": 1,
+       "lens": 32
+      }
+     }
+    },
+    {
+     "id": 4,
+     "text": "Huge waves flooded the island. Abbie ran out to save the hens!",
+     "spoken": "Huge waves flooded the island. Abbie ran out to save the hens!",
+     "hero": "hens",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "sea",
+      "time": "night",
+      "chars": [
+       {
+        "look": "woman",
+        "pos": [
+         -1.6,
+         0.3
+        ],
+        "face": 90,
+        "pose": "run",
+        "walk_to": [
+         0.8,
+         0.4
+        ],
+        "scale": 0.9,
+        "style": {
+         "hairstyle": "long",
+         "hair": "#7a4a2a",
+         "top": "#2f6db5",
+         "bottom": "#3a3a4a"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "crate",
+        "pos": [
+         1.3,
+         0.5,
+         0
+        ],
+        "scale": 0.8
+       },
+       {
+        "type": "crate",
+        "pos": [
+         1.7,
+         0.7,
+         0
+        ],
+        "scale": 0.7
+       },
+       {
+        "type": "rock",
+        "pos": [
+         -2.4,
+         1.0,
+         0
+        ],
+        "scale": 1.4
+       }
+      ],
+      "cam": {
+       "target": [
+        -1.0,
+        0.4,
+        0.6
+       ],
+       "dist": 3.4,
+       "height": 1.0,
+       "angle": 5,
+       "move": "follow",
+       "amount": 1,
+       "lens": 30
+      }
+     }
+    },
+    {
+     "id": 5,
+     "text": "For almost four weeks, she lit the lamps every night\u2026 and cared for her sick mom.",
+     "spoken": "For almost four weeks, she lit the lamps every night... and cared for her sick mom.",
+     "hero": "four weeks",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "room_night",
+      "chars": [
+       {
+        "look": "woman",
+        "pos": [
+         0.55,
+         0.9
+        ],
+        "face": -70,
+        "pose": "hold",
+        "to_pose": "give",
+        "at": 0.6,
+        "scale": 0.9,
+        "style": {
+         "hairstyle": "long",
+         "hair": "#7a4a2a",
+         "top": "#2f6db5",
+         "bottom": "#3a3a4a"
+        }
+       },
+       {
+        "look": "woman",
+        "pos": [
+         -0.7,
+         1.2
+        ],
+        "face": 60,
+        "pose": "sit_sad",
+        "style": {
+         "hair": "#8a8a8a",
+         "top": "#c9a0c0"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "bed",
+        "pos": [
+         -0.7,
+         1.2,
+         0
+        ],
+        "rot": 90
+       },
+       {
+        "type": "table",
+        "pos": [
+         1.8,
+         1.5,
+         0
+        ]
+       },
+       {
+        "type": "candle",
+        "pos": [
+         1.7,
+         1.5,
+         0.755
+        ]
+       },
+       {
+        "type": "lamp",
+        "pos": [
+         2.0,
+         1.5,
+         0.755
+        ]
+       }
+      ],
+      "cam": {
+       "target": [
+        0.0,
+        1.1,
+        0.55
+       ],
+       "dist": 3.8,
+       "height": 1.2,
+       "angle": 10,
+       "move": "push",
+       "amount": 1,
+       "lens": 32
+      }
+     }
+    },
+    {
+     "id": 6,
+     "text": "When Dad finally got home\u2026 the lights were still burning.",
+     "spoken": "When Dad finally got home... the lights were still burning!",
+     "hero": "still burning",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "sea",
+      "time": "sunset",
+      "chars": [
+       {
+        "look": "man",
+        "pos": [
+         -0.35,
+         0.4
+        ],
+        "face": 70,
+        "pose": "wave",
+        "to_pose": "hug",
+        "at": 0.55,
+        "style": {
+         "beard": true,
+         "top": "#8a5a3a",
+         "hairstyle": "cap"
+        }
+       },
+       {
+        "look": "woman",
+        "pos": [
+         0.35,
+         0.4
+        ],
+        "face": -70,
+        "pose": "happy",
+        "to_pose": "hug",
+        "at": 0.55,
+        "scale": 0.9,
+        "style": {
+         "hairstyle": "long",
+         "hair": "#7a4a2a",
+         "top": "#2f6db5",
+         "bottom": "#3a3a4a"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "boat",
+        "pos": [
+         -2.0,
+         1.8,
+         0
+        ],
+        "rot": -20
+       },
+       {
+        "type": "crate",
+        "pos": [
+         1.3,
+         0.6,
+         0
+        ],
+        "scale": 0.8
+       },
+       {
+        "type": "candle",
+        "pos": [
+         1.3,
+         0.6,
+         0.4
+        ],
+        "scale": 1.4
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.4,
+        0.6
+       ],
+       "dist": 3.6,
+       "height": 1.0,
+       "angle": 0,
+       "move": "punch",
+       "amount": 1,
+       "lens": 32
+      }
+     }
+    },
+    {
+     "id": 7,
+     "text": "One girl. One rock. One light\u2026 that never went out.",
+     "spoken": "One girl. One rock. One light... that never went out.",
+     "hero": "never went out",
+     "typed": "",
+     "gap_after": 0.0,
+     "shot": {
+      "set": "sea",
+      "time": "night",
+      "chars": [
+       {
+        "look": "woman",
+        "pos": [
+         0,
+         0.4
+        ],
+        "face": 0,
+        "pose": "hold",
+        "to_pose": "happy",
+        "at": 0.5,
+        "scale": 0.9,
+        "style": {
+         "hairstyle": "long",
+         "hair": "#7a4a2a",
+         "top": "#2f6db5",
+         "bottom": "#3a3a4a"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "rock",
+        "pos": [
+         -1.0,
+         0.7,
+         0
+        ],
+        "scale": 1.0
+       },
+       {
+        "type": "rock",
+        "pos": [
+         1.2,
+         0.8,
+         0
+        ],
+        "scale": 1.2
+       },
+       {
+        "type": "candle",
+        "pos": [
+         -0.6,
+         0.3,
+         0
+        ],
+        "scale": 1.4
+       },
+       {
+        "type": "candle",
+        "pos": [
+         0.6,
+         0.3,
+         0
+        ],
+        "scale": 1.4
+       },
+       {
+        "type": "heart",
+        "pos": [
+         0,
+         0.6,
+         1.45
+        ],
+        "scale": 0.5,
+        "color": "#ffcc33"
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.4,
+        0.7
+       ],
+       "dist": 3.0,
+       "height": 1.0,
+       "angle": 0,
+       "move": "pull",
+       "amount": 1.2,
+       "lens": 32
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
