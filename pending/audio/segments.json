@@ -1,0 +1,53 @@
+{
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "A 15-year-old boy… invented a whole new way to read.",
+   "vo": "A fifteen-year-old boy… invented a whole new way to read.",
+   "gap_after": 0.2
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "Louis Braille went blind as a little kid in France.",
+   "vo": "Louis Braille went blind as a little kid in France.",
+   "gap_after": 0.2
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "His school's books had huge raised letters. Reading was SO slow.",
+   "vo": "His school's books had huge raised letters. Reading was so slow.",
+   "gap_after": 0.2
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "Then a soldier brought \"night writing\"… bumpy dots for the dark.",
+   "vo": "Then a soldier brought night writing… bumpy dots for reading in the dark.",
+   "gap_after": 0.2
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "But 12 dots were too big for one fingertip.",
+   "vo": "But twelve dots were too big for one fingertip.",
+   "gap_after": 0.2
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "So Louis squeezed it down… to just SIX dots.",
+   "vo": "So Louis squeezed it down… to just six dots.",
+   "gap_after": 0.2
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "Today millions read with their fingers… thanks to one 15-year-old.",
+   "vo": "Today, millions of people read with their fingers… all thanks to one fifteen-year-old.",
+   "gap_after": 0.3
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+  "total_duration": 29.984,
+  "lead_in": 0.3,
+  "tail_out": 0.7,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01",
+      "caption": "A 15-year-old boy\u2026 invented a whole new way to read.",
+      "vo": "A fifteen-year-old boy\u2026 invented a whole new way to read.",
+      "start": 0.3,
+      "end": 4.151,
+      "duration": 3.851
+    },
+    {
+      "id": 2,
+      "scene": "T01",
+      "caption": "Louis Braille went blind as a little kid in France.",
+      "vo": "Louis Braille went blind as a little kid in France.",
+      "start": 4.351,
+      "end": 7.402,
+      "duration": 3.051
+    },
+    {
+      "id": 3,
+      "scene": "T01",
+      "caption": "His school's books had huge raised letters. Reading was SO slow.",
+      "vo": "His school's books had huge raised letters. Reading was so slow.",
+      "start": 7.602,
+      "end": 12.522,
+      "duration": 4.92
+    },
+    {
+      "id": 4,
+      "scene": "T01",
+      "caption": "Then a soldier brought \"night writing\"\u2026 bumpy dots for the dark.",
+      "vo": "Then a soldier brought night writing\u2026 bumpy dots for reading in the dark.",
+      "start": 12.722,
+      "end": 17.038,
+      "duration": 4.316
+    },
+    {
+      "id": 5,
+      "scene": "T01",
+      "caption": "But 12 dots were too big for one fingertip.",
+      "vo": "But twelve dots were too big for one fingertip.",
+      "start": 17.238,
+      "end": 20.016,
+      "duration": 2.778
+    },
+    {
+      "id": 6,
+      "scene": "T01",
+      "caption": "So Louis squeezed it down\u2026 to just SIX dots.",
+      "vo": "So Louis squeezed it down\u2026 to just six dots.",
+      "start": 20.216,
+      "end": 23.615,
+      "duration": 3.4
+    },
+    {
+      "id": 7,
+      "scene": "T01",
+      "caption": "Today millions read with their fingers\u2026 thanks to one 15-year-old.",
+      "vo": "Today, millions of people read with their fingers\u2026 all thanks to one fifteen-year-old.",
+      "start": 23.815,
+      "end": 29.284,
+      "duration": 5.469
+    }
+  ]
+}
