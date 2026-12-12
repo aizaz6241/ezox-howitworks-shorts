@@ -1,0 +1,528 @@
+{
+ "title": "The Bear Who Joined the Army 🐻 #shorts",
+ "description": "In 1942, a group of soldiers adopted a tiny orphan bear cub.\nWhat he did next made him a legend.",
+ "tags": [
+  "wojtek",
+  "soldier bear",
+  "true story",
+  "cute animals",
+  "history",
+  "ww2 history",
+  "bear",
+  "animal stories",
+  "storytime",
+  "3d animation",
+  "shorts",
+  "ezoxify"
+ ],
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "In World War Two, one soldier in the Polish army… was a bear.",
+     "spoken": "In World War Two, one soldier in the Polish army... was a bear.",
+     "hero": "bear",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "village",
+      "time": "sunset",
+      "chars": [
+       {
+        "look": "man",
+        "pos": [
+         -0.5,
+         1.0
+        ],
+        "face": 30,
+        "pose": "stand",
+        "to_pose": "point",
+        "at": 0.6,
+        "style": {
+         "top": "#556b2f",
+         "bottom": "#4a5a2a",
+         "hairstyle": "cap"
+        }
+       },
+       {
+        "look": "dog",
+        "pos": [
+         0.55,
+         1.0
+        ],
+        "face": -20,
+        "pose": "stand",
+        "to_pose": "happy",
+        "at": 0.75,
+        "scale": 1.7,
+        "style": {
+         "fur": "#6b4423",
+         "ears": "#5a3a1e"
+        }
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        1.0,
+        0.6
+       ],
+       "dist": 3.8,
+       "height": 1.1,
+       "angle": 10,
+       "move": "push",
+       "amount": 1,
+       "lens": 32
+      }
+     }
+    },
+    {
+     "id": 2,
+     "text": "In 1942, soldiers in Iran adopted a tiny orphan cub.",
+     "spoken": "In nineteen forty-two, soldiers in Iran adopted a tiny orphan cub.",
+     "hero": "cub",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "village",
+      "time": "day",
+      "chars": [
+       {
+        "look": "man",
+        "pos": [
+         -0.8,
+         1.0
+        ],
+        "face": 70,
+        "pose": "kneel",
+        "to_pose": "happy",
+        "at": 0.6,
+        "style": {
+         "top": "#556b2f",
+         "bottom": "#4a5a2a",
+         "hairstyle": "cap"
+        }
+       },
+       {
+        "look": "dog",
+        "pos": [
+         0,
+         0.9
+        ],
+        "face": 0,
+        "pose": "sit_sad",
+        "to_pose": "happy",
+        "at": 0.55,
+        "scale": 0.75,
+        "style": {
+         "fur": "#6b4423",
+         "ears": "#5a3a1e"
+        }
+       },
+       {
+        "look": "man",
+        "pos": [
+         0.8,
+         1.1
+        ],
+        "face": -70,
+        "pose": "stand",
+        "to_pose": "happy",
+        "at": 0.6,
+        "style": {
+         "top": "#556b2f",
+         "bottom": "#4a5a2a",
+         "hairstyle": "cap",
+         "beard": true
+        }
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        1.0,
+        0.4
+       ],
+       "dist": 4.8,
+       "height": 1.3,
+       "angle": -15,
+       "move": "orbit",
+       "amount": 1,
+       "lens": 32
+      }
+     }
+    },
+    {
+     "id": 3,
+     "text": "They fed him milk from a bottle and named him Wojtek.",
+     "spoken": "They fed him milk from a bottle, and named him Voy-tek.",
+     "hero": "Wojtek",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "room_day",
+      "chars": [
+       {
+        "look": "man",
+        "pos": [
+         -0.35,
+         1.0
+        ],
+        "face": 70,
+        "pose": "kneel",
+        "to_pose": "give",
+        "at": 0.3,
+        "style": {
+         "top": "#556b2f",
+         "bottom": "#4a5a2a",
+         "hairstyle": "cap"
+        }
+       },
+       {
+        "look": "dog",
+        "pos": [
+         0.4,
+         1.0
+        ],
+        "face": -80,
+        "pose": "sit",
+        "to_pose": "happy",
+        "at": 0.5,
+        "scale": 0.75,
+        "style": {
+         "fur": "#6b4423",
+         "ears": "#5a3a1e"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "bowl",
+        "pos": [
+         0.1,
+         0.8,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "color": "#f4f1e8"
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        1.0,
+        0.4
+       ],
+       "dist": 2.4,
+       "height": 0.8,
+       "angle": 10,
+       "move": "push",
+       "amount": 1,
+       "lens": 35
+      }
+     }
+    },
+    {
+     "id": 4,
+     "text": "To bring him on a ship, they made him a real private.",
+     "spoken": "To bring him on a ship, they made him a real private.",
+     "hero": "private",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "sea",
+      "time": "day",
+      "chars": [
+       {
+        "look": "man",
+        "pos": [
+         -0.7,
+         0.4
+        ],
+        "face": 60,
+        "pose": "point",
+        "to_pose": "cheer",
+        "at": 0.6,
+        "style": {
+         "top": "#556b2f",
+         "bottom": "#4a5a2a",
+         "hairstyle": "cap",
+         "beard": true
+        }
+       },
+       {
+        "look": "dog",
+        "pos": [
+         0.6,
+         0.4
+        ],
+        "face": -60,
+        "pose": "stand",
+        "to_pose": "happy",
+        "at": 0.6,
+        "scale": 1.3,
+        "style": {
+         "fur": "#6b4423",
+         "ears": "#5a3a1e"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "letter",
+        "pos": [
+         0,
+         0.2,
+         0
+        ],
+        "rot": 0,
+        "scale": 1.5,
+        "color": "#f4f1e8"
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.4,
+        0.55
+       ],
+       "dist": 3.4,
+       "height": 1.1,
+       "angle": -10,
+       "move": "pan_right",
+       "amount": 1,
+       "lens": 32
+      }
+     }
+    },
+    {
+     "id": 5,
+     "text": "In battle, soldiers said he carried heavy shell boxes… all by himself.",
+     "spoken": "In battle, soldiers said he carried heavy shell boxes... all by himself.",
+     "hero": "himself",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "studio",
+      "bg": "#7a3b1c",
+      "chars": [
+       {
+        "look": "dog",
+        "pos": [
+         -1.4,
+         0.8
+        ],
+        "face": 90,
+        "pose": "walk",
+        "walk_to": [
+         0.2,
+         0.8
+        ],
+        "scale": 1.7,
+        "style": {
+         "fur": "#6b4423",
+         "ears": "#5a3a1e"
+        }
+       },
+       {
+        "look": "man",
+        "pos": [
+         1.2,
+         1.0
+        ],
+        "face": -80,
+        "pose": "stand",
+        "to_pose": "shock",
+        "at": 0.6,
+        "style": {
+         "top": "#556b2f",
+         "bottom": "#4a5a2a",
+         "hairstyle": "cap"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "crate",
+        "pos": [
+         -2.1,
+         1.3,
+         0
+        ],
+        "rot": 10,
+        "scale": 1,
+        "color": "#8b6a3e"
+       },
+       {
+        "type": "crate",
+        "pos": [
+         1.9,
+         1.6,
+         0
+        ],
+        "rot": -8,
+        "scale": 1,
+        "color": "#8b6a3e"
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.9,
+        0.55
+       ],
+       "dist": 5.2,
+       "height": 1.2,
+       "angle": 0,
+       "move": "follow",
+       "amount": 1,
+       "lens": 32
+      }
+     }
+    },
+    {
+     "id": 6,
+     "text": "He became their badge, then retired to a zoo in Scotland.",
+     "spoken": "He became their badge, then retired to a zoo in Scotland.",
+     "hero": "Scotland",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "park",
+      "time": "day",
+      "chars": [
+       {
+        "look": "dog",
+        "pos": [
+         0.3,
+         1.2
+        ],
+        "face": -20,
+        "pose": "stand",
+        "to_pose": "happy",
+        "at": 0.4,
+        "scale": 1.7,
+        "style": {
+         "fur": "#6b4423",
+         "ears": "#5a3a1e"
+        }
+       },
+       {
+        "look": "kid",
+        "pos": [
+         -0.9,
+         0.6
+        ],
+        "face": 60,
+        "pose": "wave",
+        "to_pose": "cheer",
+        "at": 0.6
+       }
+      ],
+      "props": [
+       {
+        "type": "sign",
+        "pos": [
+         1.5,
+         1.9,
+         0
+        ],
+        "rot": -15,
+        "scale": 1,
+        "color": "#3c6e47"
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        1.0,
+        0.5
+       ],
+       "dist": 3.0,
+       "height": 1.0,
+       "angle": 15,
+       "move": "pull",
+       "amount": 1,
+       "lens": 32
+      }
+     }
+    },
+    {
+     "id": 7,
+     "text": "The bravest soldier in the company… was a bear.",
+     "spoken": "The bravest soldier in the company... was a bear.",
+     "hero": "bear",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "studio",
+      "bg": "#d9a441",
+      "chars": [
+       {
+        "look": "man",
+        "pos": [
+         -0.4,
+         1.0
+        ],
+        "face": 25,
+        "pose": "stand",
+        "to_pose": "cheer",
+        "at": 0.6,
+        "style": {
+         "top": "#556b2f",
+         "bottom": "#4a5a2a",
+         "hairstyle": "cap"
+        }
+       },
+       {
+        "look": "dog",
+        "pos": [
+         0.45,
+         1.0
+        ],
+        "face": -25,
+        "pose": "stand",
+        "to_pose": "happy",
+        "at": 0.6,
+        "scale": 1.7,
+        "style": {
+         "fur": "#6b4423",
+         "ears": "#5a3a1e"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "heart",
+        "pos": [
+         0.05,
+         1.3,
+         1.5
+        ],
+        "rot": 0,
+        "scale": 0.6,
+        "color": "#e0455a"
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        1.0,
+        0.65
+       ],
+       "dist": 3.6,
+       "height": 1.0,
+       "angle": -10,
+       "move": "punch",
+       "amount": 1,
+       "lens": 35
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
