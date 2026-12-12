@@ -1,0 +1,71 @@
+{
+  "total_duration": 28.021,
+  "lead_in": 0.3,
+  "tail_out": 0.7,
+  "tempo": 1.0,
+  "segments": [
+    {
+      "id": 1,
+      "scene": "T01",
+      "caption": "In World War Two, one soldier in the Polish army\u2026 was a bear.",
+      "vo": "In World War Two, one soldier in the Polish army... was a bear.",
+      "start": 0.3,
+      "end": 4.68,
+      "duration": 4.38
+    },
+    {
+      "id": 2,
+      "scene": "T01",
+      "caption": "In 1942, soldiers in Iran adopted a tiny orphan cub.",
+      "vo": "In nineteen forty-two, soldiers in Iran adopted a tiny orphan cub.",
+      "start": 4.88,
+      "end": 9.364,
+      "duration": 4.484
+    },
+    {
+      "id": 3,
+      "scene": "T01",
+      "caption": "They fed him milk from a bottle and named him Wojtek.",
+      "vo": "They fed him milk from a bottle, and named him Voy-tek.",
+      "start": 9.564,
+      "end": 12.531,
+      "duration": 2.967
+    },
+    {
+      "id": 4,
+      "scene": "T01",
+      "caption": "To bring him on a ship, they made him a real private.",
+      "vo": "To bring him on a ship, they made him a real private.",
+      "start": 12.731,
+      "end": 15.638,
+      "duration": 2.908
+    },
+    {
+      "id": 5,
+      "scene": "T01",
+      "caption": "In battle, soldiers said he carried heavy shell boxes\u2026 all by himself.",
+      "vo": "In battle, soldiers said he carried heavy shell boxes... all by himself.",
+      "start": 15.838,
+      "end": 20.312,
+      "duration": 4.474
+    },
+    {
+      "id": 6,
+      "scene": "T01",
+      "caption": "He became their badge, then retired to a zoo in Scotland.",
+      "vo": "He became their badge, then retired to a zoo in Scotland.",
+      "start": 20.512,
+      "end": 24.155,
+      "duration": 3.643
+    },
+    {
+      "id": 7,
+      "scene": "T01",
+      "caption": "The bravest soldier in the company\u2026 was a bear.",
+      "vo": "The bravest soldier in the company... was a bear.",
+      "start": 24.355,
+      "end": 27.321,
+      "duration": 2.966
+    }
+  ]
+}

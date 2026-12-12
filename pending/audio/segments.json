@@ -1,0 +1,53 @@
+{
+ "segments": [
+  {
+   "id": 1,
+   "scene": "T01",
+   "caption": "In World War Two, one soldier in the Polish army… was a bear.",
+   "vo": "In World War Two, one soldier in the Polish army... was a bear.",
+   "gap_after": 0.2
+  },
+  {
+   "id": 2,
+   "scene": "T01",
+   "caption": "In 1942, soldiers in Iran adopted a tiny orphan cub.",
+   "vo": "In nineteen forty-two, soldiers in Iran adopted a tiny orphan cub.",
+   "gap_after": 0.2
+  },
+  {
+   "id": 3,
+   "scene": "T01",
+   "caption": "They fed him milk from a bottle and named him Wojtek.",
+   "vo": "They fed him milk from a bottle, and named him Voy-tek.",
+   "gap_after": 0.2
+  },
+  {
+   "id": 4,
+   "scene": "T01",
+   "caption": "To bring him on a ship, they made him a real private.",
+   "vo": "To bring him on a ship, they made him a real private.",
+   "gap_after": 0.2
+  },
+  {
+   "id": 5,
+   "scene": "T01",
+   "caption": "In battle, soldiers said he carried heavy shell boxes… all by himself.",
+   "vo": "In battle, soldiers said he carried heavy shell boxes... all by himself.",
+   "gap_after": 0.2
+  },
+  {
+   "id": 6,
+   "scene": "T01",
+   "caption": "He became their badge, then retired to a zoo in Scotland.",
+   "vo": "He became their badge, then retired to a zoo in Scotland.",
+   "gap_after": 0.2
+  },
+  {
+   "id": 7,
+   "scene": "T01",
+   "caption": "The bravest soldier in the company… was a bear.",
+   "vo": "The bravest soldier in the company... was a bear.",
+   "gap_after": 0.2
+  }
+ ]
+}
