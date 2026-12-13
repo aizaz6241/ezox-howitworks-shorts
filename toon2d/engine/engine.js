@@ -86,6 +86,7 @@ const TIMES = {
   sunset: { top: '#33407e', mid: '#dc7a62', hor: '#ffcc84', sun: '#ffb070', sunI: 3.2, sunPos: [-11, 5.5, -9], hemiS: '#ffd2a8', hemiG: '#3f4a2c', hemiI: 1.0, fog: '#e6a27a', exp: 1.05, glow: 0.9, stars: 0, tint: [1.05, 0.98, 0.9] },
   night: { top: '#070b1f', mid: '#16224a', hor: '#2f3d6b', sun: '#a9b9ff', sunI: 1.3, sunPos: [-6, 10, -4], hemiS: '#5a6aa8', hemiG: '#141a2a', hemiI: 0.55, fog: '#1b2442', exp: 1.15, glow: 0.25, stars: 1.2, tint: [0.95, 0.98, 1.08] },
   snow: { top: '#7f97b8', mid: '#c4d2e2', hor: '#eef2f6', sun: '#f2f5ff', sunI: 2.0, sunPos: [5, 9, 4], hemiS: '#e8f0ff', hemiG: '#9aa6b8', hemiI: 1.25, fog: '#dfe7f0', exp: 1.0, glow: 0.2, stars: 0, tint: [0.98, 1.0, 1.04] },
+  space: { top: '#000004', mid: '#02030a', hor: '#05060f', sun: '#ffffff', sunI: 3.4, sunPos: [10, 7, 4], hemiS: '#8090b0', hemiG: '#202020', hemiI: 0.45, fog: '#000000', exp: 1.0, glow: 0.0, stars: 1.6, tint: [1.0, 1.0, 1.04] },
   indoor: { top: '#f3d9b0', mid: '#f3d9b0', hor: '#f3d9b0', sun: '#ffe2b0', sunI: 2.4, sunPos: [-4, 6, 3], hemiS: '#ffe9cc', hemiG: '#6b4a32', hemiI: 1.1, fog: '#f0d9b8', exp: 1.0, glow: 0, stars: 0, tint: [1.04, 1.0, 0.94] },
 };
 function applyTime(name) {
@@ -198,6 +199,35 @@ const SETS = {
     g.add(propMesh({ kind: 'bench', x: 1.4, z: 0.7, ry: Math.PI })); g.add(lampPost(-1.2, 0.8)); g.add(lampPost(4.5, 0.8));
     for (let i = 0; i < 10; i++) g.add(roundTree(-14 + rnd() * 28, -9 - rnd() * 10, 1.2 + rnd()));
     g.add(hills('#5a7040', [[-30, -60, 22, 0.35], [15, -70, 28, 0.3]])); return g;
+  },
+  space() {      // moon surface, Earth in the black sky, stars (use time "space")
+    const g = new THREE.Group(); g.add(ground(speckle('#b9b4ad', ['#a6a19a', '#cbc6bf', '#8f8a84'], 6000, [14, 14])));
+    for (let i = 0; i < 26; i++) { const r = 0.4 + rnd() * 1.4; const c = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.18, 8, 24), STD('#9c968f')); c.rotation.x = -Math.PI / 2; c.scale.z = 0.5; c.position.set((rnd() - .5) * 26, 0.02, -2 - rnd() * 26); c.receiveShadow = true; g.add(c); }
+    for (let i = 0; i < 14; i++) g.add(mesh(new THREE.DodecahedronGeometry(0.1 + rnd() * 0.3), STD('#8a857f'), (rnd() - .5) * 12, 0.05, -1 - rnd() * 10));
+    const earth = new THREE.Mesh(new THREE.SphereGeometry(9, 48, 32), new THREE.MeshBasicMaterial({ map: canvasTex(512, 256, (c, w, h) => { c.fillStyle = '#2f6fd0'; c.fillRect(0, 0, w, h); c.fillStyle = '#4f9a4a'; for (let i = 0; i < 22; i++) { c.beginPath(); c.ellipse(rnd() * w, h * (0.2 + rnd() * 0.6), 20 + rnd() * 50, 10 + rnd() * 30, rnd(), 0, Math.PI * 2); c.fill(); } c.fillStyle = 'rgba(255,255,255,.7)'; for (let i = 0; i < 30; i++) { c.beginPath(); c.ellipse(rnd() * w, rnd() * h, 20 + rnd() * 40, 4 + rnd() * 6, 0, 0, Math.PI * 2); c.fill(); } }), fog: false }));
+    earth.position.set(-14, 22, -90); g.add(earth); return g;
+  },
+  beach() {
+    const g = new THREE.Group(); g.add(ground(speckle('#e8cf98', ['#dcc188', '#f1dcaa', '#cfb47a'], 6000, [16, 16])));
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(300, 140), new THREE.MeshStandardMaterial({ color: col('#3f9bc8'), roughness: 0.25, metalness: 0.1 })); sea.rotation.x = -Math.PI / 2; sea.position.set(0, 0.03, -76); g.add(sea);
+    const foam = new THREE.Mesh(new THREE.PlaneGeometry(300, 0.6), new THREE.MeshBasicMaterial({ color: col('#f4fbff') })); foam.rotation.x = -Math.PI / 2; foam.position.set(0, 0.04, -6.2); g.add(foam);
+    const palm = (x, z, sc) => { const p = new THREE.Group(); const tr = mesh(new THREE.CylinderGeometry(0.1, 0.16, 3, 8), STD('#8a6a44'), 0, 1.5, 0); tr.rotation.z = 0.15; p.add(tr); for (let k = 0; k < 6; k++) { const l = mesh(new THREE.BoxGeometry(1.6, 0.04, 0.35), STD('#3f8a3a'), 0.65, 2.95, 0); l.geometry.translate(0.8, 0, 0); l.position.set(0.22, 2.95, 0); l.rotation.y = k * Math.PI / 3; l.rotation.z = -0.35; p.add(l); } p.position.set(x, 0, z); p.scale.setScalar(sc); return p; };
+    for (const [x, z, sc] of [[-3.2, -2, 1.1], [3.6, -3.5, 1.2], [-6, -4.5, 1]]) g.add(palm(x, z, sc));
+    for (let i = 0; i < 10; i++) g.add(mesh(new THREE.DodecahedronGeometry(0.15 + rnd() * 0.3), STD('#9a8a72'), (rnd() - .5) * 12, 0.05, -1 - rnd() * 4));
+    return g;
+  },
+  classroom() {
+    const g = SETS.home(); g.children.slice().forEach((o) => { if (o.type === 'Group' && o.children.length > 3) g.remove(o); });
+    const board = mesh(new THREE.BoxGeometry(3.2, 1.3, 0.06), STD('#2f4a3a'), 0, 1.75, -2.55, { cast: false }); g.add(board);
+    g.add(mesh(new THREE.BoxGeometry(3.4, 0.1, 0.12), STD('#7a5030'), 0, 1.05, -2.5));
+    for (const [x, z] of [[-1.6, 0.2], [1.6, 0.2], [-1.6, 1.6], [1.6, 1.6]]) { g.add(mesh(new THREE.BoxGeometry(1.0, 0.06, 0.6), STD('#b0804f'), x, 0.7, z)); for (const dx of [-0.42, 0.42]) g.add(mesh(new THREE.BoxGeometry(0.05, 0.7, 0.5), STD('#555'), x + dx, 0.35, z)); }
+    return g;
+  },
+  studio() {      // clean coloured backdrop for numbers / "BUT…" / abstract moments — colour from shot.bg
+    const g = new THREE.Group(); const m = new THREE.MeshStandardMaterial({ color: col('#f2b33d'), roughness: 1 });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), m); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; g.add(floor);
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), m); back.position.set(0, 15, -6); back.receiveShadow = true; g.add(back);
+    g.userData.bgMat = m; return g;
   },
   camp() {
     const g = new THREE.Group(); g.add(ground(grass())); g.add(strip(dirt(), 2.2, 40, 0.6, -8, 0.18));
@@ -485,7 +515,8 @@ function showSet(name) { for (const [k, g] of Object.entries(setGroups)) g.visib
 let curShot = -1, actors = [], propsGroup = null;
 function enterShot(i) {
   curShot = i; const s = SPEC.shots[i];
-  showSet(s.set || 'park'); applyTime(s.time || (s.set === 'home' ? 'indoor' : 'day'));
+  showSet(s.set || 'park'); applyTime(s.time || (['home', 'classroom', 'studio'].includes(s.set) ? 'indoor' : s.set === 'space' ? 'space' : 'day'));
+  if (s.set === 'studio') { setGroups.studio.userData.bgMat.color.set(s.bg || '#f2b33d'); sky.visible = false; scene.fog.color.set(s.bg || '#f2b33d'); } else sky.visible = true;
   for (const a of actors) scene.remove(a.obj); actors = [];
   if (propsGroup) scene.remove(propsGroup); propsGroup = new THREE.Group(); scene.add(propsGroup);
   for (const p of s.props || []) propsGroup.add(propMesh(p));

@@ -41,8 +41,11 @@ back to the hook, hookscore + beats check once). Extra rule learned on day 1: **
 ### Shot menu (one `"shot"` per line)
 - **set**: `town` (street + houses + lamps), `road` (country road, fields, poles, far mountains), `snow` (snowy
   pines + mountains, falling snow), `desert` (cactus, mesas), `park` (trees, pond, flowers, bench), `home` (cosy
-  room: table, sofa, rug, window), `station` (platform, rails, station house), `camp` (army tents, crates).
-- **time**: `day`, `sunset`, `night` (stars, lamps glow), `snow` (soft white light), `indoor` (home default).
+  room: table, sofa, rug, window), `station` (platform, rails, station house), `camp` (army tents, crates),
+  `space` (Moon surface, Earth + stars — time `space`), `beach` (sand, sea, palms), `classroom` (blackboard, desks),
+  `studio` + `"bg": "#hex"` (clean coloured backdrop for numbers, "BUT…", abstract what-if moments).
+- **time**: `day`, `sunset`, `night` (stars, lamps glow), `snow` (soft white light), `indoor` (home/classroom/studio
+  default), `space` (space default).
 - **fx** (optional): `["snow"]`, `["rain"]`, `["dust"]`, `["fireflies"]` (snow set adds snow by itself).
 - **trans** (into this shot): `cut` (default), `black` (dip to black — use on the "But…" turn), `flash` (white pop
   — use on the big surprise).
@@ -56,6 +59,8 @@ back to the hook, hookscore + beats check once). Extra rule learned on day 1: **
   - dog/cat/bear look: `fur, belly, ears (floppy|pointy|round), collar ("#hex" or null)`; bear can have `"hat": "cap"`.
   - poses: humans `idle, walk, run, limp, wave, salute, cheer, jump, point, hug, sad, shock, sit`;
     animals front view `idle, happy, jump, wave, salute, cheer, sad`; side view `idle, walk, run, limp, jump, sad, sit`.
+  - **"You" = the series mascot** for buckets 2, 3, 5 (what if / everyday secrets / body & brain): always
+    `{"id": "you", "kind": "human", "look": {"hair": "#3a2516", "top": "#e2643c", "bottom": "#2f3446"}}` (orange top).
   - `view: "side"` for an animal travelling (it faces the way it walks); `front` for faces and feelings.
   - `at` + `to_pose`/`to_expr` = change at that second of the shot (e.g. idle → shock on the reveal word).
 - **cam**: `{"move": "push|pull|orbit|orbit_left|rise|drop|pan_left|pan_right|punch|reveal|static",

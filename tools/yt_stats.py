@@ -54,6 +54,39 @@ def load_logs(repo):
     return vids, hooks
 
 
+BUCKETS = {1: "Animal legends", 2: "What if…?", 3: "Secret of everyday things", 4: "Weird but true history",
+           5: "Your body & brain", 6: "Kids who changed the world", 7: "Nature & space extremes"}
+
+
+def bucket_of(e):
+    """Curiosity Wheel bucket (playbook B0). Old entries without one are inferred."""
+    if e.get("bucket"):
+        return int(e["bucket"])
+    if e.get("shape") in ("3d", "2d3d"):
+        return 6 if any(w in (e.get("title") or "") for w in ("15-Year-Old", "16-Year-Old")) else 1
+    if e.get("story"):
+        return 4            # old hand-inked toon stories were absurd history
+    return 3                # old "How it works" Shorts
+
+
+def next_bucket(rows, today):
+    """Least-recently-used bucket; never yesterday's; max 2 per bucket in the last 7 days; ties -> better % watched."""
+    last, week, pct = {}, {}, {}
+    for r in rows:
+        b = r["bucket"]; d = r["date"] or ""
+        last[b] = max(last.get(b, ""), d)
+        try:
+            if (today - datetime.date.fromisoformat(d)).days < 7: week[b] = week.get(b, 0) + 1
+        except Exception:
+            pass
+        if r["views"]: pct.setdefault(b, []).append(r["avg_view_pct"] or 0)
+    yesterday_b = max(rows, key=lambda r: r["date"] or "")["bucket"] if rows else None
+    cands = [b for b in BUCKETS if b != yesterday_b and week.get(b, 0) < 2] or [b for b in BUCKETS if b != yesterday_b]
+    med = {b: statistics.median(v) for b, v in pct.items()}
+    cands.sort(key=lambda b: (last.get(b, ""), -med.get(b, 0)))
+    return cands[0], last, week, med
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", required=True)
@@ -76,6 +109,7 @@ def main():
             "format": "3d" if e.get("shape") == "3d" else "2d3d" if e.get("shape") == "2d3d" else ("toon2d" if e.get("story") else "howitworks"),
             "duration": e.get("duration"), "hook": h.get("hook") or e.get("hook"), "ending": h.get("ending"),
             "story_file": h.get("file"), "topic_type": e.get("topic_type"), "experiment": e.get("experiment"),
+            "bucket": bucket_of(e),
             "views": views, "avg_view_pct": round(s["averageViewPercentage"], 1) if s else None,
             "avg_view_sec": s.get("averageViewDuration"), "likes": s.get("likes"),
             "comments": s.get("comments"), "shares": s.get("shares"), "subs": s.get("subscribersGained"),
@@ -130,6 +164,11 @@ def main():
             print(f"  {name:11s} n={len(rs)} | {statistics.median(x['views'] for x in rs):.0f} views | "
                   f"{statistics.median(x['avg_view_pct'] for x in rs):.0f}% watched | "
                   f"{statistics.median(x['likes_per_1k'] for x in rs):.1f} likes/1k | {sum((x['subs'] or 0) for x in rs)} subs")
+    nb, last, week, med = next_bucket(rows, today)
+    print("\nBY BUCKET (Curiosity Wheel — playbook B0): last used | videos in 7 days | median % watched")
+    for b, name in BUCKETS.items():
+        print(f"  {b}. {name:27s} {last.get(b, 'never'):10s} | {week.get(b, 0)} | " + (f"{med[b]:.0f}%" if b in med else "-"))
+    print(f"TODAY'S BUCKET → {nb}. {BUCKETS[nb]}  (pick today's story inside this bucket; log \"bucket\": {nb})")
     print("\nLast 5 uploads:")
     for r in rows[-5:]:
         print("  " + line(r))
@@ -142,7 +181,7 @@ def main():
         b = best3d[0]
         print(f"\nTEMPLATE for today = best 3D video so far: {b['title']}\n  open {b['story_file']} and copy its"
               " STRUCTURE (line count, hook shape, where the reveal sits, shot rhythm, looping last line) —"
-              " new story, same winning skeleton.")
+              " NOT its topic: the topic comes from TODAY'S BUCKET above.")
     exps = [r for r in rows if r.get("experiment") and r["views"]]
     if exps and summ:
         print("\nExperiments so far (vs 3D median views / % watched):")

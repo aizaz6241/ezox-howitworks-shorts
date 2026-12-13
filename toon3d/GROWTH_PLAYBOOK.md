@@ -18,25 +18,54 @@ next one sharper on exactly those three things.
 3. Read the last 15 lines of `toon3d/LEARNINGS.md`. Then APPEND 1–3 new lines (date, evidence with numbers,
    the lesson) — only real patterns, e.g. "cat-with-a-job 196% watched vs dog-loyalty 64% → more
    animal-with-a-human-job stories". Don't repeat a lesson; update it ("confirmed again: …").
-4. **Results drive the video**: yt_stats prints a TEMPLATE = the best 3D video so far. Open that story file
-   and build today's video on the same skeleton (same number of lines, same hook shape, reveal in the same
-   place, same shot rhythm, looping last line) with a NEW true story of the best-performing topic type.
-   Then improve the one thing the data says is weakest (few views → stronger hook + first shot;
-   low % watched → cut words / faster middle; few likes → bigger feeling at the payoff).
+4. **Results drive HOW, the Curiosity Wheel drives WHAT** (owner's rule, 2026-12-13): data must never shrink the
+   channel into one niche ("a pet video did well → only pets"). From the winners copy the SKELETON — hook shape,
+   line count, where the reveal sits, shot rhythm, looping last line (yt_stats prints a TEMPLATE for this) — but
+   the TOPIC comes from today's wheel slot (section B0). Then improve the one thing the data says is weakest
+   (few views → stronger hook + first shot; low % watched → cut words / faster middle; few likes → bigger
+   feeling at the payoff).
 5. Decide today's ONE experiment (change one thing vs the last videos: hook shape, length, first shot,
    topic type, title style) and write it in the log entry (`"experiment"`). Keep what wins, drop what loses.
 
-## B. Pick the story — score 8 candidates, make the best
-Write 8 TRUE candidate stories (not in `toon/log.json`), score each 1–5 on:
-1. **Wait-what in 6 words** — the strangest fact fits in the first 6 spoken words.
-2. **Cute hero on screen in second 1** — an animal or a kid we can show (our looks: dog, kid, man, woman,
-   old, king, police, chef, scientist; cats/bears/birds are drawn as "dog" with style tweaks — prefer dogs, kids).
-3. **Big feeling** — aww / wow / laugh. Sad endings only if the last line turns warm.
-4. **Zero context needed** — a viewer anywhere in the world gets it without knowing history.
-5. **Data fit** — matches what LEARNINGS.md says wins.
-Make the highest total (ties → the one with a number in the hook). Facts: 2–3 web searches max.
+## B0. The Curiosity Wheel — pick today's TOPIC BUCKET first
+Why: the strongest scroll-stopper on Shorts is the **curiosity gap** (Loewenstein's information-gap theory): the
+first seconds open a question the viewer can't answer and can't skip, and the video closes it cleanly by the end
+(open loop / Zeigarnik effect). Formats trend, single topics don't — so we rotate topics and keep the format.
+Buckets (each one has a "you"/hero we can draw):
+1. **Animal legends** — loyal, clever or working animals (Tama, Bobby, Bobbie, Wojtek…).
+2. **What if…?** — "What if you never slept?", "What if the Moon vanished?", "What if you were frozen for 100
+   years?" — told as YOU living it, real science answer at the end.
+3. **Secret of everyday things** (how it works) — the hidden trick inside something people use daily: why plane
+   windows are round, how a vending machine spots a fake coin, why pizza boxes are square.
+4. **Weird but true history** — absurd real events (Great Emu War, the dancing plague, the man who sold a fake
+   country) — only the funny/strange ones, no war gore.
+5. **Your body & brain** — harmless "wait, why?" facts: why you can't tickle yourself, why yawns spread, why
+   you forget why you walked into a room. Fun facts only — never medical advice, diets or illness.
+6. **Kids who changed the world** — a kid/teen invention or act (Popsicle by an 11-year-old, Braille at 15…).
+7. **Nature & space extremes** — a day on Venus is longer than its year, the jellyfish that can restart its life,
+   trees that talk through fungus — wow facts told with a character.
+**"You" mascot:** buckets 2, 3 and 5 are told to "you" — draw the viewer as the SAME character every time (orange
+top, dark hair, dark trousers; Blender: `"look": "man"`/`"kid"` with `"style": {"top": "#e2643c", "hair": "#3a2516"}`;
+2D+3D: see its runbook) so these become a recognisable series.
+**Rule:** `tools/yt_stats.py` prints `TODAY'S BUCKET → n` — use it. (Its logic: the bucket used LEAST recently in
+`toon/log.json`, `"bucket"` field; old entries are inferred.) Never the same bucket two days in a row; at most 2 per bucket in
+any 7 days. Data may only re-order ties: among equally-old buckets pick the one with the better median %
+watched (yt_stats prints "BY BUCKET"). Every bucket keeps getting tried — that's how we find new winners.
+Use 1 of today's web searches on fresh ideas for that bucket (e.g. "surprising facts about <bucket topic>").
 
-Proven shapes (best first, update from data): **animal with a real human job** (Tama the station cat 196%
+## B. Pick the story inside today's bucket — score 6 candidates, make the best
+Write 6 TRUE candidates in today's bucket (not in `toon/log.json`), score each 1–5 on:
+1. **Curiosity gap in 6 words** — a question opens in the first 6 spoken words that the viewer CAN'T answer
+   but WANTS to ("Your brain deletes this every night…"). Not too vague (clickbait), not too small (boring).
+2. **A face on screen in second 1** — an animal, a kid, or "you" drawn as a person — something we can draw
+   with today's style (check the set/look menu of today's runbook).
+3. **Big feeling** — wow / aww / laugh / "no way". Sad endings only if the last line turns warm.
+4. **Zero context needed** — anyone anywhere gets it without school knowledge.
+5. **Clean payoff** — the answer is clear, true and satisfying by the last line (the gap really closes).
+Make the highest total (ties → the one with a number or a "you" in the hook). Facts: 2–3 web searches max.
+Log `"bucket": <1-7>` with the video.
+
+Proven shapes inside bucket 1 (best first, update from data): **animal with a real human job** (Tama the station cat 196%
 watched, 23 likes/1k) · **kid/teen who did something huge** (lighthouse girl 137%) · **animal loyalty with a
 number** (Greyfriars Bobby 14 years) · unlikely friendship · tiny act → giant result · absurd-but-true history.
 Idea pool (check facts, skip if done): Stubbs the cat, honorary mayor of Talkeetna for ~20 years · Cher Ami,
