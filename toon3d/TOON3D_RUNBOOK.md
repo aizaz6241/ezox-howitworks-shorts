@@ -1,7 +1,7 @@
 # EZOXIFY 3D TOON STORIES — daily runbook (one 15–30 s cute 3D Short a day)
 
-Since 2026-12-07 the daily Toon Story is a **cute 3D Short** (chibi clay characters, dot eyes, soft cinematic
-light, a camera that never stops), rendered free in Blender from a small JSON file. Owner's standing instruction:
+Since 2026-12-07 the daily Toon Story is a **cute 3D Short** (chibi clay characters, dot eyes, cinematic long-lens
+light with blurred backgrounds, a camera that never stops), rendered free in Blender from a small JSON file. Owner's standing instruction:
 no approval, never stop to ask, take the most reasonable choice and keep going.
 
 **Save credits:** do NOT read `scene3d.py` or `make3d.py` — everything you need is in this file. Write one
@@ -40,6 +40,15 @@ Don't repeat anything in `toon/log.json`. **Check facts with 2–3 web searches 
 ## 3. Script + shots → `$P/script.json`, then voice
 - **6–8 lines, 60–80 words total** (≈ 22–29 s). Line 1 = the hook (the strangest/cutest moment, one line).
   Last line calls back to line 1 so it loops. Short words a 10-year-old gets. "…" before a reveal.
+- **Hook + timing check (offline, free, once):** line 1 spoken ≤ 8 words and said in < 3 s — the strange part
+  FIRST, cut the setup ("In World War Two, one soldier in the Polish army… was a bear" took 4.7 s → "This
+  soldier… was a bear."). Write 3 different line-1 options and rank them:
+  `printf '%s\n' "opt1" "opt2" "opt3" > /tmp/h.txt && python3 $R/tools/hookcheck/hookscore.py /tmp/h.txt`
+  The 3-second rule WINS over the score: the scorer likes numbers/names, so it rates long hooks higher — never
+  pick a hook past 3 s for its score. Use the score only between short options, and try to fit one concrete
+  number or name into the 8 words. Then put all
+  spoken lines (one per line) in /tmp/s.txt and run `python3 $R/tools/hookcheck/beats.py /tmp/s.txt --target 27`.
+  Fix "hook past 3s" and any line over 4 s (split it, or give it two shots). Don't loop on it.
 - Title ≤ 60 chars + 1 emoji + `#shorts`. Format (exactly):
 ```json
 {"title": "...", "description": "2 lines, no spoiler", "tags": ["8-12 tags"],
@@ -88,8 +97,21 @@ python3 $S/build_narration.py --project $P --lead 0.3 --tail 0.7 --target 29   #
   collar, gravestone, statue. Props on a table: z = 0.755.
 - **cam moves:** push (slow in), pull (slow out), orbit / orbit_left, rise, drop, pan_left / pan_right, punch
   (fast spring in — use on reveals), follow (tracks the FIRST char while it walks). `angle` = orbit position
-  (0 = straight in front, + = camera moves to the right). Close-up: dist 2–2.6; medium 3–3.5; wide 4.5–6.
-  `target` z ≈ 0.6 for adults' chests, 0.4 for dogs/kids.
+  (0 = straight in front, + = camera moves to the right). `target` z ≈ 0.6 for adults' chests, 0.4 for dogs/kids.
+- **Lens = the cinematic look (since 2026-12-13).** Close and medium shots use a LONG lens with a wide aperture:
+  `"lens": 60, "fstop": 1.6` → big characters, soft blurred background (tested: clearly better than lens 32).
+  Distances at lens 60 (= old lens-32 distance × 1.7): ONE character close-up dist 3.6–4.4; two characters
+  or medium 5.5–6.5 (dist 4.3 on a two-character shot cut the soldier's head off in the test). Wide/establishing shots only: `"lens": 32,
+  "fstop": 2.8`, dist 4.5–6. Keep the head inside the frame with a little air above it.
+- **Mood:** `"mood": "cinema"` on a shot = darker surroundings + warm rim light behind the subject + soft key,
+  so the characters pop off the background (the Zack-D-style look). Use it on shot 1, the emotional line and
+  the reveal (2–4 shots a video); keep the happy/funny shots normal so light changes with the story.
+- **Director rules (from lemo-opuscar DIRECTOR.md):** at least 4 different cam moves per video; one
+  signature shot people remember (an `orbit` around the hero or a `rise` reveal); at key moments the hero
+  fills ≥ ⅓ of the frame height; vary transitions by meaning (`cut` on fast beats, `white` on the reveal,
+  `dissolve` for time passing, `slide` for "then/meanwhile") — not fade every time; one "breath": a slower held
+  shot (`push`, `amount` 0.5) right before the last line; never green-on-green or brown-on-brown (hero colour
+  must differ from the set behind it).
 - **Rhythm:** never the same set + framing twice in a row; alternate close / wide; every shot has movement.
 - **trans** (optional, on the shot the transition goes INTO): fade (default, 0.35 s cross-fade), dissolve,
   white (flash — auto on `punch` shots), slide, slideup, circle, blur, cut. Voice sync is unaffected.
@@ -99,15 +121,17 @@ python3 $S/build_narration.py --project $P --lead 0.3 --tail 0.7 --target 29   #
 ```bash
 python3 $T/make3d.py --project $P --stills        # ~2 min → $P/out3d/contact.png
 ```
-LOOK at the contact sheet once. Fix only real problems (character off-frame or cut by the edge, two characters
-facing away from each other, a prop floating, a face hidden). Re-check single shots with `--stills --only 3,5`.
+LOOK at the contact sheet once. Fix only real problems (character off-frame or cut by the edge, head cut by the
+top, hero too small or far at a key moment, too dark to read, hero same colour as the background, two
+characters facing away from each other, a prop floating, a face hidden). Re-check single shots with `--stills --only 3,5`.
 ```bash
 nohup python3 $T/make3d.py --project $P --render --font $R/fonts/Poppins-ExtraBold.ttf > $P/render.log 2>&1 &
 ```
 Render ≈ 2.2 min per second of video (30 s ≈ 65 min, incl. the extra transition frames; street/park ~16 s per frame, rooms ~8 s). **Wait with `sleep 540` calls** (cheap) and read only
 the last line of render.log. Resumable: rerun the same command after a crash. Output `$P/out/short.mp4`
 (1080x1920, 30 fps, voice + yellow word captions). Check: duration 15–31 s, audio present, 3 frames look right.
-Thumbnail: `python3 $R/tools/thumbnail.py` on a strong frame with ONE big word (e.g. `LOYAL`, `14 YEARS`).
+Thumbnail: `python3 $R/tools/thumbnail.py --tag "TRUE STORY"` on a strong frame with ONE big word (e.g. `LOYAL`,
+`14 YEARS`). Never leave the old default tag ("HOW IT WORKS" — wrong for these stories).
 
 ## 5–6. Publish, upload, post — same as toon/TOON_RUNBOOK.md step 8 (branch `media-toon`, one YouTube
 `upload_video` call, one Buffer call to TikTok, Zapier free plan: retry a failed call once only).

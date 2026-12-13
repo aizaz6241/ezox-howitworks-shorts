@@ -789,6 +789,22 @@ if move == "follow" and actors:   # proper follow: track the walking actor's pat
         cam.location = Vector((bt.x + dist * math.sin(ang), bt.y - dist * math.cos(ang), hgt)); cam.keyframe_insert("location", frame=f)
 
 # ------------------------------------------------------------------ render
+# ------------------------------------------------------------------ cinematic mood (optional, "mood": "cinema")
+# darker surroundings, a warm rim light behind the subject and a soft key from the camera side, so the
+# characters pop off a moody background (the Zack-D-style look) instead of everything being evenly lit.
+if spec.get("mood") == "cinema":
+    if scn.world and scn.world.use_nodes and scn.world.node_tree.nodes.get("Background"):
+        scn.world.node_tree.nodes["Background"].inputs["Strength"].default_value *= 0.15
+    for o in list(COL.objects):
+        if o.type == "LIGHT" and o.data.type in ("SUN", "AREA"):
+            o.data.energy *= 0.25
+    spec.setdefault("exposure", -0.05)
+    away = Vector((-math.sin(ang), math.cos(ang), 0))       # from the camera, through the subject, outwards
+    side = Vector((math.cos(ang), math.sin(ang), 0))
+    aim_at = tgt + Vector((0, 0, 0.3))
+    light("AREA", tgt + away * 1.6 + side * 0.7 + Vector((0, 0, 1.4)), spec.get("rim", 700), "#ffd8a8", size=1.0, aim=aim_at)
+    light("AREA", tgt - away * 2.0 - side * 1.4 + Vector((0, 0, 1.2)), spec.get("key", 70), "#fff0dc", size=1.2, aim=aim_at)
+
 scn.render.engine = "CYCLES"
 scn.cycles.device = "CPU"
 scn.cycles.samples = SAMPLES

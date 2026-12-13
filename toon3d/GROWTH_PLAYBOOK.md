@@ -47,7 +47,8 @@ Bobbie the Wonder Dog who walked ~2,500 miles home (1924) · Unsinkable Sam ("sa
 Lin Wang the war elephant · Laika only if the ending is warm · Mary Anning, the girl who found sea dragons.
 
 ## C. Script (22–27 s, 58–72 words, 6–7 lines) — every line earns the next
-- **Line 1 (0–2 s) = the hook**: ≤ 10 words, the strangest fact FIRST, then place/year. Formulas that work:
+- **Line 1 (0–3 s) = the hook**: ≤ 8 words, said in under 3 s (check with `tools/hookcheck/beats.py`), the
+  strangest fact FIRST, place/year later in line 2. Our 6 hooks so far took 4–4.7 s — too slow. Formulas that work:
   "A cat once ran a real train station." · "This little dog waited … for fourteen years." ·
   "An army once lost a war… to birds." No "Did you know", no greetings, no date as the first word.
 - Lines 2–3: the setup in plain words + an open loop ("But nobody expected what she did next…").
@@ -58,13 +59,15 @@ Lin Wang the war elephant · Laika only if the ending is warm · Mary Anning, th
 - Words a 10-year-old knows; "…" before every reveal; one idea per line.
 
 ## D. Visuals (the 3D look is the brand — make shot 1 irresistible)
-- **Shot 1** = the cute hero in CLOSE-UP (dist 2–2.4), warm bright light (day/sunset), already moving
+- **Shot 1** = the cute hero in CLOSE-UP (lens 60, fstop 1.6, dist 3.6–4.4 for one character or
+  5.5–6 if two share the shot, `"mood": "cinema"`), already moving
   (happy/wave/run), cam `punch` or `push`. Never a wide establishing shot, never `studio` first.
 - The hero keeps the SAME look/colours in every shot (viewers must recognise "the cat" instantly).
 - Max 2 `studio` shots; alternate close/wide; the reveal line gets `punch` + a pose change (`shock`/`cheer`).
 - The big number of the story appears as the `hero` word on screen (e.g. "14 YEARS").
 - Last shot mirrors shot 1 (same set + framing) so the loop is seamless.
-- Clean, premium look: bright warm light (day/sunset beats night unless the story needs night), 1–2
+- Clean, premium look: warm light (day/sunset beats night unless the story needs night), long lens + blurred
+  background on close/medium shots, `cinema` mood on the hook/emotion/reveal shots, 1–2
   characters per shot (a busy frame looks cheap), hero in the centre third, nothing cut by the frame edge.
 - **Smooth transitions are automatic** (0.35 s cross-fade between shots; a white flash before every `punch`
   shot). Use `"trans"` on a shot to choose: `fade` (default), `dissolve`, `white` (flash, for reveals),

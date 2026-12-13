@@ -2,7 +2,7 @@
 
     python3 thumbnail.py --frame still.png --font Anton.ttf --out thumb.jpg \
         --line "DASTANE SE" --line "PHONE KYUN" --line "NAHI CHALTA?" --hi "KYUN" \
-        [--point 420,800] [--tag "HOW IT WORKS"]
+        [--point 420,800] [--tag "TRUE STORY"]  (--tag "" = no pill)
 
 --frame  a 1080x1920 still of the most intriguing moment (no captions burnt in)
 --line   1-4 short lines, ALL CAPS Roman Urdu (3-5 words in total is best)
@@ -75,12 +75,13 @@ def main():
         sh = ring.filter(ImageFilter.GaussianBlur(10)); img.alpha_composite(Image.eval(sh, lambda v: v // 2))
         img.alpha_composite(ring)
 
-    # tag pill
-    tf = ImageFont.truetype(a.font, 64); tw = tf.getlength(a.tag)
-    pill = Image.new("RGBA", (W, H), (0, 0, 0, 0)); p = ImageDraw.Draw(pill)
-    p.rounded_rectangle(((W - tw) / 2 - 34, 110, (W + tw) / 2 + 34, 200), 18, fill=RED + (255,))
-    p.text((W / 2, 155), a.tag, font=tf, fill=WHITE, anchor="mm")
-    img.alpha_composite(pill)
+    # tag pill (skip with --tag "")
+    if a.tag:
+        tf = ImageFont.truetype(a.font, 64); tw = tf.getlength(a.tag)
+        pill = Image.new("RGBA", (W, H), (0, 0, 0, 0)); p = ImageDraw.Draw(pill)
+        p.rounded_rectangle(((W - tw) / 2 - 34, 110, (W + tw) / 2 + 34, 200), 18, fill=RED + (255,))
+        p.text((W / 2, 155), a.tag, font=tf, fill=WHITE, anchor="mm")
+        img.alpha_composite(pill)
 
     # headline
     lines = [l.upper() for l in a.line]
