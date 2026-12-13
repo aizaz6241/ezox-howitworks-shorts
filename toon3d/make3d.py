@@ -134,7 +134,7 @@ def main():
         silent = work / "silent.mp4"
         # smooth transitions between shots (xfade), timed so shot k+1 begins exactly at its line start
         XF = {"fade": "fade", "dissolve": "dissolve", "zoom": "zoomin", "slide": "smoothleft",
-              "slideup": "smoothup", "blur": "hblur", "circle": "circleopen", "white": "fadewhite", "cut": "fade"}
+              "slideup": "smoothup", "blur": "hblur", "circle": "circleopen", "white": "fadewhite", "black": "fadeblack", "cut": "fade"}
         inputs, fc, last = [], [], "[0:v]"
         for c in clips:
             inputs += ["-i", str(c)]

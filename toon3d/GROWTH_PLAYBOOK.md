@@ -51,7 +51,8 @@ Lin Wang the war elephant · Laika only if the ending is warm · Mary Anning, th
   strangest fact FIRST, place/year later in line 2. Our 6 hooks so far took 4–4.7 s — too slow. Formulas that work:
   "A cat once ran a real train station." · "This little dog waited … for fourteen years." ·
   "An army once lost a war… to birds." No "Did you know", no greetings, no date as the first word.
-- Lines 2–3: the setup in plain words + an open loop ("But nobody expected what she did next…").
+- Lines 2–3: the setup in plain words + an open loop ("But nobody expected what she did next…"). The "But…"
+  line gets `"trans": "black"` (one dip to black = the turn) — taken from the Zack-D-style format.
 - Lines 4–5: two surprising, concrete details (numbers, names, a funny detail) — escalation.
 - Line 6: the emotional peak / payoff.
 - **Last line echoes line 1's words** so the end flows straight back into the start (loop = rewatches —
@@ -72,6 +73,10 @@ Lin Wang the war elephant · Laika only if the ending is warm · Mary Anning, th
 - **Smooth transitions are automatic** (0.35 s cross-fade between shots; a white flash before every `punch`
   shot). Use `"trans"` on a shot to choose: `fade` (default), `dissolve`, `white` (flash, for reveals),
   `slide`, `slideup`, `circle`, `blur`, `cut`. Use `white` max 2×, `slide` for "meanwhile / then" moments.
+
+- Experiment idea for later (one week, judged by data, not mixed into the story days): the "what if / you"
+  format the big Zack-D-style channels use — "If you…" hook → "some people think…" → "But…" twist → 2–3
+  examples that build → payoff that answers the hook.
 
 ## E. Packaging
 - Title ≤ 50 chars + 1 emoji + `#shorts`, says the hook in different words ("This Cat Ran a Real Train Station 🐱").

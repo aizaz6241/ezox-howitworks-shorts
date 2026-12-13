@@ -771,12 +771,20 @@ for f in range(1, NF + 1):
         pass
     # tiny handheld drift so it is never dead still
     drift = Vector((0.03 * math.sin(f * 0.07), 0.02 * math.sin(f * 0.05 + 1), 0.02 * math.sin(f * 0.06 + 2)))
+    # impact shake ("shake": 0..1 strength, "shake_at": 0..1 of the shot): a short hit that dies out in ~0.4 s
+    shk = cam_s.get("shake", 0); shv = Vector((0, 0, 0))
+    if shk:
+        f0 = 1 + cam_s.get("shake_at", 0.3) * (NF - 1)
+        if f >= f0:
+            tt = (f - f0) / FPS
+            amp = 0.09 * shk * math.exp(-tt * 9)
+            shv = Vector((amp * math.sin(tt * 61), 0, amp * 0.7 * math.sin(tt * 47 + 1.3)))
     base_t = tgt + tg_off
     if move == "follow" and actors:
         base_t = actors[0][0].root.location.copy() + Vector((0, 0, tgt.z))  # not keyframe-evaluated; fallback below
-    p = Vector((base_t.x + d2 * math.sin(a2), base_t.y - d2 * math.cos(a2), h2)) + drift
+    p = Vector((base_t.x + d2 * math.sin(a2), base_t.y - d2 * math.cos(a2), h2)) + drift + shv
     cam.location = p; cam.keyframe_insert("location", frame=f)
-    tg.location = base_t; tg.keyframe_insert("location", frame=f)
+    tg.location = base_t + shv; tg.keyframe_insert("location", frame=f)
 
 if move == "follow" and actors:   # proper follow: track the walking actor's path
     a0, cs0 = actors[0]

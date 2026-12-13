@@ -114,7 +114,11 @@ python3 $S/build_narration.py --project $P --lead 0.3 --tail 0.7 --target 29   #
   must differ from the set behind it).
 - **Rhythm:** never the same set + framing twice in a row; alternate close / wide; every shot has movement.
 - **trans** (optional, on the shot the transition goes INTO): fade (default, 0.35 s cross-fade), dissolve,
-  white (flash — auto on `punch` shots), slide, slideup, circle, blur, cut. Voice sync is unaffected.
+  white (flash — auto on `punch` shots), black (dip to black — use ONCE, on the "But…" twist line), slide,
+  slideup, circle, blur, cut.
+- **Impact shake** (from the zach-d-films skill): `"cam": {..., "shake": 1, "shake_at": 0.3}` = a short camera hit
+  that dies out in ~0.4 s, at that point of the shot (0–1). Use on the 1–2 biggest moments (a crash, a jump, the
+  reveal word), with the hero's `to_pose` change at the same `at`. Strength 0.5–1. Voice sync is unaffected.
   The video starts on frame 1 of shot 1 (no fade from black) — shot 1 must already look great.
 
 ## 4. Check (once), then render
