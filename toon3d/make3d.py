@@ -57,6 +57,7 @@ def main():
     ap.add_argument("--fps", type=int, default=10)
     ap.add_argument("--font", default=str(REPO / "fonts" / "Poppins-ExtraBold.ttf"))
     ap.add_argument("--only", default="", help="comma list of shot numbers (1-based) to (re)render")
+    ap.add_argument("--trans", type=float, default=0.35, help="seconds of smooth transition between shots (0 = hard cuts)")
     a = ap.parse_args()
     P = pathlib.Path(a.project)
     script = json.loads((P / "script.json").read_text())
@@ -94,31 +95,63 @@ def main():
         return
 
     if a.render:
-        seq = work / "seq"
-        if seq.exists():
-            shutil.rmtree(seq)
-        seq.mkdir()
         n, t_all = 0, time.time()
-        total_frames = sum(max(2, round((e - s) * a.fps)) for s, e in times)
+        T = max(0.0, a.trans)
+        # each shot except the last renders T seconds longer: those extra frames are what the next shot
+        # dissolves over, so every shot still STARTS exactly on its voice line (sync is unchanged)
+        ext = [T if i < len(lines) - 1 else 0.0 for i in range(len(lines))]
+        nfs = [max(2, round((e - s + x) * a.fps)) for (s, e), x in zip(times, ext)]
+        total_frames = sum(nfs)
+        clips = []
         for i, (l, (s, e)) in enumerate(zip(lines, times), 1):
             shot = {**style, **l["shot"], "seed": i}
-            nf = max(2, round((e - s) * a.fps))
+            nf = nfs[i - 1]
             d = work / f"shot{i:02d}"
             if only and i in only and d.exists():
                 shutil.rmtree(d)
             dt = run_shot(shot, d, nf, a.fps)
+            n += nf
+            # per-shot clip: motion interpolation INSIDE the shot only (no smearing across cuts),
+            # exact length, upscaled + gently sharpened
+            dur = e - s + ext[i - 1]
+            clip = work / f"clip{i:02d}.mp4"
+            seq = work / f"seq{i:02d}"
+            if seq.exists():
+                shutil.rmtree(seq)
+            seq.mkdir()
             for k, f in enumerate(sorted(d.glob("f_*.png"))[:nf]):
-                n += 1
-                (seq / f"{n:05d}.png").symlink_to(f.resolve())
+                (seq / f"{k + 1:05d}.png").symlink_to(f.resolve())
+            vf = ("minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,fps=30,"
+                  f"tpad=stop_mode=clone:stop_duration=1,trim=duration={dur:.4f},setpts=PTS-STARTPTS,"
+                  "scale=1080:1920:flags=lanczos,cas=strength=0.45,format=yuv420p")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(a.fps), "-i", str(seq / "%05d.png"),
+                            "-vf", vf, "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+                            str(clip)], check=True)
+            clips.append(clip)
             print(f"shot {i}/{len(lines)} done ({nf} frames, {dt:.0f}s) — {n}/{total_frames} frames, "
                   f"{(time.time() - t_all) / 60:.1f} min", flush=True)
         out = P / "out"; out.mkdir(exist_ok=True)
         silent = work / "silent.mp4"
-        vf = ("minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=fdiff:scd_threshold=8,"
-              "scale=1080:1920:flags=lanczos,eq=saturation=1.06,fade=in:0:8")
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(a.fps), "-i", str(seq / "%05d.png"),
-                        "-vf", vf, "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
-                        str(silent)], check=True)
+        # smooth transitions between shots (xfade), timed so shot k+1 begins exactly at its line start
+        XF = {"fade": "fade", "dissolve": "dissolve", "zoom": "zoomin", "slide": "smoothleft",
+              "slideup": "smoothup", "blur": "hblur", "circle": "circleopen", "white": "fadewhite", "cut": "fade"}
+        inputs, fc, last = [], [], "[0:v]"
+        for c in clips:
+            inputs += ["-i", str(c)]
+        for k in range(1, len(clips)):
+            nxt = lines[k]["shot"]
+            name = nxt.get("trans") or ("white" if nxt.get("cam", {}).get("move") == "punch" else "fade")
+            d_t = 0.04 if name == "cut" or T == 0 else T
+            off = times[k][0]
+            tag = f"[x{k}]"
+            fc.append(f"{last}[{k}:v]xfade=transition={XF.get(name, 'fade')}:duration={d_t:.3f}:offset={off:.4f}{tag}")
+            last = tag
+        # grade: a touch more colour + soft vignette = cleaner, more "film" look. No fade-in from black:
+        # frame 1 must already show the hero (it is the swipe-stopper and the loop point).
+        fc.append(f"{last}eq=saturation=1.06,vignette=angle=PI/6,format=yuv420p[v]")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(fc), "-map", "[v]",
+                        "-t", f"{total:.4f}", "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                        "-pix_fmt", "yuv420p", str(silent)], check=True)
         voice = P / "audio" / "narration.m4a"
         withaudio = work / "with_audio.mp4"
         if voice.exists():

@@ -18,7 +18,12 @@ next one sharper on exactly those three things.
 3. Read the last 15 lines of `toon3d/LEARNINGS.md`. Then APPEND 1–3 new lines (date, evidence with numbers,
    the lesson) — only real patterns, e.g. "cat-with-a-job 196% watched vs dog-loyalty 64% → more
    animal-with-a-human-job stories". Don't repeat a lesson; update it ("confirmed again: …").
-4. Decide today's ONE experiment (change one thing vs the last videos: hook shape, length, first shot,
+4. **Results drive the video**: yt_stats prints a TEMPLATE = the best 3D video so far. Open that story file
+   and build today's video on the same skeleton (same number of lines, same hook shape, reveal in the same
+   place, same shot rhythm, looping last line) with a NEW true story of the best-performing topic type.
+   Then improve the one thing the data says is weakest (few views → stronger hook + first shot;
+   low % watched → cut words / faster middle; few likes → bigger feeling at the payoff).
+5. Decide today's ONE experiment (change one thing vs the last videos: hook shape, length, first shot,
    topic type, title style) and write it in the log entry (`"experiment"`). Keep what wins, drop what loses.
 
 ## B. Pick the story — score 8 candidates, make the best
@@ -59,6 +64,11 @@ Lin Wang the war elephant · Laika only if the ending is warm · Mary Anning, th
 - Max 2 `studio` shots; alternate close/wide; the reveal line gets `punch` + a pose change (`shock`/`cheer`).
 - The big number of the story appears as the `hero` word on screen (e.g. "14 YEARS").
 - Last shot mirrors shot 1 (same set + framing) so the loop is seamless.
+- Clean, premium look: bright warm light (day/sunset beats night unless the story needs night), 1–2
+  characters per shot (a busy frame looks cheap), hero in the centre third, nothing cut by the frame edge.
+- **Smooth transitions are automatic** (0.35 s cross-fade between shots; a white flash before every `punch`
+  shot). Use `"trans"` on a shot to choose: `fade` (default), `dissolve`, `white` (flash, for reveals),
+  `slide`, `slideup`, `circle`, `blur`, `cut`. Use `white` max 2×, `slide` for "meanwhile / then" moments.
 
 ## E. Packaging
 - Title ≤ 50 chars + 1 emoji + `#shorts`, says the hook in different words ("This Cat Ran a Real Train Station 🐱").

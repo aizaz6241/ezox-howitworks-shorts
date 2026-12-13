@@ -800,6 +800,9 @@ scn.cycles.diffuse_bounces = 2
 scn.cycles.glossy_bounces = 1
 scn.cycles.transparent_max_bounces = 4
 scn.render.resolution_x, scn.render.resolution_y = RES
+# a little motion blur: makes the low-fps frames blend smoothly after interpolation (more "film", less jitter)
+scn.render.use_motion_blur = bool(spec.get("motion_blur", True)) and not STILL
+scn.render.motion_blur_shutter = spec.get("shutter", 0.35)
 scn.render.fps = FPS
 scn.view_settings.view_transform = "AgX"
 scn.view_settings.look = spec.get("look_grade", "AgX - Punchy")

@@ -91,6 +91,9 @@ python3 $S/build_narration.py --project $P --lead 0.3 --tail 0.7 --target 29   #
   (0 = straight in front, + = camera moves to the right). Close-up: dist 2–2.6; medium 3–3.5; wide 4.5–6.
   `target` z ≈ 0.6 for adults' chests, 0.4 for dogs/kids.
 - **Rhythm:** never the same set + framing twice in a row; alternate close / wide; every shot has movement.
+- **trans** (optional, on the shot the transition goes INTO): fade (default, 0.35 s cross-fade), dissolve,
+  white (flash — auto on `punch` shots), slide, slideup, circle, blur, cut. Voice sync is unaffected.
+  The video starts on frame 1 of shot 1 (no fade from black) — shot 1 must already look great.
 
 ## 4. Check (once), then render
 ```bash
@@ -101,7 +104,7 @@ facing away from each other, a prop floating, a face hidden). Re-check single sh
 ```bash
 nohup python3 $T/make3d.py --project $P --render --font $R/fonts/Poppins-ExtraBold.ttf > $P/render.log 2>&1 &
 ```
-Render ≈ 2 min per second of video (30 s ≈ 60 min; street/park ~16 s per frame, rooms ~8 s). **Wait with `sleep 540` calls** (cheap) and read only
+Render ≈ 2.2 min per second of video (30 s ≈ 65 min, incl. the extra transition frames; street/park ~16 s per frame, rooms ~8 s). **Wait with `sleep 540` calls** (cheap) and read only
 the last line of render.log. Resumable: rerun the same command after a crash. Output `$P/out/short.mp4`
 (1080x1920, 30 fps, voice + yellow word captions). Check: duration 15–31 s, audio present, 3 frames look right.
 Thumbnail: `python3 $R/tools/thumbnail.py` on a strong frame with ONE big word (e.g. `LOYAL`, `14 YEARS`).

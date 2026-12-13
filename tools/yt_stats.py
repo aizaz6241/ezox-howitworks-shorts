@@ -75,6 +75,7 @@ def main():
             "video_id": vid, "date": date, "title": e.get("title") or e.get("topic"),
             "format": "3d" if e.get("shape") == "3d" else ("toon2d" if e.get("story") else "howitworks"),
             "duration": e.get("duration"), "hook": h.get("hook") or e.get("hook"), "ending": h.get("ending"),
+            "story_file": h.get("file"), "topic_type": e.get("topic_type"), "experiment": e.get("experiment"),
             "views": views, "avg_view_pct": round(s["averageViewPercentage"], 1) if s else None,
             "avg_view_sec": s.get("averageViewDuration"), "likes": s.get("likes"),
             "comments": s.get("comments"), "shares": s.get("shares"), "subs": s.get("subscribersGained"),
@@ -124,6 +125,18 @@ def main():
     print("\nTop 3 (views x % watched) — copy what these did:")
     for r in ranked[:3]:
         print("  " + line(r) + (f"\n      hook: {r['hook']}" if r.get("hook") else ""))
+    best3d = [r for r in ranked if r["format"] == "3d" and r.get("story_file")]
+    if best3d:
+        b = best3d[0]
+        print(f"\nTEMPLATE for today = best 3D video so far: {b['title']}\n  open {b['story_file']} and copy its"
+              " STRUCTURE (line count, hook shape, where the reveal sits, shot rhythm, looping last line) —"
+              " new story, same winning skeleton.")
+    exps = [r for r in rows if r.get("experiment") and r["views"]]
+    if exps and summ:
+        print("\nExperiments so far (vs 3D median views / % watched):")
+        for r in exps[-6:]:
+            v = "WIN" if (r["views"] > summ["median_views_3d"] or r["avg_view_pct"] > summ["median_avg_view_pct_3d"]) else "no gain"
+            print(f"  {r['date']} {r['experiment'][:60]} -> {r['views']} views, {r['avg_view_pct']}% [{v}]")
     print("\nBottom 3 — avoid what these did:")
     for r in ranked[-3:]:
         print("  " + line(r) + (f"\n      hook: {r['hook']}" if r.get("hook") else ""))
