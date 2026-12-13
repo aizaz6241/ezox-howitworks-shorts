@@ -48,7 +48,8 @@ Buckets (each one has a "you"/hero we can draw):
 top, dark hair, dark trousers; Blender: `"look": "man"`/`"kid"` with `"style": {"top": "#e2643c", "hair": "#3a2516"}`;
 2D+3D: see its runbook) so these become a recognisable series.
 **Rule:** `tools/yt_stats.py` prints `TODAY'S BUCKET → n` — use it. (Its logic: the bucket used LEAST recently in
-`toon/log.json`, `"bucket"` field; old entries are inferred.) Never the same bucket two days in a row; at most 2 per bucket in
+`toon/log.json`, `"bucket"` field; old entries are inferred.) If the analytics call failed, still run it on an empty
+report (`echo '{}' > $P/yt_report.json`) — the bucket pick only needs the log. Never the same bucket two days in a row; at most 2 per bucket in
 any 7 days. Data may only re-order ties: among equally-old buckets pick the one with the better median %
 watched (yt_stats prints "BY BUCKET"). Every bucket keeps getting tried — that's how we find new winners.
 Use 1 of today's web searches on fresh ideas for that bucket (e.g. "surprising facts about <bucket topic>").
