@@ -121,5 +121,21 @@
   "hook": "A lost dog walked across America… alone.",
   "experiment": "STYLE TEST day 1: 2D characters in a 3D world (toon2d engine) vs Blender 3D; the number shown as a big on-screen word instead of spoken (spoken '2,551' took 2.5 s)",
   "score": null
+ },
+ {
+  "date": "2026-12-14",
+  "story": "What if you fell right through the Earth? Gravity tunnel with no air: you speed up to ~8 km/s at the centre, slow down, pop out the other side after ~38 min (Klotz 2015; classic uniform-density figure ~42 min); most land has ocean at its antipode (~15% of land is antipodal to land); miss the edge and you fall back and forth forever",
+  "shape": "3d",
+  "style": "blender3d",
+  "bucket": 2,
+  "topic_type": "what if / you (mascot)",
+  "title": "What If You Fell Right Through the Earth? 🌍 #shorts",
+  "video_id": "2QHXAi_CAeU",
+  "duration": 27.5,
+  "tiktok": "ok (Buffer sent)",
+  "fact_notes": "livescience.com/50312-how-long-to-fall-through-earth.html (38 min 11 s Klotz, 42 min 12 s classic, >8 km/s, no air assumed, pendulum back and forth); en.wikipedia.org/wiki/Antipodes (most land has ocean at its antipode, ~15% of land antipodal to land)",
+  "hook": "What if you fell… right through the Earth?",
+  "experiment": "first question-form 'What if… you' hook (2.9 s) with the orange-top You kid vs earlier statement hooks of 4–4.7 s",
+  "score": 24
  }
 ]
