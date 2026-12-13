@@ -142,6 +142,8 @@ Thumbnail: `python3 $R/tools/thumbnail.py --tag "TRUE STORY"` on a strong frame 
 YouTube: category `24`, public, not for kids, `default_language`/`default_audio_language` `en`, description =
 the 2 lines + 1 easy question for comments + blank line + `#truestory #cute #history #storytime #shorts #EZOXIFY`.
 
+**Upload links:** give Zapier/Buffer the COMMIT-pinned raw URLs — `https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/<media-toon commit sha>/short.mp4` (and `/thumb.jpg`) — not the branch URL: the branch URL can serve the previous video for ~5 min after a push. Keep `short.mp4` under 100 MB (GitHub limit; make2d caps the bitrate at 8 Mbps).
+
 ## 7. Log + save
 Append to `toon/log.json`: `{"date","story","shape":"3d","style":"blender3d","title","video_id","duration","tiktok","fact_notes",
 "topic_type","hook","experiment","score"}` (topic_type = the playbook shape, hook = line 1, score = section-B total).
