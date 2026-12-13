@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Daily performance check for EZOXIFY Shorts.
+
+Input : the YouTube Analytics report JSON (body of ONE Zapier "Make API GET Request" call to
+        https://youtubeanalytics.googleapis.com/v2/reports, dimensions=video), saved to a file.
+Output: toon3d/performance.json (all videos, merged with title / hook / format from the logs)
+        + a short plain-text report on stdout to use when choosing today's topic and hook.
+
+Usage:  python3 tools/yt_stats.py --report /path/report.json --repo /path/repo [--today YYYY-MM-DD]
+Never needs network access.
+"""
+import argparse, datetime, glob, json, os, statistics
+
+
+def load_report(path):
+    d = json.load(open(path))
+    # accept: raw API body, Zapier {"results":[{"body":...}]}, or {"body":...}
+    if isinstance(d, dict) and "results" in d:
+        d = d["results"][0]
+    if isinstance(d, dict) and "body" in d:
+        d = d["body"]
+    if isinstance(d, str):
+        d = json.loads(d)
+    if "rows" not in d and "error" in d:
+        raise SystemExit(f"report error: {json.dumps(d['error'])[:300]}")
+    cols = [c["name"] for c in d.get("columnHeaders", [])]
+    out = {}
+    for r in d.get("rows", []) or []:
+        row = dict(zip(cols, r))
+        out[row["video"]] = row
+    return out
+
+
+def load_logs(repo):
+    vids = {}
+    for f in ("log.json", "toon/log.json"):
+        p = os.path.join(repo, f)
+        if not os.path.exists(p):
+            continue
+        d = json.load(open(p))
+        for e in d if isinstance(d, list) else d.get("videos", []):
+            if isinstance(e, dict) and e.get("video_id"):
+                vids[e["video_id"]] = e
+    # hooks from saved 3D story scripts (line 1) — matched by date
+    hooks = {}
+    for f in sorted(glob.glob(os.path.join(repo, "toon3d/stories/*.json"))):
+        try:
+            s = json.load(open(f))
+            lines = [l for t in s["takes"] for l in t["lines"]]
+            hooks[os.path.basename(f)[:10]] = {"hook": lines[0]["text"], "ending": lines[-1]["text"],
+                                               "file": os.path.relpath(f, repo)}
+        except Exception:
+            pass
+    return vids, hooks
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--report", required=True)
+    ap.add_argument("--repo", required=True)
+    ap.add_argument("--today", default=datetime.date.today().isoformat())
+    a = ap.parse_args()
+
+    stats = load_report(a.report)
+    vids, hooks = load_logs(a.repo)
+    today = datetime.date.fromisoformat(a.today)
+
+    rows = []
+    for vid, e in vids.items():
+        s = stats.get(vid, {})
+        date = e.get("date", "")
+        h = hooks.get(date, {}) if e.get("shape") == "3d" else {}
+        views = s.get("views")
+        row = {
+            "video_id": vid, "date": date, "title": e.get("title") or e.get("topic"),
+            "format": "3d" if e.get("shape") == "3d" else ("toon2d" if e.get("story") else "howitworks"),
+            "duration": e.get("duration"), "hook": h.get("hook") or e.get("hook"), "ending": h.get("ending"),
+            "views": views, "avg_view_pct": round(s["averageViewPercentage"], 1) if s else None,
+            "avg_view_sec": s.get("averageViewDuration"), "likes": s.get("likes"),
+            "comments": s.get("comments"), "shares": s.get("shares"), "subs": s.get("subscribersGained"),
+        }
+        if views:
+            row["likes_per_1k"] = round(1000 * (row["likes"] or 0) / views, 1)
+            row["subs_per_1k"] = round(1000 * (row["subs"] or 0) / views, 1)
+        try:
+            age = (today - datetime.date.fromisoformat(date)).days
+        except Exception:
+            age = None
+        row["age_days"] = age
+        row["too_new"] = views is None and age is not None and age <= 3  # Analytics lags ~2-3 days
+        rows.append(row)
+    rows.sort(key=lambda r: r["date"] or "")
+
+    three_d = [r for r in rows if r["format"] == "3d" and r["views"]]
+    summ = {}
+    if three_d:
+        summ = {
+            "n_3d_with_data": len(three_d),
+            "median_views_3d": statistics.median(r["views"] for r in three_d),
+            "median_avg_view_pct_3d": statistics.median(r["avg_view_pct"] for r in three_d),
+            "median_likes_per_1k_3d": statistics.median(r["likes_per_1k"] for r in three_d),
+        }
+    out = {"updated": a.today, "source": "YouTube Analytics API (channel==MINE, dimensions=video)",
+           "summary": summ, "videos": rows}
+    p = os.path.join(a.repo, "toon3d/performance.json")
+    json.dump(out, open(p, "w"), indent=1, ensure_ascii=False)
+
+    # ---- compact report -------------------------------------------------------------
+    def line(r):
+        if r["views"] is None:
+            tag = " (too new)" if r["too_new"] else " ⚠ MISSING — check the video is still public/live"
+            return f"{r['date']} {r['title'][:46]:46s} | no data{tag}"
+        return (f"{r['date']} {r['title'][:46]:46s} | {r['views']:>6} views | {r['avg_view_pct']:>5}% watched"
+                f" | {r['likes_per_1k']:>5} likes/1k | {r['subs']} subs")
+
+    print("== EZOXIFY performance (YouTube) ==")
+    if summ:
+        print(f"3D median: {summ['median_views_3d']:.0f} views, {summ['median_avg_view_pct_3d']:.0f}% watched,"
+              f" {summ['median_likes_per_1k_3d']:.1f} likes/1k  (n={summ['n_3d_with_data']})")
+    print("\nLast 5 uploads:")
+    for r in rows[-5:]:
+        print("  " + line(r))
+    ranked = sorted([r for r in rows if r["views"]], key=lambda r: (r["views"] * (r["avg_view_pct"] or 0)), reverse=True)
+    print("\nTop 3 (views x % watched) — copy what these did:")
+    for r in ranked[:3]:
+        print("  " + line(r) + (f"\n      hook: {r['hook']}" if r.get("hook") else ""))
+    print("\nBottom 3 — avoid what these did:")
+    for r in ranked[-3:]:
+        print("  " + line(r) + (f"\n      hook: {r['hook']}" if r.get("hook") else ""))
+    print("\nRules of thumb: >100% watched = people rewatch (loop works). <60% = hook/pace lost them."
+          " likes/1k >15 = strong emotion. Views stuck near ~1k = the first 2 s/thumbnail frame is not"
+          " stopping the swipe; views far above median = repeat that TYPE of story + hook shape.")
+    print(f"\nWrote {os.path.relpath(p, a.repo)}")
+
+
+if __name__ == "__main__":
+    main()

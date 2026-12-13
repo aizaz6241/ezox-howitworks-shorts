@@ -23,6 +23,12 @@ P=$W/proj; mkdir -p $P/audio $P/out
   `"stage":"voiced"` → restore `media-toon:pending/` (script.json + audio/) into `$P` and skip steps 2–3.
 - `toon/log.json` already has an entry with a `video_id` for today's Asia/Karachi date → stop.
 
+## 1b. Learn from the last videos FIRST (every run) → `toon3d/GROWTH_PLAYBOOK.md`
+Read `toon3d/GROWTH_PLAYBOOK.md` (whole file, it's short) and do its section A: ONE Zapier YouTube Analytics
+call → `tools/yt_stats.py` → append 1–3 lessons to `toon3d/LEARNINGS.md` → pick today's one experiment.
+Then choose the story with its section B (8 candidates, scored), write the script with C, plan shots with D,
+title/description with E. Where the playbook is stricter than steps 2–3 below, the playbook wins.
+
 ## 2. Story — cute, warm, surprising, TRUE (15–30 s)
 Shapes that work: a loyal/clever animal; a kind stranger; a kid who did something huge; an unlikely friendship;
 a tiny act with a giant result; a funny moment in history; a "wait, that really happened?" fact.
@@ -103,10 +109,12 @@ Thumbnail: `python3 $R/tools/thumbnail.py` on a strong frame with ONE big word (
 ## 5–6. Publish, upload, post — same as toon/TOON_RUNBOOK.md step 8 (branch `media-toon`, one YouTube
 `upload_video` call, one Buffer call to TikTok, Zapier free plan: retry a failed call once only).
 YouTube: category `24`, public, not for kids, `default_language`/`default_audio_language` `en`, description =
-the 2 lines + blank line + `#truestory #cute #history #storytime #shorts #EZOXIFY`.
+the 2 lines + 1 easy question for comments + blank line + `#truestory #cute #history #storytime #shorts #EZOXIFY`.
 
 ## 7. Log + save
-Append to `toon/log.json`: `{"date","story","shape":"3d","title","video_id","duration","tiktok","fact_notes"}`.
+Append to `toon/log.json`: `{"date","story","shape":"3d","title","video_id","duration","tiktok","fact_notes",
+"topic_type","hook","experiment","score"}` (topic_type = the playbook shape, hook = line 1, score = section-B total).
+Also commit `toon3d/performance.json` and `toon3d/LEARNINGS.md`.
 Copy `$P/script.json` to `toon3d/stories/<date>-<slug>.json`. Commit + push `main` (git -c user.name="aizaz6241"
 -c user.email="aizaz6241@users.noreply.github.com"); push `media-toon` with pending.json removed.
 Never write the API key into any file, commit, log or message.
