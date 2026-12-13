@@ -1,0 +1,6 @@
+{
+  "name": "ezox-toon2d-engine",
+  "private": true,
+  "description": "2D characters in a 3D world - renders EZOXIFY Shorts in headless Chromium.",
+  "dependencies": { "@fontsource/montserrat": "5.1.0", "playwright": "1.49.1", "three": "0.169.0" }
+}

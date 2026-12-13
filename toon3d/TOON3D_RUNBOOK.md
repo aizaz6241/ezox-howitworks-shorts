@@ -143,7 +143,7 @@ YouTube: category `24`, public, not for kids, `default_language`/`default_audio_
 the 2 lines + 1 easy question for comments + blank line + `#truestory #cute #history #storytime #shorts #EZOXIFY`.
 
 ## 7. Log + save
-Append to `toon/log.json`: `{"date","story","shape":"3d","title","video_id","duration","tiktok","fact_notes",
+Append to `toon/log.json`: `{"date","story","shape":"3d","style":"blender3d","title","video_id","duration","tiktok","fact_notes",
 "topic_type","hook","experiment","score"}` (topic_type = the playbook shape, hook = line 1, score = section-B total).
 Also commit `toon3d/performance.json` and `toon3d/LEARNINGS.md`.
 Copy `$P/script.json` to `toon3d/stories/<date>-<slug>.json`. Commit + push `main` (git -c user.name="aizaz6241"

@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>EZOXIFY toon2d</title>
+<style>
+  @font-face { font-family: 'Cap'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; overflow: hidden; }
+  canvas { display: block; }
+  #cap {
+    position: absolute; left: 30px; right: 30px; top: 880px; text-align: center;
+    font: 700 58px/1.08 'Cap', sans-serif; color: #fff; letter-spacing: -0.5px; text-transform: none;
+    text-shadow: 0 0 3px rgba(0,0,0,.7), 0 4px 14px rgba(0,0,0,.6);
+    -webkit-text-stroke: 1px rgba(0,0,0,.35);
+  }
+  #cap .hi { color: #ffd23a; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  #dip { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+  #loc { position:absolute; left:0; right:0; top:170px; text-align:center; font: 700 62px/1.05 'Cap', sans-serif; color:#fff; letter-spacing:3px; text-shadow:0 3px 16px rgba(0,0,0,.75); }
+  #hero { position:absolute; left:0; right:0; top:300px; text-align:center; font: 700 120px/1 'Cap', sans-serif; color:#ffd23a; text-shadow:0 6px 24px rgba(0,0,0,.7); -webkit-text-stroke: 3px #1a120c; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"><div id="hero"></div><div id="loc"></div><div id="cap"></div><div id="flash"></div><div id="dip"></div></div>
+<script type="module" src="./engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,539 @@
+{
+ "title": "This Dog Walked 2,551 Miles to Get Home 🐶 #shorts",
+ "description": "In 1923 a family lost their dog on a road trip, 2,551 miles from home.\nSix months later, someone limped into their town…",
+ "tags": [
+  "bobbie the wonder dog",
+  "true story",
+  "dog story",
+  "loyal dog",
+  "wholesome",
+  "history",
+  "animated story",
+  "dog walked home",
+  "oregon history",
+  "cute animation",
+  "shorts"
+ ],
+ "music": "warm",
+ "location": {
+  "text": "USA, 1923",
+  "line": 2
+ },
+ "hero": [
+  {
+   "text": "2,551 MILES",
+   "line": 1,
+   "at": 0.5,
+   "hold": 1.7
+  },
+  {
+   "text": "2,551 MILES",
+   "line": 9,
+   "at": 0.6,
+   "hold": 1.6
+  }
+ ],
+ "lines": [
+  {
+   "say": "A lost dog walked across America… alone.",
+   "hi": [
+    "across",
+    "America",
+    "alone"
+   ],
+   "shot": {
+    "set": "snow",
+    "time": "snow",
+    "fx": [
+     "snow"
+    ],
+    "chars": [
+     {
+      "id": "bobbie",
+      "kind": "dog",
+      "view": "side",
+      "look": {
+       "fur": "#9a6a3c",
+       "belly": "#f4ead8",
+       "collar": "#d33b3b"
+      },
+      "x": -1.4,
+      "z": 0,
+      "walk_to": [
+       1.2,
+       0
+      ],
+      "pose": "walk"
+     }
+    ],
+    "cam": {
+     "move": "push",
+     "target": "bobbie",
+     "target_y": 0.45,
+     "dist": 3.7,
+     "height": 0.62,
+     "angle": 0.3,
+     "lens": 36
+    }
+   }
+  },
+  {
+   "say": "In 1923, his family drove across America.",
+   "hi": [
+    "1923"
+   ],
+   "shot": {
+    "set": "road",
+    "time": "day",
+    "props": [
+     {
+      "kind": "car",
+      "x": 1.3,
+      "z": -0.6,
+      "ry": -0.35,
+      "color": "#2f3b4a"
+     }
+    ],
+    "chars": [
+     {
+      "id": "frank",
+      "kind": "human",
+      "look": {
+       "top": "#6b5a45",
+       "bottom": "#3d3a36",
+       "hat": "bowler",
+       "hat_color": "#4a3a2a",
+       "moustache": true,
+       "hair": "#3a2516"
+      },
+      "x": -0.9,
+      "z": -0.3,
+      "pose": "wave",
+      "expr": "happy",
+      "phase": 0.4
+     },
+     {
+      "id": "elizabeth",
+      "kind": "human",
+      "look": {
+       "hair": "#6b3e22",
+       "hair_style": "bun",
+       "dress": true,
+       "top": "#a8443c"
+      },
+      "x": -1.1,
+      "z": -0.4,
+      "pose": "idle",
+      "expr": "happy",
+      "phase": 1.1
+     },
+     {
+      "id": "nova",
+      "kind": "human",
+      "look": {
+       "age": "kid",
+       "hair": "#8a5a2b",
+       "hair_style": "long",
+       "dress": true,
+       "top": "#4f7fb8"
+      },
+      "x": -0.2,
+      "z": 0.3,
+      "pose": "jump",
+      "expr": "happy"
+     },
+     {
+      "id": "bobbie",
+      "kind": "dog",
+      "look": {
+       "fur": "#9a6a3c",
+       "belly": "#f4ead8",
+       "collar": "#d33b3b"
+      },
+      "x": 0.45,
+      "z": 0.55,
+      "pose": "happy",
+      "expr": "happy"
+     }
+    ],
+    "cam": {
+     "move": "orbit",
+     "target": [
+      -0.45,
+      0.8,
+      0
+     ],
+     "dist": 6.2,
+     "height": 1.25,
+     "amount": 0.35,
+     "lens": 34
+    }
+   }
+  },
+  {
+   "say": "But at a gas stop in Indiana, Bobbie got lost.",
+   "hi": [
+    "lost"
+   ],
+   "shot": {
+    "set": "town",
+    "time": "sunset",
+    "trans": "black",
+    "chars": [
+     {
+      "id": "bobbie",
+      "kind": "dog",
+      "look": {
+       "fur": "#9a6a3c",
+       "belly": "#f4ead8",
+       "collar": "#d33b3b"
+      },
+      "x": 0.2,
+      "z": 1.0,
+      "pose": "sad",
+      "expr": "sad"
+     }
+    ],
+    "cam": {
+     "move": "reveal",
+     "target": "bobbie",
+     "target_y": 0.55,
+     "dist": 5.2,
+     "height": 1.3,
+     "lens": 34
+    }
+   }
+  },
+  {
+   "say": "They searched for days, then left without him.",
+   "hi": [
+    "without"
+   ],
+   "shot": {
+    "set": "road",
+    "time": "sunset",
+    "props": [
+     {
+      "kind": "car",
+      "x": 2.1,
+      "z": -1.0,
+      "ry": 0.3,
+      "color": "#2f3b4a"
+     }
+    ],
+    "chars": [
+     {
+      "id": "nova",
+      "kind": "human",
+      "look": {
+       "age": "kid",
+       "hair": "#8a5a2b",
+       "hair_style": "long",
+       "dress": true,
+       "top": "#4f7fb8"
+      },
+      "x": 0.0,
+      "z": 0.4,
+      "pose": "sad",
+      "expr": "sad"
+     },
+     {
+      "id": "elizabeth",
+      "kind": "human",
+      "look": {
+       "hair": "#6b3e22",
+       "hair_style": "bun",
+       "dress": true,
+       "top": "#a8443c"
+      },
+      "x": -0.7,
+      "z": 0.1,
+      "pose": "sad",
+      "expr": "sad"
+     },
+     {
+      "id": "frank",
+      "kind": "human",
+      "look": {
+       "top": "#6b5a45",
+       "bottom": "#3d3a36",
+       "hat": "bowler",
+       "hat_color": "#4a3a2a",
+       "moustache": true,
+       "hair": "#3a2516"
+      },
+      "x": 0.72,
+      "z": 0.25,
+      "pose": "sad",
+      "expr": "sad"
+     }
+    ],
+    "cam": {
+     "move": "push",
+     "target": [
+      0,
+      0.85,
+      0.1
+     ],
+     "dist": 6.0,
+     "height": 1.1,
+     "lens": 34,
+     "amount": 0.6
+    }
+   }
+  },
+  {
+   "say": "But Bobbie didn't give up.",
+   "hi": [
+    "didn't",
+    "give",
+    "up"
+   ],
+   "shot": {
+    "set": "road",
+    "time": "night",
+    "trans": "black",
+    "chars": [
+     {
+      "id": "bobbie",
+      "kind": "dog",
+      "view": "side",
+      "look": {
+       "fur": "#9a6a3c",
+       "belly": "#f4ead8",
+       "collar": "#d33b3b"
+      },
+      "x": -0.4,
+      "z": 0.6,
+      "walk_to": [
+       0.4,
+       0.6
+      ],
+      "pose": "walk"
+     }
+    ],
+    "cam": {
+     "move": "punch",
+     "target": "bobbie",
+     "target_y": 0.45,
+     "dist": 3.7,
+     "height": 0.62,
+     "angle": 0.35,
+     "lens": 36
+    }
+   }
+  },
+  {
+   "say": "He crossed rivers, deserts, and snowy mountains.",
+   "hi": [
+    "snowy",
+    "mountains"
+   ],
+   "shot": {
+    "set": "desert",
+    "time": "sunset",
+    "fx": [
+     "dust"
+    ],
+    "chars": [
+     {
+      "id": "bobbie",
+      "kind": "dog",
+      "view": "side",
+      "look": {
+       "fur": "#9a6a3c",
+       "belly": "#f4ead8",
+       "collar": "#d33b3b"
+      },
+      "x": -2.4,
+      "z": 0,
+      "walk_to": [
+       1.6,
+       0
+      ],
+      "pose": "walk"
+     }
+    ],
+    "cam": {
+     "move": "static",
+     "target": "bobbie",
+     "target_y": 0.5,
+     "dist": 6.5,
+     "height": 1.0,
+     "angle": 0.15,
+     "lens": 34
+    }
+   }
+  },
+  {
+   "say": "Six months later, a skinny dog limped into Silverton.",
+   "hi": [
+    "Six",
+    "months"
+   ],
+   "shot": {
+    "set": "town",
+    "time": "snow",
+    "fx": [
+     "snow"
+    ],
+    "chars": [
+     {
+      "id": "bobbie",
+      "kind": "dog",
+      "view": "side",
+      "look": {
+       "fur": "#8a6040",
+       "belly": "#e4dccb",
+       "collar": "#d33b3b"
+      },
+      "x": -1.6,
+      "z": 0.8,
+      "walk_to": [
+       0.4,
+       0.8
+      ],
+      "pose": "limp",
+      "expr": "tired"
+     }
+    ],
+    "cam": {
+     "move": "push",
+     "target": "bobbie",
+     "target_y": 0.45,
+     "dist": 4.0,
+     "height": 0.7,
+     "angle": 0.35,
+     "lens": 36
+    }
+   }
+  },
+  {
+   "say": "Their daughter saw him… and shouted his name.",
+   "hi": [
+    "shouted"
+   ],
+   "shot": {
+    "set": "town",
+    "time": "snow",
+    "fx": [
+     "snow"
+    ],
+    "trans": "flash",
+    "chars": [
+     {
+      "id": "nova",
+      "kind": "human",
+      "look": {
+       "age": "kid",
+       "hair": "#8a5a2b",
+       "hair_style": "long",
+       "dress": true,
+       "top": "#4f7fb8"
+      },
+      "x": 0,
+      "z": 0,
+      "pose": "idle",
+      "expr": "normal",
+      "at": 1.0,
+      "to_pose": "shock",
+      "to_expr": "shock"
+     }
+    ],
+    "cam": {
+     "move": "push",
+     "target": [
+      0,
+      0.92,
+      0
+     ],
+     "dist": 2.9,
+     "height": 1.0,
+     "lens": 34,
+     "shake_at": 1.0
+    }
+   }
+  },
+  {
+   "say": "Bobbie walked across America… just to come home.",
+   "hi": [
+    "home"
+   ],
+   "shot": {
+    "set": "home",
+    "time": "indoor",
+    "chars": [
+     {
+      "id": "bobbie",
+      "kind": "dog",
+      "look": {
+       "fur": "#9a6a3c",
+       "belly": "#f4ead8",
+       "collar": "#d33b3b"
+      },
+      "x": 0.1,
+      "z": 0.7,
+      "pose": "jump",
+      "expr": "happy"
+     },
+     {
+      "id": "nova",
+      "kind": "human",
+      "look": {
+       "age": "kid",
+       "hair": "#8a5a2b",
+       "hair_style": "long",
+       "dress": true,
+       "top": "#4f7fb8"
+      },
+      "x": -0.45,
+      "z": 0.4,
+      "pose": "hug",
+      "expr": "happy"
+     },
+     {
+      "id": "elizabeth",
+      "kind": "human",
+      "look": {
+       "hair": "#6b3e22",
+       "hair_style": "bun",
+       "dress": true,
+       "top": "#a8443c"
+      },
+      "x": -0.95,
+      "z": -0.2,
+      "pose": "cheer",
+      "expr": "happy",
+      "phase": 0.7
+     },
+     {
+      "id": "frank",
+      "kind": "human",
+      "look": {
+       "top": "#6b5a45",
+       "bottom": "#3d3a36",
+       "moustache": true,
+       "hair": "#3a2516"
+      },
+      "x": 0.62,
+      "z": -0.05,
+      "pose": "cheer",
+      "expr": "happy",
+      "phase": 1.3
+     }
+    ],
+    "cam": {
+     "move": "pull",
+     "target": [
+      -0.15,
+      0.85,
+      0.25
+     ],
+     "dist": 6.2,
+     "height": 1.3,
+     "lens": 34
+    }
+   }
+  }
+ ]
+}

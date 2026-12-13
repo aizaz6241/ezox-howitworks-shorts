@@ -73,7 +73,7 @@ def main():
         views = s.get("views")
         row = {
             "video_id": vid, "date": date, "title": e.get("title") or e.get("topic"),
-            "format": "3d" if e.get("shape") == "3d" else ("toon2d" if e.get("story") else "howitworks"),
+            "format": "3d" if e.get("shape") == "3d" else "2d3d" if e.get("shape") == "2d3d" else ("toon2d" if e.get("story") else "howitworks"),
             "duration": e.get("duration"), "hook": h.get("hook") or e.get("hook"), "ending": h.get("ending"),
             "story_file": h.get("file"), "topic_type": e.get("topic_type"), "experiment": e.get("experiment"),
             "views": views, "avg_view_pct": round(s["averageViewPercentage"], 1) if s else None,
@@ -118,6 +118,18 @@ def main():
     if summ:
         print(f"3D median: {summ['median_views_3d']:.0f} views, {summ['median_avg_view_pct_3d']:.0f}% watched,"
               f" {summ['median_likes_per_1k_3d']:.1f} likes/1k  (n={summ['n_3d_with_data']})")
+    # style A/B test (since 2026-12-13): 2D+3D mix vs Blender 3D, same period only
+    ab = {}
+    for r in rows:
+        if r["date"] >= "2026-12-13" and r["views"] and r["format"] in ("3d", "2d3d"):
+            ab.setdefault(r["format"], []).append(r)
+    if ab:
+        print("\nSTYLE TEST since 2026-12-13 (median per style):")
+        for f, rs in sorted(ab.items()):
+            name = {"3d": "Blender 3D", "2d3d": "2D+3D mix"}[f]
+            print(f"  {name:11s} n={len(rs)} | {statistics.median(x['views'] for x in rs):.0f} views | "
+                  f"{statistics.median(x['avg_view_pct'] for x in rs):.0f}% watched | "
+                  f"{statistics.median(x['likes_per_1k'] for x in rs):.1f} likes/1k | {sum((x['subs'] or 0) for x in rs)} subs")
     print("\nLast 5 uploads:")
     for r in rows[-5:]:
         print("  " + line(r))

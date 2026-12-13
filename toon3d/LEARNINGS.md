@@ -10,3 +10,4 @@
 - 2026-12-13 run 2: animal heroes win likes — Tama cat 22.9 likes/1k and Bobby dog 16.4 vs lighthouse girl 6.4 (same ~1.1k views, 137% watched) → for likes/subs pick an animal hero; kids/teens hold watch time but don't get liked.
 - 2026-12-13 run 2: Owney (12-08) still ⚠ MISSING after 5 days, while every other 3D Short got ~1k test views → single dead upload, not a format problem; keep avoiding the ALL-CAPS "REAL Job" title style.
 - 2026-12-13 run 2: unlogged video miN5RkPgC0w has the most views (1,248) but only 47% watched → views without retention don't compound; retention (Tama 196%) is still the metric to chase.
+- 2026-12-13: STYLE TEST starts — 2D+3D mix (toon2d) on even days from 12-13, Blender 3D on odd days, until 12-27. Day 1 2D+3D = Bobbie the Wonder Dog (zACrzI2Kcvo). Learned while making it: a spoken big number is slow ("2,551" = 2.5 s) → show numbers as the hero word, say short words.

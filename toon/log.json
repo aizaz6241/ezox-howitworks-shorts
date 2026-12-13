@@ -106,5 +106,20 @@
   "hook": "This cat was a town's mayor… for twenty years.",
   "experiment": "Tama template + a NUMBER in the hook and title ('for 20 years'), on-screen hero '20 YEARS' in shot 1; comment question in description",
   "score": 24
+ },
+ {
+  "date": "2026-12-13",
+  "story": "Bobbie the Wonder Dog",
+  "shape": "2d3d",
+  "style": "mix2d3d",
+  "title": "This Dog Walked 2,551 Miles to Get Home 🐶 #shorts",
+  "video_id": "zACrzI2Kcvo",
+  "duration": 30.1,
+  "tiktok": "ok (Buffer sent)",
+  "fact_notes": "Lost Aug 1923 at a gas stop in Wolcott, Indiana; reached Silverton, Oregon Feb 1924 (~6 months), ~2,551 miles (Wikipedia, Oregon Encyclopedia, ABC15).",
+  "topic_type": "loyal animal + big number",
+  "hook": "A lost dog walked across America… alone.",
+  "experiment": "STYLE TEST day 1: 2D characters in a 3D world (toon2d engine) vs Blender 3D; the number shown as a big on-screen word instead of spoken (spoken '2,551' took 2.5 s)",
+  "score": null
  }
 ]

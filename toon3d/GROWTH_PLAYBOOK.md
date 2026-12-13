@@ -78,6 +78,11 @@ Lin Wang the war elephant · Laika only if the ending is warm · Mary Anning, th
   format the big Zack-D-style channels use — "If you…" hook → "some people think…" → "But…" twist → 2–3
   examples that build → payoff that answers the hook.
 
+- **STYLE A/B TEST (owner's decision, 2026-12-13 → 2026-12-27):** the daily Short alternates between the 2D+3D
+  style (`toon2d/`, even days counted from 2026-12-13) and the Blender 3D style (`toon3d/`, odd days). Log `style`
+  (`mix2d3d` / `blender3d`) on every video. In section A, compare the two styles (avg views, % watched, likes/1k)
+  as well as topics; don't change the style schedule yourself — Aizaz picks the winner after the test.
+
 ## E. Packaging
 - Title ≤ 50 chars + 1 emoji + `#shorts`, says the hook in different words ("This Cat Ran a Real Train Station 🐱").
 - Description: 2 lines (no spoiler) + 1 easy question to get comments (we have 0 comments on every video):

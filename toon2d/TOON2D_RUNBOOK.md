@@ -1,0 +1,91 @@
+# EZOXIFY 2D+3D SHORTS — runbook (2D hand-drawn characters in a 3D world)
+
+Style test started 2026-12-13: the daily Short alternates between this style and the Blender 3D style
+(`toon3d/TOON3D_RUNBOOK.md`). Same story rules, same growth loop, same publishing — only the renderer differs.
+Owner's standing instruction: no approval, never stop to ask, take the most reasonable choice and keep going.
+
+**Save credits:** do NOT read `engine/engine.js` or `make2d.py` — everything you need is here. Write one
+`story.json`, run 3 commands, look at ONE contact sheet (re-check only fixed shots), wait with long sleeps.
+
+## 0. Setup (fresh machine, ~1 min)
+```bash
+W=/home/claude/run; mkdir -p $W && cd $W
+git clone -q --depth 1 https://github.com/aizaz6241/ezox-howitworks-shorts.git repo   # after add_repo (push)
+git -C repo fetch -q --depth 1 origin media-toon:media-toon 2>/dev/null || true
+R=$W/repo; T2=$R/toon2d
+(cd $T2/engine && npm install --no-audit --no-fund --ignore-scripts --silent)       # three + playwright + font
+pip install --break-system-packages -q soundfile opencv-python-headless numpy
+mkdir -p $R/fonts && curl -sL -o $R/fonts/Poppins-ExtraBold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-ExtraBold.ttf
+P=$W/proj; mkdir -p $P
+```
+Chromium is pre-installed at /opt/pw-browsers (the renderer finds it). Rendering uses software WebGL: ~0.5–0.7 s/frame.
+
+## 1–2. Resume check, learn from the last videos, pick the story
+Exactly as `toon3d/TOON3D_RUNBOOK.md` steps 1, 1b and 2 (analytics read → yt_stats → LEARNINGS → one experiment;
+cute/warm/surprising TRUE story, 2–3 web searches max, never repeat anything in `toon/log.json`).
+
+## 3. Script → `$P/story.json`
+Same writing rules as the 3D runbook step 3 (6–9 lines, 60–75 words, hook ≤ 8 words and < 3 s, last line loops
+back to the hook, hookscore + beats check once). Extra rule learned on day 1: **numbers are slow to SAY**
+("2,551" took 2.5 s) → say short words ("walked across America") and SHOW the number with `hero`.
+```json
+{"title": "≤60 chars + 1 emoji + #shorts", "description": "2 lines, no spoiler", "tags": ["8-12 tags"],
+ "music": "warm | sad | epic | none",
+ "location": {"text": "USA, 1923", "line": 2},
+ "hero": [{"text": "2,551 MILES", "line": 1, "at": 0.5, "hold": 1.7}],
+ "lines": [ {"say": "A lost dog walked across America… alone.", "hi": ["across", "America", "alone"],
+             "shot": { ...one shot per line, see menu... }} ]}
+```
+`hi` = words shown yellow in the captions. `hero` = a BIG pop-up word on screen (1 or 2 per video).
+
+### Shot menu (one `"shot"` per line)
+- **set**: `town` (street + houses + lamps), `road` (country road, fields, poles, far mountains), `snow` (snowy
+  pines + mountains, falling snow), `desert` (cactus, mesas), `park` (trees, pond, flowers, bench), `home` (cosy
+  room: table, sofa, rug, window), `station` (platform, rails, station house), `camp` (army tents, crates).
+- **time**: `day`, `sunset`, `night` (stars, lamps glow), `snow` (soft white light), `indoor` (home default).
+- **fx** (optional): `["snow"]`, `["rain"]`, `["dust"]`, `["fireflies"]` (snow set adds snow by itself).
+- **trans** (into this shot): `cut` (default), `black` (dip to black — use on the "But…" turn), `flash` (white pop
+  — use on the big surprise).
+- **props**: `{"kind": "car|crate|bench|table|sofa|suitcase|ball|bowl|fire|sign|snowman", "x":0, "z":0, "ry":0,
+  "color": "#hex", "text": "FOR sign", "scale": 1}`.
+- **chars**: `{"id": "bobbie", "kind": "human|dog|cat|bear", "view": "front|side", "look": {...}, "x":0, "z":0,
+  "pose": "...", "expr": "normal|happy|sad|shock|tired", "walk_to": [x, z], "at": 1.0, "to_pose": "...",
+  "to_expr": "...", "phase": 0.5, "scale": 1}` — keep the SAME `look` for a character in every shot.
+  - human look: `skin, hair, hair_style (short|long|bun|curly), top, bottom, shoes, hat (none|cap|helmet|wide|bowler),
+    hat_color, age (kid|adult|old), moustache, beard, dress, glasses`.
+  - dog/cat/bear look: `fur, belly, ears (floppy|pointy|round), collar ("#hex" or null)`; bear can have `"hat": "cap"`.
+  - poses: humans `idle, walk, run, limp, wave, salute, cheer, jump, point, hug, sad, shock, sit`;
+    animals front view `idle, happy, jump, wave, salute, cheer, sad`; side view `idle, walk, run, limp, jump, sad, sit`.
+  - `view: "side"` for an animal travelling (it faces the way it walks); `front` for faces and feelings.
+  - `at` + `to_pose`/`to_expr` = change at that second of the shot (e.g. idle → shock on the reveal word).
+- **cam**: `{"move": "push|pull|orbit|orbit_left|rise|drop|pan_left|pan_right|punch|reveal|static",
+  "target": "char id" or [x, y, z], "target_y": 0.45, "dist": 3.7, "height": 0.6, "angle": 0.3, "lens": 34,
+  "amount": 1, "shake_at": 1.0}` — the camera follows a char id while it walks.
+  - Distances that frame well (tested): one front animal 3–3.5 · side-view walking dog 3.7–4 (height 0.6) · one
+    human close 2.8–3 · 2–3 people 5.5–6 · 4 characters 6–6.5 with everyone within x −1…+0.7 · wide travel 6.5.
+  - `reveal` = starts close, pulls back to show the character alone in a big place (sad/lonely beats).
+  - `punch` on the hook or "But…" line; `shake_at` + `to_pose: "shock"` on the biggest surprise.
+- Variety: ≥ 4 different moves, ≥ 3 different sets/times, one `black` and one `flash` per video.
+
+## 4. Voice, check, render
+```bash
+cd $P && ELEVEN_API_KEY=... python3 $R/tools/credits.py --project $P   # exit 3/4 → no voice possible, tell Aizaz
+ELEVEN_API_KEY=... python3 $T2/make2d.py --project $P --voice     # Jon voice + word timings (~10 s)
+python3 $T2/make2d.py --project $P --stills                       # ~15 s → $P/out/contact.jpg (one still per shot)
+```
+LOOK at the contact sheet once. Fix only real problems (someone cut by the frame edge, a face hidden behind a
+prop, a character too small, hero word covering a face) by changing `dist` / `x` / `z`, then re-check only those
+shots with `--stills --only 2,4`. If the voice is over 31 s, cut words and re-run `--voice`.
+```bash
+nohup python3 $T2/make2d.py --project $P --render > $P/render.log 2>&1 &   # 30 s video ≈ 8–11 min
+```
+Wait with `sleep 300` calls and read only `tail -2 $P/render.log` until it says `done:`. Output `$P/out/short.mp4`
+(1080x1920, 30 fps, voice + music + effects + yellow captions). Check duration 15–31 s and 3 frames.
+Thumbnail: `python3 $T2/make2d.py --project $P --clean-still 1.6` (a frame of shot 1 without captions → `$P/out/clean.png`),
+then `python3 $R/tools/thumbnail.py --frame $P/out/clean.png --font $R/fonts/Poppins-ExtraBold.ttf --out $P/out/thumb.jpg
+--line "2,551 MILES" --line "HOME" --hi HOME --tag "TRUE STORY"` (1–2 short lines, one highlighted word).
+
+## 5–7. Publish, upload, post, log
+Exactly as the 3D runbook steps 5–7 (branch `media-toon`, one YouTube `upload_video`, one Buffer call to
+TikTok). Differences: log `"shape": "2d3d"` and `"style": "mix2d3d"`; save `$P/story.json` as
+`toon2d/stories/<date>-<slug>.json`.
