@@ -92,5 +92,19 @@
   "duration": 27.9,
   "tiktok": "ok (Buffer sent)",
   "fact_notes": "Wikipedia 'Wojtek (bear)', BL blog, Smithsonian; shell-carrying framed as 'soldiers said' (eyewitness accounts)."
+ },
+ {
+  "date": "2026-12-13",
+  "story": "Stubbs the cat: orange kitten (b. Apr 1997) who was honorary mayor of Talkeetna, Alaska (an unincorporated historic district with no real mayor) from 1997 until his death on 21 Jul 2017 aged 20; legend says residents liked none of the human candidates; drank catnip water from a wine/margarita glass; 30-40 tourists a day; cards and letters from around the world",
+  "shape": "3d",
+  "title": "This Cat Was a Town's Mayor for 20 Years 🐱 #shorts",
+  "video_id": "z9LpImJFwmU",
+  "duration": 28.8,
+  "tiktok": "ok (Buffer sent)",
+  "fact_notes": "Wikipedia Stubbs_(cat); Smithsonian 2017 (\"more than 18 years\"; election is legend — said as 'Legend says')",
+  "topic_type": "animal with a real human job",
+  "hook": "This cat was a town's mayor… for twenty years.",
+  "experiment": "Tama template + a NUMBER in the hook and title ('for 20 years'), on-screen hero '20 YEARS' in shot 1; comment question in description",
+  "score": 24
  }
 ]

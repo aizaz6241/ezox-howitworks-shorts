@@ -7,3 +7,6 @@
 - 2026-12-13: Owney the postal dog (2026-12-08) is public but got 1 view in 5 days → YouTube never pushed it; don't reuse that exact title/thumbnail style ("REAL Job" in caps), watch for any other video stuck at 0–5 views.
 - 2026-12-13: 0 comments on every video → add one easy question at the end of the description.
 - 2026-12-13 fresh counts (Data API): Wojtek bear 1,100 views in ~1 day (fast start), Braille 877 views in 2 days.
+- 2026-12-13 run 2: animal heroes win likes — Tama cat 22.9 likes/1k and Bobby dog 16.4 vs lighthouse girl 6.4 (same ~1.1k views, 137% watched) → for likes/subs pick an animal hero; kids/teens hold watch time but don't get liked.
+- 2026-12-13 run 2: Owney (12-08) still ⚠ MISSING after 5 days, while every other 3D Short got ~1k test views → single dead upload, not a format problem; keep avoiding the ALL-CAPS "REAL Job" title style.
+- 2026-12-13 run 2: unlogged video miN5RkPgC0w has the most views (1,248) but only 47% watched → views without retention don't compound; retention (Tama 196%) is still the metric to chase.
