@@ -90,7 +90,15 @@ Lin Wang the war elephant · Laika only if the ending is warm · Mary Anning, th
 - Words a 10-year-old knows; "…" before every reveal; one idea per line.
 
 ## D. Visuals (the 3D look is the brand — make shot 1 irresistible)
-- **Shot 1** = the cute hero in CLOSE-UP (lens 60, fstop 1.6, dist 3.6–4.4 for one character or
+- **D0 — SHOW IT (Aizaz's rule since 2026-12-14, both styles, overrides everything below):** every shot shows
+  the exact thing its line says; the story must work with the sound OFF. The 12-14 Earth video failed this (only
+  the kid on park/blue/road backdrops while the voice talked about tunnels, the core and the ocean) and Aizaz
+  called it unacceptable. Missing a place/object/animal in the library is never a reason to skip it: build it
+  (3D: `toon3d/PIECES.md`; 2D: add the new set/prop kind to the 2D engine), use it, keep it for next time.
+  Big viral 3D Shorts (Zack D. Films style) show the IDEA happening — the cut-away, the inside view, the
+  transformation — not a mascot talking. Max ONE plain-backdrop shot per video.
+- **Shot 1** = the hook SITUATION with the hero big in it (the kid at the edge of a giant hole; the bear in
+  uniform) — the strange thing must be visible in frame 1. Hero in CLOSE-UP (lens 60, fstop 1.6, dist 3.6–4.4 for one character or
   5.5–6 if two share the shot, `"mood": "cinema"`), already moving
   (happy/wave/run), cam `punch` or `push`. Never a wide establishing shot, never `studio` first.
 - The hero keeps the SAME look/colours in every shot (viewers must recognise "the cat" instantly).

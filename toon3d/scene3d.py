@@ -26,6 +26,7 @@ COL = scn.collection
 
 # ------------------------------------------------------------------ materials
 _mats = {}
+PIECES = {}   # filled from toon3d/pieces/*.py before the set is built
 def hexrgb(h):
     h = h.lstrip("#")
     if len(h) == 3:
@@ -123,7 +124,13 @@ def light(kind, loc, energy, color, size=0.5, rot=(0, 0, 0), aim=None):
     return o
 
 # ------------------------------------------------------------------ props
-def prop(kind, pos=(0, 0, 0), scale=1.0, rot=0.0, color=None):
+def prop(kind, pos=(0, 0, 0), scale=1.0, rot=0.0, color=None, opts=None):
+    if kind in PIECES:      # a library piece from toon3d/pieces/*.py (see PIECES.md)
+        root = empty("piece_" + kind, pos)
+        root.rotation_euler[2] = math.radians(rot)
+        root.scale = (scale, scale, scale)
+        PIECES[kind](root, dict(opts or {}, color=color) if color else dict(opts or {}))
+        return root
     root = empty("prop_" + kind, pos)
     root.rotation_euler[2] = math.radians(rot)
     root.scale = (scale, scale, scale)
@@ -304,6 +311,12 @@ POSES = {
     "lie":    {"arm": [(0, 15, 0), (0, 15, 0)], "leg": [(0, 0), (0, 0)], "lean": 0, "nod": 0, "turn": 0, "lie": True},
     "walk":   {"arm": [(0, 8, 15), (0, 8, 15)], "leg": [(0, 0), (0, 0)], "lean": 3, "nod": 0, "turn": 0, "walk": True},
     "run":    {"arm": [(0, 10, 80), (0, 10, 80)], "leg": [(0, 0), (0, 0)], "lean": 14, "nod": -4, "turn": 0, "run": True},
+    # air poses (use with "z" / "fly_to"): fall = arms flung up + legs bent like a cartoon drop,
+    # float = weightless star, dive = arms ahead like superman, jump = knees tucked mid-air
+    "fall":   {"arm": [(10, 160, 25), (10, 160, 25)], "leg": [(25, 60), (-10, 45)], "lean": -8, "nod": -18, "turn": 0, "air": "flail"},
+    "float":  {"arm": [(5, 80, 15), (5, 80, 15)], "leg": [(12, 25), (-8, 20)], "lean": 0, "nod": -6, "turn": 0, "air": "drift"},
+    "dive":   {"arm": [(170, 12, 5), (170, 12, 5)], "leg": [(-5, 10), (-5, 10)], "lean": 0, "nod": -30, "turn": 0},
+    "jump":   {"arm": [(20, 130, 30), (20, 130, 30)], "leg": [(60, 90), (60, 90)], "lean": -4, "nod": -12, "turn": 0},
 }
 
 class Char:
@@ -394,6 +407,10 @@ class Char:
             if P.get("walk") or P.get("run"):
                 amp = 40 if P.get("run") else 22
                 fwd += amp * math.sin(t * (9 if P.get("run") else 6) * (1 if side > 0 else -1) + (0 if side > 0 else math.pi))
+            if P.get("air") == "flail":
+                fwd += 28 * math.sin(t * 11 + side); out += 18 * math.sin(t * 9 + side * 1.7)
+            elif P.get("air") == "drift":
+                out += 10 * math.sin(t * 2.2 + side); fwd += 6 * math.sin(t * 1.7 + side)
             sh.rotation_euler = (math.radians(-fwd), math.radians(-side * out), 0)
             self.elbows[i].rotation_euler = (math.radians(-elb), 0, 0)
             sh.keyframe_insert("rotation_euler", frame=f); self.elbows[i].keyframe_insert("rotation_euler", frame=f)
@@ -404,6 +421,10 @@ class Char:
                 ph = t * (9 if P.get("run") else 6) + (0 if side > 0 else math.pi)
                 fwd = amp * math.sin(ph)
                 kn = max(0, (50 if P.get("run") else 30) * math.sin(ph + 1.2))
+            if P.get("air") == "flail":
+                fwd += 22 * math.sin(t * 10 + side * 2); kn = max(0, kn + 25 * math.sin(t * 10 + side))
+            elif P.get("air") == "drift":
+                fwd += 8 * math.sin(t * 1.9 + side * 2)
             hp.rotation_euler = (math.radians(-fwd), 0, 0)
             self.knees[i].rotation_euler = (math.radians(kn), 0, 0)
             hp.keyframe_insert("rotation_euler", frame=f); self.knees[i].keyframe_insert("rotation_euler", frame=f)
@@ -682,9 +703,28 @@ def set_graveyard():
         cyl((-6 + i * 0.7, -2.2, 0.5), 0.02, 1.0, M("#1d1f24", 0.4, 0.8))
     box((0, -2.2, 0.95), (12, 0.03, 0.03), M("#1d1f24", 0.4, 0.8))
 
+# ------------------------------------------------------------------ piece library (toon3d/pieces/*.py)
+# Every file in pieces/ defines register(H) -> {"props": {name: fn(root, opts)}, "sets": {name: fn(opts)}}.
+# H = the helpers below. New topic objects are ADDED there (never "make do" without them) — see PIECES.md.
+import importlib.util, pathlib, types
+H = types.SimpleNamespace(bpy=bpy, math=math, Vector=Vector, Euler=Euler, rnd=rnd, spec=spec, NF=NF, FPS=FPS,
+                          COL=COL, scn=scn, M=M, hexrgb=hexrgb, box=box, ball=ball, cyl=cyl, empty=empty,
+                          plane=plane, light=light, finish=_finish, world=world, sky_dome=sky_dome,
+                          outdoor_light=outdoor_light, ground=ground, prop=prop, time=TIME)
+_PSETS = {}
+for _pf in sorted((pathlib.Path(__file__).resolve().parent / "pieces").glob("*.py")):
+    if _pf.name.startswith("_"):
+        continue
+    _sp = importlib.util.spec_from_file_location("piece_" + _pf.stem, _pf)
+    _mod = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_mod)
+    _reg = _mod.register(H) or {}
+    PIECES.update(_reg.get("props", {})); _PSETS.update(_reg.get("sets", {}))
+H.PIECES = PIECES
+
 SETS = {"graveyard": set_graveyard, "room_night": set_night_room, "room_day": lambda: set_room(day=True, wall="#cfc2a8", floor="#7a5a3a"),
         "street": set_street, "park": set_park, "station": set_station, "classroom": set_classroom,
         "lab": set_lab, "kitchen": set_kitchen, "village": set_village, "sea": set_sea, "studio": set_studio}
+SETS.update({k: (lambda fn=fn: fn(spec)) for k, fn in _PSETS.items()})
 SETS.get(spec.get("set", "studio"), set_studio)()
 
 # ------------------------------------------------------------------ cast + props
@@ -692,9 +732,41 @@ actors = []
 for cs in spec.get("chars", []):
     a = Dog(cs) if cs.get("look") == "dog" else Char(cs)
     actors.append((a, cs))
+def _ease(u, kind="inout"):
+    u = max(0.0, min(1.0, u))
+    return {"in": u * u, "out": 1 - (1 - u) ** 2, "linear": u}.get(kind, u * u * (3 - 2 * u))
+
+def animate(obj, an):
+    """generic motion for any prop/piece root: spin (deg over the shot), spin_axis, move_to [x,y,z],
+    scale_from (pop-in), scale_to, bob (metres), ease, from/until (0-1 window of the shot)."""
+    if not an:
+        return
+    p0 = obj.location.copy(); r0 = obj.rotation_euler.copy(); s0 = obj.scale.copy()
+    ax = {"x": 0, "y": 1, "z": 2}[an.get("spin_axis", "z")]
+    for f in range(1, NF + 1):
+        u = (f - 1) / max(1, NF - 1)
+        a, b = an.get("from", 0.0), an.get("until", 1.0)
+        k = _ease((u - a) / max(1e-6, b - a), an.get("ease", "inout"))
+        if "move_to" in an:
+            obj.location = p0.lerp(Vector(an["move_to"]), k)
+        if an.get("bob"):
+            obj.location.z = (p0.lerp(Vector(an["move_to"]), k).z if "move_to" in an else p0.z) + an["bob"] * math.sin(u * NF / FPS * 2.4)
+        obj.keyframe_insert("location", frame=f)
+        if an.get("spin"):
+            r = r0.copy(); r[ax] += math.radians(an["spin"]) * (u if an.get("ease") == "linear" or "ease" not in an else k)
+            obj.rotation_euler = r; obj.keyframe_insert("rotation_euler", frame=f)
+        if "scale_from" in an or "scale_to" in an:
+            sa = an.get("scale_from", 1.0); sb = an.get("scale_to", 1.0)
+            kk = _ease((u - a) / max(1e-6, b - a), "out") if "scale_from" in an else k
+            if "scale_from" in an:      # springy pop
+                kk = 1 - math.exp(-7 * kk) * math.cos(10 * kk) if kk < 1 else 1.0
+            sc = sa + (sb - sa) * kk
+            obj.scale = s0 * sc; obj.keyframe_insert("scale", frame=f)
+
 for ps in spec.get("props", []):
-    prop(ps["type"], tuple(ps.get("pos", [0, 0, 0])) + ((0,) if len(ps.get("pos", [0, 0])) == 2 else ()),
-         scale=ps.get("scale", 1.0), rot=ps.get("rot", 0), color=ps.get("color"))
+    _r = prop(ps["type"], tuple(ps.get("pos", [0, 0, 0])) + ((0,) if len(ps.get("pos", [0, 0])) == 2 else ()),
+              scale=ps.get("scale", 1.0), rot=ps.get("rot", 0), color=ps.get("color"), opts=ps)
+    animate(_r, ps.get("anim"))
 
 # ------------------------------------------------------------------ animation
 KEY_EVERY = 1
@@ -722,6 +794,29 @@ for a, cs in actors:
         spin = cs.get("spin")
         if spin:
             a.root.rotation_euler[2] = math.radians(cs.get("face", 0) + spin * u)
+            a.root.keyframe_insert("rotation_euler", frame=f)
+        # flying / falling / rising: "z" = start height, "fly_to" = [x, y, z] (3D path), fly_ease, fly_from/fly_until
+        fly = cs.get("fly_to")
+        wp = cs.get("path")   # waypoints [[u, x, y, z], ...] (u = 0..1 of the shot), smooth between them
+        if fly or cs.get("z") or wp:
+            s3 = Vector((*cs.get("pos", [0, 0]), cs.get("z", 0.0)))
+            if wp:
+                pts = [(p[0], Vector(p[1:4])) for p in wp]
+                s3 = pts[0][1].copy() if u <= pts[0][0] else pts[-1][1].copy()
+                for (ua, pa), (ub, pb) in zip(pts, pts[1:]):
+                    if ua <= u <= ub:
+                        s3 = pa.lerp(pb, _ease((u - ua) / max(1e-6, ub - ua), cs.get("fly_ease", "inout")))
+            elif fly:
+                fa, fb = cs.get("fly_from", 0.0), cs.get("fly_until", 1.0)
+                s3 = s3.lerp(Vector(fly), _ease((u - fa) / max(1e-6, fb - fa), cs.get("fly_ease", "inout")))
+            if cs.get("hover"):
+                s3.z += cs["hover"] * math.sin(t * 2.6)
+            a.root.location = s3
+            a.root.keyframe_insert("location", frame=f)
+        # whole-body tilt (deg, + = falls forward / head toward camera-side) and tumble (deg over the shot)
+        if cs.get("tilt") or cs.get("tumble") or cs.get("roll"):
+            a.root.rotation_euler[0] = math.radians(cs.get("tilt", 0) + cs.get("tumble", 0) * u)
+            a.root.rotation_euler[1] = math.radians(cs.get("roll", 0) * (1 if not cs.get("tumble") else u))
             a.root.keyframe_insert("rotation_euler", frame=f)
 
 # ------------------------------------------------------------------ camera
@@ -834,7 +929,7 @@ scn.view_settings.exposure = spec.get("exposure", 0.35)
 scn.render.image_settings.file_format = "PNG"
 scn.render.filepath = OUT.rstrip("/") + "/f_"
 if STILL:
-    frames = [max(1, NF // 2)]
+    frames = [max(1, int(spec["still_at"] * (NF - 1)) + 1) if "still_at" in spec else max(1, NF // 2)]
     for fr in frames:
         scn.frame_set(fr)
         scn.render.filepath = OUT.rstrip("/") + f"/still_{fr:04d}.png"

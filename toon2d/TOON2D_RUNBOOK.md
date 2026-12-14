@@ -38,6 +38,10 @@ back to the hook, hookscore + beats check once). Extra rule learned on day 1: **
 ```
 `hi` = words shown yellow in the captions. `hero` = a BIG pop-up word on screen (1 or 2 per video).
 
+**SHOW-IT RULE (Aizaz, 2026-12-14): every shot shows what its line says — playbook D0.** If a set/prop/animal the
+story needs is not in the menu below, add it to the 2D engine as a new kind (keep the drawing style), use it,
+and list it in this menu for next time. Never swap it for a generic set.
+
 ### Shot menu (one `"shot"` per line)
 - **set**: `town` (street + houses + lamps), `road` (country road, fields, poles, far mountains), `snow` (snowy
   pines + mountains, falling snow), `desert` (cactus, mesas), `park` (trees, pond, flowers, bench), `home` (cosy

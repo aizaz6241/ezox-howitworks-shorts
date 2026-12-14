@@ -4,8 +4,12 @@ Since 2026-12-07 the daily Toon Story is a **cute 3D Short** (chibi clay charact
 light with blurred backgrounds, a camera that never stops), rendered free in Blender from a small JSON file. Owner's standing instruction:
 no approval, never stop to ask, take the most reasonable choice and keep going.
 
-**Save credits:** do NOT read `scene3d.py` or `make3d.py` — everything you need is in this file. Write one
-`script.json`, run the commands, look at ONE contact sheet, wait for the render with long sleeps. No other work.
+**SHOW-IT RULE (Aizaz, 2026-12-14 — beats every credit-saving rule):** whatever the voice says must be SEEN.
+"What if you fell through the Earth" must show the hole, the planet cut open, the fall through rock, the
+glowing core, the splash on the other side — NOT the kid standing in a park. If the library lacks a place or
+object, BUILD it as a library piece (`toon3d/PIECES.md`), use it, commit it for next time. Never "make do".
+**Save credits where it doesn't cost quality:** don't read `scene3d.py`/`make3d.py` (this file + `PIECES.md`
+cover them), wait for renders with long sleeps.
 
 ## 0. Setup (fresh machine)
 ```bash
@@ -64,6 +68,15 @@ python3 $S/build_narration.py --project $P --lead 0.3 --tail 0.7 --target 29   #
 ```
   Right after voicing push `script.json` + `audio/` to `media-toon:pending/` with `pending.json {"stage":"voiced"}`.
 
+### 3a. Storyboard FIRST (before any JSON) — the mute test
+For every line write one sentence: "the viewer SEES …". The thing the line names (the hole, the planet, the
+core, the ocean, the bear in the army camp, the heart pumping…) must be the subject of that shot. With the sound
+off, a viewer must still follow the story. At most ONE shot per video may be "hero on a plain backdrop".
+Then list the objects/places the storyboard needs → tick the ones in `toon3d/PIECES.md` → build the missing ones
+in `toon3d/pieces/<topic>.py` (5–15 min each), check them with `--stills --only N` (+ `"still_at"`), and commit
+them with the video. A shot's action must happen IN the shot (falls, pops out, splashes, spins) — use
+`path` / `fly_to` / `anim`, not just a pose change.
+
 ### Shot menu (one `"shot"` per line)
 ```json
 {"set": "park", "time": "day",
@@ -85,6 +98,8 @@ python3 $S/build_narration.py --project $P --lead 0.3 --tail 0.7 --target 29   #
   - `room_night` / `room_day` — room x −2.6…4, back wall y = 2.2, window with blinds on the left wall.
   - `classroom`, `kitchen`, `lab` — rooms (same walls) with desks / counter / glowing flasks at y≈1.6–1.8.
   - `studio` + `"bg": "#hex"` — clean coloured backdrop for dramatic/abstract moments (laws, numbers, "BUT…").
+  - **library sets** (see `PIECES.md`): `space`, `tunnel` (falling through the planet), `ocean` (open sea) — and any
+    set you add. Extra keys of the shot dict are the set's options (e.g. `"depth": 62, "speed": [16, 3]`).
 - **looks:** man, woman, kid, old (beard), hacker (hood), police, chef, king, scientist (glasses), dog.
   `style` overrides: skin, top, bottom, hair, hairstyle (short|long|messy|bald|hood|cap|chef|crown), beard: true,
   glasses: true, hat: "#hex" (top hat), eyes: false. Dog style: fur, ears.
@@ -94,7 +109,10 @@ python3 $S/build_narration.py --project $P --lead 0.3 --tail 0.7 --target 29   #
   `to_pose` + `at` (0–1) = pose change during the shot (e.g. stand → shock on the reveal word).
 - **props:** table, chair, laptop, book, letter, coins, money, gift, crate, tree, pine, bush, flower, lamp,
   streetlamp, bench, house, car, phone, trophy, sign, bowl, bed, train, boat, rock, candle, board, heart, flask,
-  collar, gravestone, statue. Props on a table: z = 0.755.
+  collar, gravestone, statue. Props on a table: z = 0.755. Library props (`PIECES.md`): `earth`, `earth_cut`, `hole`, `splash`,
+  `stopwatch` + any you add; extra keys on the prop = its options; `"anim"` moves/spins/pops any prop.
+- **air moves:** `"z"`, `"fly_to"`, `"path": [[u,x,y,z],…]`, `"hover"`, `"tilt"`, `"tumble"`; poses `fall`, `float`,
+  `dive`, `jump` (see `PIECES.md`).
 - **cam moves:** push (slow in), pull (slow out), orbit / orbit_left, rise, drop, pan_left / pan_right, punch
   (fast spring in — use on reveals), follow (tracks the FIRST char while it walks). `angle` = orbit position
   (0 = straight in front, + = camera moves to the right). `target` z ≈ 0.6 for adults' chests, 0.4 for dogs/kids.
@@ -125,7 +143,8 @@ python3 $S/build_narration.py --project $P --lead 0.3 --tail 0.7 --target 29   #
 ```bash
 python3 $T/make3d.py --project $P --stills        # ~2 min → $P/out3d/contact.png
 ```
-LOOK at the contact sheet once. Fix only real problems (character off-frame or cut by the edge, head cut by the
+LOOK at the contact sheet (stills are mid-shot; add `"still_at": 0.8` to see a later moment). First check the
+SHOW-IT rule: does every frame show what its line says? If not, fix that before anything else. Then fix real problems (character off-frame or cut by the edge, head cut by the
 top, hero too small or far at a key moment, too dark to read, hero same colour as the background, two
 characters facing away from each other, a prop floating, a face hidden). Re-check single shots with `--stills --only 3,5`.
 ```bash
