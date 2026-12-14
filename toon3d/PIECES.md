@@ -18,6 +18,8 @@ Pieces (each file's docstring lists its options):
 | `ground_water.py` | `ocean` (open sea to the horizon) | `hole` (real pit cut into any ground), `splash` (droplets + ripples), `stopwatch` (time passing) |
 
 Read a file's docstring before using it (it is short). Add a row here for every new file.
+Worked example of a SHOW-IT video: `toon3d/stories/2026-12-14-what-if-fell-through-earth-v2-showit.json`.
+Render cost: `tunnel` shots ~35–50 s/frame (2 CPUs), other sets ~16 s/frame — a 27 s video took ~2 h.
 
 ## Motion for any prop / piece — `"anim"`
 `{"spin": 360, "spin_axis": "z", "move_to": [x, y, z], "scale_from": 0.01, "scale_to": 1, "bob": 0.05,
