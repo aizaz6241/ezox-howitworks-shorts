@@ -57,18 +57,21 @@ Don't repeat anything in `toon/log.json`. **Check facts with 2–3 web searches 
 ```json
 {"title": "...", "description": "2 lines, no spoiler", "tags": ["8-12 tags"],
  "takes": [{"take": "T01", "lines": [
-   {"id": 1, "text": "...", "spoken": "...", "hero": "...", "typed": "", "gap_after": 0.2,
+   {"id": 1, "text": "...", "spoken": "...", "text_hi": "Roman Hindi caption", "spoken_hi": "[tag] देवनागरी में हिंदी",
+    "hero": "...", "typed": "", "gap_after": 0.2,
     "shot": { ...see menu... }} ]}]}
 ```
 `"spoken"` may hold ONE audio tag per line for voice acting (`[whispers]`, `[excited]`, `[pause]`… — playbook C2);
-never put tags in `"text"` (the caption).
+never put tags in `"text"` (the caption). `"spoken_hi"`/`"text_hi"` = the Hindi twin of every line (playbook C3).
 - Voice (guarded, ElevenLabs "Nixon" default (since 2026-12-16; Mike Mills / Jon fallback) — don't pass --voice):
 ```bash
 cd $P && ELEVEN_API_KEY=... python3 $R/tools/credits.py --project $P   # exit 3/4 → captions-only video, tell Aizaz
 ELEVEN_API_KEY=... python3 $R/tools/tts_eleven.py --project $P
-python3 $S/build_narration.py --project $P --lead 0.3 --tail 0.7 --target 29   # only add --target if > 30 s
+ELEVEN_API_KEY=... python3 $R/tools/tts_eleven.py --project $P --lang hi    # Hindi "Bunty" → $P/hi/audio (exit 6 = failed: English only)
+python3 $R/tools/dual_sync.py --project $P --lead 0.3 --tail 0.7    # both narrations on ONE timeline + proof (sync_report.txt)
+#   (replaces build_narration.py; English-only it just builds English. No --target: keep the script ≤ 30 s instead)
 ```
-  Right after voicing push `script.json` + `audio/` to `media-toon:pending/` with `pending.json {"stage":"voiced"}`.
+  Right after voicing push `script.json` + `audio/` + `hi/` + `sync_report.txt` to `media-toon:pending/` with `pending.json {"stage":"voiced"}`.
 
 ### 3a. Storyboard FIRST (before any JSON) — the mute test
 For every line write one sentence: "the viewer SEES …". The thing the line names (the hole, the planet, the
@@ -154,20 +157,24 @@ nohup python3 $T/make3d.py --project $P --render --font $R/fonts/Poppins-ExtraBo
 ```
 Render ≈ 2.2 min per second of video (30 s ≈ 65 min, incl. the extra transition frames; street/park ~16 s per frame, rooms ~8 s). **Wait with `sleep 540` calls** (cheap) and read only
 the last line of render.log. Resumable: rerun the same command after a crash. Output `$P/out/short.mp4`
-(1080x1920, 30 fps, voice + yellow word captions). Check: duration 15–31 s, audio present, 3 frames look right.
+(1080x1920, 30 fps, voice + yellow word captions) and `$P/out/short_hi.mp4` (same picture, Hindi voice + Roman Hindi
+captions; the log says `done (hindi)`). Check: duration 15–33 s, audio present, 3 frames look right — in both.
 Thumbnail: `python3 $R/tools/thumbnail.py --tag "TRUE STORY"` on a strong frame with ONE big word (e.g. `LOYAL`,
 `14 YEARS`). Never leave the old default tag ("HOW IT WORKS" — wrong for these stories).
 
 ## 5–6. Publish, upload, post — same as toon/TOON_RUNBOOK.md step 8 (branch `media-toon`, one YouTube
-`upload_video` call, one Buffer call to TikTok, Zapier free plan: retry a failed call once only).
+`upload_video` call with `short.mp4` (English), one Buffer call to TikTok with `short_hi.mp4` (Hindi; English
+`short.mp4` if there is no Hindi file), Zapier free plan: retry a failed call once only).
+TikTok caption (Hindi version): 1 Roman-Hindi hook line (e.g. "Ek kutta 2,551 meel chal kar ghar wapas aaya 🐶")
++ blank line + 1 curiosity question in Roman Hindi + `#truestory #kahani #hindi #storytime #fyp #EZOXIFY`.
 YouTube: category `24`, public, not for kids, `default_language`/`default_audio_language` `en`, description =
 the 2 lines + 1 easy question for comments + blank line + `#truestory #cute #history #storytime #shorts #EZOXIFY`.
 
-**Upload links:** give Zapier/Buffer the COMMIT-pinned raw URLs — `https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/<media-toon commit sha>/short.mp4` (and `/thumb.jpg`) — not the branch URL: the branch URL can serve the previous video for ~5 min after a push. Keep `short.mp4` under 100 MB (GitHub limit; make2d caps the bitrate at 8 Mbps).
+**Upload links:** give Zapier/Buffer the COMMIT-pinned raw URLs — `https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/<media-toon commit sha>/short.mp4` (and `/short_hi.mp4`, `/thumb.jpg`) — not the branch URL: the branch URL can serve the previous video for ~5 min after a push. Keep `short.mp4` under 100 MB (GitHub limit; make2d caps the bitrate at 8 Mbps).
 
 ## 7. Log + save
 Append to `toon/log.json`: `{"date","story","shape":"3d","style":"blender3d","title","video_id","duration","tiktok","fact_notes",
-"topic_type","hook","experiment","score"}` (topic_type = the playbook shape, hook = line 1, score = section-B total).
+"topic_type","hook","experiment","score","tiktok_lang"}` (tiktok_lang = "hi" or "en") (topic_type = the playbook shape, hook = line 1, score = section-B total).
 Also commit `toon3d/performance.json` and `toon3d/LEARNINGS.md`.
 Copy `$P/script.json` to `toon3d/stories/<date>-<slug>.json`. Commit + push `main` (git -c user.name="aizaz6241"
 -c user.email="aizaz6241@users.noreply.github.com"); push `media-toon` with pending.json removed.

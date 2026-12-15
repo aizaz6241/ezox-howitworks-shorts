@@ -1,6 +1,11 @@
 """Voice-over (English by default: Nixon) for one Short, line by line, with ElevenLabs (word timings included).
 
     ELEVEN_API_KEY=... python3 tts_eleven.py --project <dir> [--voice ID] [--model eleven_v4]
+    ELEVEN_API_KEY=... python3 tts_eleven.py --project <dir> --lang hi      # Hindi "Bunty" -> <dir>/hi/audio/...
+
+--lang hi reads each line's "spoken_hi" (Devanagari, what is voiced) and "text_hi" (Roman Hindi, the caption)
+and writes the same files under <dir>/hi/audio/ (word times are Roman words spread over the spoken ones).
+Exit 6 = the Hindi voice failed (the run goes on in English only). Then run tools/dual_sync.py.
 
 Default voice: Nixon (since 2026-12-16; Jon before). If a voice is missing from the account it falls back
 Nixon -> Mike -> Jon -> James -> Michael -> George (premade); George is also used if the plan refuses library voices.
@@ -12,7 +17,7 @@ Reads <project>/script.json (takes -> lines with "spoken"), writes:
   audio/word_times.json       {line_id: [{"w": word, "t": seconds from clip start}]}
 Then run the skill's build_narration.py --project <dir>.
 """
-import argparse, base64, json, os, pathlib, subprocess, sys, time, urllib.error, urllib.request, wave
+import argparse, base64, json, os, pathlib, re, subprocess, sys, time, urllib.error, urllib.request, wave
 
 import numpy as np
 
@@ -24,6 +29,7 @@ MICHAEL = "uju3wxzG5OhpWcoi3SMy"    # Michael C. Vincent - Confident, Expressive
 AIZAZ = "s4UUaKxuBYSzNp8rr3tk"      # Aizaz - the channel owner's own cloned Urdu voice (male); default since 2026-11-27
 SAIRA = "hA0RyxVmITMttngSpcOF"      # Saira - Rich, Poetic Urdu Storyteller (needs a paid plan via API)
 FALLBACK = "JBFqnCBsd6RMkjVDRZzb"   # George (premade; works on the free plan)
+BUNTY = "FZkK3TvQ0pjyDmT8fzIW"      # Bunty - "Reel Perfect Voice" (Hindi, male) - TikTok/Instagram version (Aizaz 2026-12-16)
 SR = 48000
 
 
@@ -70,6 +76,22 @@ def trim(a, thr_db=-46, pad=0.04):
     return c, i0 / SR
 
 
+def strip_tags(t):
+    return " ".join(re.sub(r"\[[^\]]*\]", " ", t).split())
+
+
+def roman_times(dev, roman):
+    """Roman caption words spread over the spoken Devanagari word start times, by position"""
+    rw = strip_tags(roman).split(); n = len(dev)
+    if not n: return []
+    out = []
+    for j, w in enumerate(rw):
+        pos = j * n / len(rw); k = int(pos)
+        nxt = dev[k + 1]["t"] if k + 1 < n else dev[k]["t"] + 0.35
+        out.append({"w": w, "t": round(dev[k]["t"] + (pos - k) * (nxt - dev[k]["t"]), 3)})
+    return out
+
+
 def word_times(text, alignment, offset):
     chars = alignment["characters"]; starts = alignment["character_start_times_seconds"]
     out, i, cur, t0, tag = [], 0, "", None, False
@@ -90,22 +112,30 @@ def word_times(text, alignment, offset):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--project", required=True)
-    ap.add_argument("--voice", default=NIXON)
+    ap.add_argument("--voice", default=None)
     ap.add_argument("--model", default="eleven_v4")
+    ap.add_argument("--lang", default="en", choices=["en", "hi"])
     a = ap.parse_args()
     key = os.environ.get("ELEVEN_API_KEY") or sys.exit("set ELEVEN_API_KEY")
-    proj = pathlib.Path(a.project)
-    script = json.load(open(proj / "script.json"))
+    hi = a.lang == "hi"
+    root = pathlib.Path(a.project)
+    proj = root / "hi" if hi else root
+    script = json.load(open(root / "script.json"))
     (proj / "audio/lines").mkdir(parents=True, exist_ok=True)
     flat = [(take["take"], l, li == len(take["lines"]) - 1) for take in script["takes"] for li, l in enumerate(take["lines"])]
-    voice = a.voice
+    SPK, CAP = ("spoken_hi", "text_hi") if hi else ("spoken", "text")
+    if hi and not all(l.get(SPK) and l.get(CAP) for _, l, _ in flat):
+        sys.exit("--lang hi needs spoken_hi + text_hi on every line")
+    voice = a.voice or (BUNTY if hi else NIXON)
     segs, wt = [], {}
     for k, (take, l, last) in enumerate(flat):
-        prev_t = flat[k - 1][1]["spoken"] if k else None
-        next_t = flat[k + 1][1]["spoken"] if k + 1 < len(flat) else None
+        prev_t = strip_tags(flat[k - 1][1][SPK]) if k else None
+        next_t = strip_tags(flat[k + 1][1][SPK]) if k + 1 < len(flat) else None
         try:
-            d = tts(key, voice, a.model, l["spoken"], prev_t, next_t)
+            d = tts(key, voice, a.model, l[SPK], prev_t, next_t)
         except RuntimeError as e:
+            if hi:
+                print(f"Hindi voice failed: {e}", file=sys.stderr); sys.exit(6)
             nxt = {NIXON: MIKE, MIKE: JON, JON: JAMES, JAMES: MICHAEL, MICHAEL: FALLBACK, AIZAZ: SAIRA}.get(voice)
             if nxt and ("404" in str(e) or "voice_not_found" in str(e)):
                 print(f"voice {voice} not found on this account -> falling back to {nxt}", file=sys.stderr)
@@ -120,9 +150,11 @@ def main():
         with wave.open(str(proj / f"audio/lines/seg{l['id']:02d}.wav"), "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
             w.writeframes((np.clip(clip, -1, 1) * 32767).astype(np.int16).tobytes())
-        wt[str(l["id"])] = word_times(l["spoken"], d["alignment"], off)
+        w = word_times(l[SPK], d["alignment"], off)
+        wt[str(l["id"])] = roman_times(w, l[CAP]) if hi else w
         gap = l.get("gap_after", 0.35 if k == 0 else (0.3 if last else 0.18))
-        segs.append({"id": l["id"], "scene": take, "caption": l["text"], "vo": l["spoken"], "gap_after": gap})
+        # "vo" = the words the captions show: never the [audio tags] (they are acted, not spoken)
+        segs.append({"id": l["id"], "scene": take, "caption": l[CAP], "vo": strip_tags(l[CAP]) if hi else strip_tags(l["spoken"]), "gap_after": gap})
         print(f"line {l['id']}: {len(clip) / SR:.2f}s")
     json.dump({"segments": segs}, open(proj / "audio/segments.json", "w"), ensure_ascii=False, indent=1)
     json.dump(wt, open(proj / "audio/word_times.json", "w"), ensure_ascii=False, indent=0)
@@ -130,7 +162,7 @@ def main():
 
 
 def main_with_voice(a, voice):
-    sys.argv = [sys.argv[0], "--project", a.project, "--voice", voice, "--model", a.model]
+    sys.argv = [sys.argv[0], "--project", a.project, "--voice", voice, "--model", a.model, "--lang", a.lang]
     return main()
 
 

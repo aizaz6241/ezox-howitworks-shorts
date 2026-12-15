@@ -65,7 +65,7 @@ def main():
     first_id = timing["segments"][0]["id"]
     for seg in timing["segments"]:
         L, E = seg["start"], seg["end"]
-        words = seg["vo"].split()
+        words = re.sub(r"\[[^\]]*\]", " ", seg["vo"]).split()      # [audio tags] are acted, never captioned
         toks = wt.get(str(seg["id"]), [])
         # word start times: match tokens in order, fall back to letter share
         times, ti = [], 0

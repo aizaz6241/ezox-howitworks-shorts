@@ -35,8 +35,12 @@ back to the hook, hookscore + beats check once). Extra rule learned on day 1: **
  "location": {"text": "USA, 1923", "line": 2},
  "hero": [{"text": "2,551 MILES", "line": 1, "at": 0.5, "hold": 1.7}],
  "lines": [ {"say": "[excited] A lost dog walked across America… alone.", "hi": ["across", "America", "alone"],
+             "say_hi": "[excited] एक खोया हुआ कुत्ता… अकेले पूरा अमेरिका पार कर गया।",
+             "cap_hi": "Ek khoya hua kutta… akele poora America paar kar gaya.", "hi_hi": ["akele", "America"],
              "shot": { ...one shot per line, see menu... }} ]}
 ```
+`say_hi` / `cap_hi` / `hi_hi` = the Hindi twin of the line (voiced in Devanagari, captioned in Roman Hindi) —
+rules in playbook C3. Every line needs them (full example: `toon2d/stories/2026-12-16-bobbie-hindi-example.json`).
 `hi` = words shown yellow in the captions. `say` may hold ONE audio tag per line (playbook C2: `[whispers]`, `[excited]`, `[pause]`…); captions drop it. `hero` = a BIG pop-up word on screen (1 or 2 per video).
 
 **SHOW-IT RULE (Aizaz, 2026-12-14): every shot shows what its line says — playbook D0.** If a set/prop/animal the
@@ -80,16 +84,22 @@ and list it in this menu for next time. Never swap it for a generic set.
 ## 4. Voice, check, render
 ```bash
 cd $P && ELEVEN_API_KEY=... python3 $R/tools/credits.py --project $P   # exit 3/4 → no voice possible, tell Aizaz
-ELEVEN_API_KEY=... python3 $T2/make2d.py --project $P --voice     # Nixon voice (Mike Mills / Jon fallback) + word timings (~10 s)
-python3 $T2/make2d.py --project $P --stills                       # ~15 s → $P/out/contact.jpg (one still per shot)
+ELEVEN_API_KEY=... python3 $T2/make2d.py --project $P --voice     # English Nixon (Mike/Jon fallback) + Hindi Bunty, word timings (~20 s)
+#   exit 6 = Hindi voice failed: English is done, carry on (English-only video; TikTok gets English). Retry once later with --voice-hi.
+python3 $T2/make2d.py --project $P --stills                       # ~15 s → $P/out/contact.jpg + prints the SYNC table
+python3 $T2/make2d.py --project $P --stills-hi --only 1,4         # Hindi captions check → $P/out/contact_hi.jpg
 ```
 LOOK at the contact sheet once. Fix only real problems (someone cut by the frame edge, a face hidden behind a
 prop, a character too small, hero word covering a face) by changing `dist` / `x` / `z`, then re-check only those
-shots with `--stills --only 2,4`. If the voice is over 31 s, cut words and re-run `--voice`.
+shots with `--stills --only 2,4`. The stills step prints the SYNC table (each line's shot window and when the
+English/Hindi words are spoken) and stops on `SYNC FAILED` — never work around it. If the video (spec.json
+`duration`) is over 33 s, shorten the longest lines (often the Hindi ones) and re-run `--voice`.
 ```bash
-nohup python3 $T2/make2d.py --project $P --render > $P/render.log 2>&1 &   # 30 s video ≈ 8–11 min
+nohup python3 $T2/make2d.py --project $P --render > $P/render.log 2>&1 &   # renders BOTH versions: 30 s ≈ 16–22 min
 ```
-Wait with `sleep 300` calls and read only `tail -2 $P/render.log` until it says `done:`. Output `$P/out/short.mp4`
+Wait with `sleep 300` calls and read only `tail -2 $P/render.log` until it says `both versions:` (or the last
+`done:` when English only). Output `$P/out/short.mp4` (English, YouTube) + `$P/out/short_hi.mp4` (Hindi, TikTok) —
+the same picture and length; `$P/out/sync_report.txt` ends with `SYNC OK` and the two final lengths.
 (1080x1920, 30 fps, voice + music + real sound effects from earshot + yellow captions — the log says `earshot: N sound cues`;
 `earshot failed` only means the simple built-in effects were used, the video is still fine). To redo only the sound
 after a fix: `python3 $T2/make2d.py --project $P --remix` (~2 min, keeps the rendered picture). Check duration 15–31 s and 3 frames.
@@ -98,8 +108,8 @@ then `python3 $R/tools/thumbnail.py --frame $P/out/clean.png --font $R/fonts/Pop
 --line "2,551 MILES" --line "HOME" --hi HOME --tag "TRUE STORY"` (1–2 short lines, one highlighted word).
 
 ## 5–7. Publish, upload, post, log
-Exactly as the 3D runbook steps 5–7 (branch `media-toon`, one YouTube `upload_video`, one Buffer call to
-TikTok). Differences: log `"shape": "2d3d"` and `"style": "mix2d3d"`; save `$P/story.json` as
+Exactly as the 3D runbook steps 5–7 (branch `media-toon`, one YouTube `upload_video` with `short.mp4`, one Buffer
+call to TikTok with `short_hi.mp4` and the Hindi caption). Differences: log `"shape": "2d3d"` and `"style": "mix2d3d"`; save `$P/story.json` as
 `toon2d/stories/<date>-<slug>.json`.
 
-**Upload links:** give Zapier/Buffer the COMMIT-pinned raw URLs — `https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/<media-toon commit sha>/short.mp4` (and `/thumb.jpg`) — not the branch URL: the branch URL can serve the previous video for ~5 min after a push. Keep `short.mp4` under 100 MB (GitHub limit; make2d caps the bitrate at 8 Mbps).
+**Upload links:** give Zapier/Buffer the COMMIT-pinned raw URLs — `https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/<media-toon commit sha>/short.mp4` (and `/short_hi.mp4`, `/thumb.jpg`) — not the branch URL: the branch URL can serve the previous video for ~5 min after a push. Keep `short.mp4` under 100 MB (GitHub limit; make2d caps the bitrate at 8 Mbps).

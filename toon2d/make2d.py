@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """EZOXIFY toon2d — 2D characters in a 3D world. One story.json -> a finished vertical Short.
 
-  python3 make2d.py --project P --voice          # ElevenLabs "Nixon" with word timings (needs ELEVEN_API_KEY)
+  python3 make2d.py --project P --voice          # ElevenLabs: English "Nixon" (+ Hindi "Bunty" when lines have say_hi)
+                                                 # with word timings (needs ELEVEN_API_KEY)
   python3 make2d.py --project P --stills         # spec.json + one still per shot -> P/out/contact.jpg   (~1 min)
   python3 make2d.py --project P --render         # frames + music + sfx + voice -> P/out/short.mp4        (~0.7 s/frame)
+                                                 # + P/out/short_hi.mp4 (same picture, Hindi voice + Roman captions)
 
+Two languages, one picture: every line gets ONE slot on a shared timeline, long enough for the longer of
+the two reads. Each voice is cut line by line and placed at its slot start, so the shot on screen always
+matches the line being spoken in BOTH versions. check_sync() proves it before anything renders
+(P/out/sync_report.txt) and stops the run if any word falls outside its shot.
 story.json is described in TOON2D_RUNBOOK.md. Nothing here prints or stores the API key.
 """
 import argparse, base64, json, math, os, pathlib, re, subprocess, sys, urllib.request
@@ -15,42 +21,59 @@ ENGINE = HERE / "engine"
 VOICE_ID = "x0zyVzEOyBsW5ZIYSbLe"          # "Nixon" — the channel voice since 2026-12-16 (Aizaz's pick)
 VOICE_FALLBACKS = ["sEvGe9OwdHzYMnAxOHZM", "MFZUKuGQUsGJPQjTS4wC"]   # Mike Mills, Jon — if Nixon is ever missing
 VOICE_SPEED = 1.06                          # a touch quicker than natural — Shorts pacing
+VOICE_HI = "FZkK3TvQ0pjyDmT8fzIW"           # "Bunty — Reel Perfect Voice" (Hindi, male) — TikTok/Instagram version (Aizaz 2026-12-16)
+VOICE_HI_SPEED = 1.04
 LEAD = 0.15                                 # silence before the first word
 SR = 44100
 
 
 def run(cmd, **kw):
-    r = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    kw.setdefault("text", True)
+    r = subprocess.run(cmd, capture_output=True, **kw)
     if r.returncode != 0:
-        sys.exit(f"FAILED: {' '.join(map(str, cmd))}\n{(r.stderr or r.stdout)[-2500:]}")
+        err = r.stderr or r.stdout
+        if isinstance(err, bytes): err = err.decode(errors="ignore")
+        sys.exit(f"FAILED: {' '.join(map(str, cmd))}\n{err[-2500:]}")
     return r
 
 
-def say_text(story):
-    return " ".join(l["say"].strip() for l in story["lines"])
+def say_text(story, lang="en"):
+    k = "say" if lang == "en" else "say_hi"
+    return " ".join(l[k].strip() for l in story["lines"])
+
+
+def has_hindi(story):
+    return all(l.get("say_hi") for l in story["lines"])
+
+
+def adir(P, lang):
+    return P / ("audio" if lang == "en" else "audio_hi")
 
 
 # ------------------------------------------------------------------ voice
-def voice(P, story):
+def voice(P, story, lang="en"):
     key = os.environ.get("ELEVEN_API_KEY")
     if not key:
         sys.exit("ELEVEN_API_KEY missing")
-    body = json.dumps({"text": say_text(story), "model_id": story.get("tts_model", "eleven_v4"),
-                       "voice_settings": {"stability": 0.3, "similarity_boost": 0.8, "style": 0.5, "use_speaker_boost": True, "speed": VOICE_SPEED}}).encode()
+    ids, speed = ([VOICE_ID] + VOICE_FALLBACKS, VOICE_SPEED) if lang == "en" else ([VOICE_HI], VOICE_HI_SPEED)
+    body = json.dumps({"text": say_text(story, lang), "model_id": story.get("tts_model", "eleven_v4"),
+                       "voice_settings": {"stability": 0.3, "similarity_boost": 0.8, "style": 0.5, "use_speaker_boost": True, "speed": speed}}).encode()
     d = None
-    for vid in [VOICE_ID] + VOICE_FALLBACKS:
+    for vid in ids:
         req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps?output_format=mp3_44100_128",
                                      data=body, headers={"xi-api-key": key, "Content-Type": "application/json"})
         try:
             d = json.load(urllib.request.urlopen(req, timeout=120)); break
         except urllib.error.HTTPError as e:
             msg = e.read()[:300].decode(errors="ignore")
-            if vid != VOICE_FALLBACKS[-1] and (e.code == 404 or "voice_not_found" in msg):
+            if vid != ids[-1] and (e.code == 404 or "voice_not_found" in msg):
                 print(f"voice {vid} not found on this account -> trying the next one", file=sys.stderr); continue
+            if lang == "hi":      # no Hindi voice -> the run goes on in English only (exit 6 tells the runbook)
+                print(f"Hindi voice failed: HTTP {e.code}: {msg}", file=sys.stderr); sys.exit(6)
             sys.exit(f"ElevenLabs HTTP {e.code}: {msg}")
-    (P / "audio").mkdir(parents=True, exist_ok=True)
-    json.dump({"voice": vid}, open(P / "audio" / "voice_used.json", "w"))
-    (P / "audio" / "vo.mp3").write_bytes(base64.b64decode(d["audio_base64"]))
+    A = adir(P, lang); A.mkdir(parents=True, exist_ok=True)
+    json.dump({"voice": vid}, open(A / "voice_used.json", "w"))
+    (A / "vo.mp3").write_bytes(base64.b64decode(d["audio_base64"]))
     a = d.get("alignment") or d["normalized_alignment"]
     words, cur, s0, pe, tag = [], "", None, None, False
     for ch, s, e in zip(a["characters"], a["character_start_times_seconds"], a["character_end_times_seconds"]):
@@ -63,8 +86,8 @@ def voice(P, story):
         if not cur: s0 = s
         cur += ch; pe = e
     if cur: words.append([cur, s0, pe])
-    json.dump(words, open(P / "audio" / "words.json", "w"))
-    print(f"voice ok: {len(words)} words, {words[-1][2]:.2f} s")
+    json.dump(words, open(A / "words.json", "w"), ensure_ascii=False)
+    print(f"voice {lang} ok: {len(words)} words, {words[-1][2]:.2f} s")
 
 
 # ------------------------------------------------------------------ spec (timeline)
@@ -77,44 +100,164 @@ def norm(w):
     return re.sub(r"[^\w']", "", w.lower())
 
 
-def build_spec(P, story):
-    words = json.load(open(P / "audio" / "words.json"))
-    per_line = [len(spoken_words(l["say"])) for l in story["lines"]]
+def langs_of(P, story):
+    return ["en", "hi"] if has_hindi(story) and (adir(P, "hi") / "words.json").exists() else ["en"]
+
+
+def line_words(P, story, lang):
+    words = json.load(open(adir(P, lang) / "words.json"))
+    k = "say" if lang == "en" else "say_hi"
+    per_line = [len(spoken_words(l[k])) for l in story["lines"]]
     if sum(per_line) != len(words):
-        sys.exit(f"word count mismatch: script {sum(per_line)} vs voice {len(words)} — re-run --voice")
-    idx, line_words = 0, []
+        sys.exit(f"{lang} word count mismatch: script {sum(per_line)} vs voice {len(words)} — re-run --voice")
+    out, idx = [], 0
     for n in per_line:
-        line_words.append(words[idx: idx + n]); idx += n
-    starts = [0.0] + [max(0.0, lw[0][1] + LEAD - 0.12) for lw in line_words[1:]]
-    end_all = words[-1][2] + LEAD + float(story.get("tail", 0.8))
-    shots, caps = [], []
-    for i, (l, lw) in enumerate(zip(story["lines"], line_words)):
-        sh = dict(l["shot"]); sh["start"] = round(starts[i], 3)
-        sh["end"] = round(starts[i + 1] if i + 1 < len(starts) else end_all, 3)
-        shots.append(sh)
-        hi = {norm(h) for h in l.get("hi", [])}
+        out.append(words[idx: idx + n]); idx += n
+    return out
+
+
+def timeline(P, story):
+    """one shared slot per line. -> langs, words, {lang: per-line words moved onto the slots}, slot starts, speech end,
+    per-line tempo. The slot is as long as the LONGER of the two reads + the English pause after it; the shorter read
+    just waits. A Hindi line much longer than its English line is sped up a little (max 1.12x) so the video stays short."""
+    langs = langs_of(P, story)
+    lw = {g: line_words(P, story, g) for g in langs}
+    n = len(story["lines"]); en = lw["en"]; T = []; t = LEAD; ends = []
+    tempo = {g: [1.0] * n for g in langs}
+    for i in range(n):
+        el = en[i][-1][2] - en[i][0][1]
+        if "hi" in langs:
+            hl = lw["hi"][i][-1][2] - lw["hi"][i][0][1]
+            tempo["hi"][i] = round(min(1.12, max(1.0, hl / (el * 1.05))), 3)
+        T.append(round(t, 3))
+        speech = max((lw[g][i][-1][2] - lw[g][i][0][1]) / tempo[g][i] for g in langs)
+        ends.append(t + speech)
+        if i < n - 1:
+            gap = min(0.7, max(0.22, en[i + 1][0][1] - en[i][-1][2]))
+            t += speech + gap
+    moved = {g: [[[w, T[i] + (s - lw[g][i][0][1]) / tempo[g][i], T[i] + (e - lw[g][i][0][1]) / tempo[g][i]] for w, s, e in lw[g][i]]
+                 for i in range(n)] for g in langs}
+    return langs, lw, moved, T, ends[-1], tempo
+
+
+def roman_times(dev_line, roman):
+    """Hindi is voiced from Devanagari (say_hi) but captioned in Roman (cap_hi): spread the Roman words over the
+    spoken Devanagari word times by position (the two word counts may differ a little)."""
+    rw = spoken_words(roman); n = len(dev_line)
+    if not rw or not n: return []
+    st = []
+    for j in range(len(rw)):
+        pos = j * n / len(rw); k = int(pos); s0, e0 = dev_line[k][1], dev_line[k][2]
+        st.append(s0 + (pos - k) * (e0 - s0))
+    end = dev_line[-1][2]
+    return [[w, st[j], st[j + 1] if j + 1 < len(st) else end] for j, w in enumerate(rw)]
+
+
+def captions(story, moved_line_words, hi_key):
+    caps = []
+    for l, lw in zip(story["lines"], moved_line_words):
+        hi = {norm(h) for h in l.get(hi_key, [])}
         chunk = []
         def flush():
             if not chunk: return
             html = " ".join(f'<span class="hi">{w}</span>' if norm(w) in hi else w for w, _, _ in chunk)
-            caps.append([round(chunk[0][1] + LEAD, 3), html.replace("…", "").replace("...", "").strip()])
+            caps.append([round(chunk[0][1], 3), html.replace("…", "").replace("...", "").strip()])
             chunk.clear()
         for w in lw:
             chunk.append(w)
             if len(chunk) == 3 or re.search(r"[.,!?…:;]$", w[0]):
                 flush()
         flush()
-    caps.append([round(words[-1][2] + LEAD + 0.25, 3), ""])
-    spec = {"duration": round(end_all, 3), "shots": shots, "captions": caps}
-    if story.get("location"):
-        L = story["location"]; ln = L.get("line", 1) - 1
-        spec["location"] = {"text": L["text"], "start": shots[ln]["start"] + 0.2, "end": shots[ln]["end"]}
-    spec["hero"] = []
-    for hw in story.get("hero", []):
-        ln = hw.get("line", 1) - 1; st = shots[ln]["start"] + hw.get("at", 0.25)
-        spec["hero"].append({"text": hw["text"], "start": round(st, 3), "end": round(min(st + hw.get("hold", 1.4), shots[ln]["end"]), 3)})
-    json.dump(spec, open(P / "spec.json", "w"), indent=1)
-    return spec
+    return caps
+
+
+def build_spec(P, story):
+    """writes spec.json (English) and, when there is a Hindi voice, spec_hi.json (same shots, Roman Hindi captions).
+    Returns the English spec; the aligned voice tracks are written by make_tracks()."""
+    langs, lw, moved, T, speech_end, tempo = timeline(P, story)
+    end_all = speech_end + float(story.get("tail", 0.8))
+    starts = [0.0] + [max(0.0, t - 0.12) for t in T[1:]]
+    shots = []
+    for i, l in enumerate(story["lines"]):
+        sh = dict(l["shot"]); sh["start"] = round(starts[i], 3)
+        sh["end"] = round(starts[i + 1] if i + 1 < len(starts) else end_all, 3)
+        shots.append(sh)
+    specs = {}
+    for g in langs:
+        if g == "en":
+            cw = moved["en"]; hk = "hi"
+        else:
+            cw = [roman_times(moved["hi"][i], l.get("cap_hi") or "") or moved["hi"][i] for i, l in enumerate(story["lines"])]
+            hk = "hi_hi"
+        caps = captions(story, cw, hk)
+        last = max(w[2] for w in moved[g][-1])
+        caps.append([round(last + 0.25, 3), ""])
+        spec = {"duration": round(end_all, 3), "shots": shots, "captions": caps, "lang": g}
+        if story.get("location"):
+            L = story["location"]; ln = L.get("line", 1) - 1
+            txt = L.get("text_hi", L["text"]) if g == "hi" else L["text"]
+            spec["location"] = {"text": txt, "start": shots[ln]["start"] + 0.2, "end": shots[ln]["end"]}
+        spec["hero"] = []
+        for hw in story.get("hero", []):
+            ln = hw.get("line", 1) - 1; st = shots[ln]["start"] + hw.get("at", 0.25)
+            txt = hw.get("text_hi", hw["text"]) if g == "hi" else hw["text"]
+            spec["hero"].append({"text": txt, "start": round(st, 3), "end": round(min(st + hw.get("hold", 1.4), shots[ln]["end"]), 3)})
+        specs[g] = spec
+        json.dump(spec, open(P / ("spec.json" if g == "en" else "spec_hi.json"), "w"), indent=1, ensure_ascii=False)
+    check_sync(P, story, specs, moved)
+    P_timeline = {"langs": langs, "slots": T, "tempo": tempo,
+                  "orig": {g: [[lw[g][i][0][1], lw[g][i][-1][2]] for i in range(len(T))] for g in langs}}
+    json.dump(P_timeline, open(P / "timeline.json", "w"), indent=1)
+    return specs["en"]
+
+
+def check_sync(P, story, specs, moved):
+    """the promise: in every version, each line is spoken while ITS shot is on screen. Stops the run otherwise."""
+    rows, bad = [], []
+    shots = specs["en"]["shots"]
+    for i, sh in enumerate(shots):
+        row = f"line {i + 1:2d}  shot {sh['start']:6.2f}-{sh['end']:6.2f}"
+        for g in moved:
+            a, b = moved[g][i][0][1], moved[g][i][-1][2]
+            ok = sh["start"] - 0.01 <= a and b <= sh["end"] + 0.01
+            row += f"   {g} {a:6.2f}-{b:6.2f} {'ok' if ok else 'OUT'}"
+            if not ok: bad.append(f"{g} line {i + 1}")
+        rows.append(row)
+    for g, sp in specs.items():
+        if sp["shots"] is not shots and [(s["start"], s["end"]) for s in sp["shots"]] != [(s["start"], s["end"]) for s in shots]:
+            bad.append(f"{g} shots differ")
+    (P / "out").mkdir(parents=True, exist_ok=True)
+    rep = "\n".join(rows) + ("\nSYNC OK — every line is spoken inside its own shot in " + " + ".join(moved) if not bad else "\nSYNC FAILED: " + ", ".join(bad))
+    (P / "out" / "sync_report.txt").write_text(rep + "\n")
+    print(rep)
+    if bad: sys.exit("sync check failed")
+
+
+def make_tracks(P, story, duration):
+    """cut each voice line by line and lay it on the shared slots -> audio*/vo_aligned.wav (absolute video time)"""
+    import soundfile as sf
+    tl = json.load(open(P / "timeline.json"))
+    outs = {}
+    for g in tl["langs"]:
+        raw = run(["ffmpeg", "-v", "error", "-i", str(adir(P, g) / "vo.mp3"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], text=False).stdout
+        src = np.frombuffer(raw, dtype=np.float32)
+        out = np.zeros(int((duration + 0.5) * SR), dtype=np.float32)
+        spans = tl["orig"][g]
+        for i, (a, b) in enumerate(spans):
+            nxt = spans[i + 1][0] if i + 1 < len(spans) else len(src) / SR
+            s0 = max(0.0, a - 0.06); s1 = min(b + 0.18, nxt - 0.03, len(src) / SR)
+            seg = src[int(s0 * SR): int(s1 * SR)].copy()
+            k = tl.get("tempo", {}).get(g, [1.0] * len(spans))[i]
+            if k != 1.0:      # pitch-safe speed-up of this one line
+                seg = np.frombuffer(run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0",
+                                         "-af", f"atempo={k}", "-f", "f32le", "-"], input=seg.tobytes(), text=False).stdout, dtype=np.float32).copy()
+            f = min(len(seg) // 2, int(0.012 * SR))
+            if f: seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
+            at = int((tl["slots"][i] - (a - s0) / k) * SR)
+            out[at: at + len(seg)] += seg[: max(0, len(out) - at)]
+        sf.write(adir(P, g) / "vo_aligned.wav", out, SR)
+        outs[g] = adir(P, g) / "vo_aligned.wav"
+    return outs
 
 
 # ------------------------------------------------------------------ engine
@@ -125,20 +268,22 @@ def node_env(P):
     return env
 
 
-def stills(P, spec, only=None):
+def stills(P, spec, only=None, hi=False):
     times = [round((s["start"] + s["end"]) / 2, 2) for s in spec["shots"]]
     if only: times = [times[i - 1] for i in only]
     out = P / "out" / "stills"; out.mkdir(parents=True, exist_ok=True)
     for f in out.glob("*.png"): f.unlink()
-    r = run(["node", str(ENGINE / "render.mjs"), "stills", ",".join(map(str, times)), str(out)], env=node_env(P))
+    env = dict(node_env(P), SPEC=str(P / ("spec_hi.json" if hi else "spec.json")))
+    r = run(["node", str(ENGINE / "render.mjs"), "stills", ",".join(map(str, times)), str(out)], env=env)
     errs = [l for l in r.stdout.splitlines() if "pageerror" in l]
     if errs: print("\n".join(errs[:5]))
     import cv2
     ims = [cv2.resize(cv2.imread(str(out / f"t_{t:.2f}.png")), (240, 427)) for t in times]
     for k, im in enumerate(ims): cv2.putText(im, str((only or list(range(1, len(times) + 1)))[k]), (8, 32), 0, 1.0, (0, 255, 255), 2)
     rows = [np.hstack(ims[i:i + 5] + [np.zeros_like(ims[0])] * (5 - len(ims[i:i + 5]))) for i in range(0, len(ims), 5)]
-    cv2.imwrite(str(P / "out" / "contact.jpg"), np.vstack(rows))
-    print(f"contact sheet: {P / 'out' / 'contact.jpg'}  ({len(times)} shots)")
+    name = "contact_hi.jpg" if hi else "contact.jpg"
+    cv2.imwrite(str(P / "out" / name), np.vstack(rows))
+    print(f"contact sheet: {P / 'out' / name}  ({len(times)} shots)")
 
 
 # ------------------------------------------------------------------ sound: music bed + sfx
@@ -327,63 +472,86 @@ def sfx_earshot(P, spec, story, seed):
 
 def render(P, spec, story, remix=False):
     out = P / "out"; out.mkdir(parents=True, exist_ok=True)
-    silent = out / "silent.mp4"
-    if remix and silent.exists():
-        print("remix: keeping the rendered picture, redoing the sound", flush=True)
-    else:
-        render_frames(P, silent)
-    mix(P, spec, story, out, silent)
+    langs = json.load(open(P / "timeline.json"))["langs"]
+    silents = {g: out / ("silent.mp4" if g == "en" else "silent_hi.mp4") for g in langs}
+    for g, silent in silents.items():
+        if remix and silent.exists():
+            print(f"remix: keeping the rendered {g} picture, redoing the sound", flush=True)
+        else:
+            render_frames(P, silent, P / ("spec.json" if g == "en" else "spec_hi.json"))
+    tracks = make_tracks(P, story, spec["duration"])
+    beds = beds_for(P, spec, story, out)
+    finals = {}
+    for g in langs:
+        finals[g] = mix(P, spec, out, silents[g], tracks[g], out / ("short.mp4" if g == "en" else "short_hi.mp4"), beds)
+    if len(finals) > 1:
+        d = {g: float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)]).stdout) for g, f in finals.items()}
+        msg = "  ".join(f"{g}: {v:.2f}s" for g, v in d.items())
+        with open(out / "sync_report.txt", "a") as fh: fh.write(f"final files: {msg}\n")
+        if max(d.values()) - min(d.values()) > 0.1: sys.exit(f"the two versions differ in length: {msg}")
+        print("both versions:", msg)
 
 
-def render_frames(P, silent):
-    env = node_env(P)
-    print("rendering frames…", flush=True)
+def render_frames(P, silent, spec_path):
+    env = dict(node_env(P), SPEC=str(spec_path))
+    print(f"rendering frames -> {silent.name}…", flush=True)
     p = subprocess.Popen(["node", str(ENGINE / "render.mjs"), "video", str(silent), "30"], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     for line in p.stdout:
         if line.startswith("frame") or "error" in line.lower(): print(line.rstrip(), flush=True)
     if p.wait() != 0: sys.exit("render failed")
 
 
-def mix(P, spec, story, out, silent):
+def beds_for(P, spec, story, out):
+    """music + effects, made once and shared by both language versions (same timeline)"""
     import soundfile as sf
     rng = np.random.default_rng(len(story["lines"]) * 97 + int(spec["duration"] * 10))
     sf.write(out / "music.wav", (0.8 * music(spec["duration"], story.get("music", "warm"), rng)).astype(np.float32), SR)
     real = sfx_earshot(P, spec, story, seed=int(spec["duration"] * 100) % 9973)
     sf.write(out / "sfx.wav", (real if real is not None else 0.8 * sfx(spec, rng)).astype(np.float32), SR)
-    sfx_vol = 0.5 if real is not None else 0.3
-    final = out / "short.mp4"
+    return 0.5 if real is not None else 0.3
+
+
+def mix(P, spec, out, silent, vo, final, sfx_vol):
     d = spec["duration"]
     # voice first: clean low rumble, add presence, even out the level; music and effects sit far under it and duck
-    # whenever the narrator speaks (Aizaz 2026-12-16: "the voice was hard to hear, the background was too loud")
+    # whenever the narrator speaks (Aizaz 2026-12-16: "the voice was hard to hear, the background was too loud").
+    # vo is already on the shared slots (make_tracks), so no delay here.
     fc = (f"[0:v]scale=1080:1920:flags=lanczos,format=yuv420p[v];"
-          f"[1:a]adelay={int(LEAD * 1000)}|{int(LEAD * 1000)},apad,atrim=0:{d},highpass=f=75,"
+          f"[1:a]apad,atrim=0:{d},highpass=f=75,"
           f"equalizer=f=3000:t=q:w=1.2:g=3,acompressor=threshold=0.08:ratio=3:attack=8:release=120:makeup=2,"
           f"volume=1.6,asplit=3[vo][key1][key2];"
           f"[2:a]volume=0.16,highshelf=f=2500:g=-4[mu];[mu][key1]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350[mud];"
           f"[3:a]volume={sfx_vol}[fx0];[fx0][key2]sidechaincompress=threshold=0.03:ratio=4:attack=10:release=250[fx];"
           f"[vo][mud][fx]amix=inputs=3:duration=first:normalize=0,afade=t=out:st={d - 0.35:.2f}:d=0.35,"
           f"loudnorm=I=-14:TP=-1.5:LRA=7[a]")
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(P / "audio" / "vo.mp3"), "-i", str(out / "music.wav"), "-i", str(out / "sfx.wav"),
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(vo), "-i", str(out / "music.wav"), "-i", str(out / "sfx.wav"),
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "20", "-maxrate", "8M", "-bufsize", "16M", "-preset", "slow", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", "-shortest", str(final)])
     dur = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(final)]).stdout)
     print(f"done: {final}  {dur:.1f} s")
+    return final
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--project", required=True)
     ap.add_argument("--voice", action="store_true")
+    ap.add_argument("--voice-hi", action="store_true", help="only the Hindi voice (e.g. a retry after exit 6)")
     ap.add_argument("--stills", action="store_true")
+    ap.add_argument("--stills-hi", action="store_true", help="stills from spec_hi.json (check the Hindi captions)")
     ap.add_argument("--only", default="", help="comma list of shot numbers for --stills")
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--remix", action="store_true", help="redo only the sound (music, sfx, voice) on the existing out/silent.mp4")
     ap.add_argument("--clean-still", type=float, default=None, help="time (s): one frame without captions/words -> out/clean.png (for the thumbnail)")
     a = ap.parse_args()
     P = pathlib.Path(a.project).resolve(); story = json.load(open(P / "story.json"))
-    if a.voice: voice(P, story)
-    if a.stills or a.render:
+    if a.voice:
+        voice(P, story, "en")
+        if has_hindi(story): voice(P, story, "hi")      # exits 6 if the Hindi voice fails (English still done)
+    if a.voice_hi: voice(P, story, "hi")
+    if a.stills or a.stills_hi or a.render:
         spec = build_spec(P, story)
         if a.stills: stills(P, spec, [int(x) for x in a.only.split(",") if x])
+        if a.stills_hi: stills(P, json.load(open(P / "spec_hi.json")), [int(x) for x in a.only.split(",") if x], hi=True)
         if a.render: render(P, spec, story)
     if a.remix and not a.render:
         spec = build_spec(P, story); render(P, spec, story, remix=True)

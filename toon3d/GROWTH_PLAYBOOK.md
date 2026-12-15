@@ -104,6 +104,26 @@ Run hookscore/beats on the lines WITHOUT tags.
 - Punctuation shapes pace too: "…" = a beat, "!" = lift, "?" = rising question, short sentences = speed.
 - Other tags it acts: `[sighs]`, `[gasps]`, `[short pause]`, `[long pause]`, `[slows down]`, `[shouts]` (rarely).
 
+## C3. Two languages, one picture (Aizaz's rule, 2026-12-16)
+Every video has TWO voice versions of the same picture: **English (Nixon) → YouTube**, **Hindi (ElevenLabs
+"Bunty — Reel Perfect Voice", FZkK3TvQ0pjyDmT8fzIW) → TikTok** (and Instagram once Aizaz connects it). Reason:
+the English videos do not travel on TikTok; his TikTok audience is Hindi/Urdu speakers.
+- Write the English line first, then its Hindi twin on the same line of the JSON:
+  `say_hi` (toon2d) / `spoken_hi` (toon3d) = what Bunty SAYS, in **Devanagari**; simple everyday Hindustani that
+  Urdu speakers understand too (कुत्ता, घर, लेकिन, बहुत — not heavy Sanskrit words); English loan words are fine
+  (कार, पेट्रोल पंप). Numbers as words (उन्नीस सौ तेईस, not 1923). Same meaning and the same beat as the English
+  line, at most ~20% more words (a long Hindi line is sped up max 1.12x; longer still makes the video longer).
+  The SAME voice acting: one audio tag per line, in English brackets (`[whispers] लेकिन बॉबी ने हार नहीं मानी।`).
+  The Hindi hook must also be under 3 s.
+- `cap_hi` (toon2d) / `text_hi` (toon3d) = the caption, the same sentence in **Roman Hindi** ("Lekin Bobbie ne
+  haar nahi maani.") — readable in both Pakistan and India. toon2d: `hi_hi` = Roman words to show yellow.
+  Optional `"text_hi"` on a `hero`/`location` item; otherwise the English one is shown (numbers read fine).
+- Sync is automatic and checked: each line gets one slot as long as the longer read; both voices start every
+  line at the same moment, so the shot on screen always matches the line being spoken. The run STOPS if not
+  (`out/sync_report.txt` for toon2d, `sync_report.txt` for toon3d). Never post a version that failed the check.
+- If the Hindi voice fails (exit 6 / no `short_hi.mp4`), TikTok gets the English video as before; say so in the
+  WhatsApp message.
+
 ## D. Visuals (the 3D look is the brand — make shot 1 irresistible)
 - **D0 — SHOW IT (Aizaz's rule since 2026-12-14, both styles, overrides everything below):** every shot shows
   the exact thing its line says; the story must work with the sound OFF. The 12-14 Earth video failed this (only

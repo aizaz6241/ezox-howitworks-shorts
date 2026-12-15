@@ -167,6 +167,25 @@ def main():
         else:
             shutil.copy(withaudio, final)
         print("done:", final, f"({(time.time() - t_all) / 60:.1f} min)")
+        # Hindi version (TikTok/Instagram): the SAME picture, Hindi narration + Roman Hindi captions.
+        # tools/dual_sync.py already put both voices on the same line starts; check it again here.
+        H = P / "hi"
+        if (H / "audio/narration.m4a").exists() and (H / "audio/timing.json").exists():
+            th = json.loads((H / "audio/timing.json").read_text())
+            te = json.loads((P / "audio/timing.json").read_text())
+            off = max(abs(x["start"] - y["start"]) for x, y in zip(te["segments"], th["segments"]))
+            if off > 0.05 or len(te["segments"]) != len(th["segments"]):
+                print(f"Hindi NOT made: its lines are {off:.2f}s off the picture (run tools/dual_sync.py)"); return
+            hwa = work / "with_audio_hi.mp4"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(H / "audio/narration.m4a"), "-map", "0:v", "-map", "1:a",
+                            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(hwa)], check=True)
+            fh = out / "short_hi.mp4"
+            if (H / "audio/word_times.json").exists() and pathlib.Path(a.font).exists():
+                subprocess.run([sys.executable, str(REPO / "tools" / "en_captions.py"), "--project", str(H), "--font", a.font,
+                                "--video", str(hwa), "--out", str(fh)], check=True)
+            else:
+                shutil.copy(hwa, fh)
+            print("done (hindi):", fh, f"— line starts match English within {off:.2f}s")
 
 
 if __name__ == "__main__":
