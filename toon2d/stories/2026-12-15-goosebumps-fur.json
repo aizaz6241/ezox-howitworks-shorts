@@ -1,0 +1,327 @@
+{
+ "title": "Why Your Skin Still Thinks You Have Fur 🥶 #shorts",
+ "description": "Cold or scared? Your skin does something really strange…\nIt's a trick left over from long, long ago.\nWhen did you last get goosebumps? 🥶",
+ "tags": [
+  "goosebumps",
+  "fun facts",
+  "human body",
+  "science for kids",
+  "why do we get goosebumps",
+  "cute",
+  "animated story",
+  "3d animation",
+  "brain facts",
+  "body facts",
+  "shorts"
+ ],
+ "music": "warm",
+ "hero": [
+  {
+   "text": "BUMPS!",
+   "line": 2,
+   "at": 0.6,
+   "hold": 1.6
+  },
+  {
+   "text": "PUFF!",
+   "line": 6,
+   "at": 1.0,
+   "hold": 1.4
+  }
+ ],
+ "lines": [
+  {
+   "say": "Your skin still thinks you have fur.",
+   "hi": [
+    "skin",
+    "fur"
+   ],
+   "shot": {
+    "set": "snow",
+    "time": "snow",
+    "chars": [
+     {
+      "id": "you",
+      "kind": "human",
+      "view": "front",
+      "look": {
+       "hair": "#3a2516",
+       "top": "#e2643c",
+       "bottom": "#2f3446"
+      },
+      "x": 0,
+      "z": 0,
+      "pose": "sad",
+      "expr": "shock"
+     }
+    ],
+    "cam": {
+     "move": "punch",
+     "target": "you",
+     "dist": 2.9,
+     "height": 0.6,
+     "lens": 40
+    }
+   }
+  },
+  {
+   "say": "Cold or scared… tiny bumps pop up.",
+   "hi": [
+    "Cold",
+    "scared",
+    "bumps"
+   ],
+   "shot": {
+    "set": "park",
+    "time": "night",
+    "fx": [
+     "fireflies"
+    ],
+    "chars": [
+     {
+      "id": "you",
+      "kind": "human",
+      "view": "front",
+      "look": {
+       "hair": "#3a2516",
+       "top": "#e2643c",
+       "bottom": "#2f3446"
+      },
+      "x": 0,
+      "z": 0,
+      "pose": "idle",
+      "expr": "normal",
+      "at": 0.9,
+      "to_pose": "shock",
+      "to_expr": "shock"
+     }
+    ],
+    "cam": {
+     "move": "push",
+     "target": "you",
+     "dist": 3.8,
+     "height": 0.6,
+     "shake_at": 1.0,
+     "target_y": 0.85
+    }
+   }
+  },
+  {
+   "say": "Each one is a tiny muscle… lifting a hair.",
+   "hi": [
+    "muscle",
+    "hair"
+   ],
+   "shot": {
+    "set": "classroom",
+    "time": "indoor",
+    "props": [
+     {
+      "kind": "sign",
+      "x": 0.3,
+      "z": -0.3,
+      "ry": 0,
+      "text": "HAIR UP!",
+      "color": "#f4d35e"
+     }
+    ],
+    "chars": [
+     {
+      "id": "you",
+      "kind": "human",
+      "view": "front",
+      "look": {
+       "hair": "#3a2516",
+       "top": "#e2643c",
+       "bottom": "#2f3446"
+      },
+      "x": -0.4,
+      "z": 0.2,
+      "pose": "point",
+      "expr": "happy"
+     }
+    ],
+    "cam": {
+     "move": "pan_right",
+     "target": [
+      -0.05,
+      0.6,
+      0
+     ],
+     "dist": 4.6,
+     "height": 0.6
+    }
+   }
+  },
+  {
+   "say": "But that trick was made for furry animals.",
+   "hi": [
+    "furry",
+    "animals"
+   ],
+   "shot": {
+    "set": "snow",
+    "time": "snow",
+    "trans": "black",
+    "chars": [
+     {
+      "id": "bear",
+      "kind": "bear",
+      "view": "front",
+      "look": {
+       "fur": "#7a4f2e",
+       "belly": "#d9b48a",
+       "ears": "round",
+       "collar": null
+      },
+      "x": -0.45,
+      "z": 0,
+      "pose": "happy",
+      "expr": "happy"
+     },
+     {
+      "id": "cat",
+      "kind": "cat",
+      "view": "front",
+      "look": {
+       "fur": "#e8a25a",
+       "belly": "#fbe3c4",
+       "ears": "pointy",
+       "collar": null
+      },
+      "x": 0.5,
+      "z": 0.2,
+      "pose": "wave",
+      "expr": "happy"
+     }
+    ],
+    "cam": {
+     "move": "pull",
+     "target": [
+      0,
+      0.45,
+      0
+     ],
+     "dist": 6.0,
+     "height": 0.7
+    }
+   }
+  },
+  {
+   "say": "Puffed-up fur traps warm air… like a coat.",
+   "hi": [
+    "warm",
+    "coat"
+   ],
+   "shot": {
+    "set": "snow",
+    "time": "sunset",
+    "chars": [
+     {
+      "id": "bear",
+      "kind": "bear",
+      "view": "front",
+      "look": {
+       "fur": "#7a4f2e",
+       "belly": "#d9b48a",
+       "ears": "round",
+       "collar": null
+      },
+      "x": 0,
+      "z": 0,
+      "pose": "idle",
+      "expr": "happy",
+      "at": 1.4,
+      "to_pose": "cheer"
+     }
+    ],
+    "cam": {
+     "move": "orbit_left",
+     "target": "bear",
+     "dist": 3.2,
+     "height": 0.6
+    }
+   }
+  },
+  {
+   "say": "And a scared cat puffs up… to look huge!",
+   "hi": [
+    "scared",
+    "cat",
+    "huge"
+   ],
+   "shot": {
+    "set": "town",
+    "time": "night",
+    "trans": "flash",
+    "chars": [
+     {
+      "id": "cat",
+      "kind": "cat",
+      "view": "front",
+      "look": {
+       "fur": "#e8a25a",
+       "belly": "#fbe3c4",
+       "ears": "pointy",
+       "collar": null
+      },
+      "x": 0,
+      "z": 0,
+      "scale": 1.2,
+      "pose": "idle",
+      "expr": "normal",
+      "at": 1.0,
+      "to_pose": "jump",
+      "to_expr": "shock"
+     }
+    ],
+    "cam": {
+     "move": "punch",
+     "target": "cat",
+     "dist": 4.0,
+     "height": 0.6,
+     "shake_at": 1.0,
+     "target_y": 0.9
+    }
+   }
+  },
+  {
+   "say": "You lost your fur long ago… but nobody told your skin.",
+   "hi": [
+    "lost",
+    "nobody",
+    "skin"
+   ],
+   "shot": {
+    "set": "snow",
+    "time": "snow",
+    "chars": [
+     {
+      "id": "you",
+      "kind": "human",
+      "view": "front",
+      "look": {
+       "hair": "#3a2516",
+       "top": "#e2643c",
+       "bottom": "#2f3446"
+      },
+      "x": 0,
+      "z": 0,
+      "pose": "wave",
+      "expr": "happy",
+      "at": 2.6,
+      "to_pose": "sad",
+      "to_expr": "shock"
+     }
+    ],
+    "cam": {
+     "move": "push",
+     "target": "you",
+     "dist": 3.0,
+     "height": 0.6,
+     "lens": 40
+    }
+   }
+  }
+ ]
+}
