@@ -1,0 +1,442 @@
+{
+ "title": "This Jellyfish Never Dies of Old Age 🪼 #shorts",
+ "description": "This tiny jellyfish found a way around getting old.\nWatch what it does when life gets hard.",
+ "tags": [
+  "immortal jellyfish",
+  "jellyfish",
+  "Turritopsis dohrnii",
+  "ocean facts",
+  "nature facts",
+  "animal facts",
+  "science for kids",
+  "cute",
+  "animated story",
+  "3d animation",
+  "shorts"
+ ],
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "This tiny jellyfish… never dies of old age.",
+     "spoken": "This tiny jellyfish… never dies of old age.",
+     "hero": "NEVER DIES",
+     "typed": "",
+     "gap_after": 0.15,
+     "shot": {
+      "set": "underwater",
+      "mood": "cinema",
+      "chars": [],
+      "props": [
+       {
+        "type": "jellyfish",
+        "pos": [
+         0,
+         1.0,
+         1.05
+        ],
+        "rot": 0,
+        "scale": 1.25,
+        "glow": 0.8
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        1.0,
+        0.95
+       ],
+       "dist": 3.8,
+       "height": 1.0,
+       "angle": 0,
+       "move": "push",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.6
+      },
+      "still_at": 0.2
+     }
+    },
+    {
+     "id": 2,
+     "text": "When it's hurt or starving, it does something wild.",
+     "spoken": "When it's hurt or starving, it does something wild.",
+     "hero": "HURT? HUNGRY?",
+     "typed": "",
+     "gap_after": 0.15,
+     "shot": {
+      "set": "underwater",
+      "trans": "cut",
+      "chars": [],
+      "props": [
+       {
+        "type": "jellyfish",
+        "pos": [
+         0,
+         1.2,
+         1.1
+        ],
+        "rot": 0,
+        "mood": "sad",
+        "glow": 0.5,
+        "scale": 1.3
+       },
+       {
+        "type": "fish",
+        "pos": [
+         -2.6,
+         1.6,
+         1.3
+        ],
+        "rot": 0,
+        "scale": 0.9,
+        "anim": {
+         "move_to": [
+          2.6,
+          1.6,
+          1.1
+         ],
+         "ease": "linear"
+        }
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        1.2,
+        1.0
+       ],
+       "dist": 4.4,
+       "height": 1.2,
+       "angle": 25,
+       "move": "orbit",
+       "amount": 1,
+       "lens": 50,
+       "fstop": 2.2
+      },
+      "still_at": 0.45
+     }
+    },
+    {
+     "id": 3,
+     "text": "It shrinks… into a little blob.",
+     "spoken": "It shrinks… into a little blob.",
+     "hero": "BLOB",
+     "typed": "",
+     "gap_after": 0.15,
+     "shot": {
+      "set": "underwater",
+      "trans": "black",
+      "mood": "cinema",
+      "chars": [],
+      "props": [
+       {
+        "type": "jellyfish",
+        "pos": [
+         0,
+         1.0,
+         0.75
+        ],
+        "rot": 0,
+        "mood": "shock",
+        "shrink": [
+         0.2,
+         0.62
+        ],
+        "anim": {
+         "move_to": [
+          0,
+          1.0,
+          0.3
+         ],
+         "from": 0.1,
+         "until": 0.62
+        }
+       },
+       {
+        "type": "jelly_blob",
+        "pos": [
+         0,
+         1.0,
+         0
+        ],
+        "rot": 0,
+        "scale": 1.6,
+        "grow": [
+         0.45,
+         0.8
+        ]
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        1.0,
+        0.4
+       ],
+       "dist": 3.2,
+       "height": 0.7,
+       "angle": 0,
+       "move": "push",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.6,
+       "shake": 0.4,
+       "shake_at": 0.6
+      },
+      "still_at": 0.85
+     }
+    },
+    {
+     "id": 4,
+     "text": "Then the blob turns back… into a baby.",
+     "spoken": "Then the blob turns back… into a baby.",
+     "hero": "BABY AGAIN",
+     "typed": "",
+     "gap_after": 0.15,
+     "shot": {
+      "set": "underwater",
+      "trans": "dissolve",
+      "chars": [],
+      "props": [
+       {
+        "type": "jelly_blob",
+        "pos": [
+         0,
+         1.0,
+         0
+        ],
+        "rot": 0,
+        "scale": 1.6,
+        "shrink": [
+         0.25,
+         0.55
+        ]
+       },
+       {
+        "type": "polyp",
+        "pos": [
+         0,
+         1.0,
+         0
+        ],
+        "rot": 0,
+        "scale": 1.3,
+        "grow": [
+         0.3,
+         0.85
+        ]
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        1.0,
+        0.45
+       ],
+       "dist": 3.8,
+       "height": 0.9,
+       "angle": 20,
+       "move": "orbit_left",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.6
+      },
+      "still_at": 0.9
+     }
+    },
+    {
+     "id": 5,
+     "text": "And brand-new copies of it… pop out!",
+     "spoken": "And brand-new copies of it… pop out!",
+     "hero": "NEW COPIES!",
+     "typed": "",
+     "gap_after": 0.15,
+     "shot": {
+      "set": "underwater",
+      "trans": "white",
+      "chars": [],
+      "props": [
+       {
+        "type": "polyp",
+        "pos": [
+         0,
+         1.0,
+         0
+        ],
+        "rot": 0,
+        "scale": 1.3,
+        "babies": 5,
+        "babies_from": 0.08,
+        "babies_gap": 0.12,
+        "rise": 1.3
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        1.0,
+        0.9
+       ],
+       "dist": 4.6,
+       "height": 0.7,
+       "angle": 0,
+       "move": "rise",
+       "amount": 1,
+       "lens": 50,
+       "fstop": 2.0
+      },
+      "still_at": 0.75
+     }
+    },
+    {
+     "id": 6,
+     "text": "One lab saw it restart ten times!",
+     "spoken": "One lab saw it restart ten times!",
+     "hero": "10 TIMES!",
+     "typed": "",
+     "gap_after": 0.15,
+     "shot": {
+      "set": "lab",
+      "trans": "slide",
+      "chars": [
+       {
+        "look": "scientist",
+        "pos": [
+         -0.75,
+         1.0
+        ],
+        "face": 60,
+        "pose": "point",
+        "to_pose": "shock",
+        "at": 0.55
+       }
+      ],
+      "props": [
+       {
+        "type": "table",
+        "pos": [
+         0.45,
+         1.0,
+         0
+        ],
+        "rot": 0,
+        "scale": 1
+       },
+       {
+        "type": "tank",
+        "pos": [
+         0.45,
+         1.0,
+         0.755
+        ],
+        "rot": 0,
+        "scale": 0.9
+       }
+      ],
+      "cam": {
+       "target": [
+        -0.1,
+        1.0,
+        0.85
+       ],
+       "dist": 6.6,
+       "height": 1.1,
+       "angle": 0,
+       "move": "push",
+       "amount": 0.5,
+       "lens": 60,
+       "fstop": 1.6
+      },
+      "still_at": 0.6
+     }
+    },
+    {
+     "id": 7,
+     "text": "A fish can still eat it… but old age? Never.",
+     "spoken": "A fish can still eat it… but old age? Never.",
+     "hero": "OLD AGE? NEVER",
+     "typed": "",
+     "gap_after": 0.2,
+     "shot": {
+      "set": "underwater",
+      "trans": "dissolve",
+      "mood": "cinema",
+      "chars": [],
+      "props": [
+       {
+        "type": "jellyfish",
+        "pos": [
+         0.15,
+         1.0,
+         1.05
+        ],
+        "rot": 0,
+        "scale": 1.25,
+        "glow": 0.8,
+        "mood": "shock",
+        "shrink": [
+         0.48,
+         0.53
+        ]
+       },
+       {
+        "type": "jellyfish",
+        "pos": [
+         0.15,
+         1.0,
+         1.05
+        ],
+        "rot": 0,
+        "scale": 1.25,
+        "glow": 0.8,
+        "mood": "happy",
+        "appear": [
+         0.5,
+         0.56
+        ]
+       },
+       {
+        "type": "fish",
+        "pos": [
+         -2.2,
+         0.8,
+         1.0
+        ],
+        "rot": 0,
+        "scale": 0.9,
+        "mouth": true,
+        "anim": {
+         "move_to": [
+          -0.85,
+          0.8,
+          1.0
+         ],
+         "until": 0.42,
+         "ease": "out"
+        }
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        1.0,
+        0.95
+       ],
+       "dist": 3.9,
+       "height": 1.0,
+       "angle": 0,
+       "move": "pull",
+       "amount": 0.6,
+       "lens": 60,
+       "fstop": 1.6
+      },
+      "still_at": 0.3
+     }
+    }
+   ]
+  }
+ ]
+}

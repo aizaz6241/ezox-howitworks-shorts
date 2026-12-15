@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "source": "YouTube Analytics API (channel==MINE, dimensions=video)",
  "summary": {
-  "n_3d_with_data": 7,
-  "median_views_3d": 1037,
-  "median_avg_view_pct_3d": 63.9,
-  "median_likes_per_1k_3d": 10.8
+  "n_3d_with_data": 8,
+  "median_views_3d": 1035.0,
+  "median_avg_view_pct_3d": 63.7,
+  "median_likes_per_1k_3d": 10.75
  },
  "videos": [
   {
@@ -29,7 +29,7 @@
    "subs": 0,
    "likes_per_1k": 14.4,
    "subs_per_1k": 0.0,
-   "age_days": 23,
+   "age_days": 24,
    "too_new": false
   },
   {
@@ -53,7 +53,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 22,
+   "age_days": 23,
    "too_new": false
   },
   {
@@ -77,7 +77,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 21,
+   "age_days": 22,
    "too_new": false
   },
   {
@@ -101,7 +101,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 20,
+   "age_days": 21,
    "too_new": false
   },
   {
@@ -125,7 +125,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 20,
+   "age_days": 21,
    "too_new": false
   },
   {
@@ -140,16 +140,16 @@
    "topic_type": null,
    "experiment": null,
    "bucket": 3,
-   "views": 67,
+   "views": 68,
    "avg_view_pct": 43.5,
    "avg_view_sec": 16,
    "likes": 1,
    "comments": 0,
    "shares": 0,
    "subs": 0,
-   "likes_per_1k": 14.9,
+   "likes_per_1k": 14.7,
    "subs_per_1k": 0.0,
-   "age_days": 19,
+   "age_days": 20,
    "too_new": false
   },
   {
@@ -164,7 +164,7 @@
    "topic_type": null,
    "experiment": null,
    "bucket": 3,
-   "views": 41,
+   "views": 43,
    "avg_view_pct": 48.2,
    "avg_view_sec": 17,
    "likes": 0,
@@ -173,7 +173,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 19,
+   "age_days": 20,
    "too_new": false
   },
   {
@@ -197,7 +197,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 18,
+   "age_days": 19,
    "too_new": false
   },
   {
@@ -221,7 +221,7 @@
    "subs": 0,
    "likes_per_1k": 10.8,
    "subs_per_1k": 0.0,
-   "age_days": 18,
+   "age_days": 19,
    "too_new": false
   },
   {
@@ -245,7 +245,7 @@
    "subs": 1,
    "likes_per_1k": 6.4,
    "subs_per_1k": 0.8,
-   "age_days": 17,
+   "age_days": 18,
    "too_new": false
   },
   {
@@ -269,7 +269,7 @@
    "subs": 1,
    "likes_per_1k": 3.8,
    "subs_per_1k": 3.8,
-   "age_days": 17,
+   "age_days": 18,
    "too_new": false
   },
   {
@@ -293,7 +293,7 @@
    "subs": 1,
    "likes_per_1k": 22.7,
    "subs_per_1k": 22.7,
-   "age_days": 16,
+   "age_days": 17,
    "too_new": false
   },
   {
@@ -308,7 +308,7 @@
    "topic_type": null,
    "experiment": null,
    "bucket": 3,
-   "views": 97,
+   "views": 98,
    "avg_view_pct": 43.4,
    "avg_view_sec": 16,
    "likes": 0,
@@ -317,7 +317,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 16,
+   "age_days": 17,
    "too_new": false
   },
   {
@@ -332,7 +332,7 @@
    "topic_type": null,
    "experiment": null,
    "bucket": 3,
-   "views": 54,
+   "views": 55,
    "avg_view_pct": 43.8,
    "avg_view_sec": 17,
    "likes": 0,
@@ -341,7 +341,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 15,
+   "age_days": 16,
    "too_new": false
   },
   {
@@ -356,16 +356,16 @@
    "topic_type": null,
    "experiment": null,
    "bucket": 4,
-   "views": 202,
+   "views": 203,
    "avg_view_pct": 60.4,
    "avg_view_sec": 46,
    "likes": 6,
    "comments": 1,
    "shares": 0,
    "subs": 1,
-   "likes_per_1k": 29.7,
-   "subs_per_1k": 5.0,
-   "age_days": 14,
+   "likes_per_1k": 29.6,
+   "subs_per_1k": 4.9,
+   "age_days": 15,
    "too_new": false
   },
   {
@@ -380,7 +380,7 @@
    "topic_type": null,
    "experiment": null,
    "bucket": 4,
-   "views": 881,
+   "views": 882,
    "avg_view_pct": 56.5,
    "avg_view_sec": 39,
    "likes": 15,
@@ -389,7 +389,7 @@
    "subs": 3,
    "likes_per_1k": 17.0,
    "subs_per_1k": 3.4,
-   "age_days": 13,
+   "age_days": 14,
    "too_new": false
   },
   {
@@ -404,7 +404,7 @@
    "topic_type": null,
    "experiment": null,
    "bucket": 4,
-   "views": 865,
+   "views": 866,
    "avg_view_pct": 71.2,
    "avg_view_sec": 50,
    "likes": 14,
@@ -413,7 +413,7 @@
    "subs": 1,
    "likes_per_1k": 16.2,
    "subs_per_1k": 1.2,
-   "age_days": 8,
+   "age_days": 9,
    "too_new": false
   },
   {
@@ -428,7 +428,7 @@
    "topic_type": null,
    "experiment": null,
    "bucket": 1,
-   "views": 1037,
+   "views": 1038,
    "avg_view_pct": 63.7,
    "avg_view_sec": 19,
    "likes": 17,
@@ -437,7 +437,7 @@
    "subs": 2,
    "likes_per_1k": 16.4,
    "subs_per_1k": 1.9,
-   "age_days": 8,
+   "age_days": 9,
    "too_new": false
   },
   {
@@ -452,7 +452,7 @@
    "topic_type": null,
    "experiment": null,
    "bucket": 1,
-   "views": 1,
+   "views": 2,
    "avg_view_pct": 14.9,
    "avg_view_sec": 4,
    "likes": 0,
@@ -461,7 +461,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 7,
+   "age_days": 8,
    "too_new": false
   },
   {
@@ -476,7 +476,7 @@
    "topic_type": null,
    "experiment": null,
    "bucket": 6,
-   "views": 1344,
+   "views": 1345,
    "avg_view_pct": 127.5,
    "avg_view_sec": 36,
    "likes": 11,
@@ -485,7 +485,7 @@
    "subs": 3,
    "likes_per_1k": 8.2,
    "subs_per_1k": 2.2,
-   "age_days": 6,
+   "age_days": 7,
    "too_new": false
   },
   {
@@ -500,7 +500,7 @@
    "topic_type": null,
    "experiment": null,
    "bucket": 1,
-   "views": 1043,
+   "views": 1044,
    "avg_view_pct": 196.8,
    "avg_view_sec": 57,
    "likes": 24,
@@ -509,7 +509,7 @@
    "subs": 4,
    "likes_per_1k": 23.0,
    "subs_per_1k": 3.8,
-   "age_days": 5,
+   "age_days": 6,
    "too_new": false
   },
   {
@@ -524,8 +524,8 @@
    "topic_type": null,
    "experiment": null,
    "bucket": 6,
-   "views": 1012,
-   "avg_view_pct": 65.9,
+   "views": 1015,
+   "avg_view_pct": 66.0,
    "avg_view_sec": 19,
    "likes": 7,
    "comments": 0,
@@ -533,7 +533,7 @@
    "subs": 1,
    "likes_per_1k": 6.9,
    "subs_per_1k": 1.0,
-   "age_days": 4,
+   "age_days": 5,
    "too_new": false
   },
   {
@@ -548,8 +548,8 @@
    "topic_type": null,
    "experiment": null,
    "bucket": 1,
-   "views": 1107,
-   "avg_view_pct": 63.9,
+   "views": 1110,
+   "avg_view_pct": 63.7,
    "avg_view_sec": 17,
    "likes": 12,
    "comments": 0,
@@ -557,7 +557,7 @@
    "subs": 1,
    "likes_per_1k": 10.8,
    "subs_per_1k": 0.9,
-   "age_days": 3,
+   "age_days": 4,
    "too_new": false
   },
   {
@@ -572,16 +572,16 @@
    "topic_type": "animal with a real human job",
    "experiment": "Tama template + a NUMBER in the hook and title ('for 20 years'), on-screen hero '20 YEARS' in shot 1; comment question in description",
    "bucket": 1,
-   "views": 859,
-   "avg_view_pct": 56.7,
-   "avg_view_sec": 16,
-   "likes": 10,
+   "views": 1013,
+   "avg_view_pct": 62.1,
+   "avg_view_sec": 18,
+   "likes": 14,
    "comments": 0,
    "shares": 0,
    "subs": 2,
-   "likes_per_1k": 11.6,
-   "subs_per_1k": 2.3,
-   "age_days": 2,
+   "likes_per_1k": 13.8,
+   "subs_per_1k": 2.0,
+   "age_days": 3,
    "too_new": false
   },
   {
@@ -596,15 +596,17 @@
    "topic_type": "loyal animal + big number",
    "experiment": "STYLE TEST day 1: 2D characters in a 3D world (toon2d engine) vs Blender 3D; the number shown as a big on-screen word instead of spoken (spoken '2,551' took 2.5 s)",
    "bucket": 1,
-   "views": null,
-   "avg_view_pct": null,
-   "avg_view_sec": null,
-   "likes": null,
-   "comments": null,
-   "shares": null,
-   "subs": null,
-   "age_days": 2,
-   "too_new": true
+   "views": 942,
+   "avg_view_pct": 136.5,
+   "avg_view_sec": 42,
+   "likes": 17,
+   "comments": 0,
+   "shares": 0,
+   "subs": 1,
+   "likes_per_1k": 18.0,
+   "subs_per_1k": 1.1,
+   "age_days": 3,
+   "too_new": false
   },
   {
    "video_id": "2QHXAi_CAeU",
@@ -618,15 +620,17 @@
    "topic_type": "what if / you (mascot)",
    "experiment": "first question-form 'What if… you' hook (2.9 s) with the orange-top You kid vs earlier statement hooks of 4–4.7 s",
    "bucket": 2,
-   "views": null,
-   "avg_view_pct": null,
-   "avg_view_sec": null,
-   "likes": null,
-   "comments": null,
-   "shares": null,
-   "subs": null,
-   "age_days": 1,
-   "too_new": true
+   "views": 1032,
+   "avg_view_pct": 61.5,
+   "avg_view_sec": 17,
+   "likes": 11,
+   "comments": 1,
+   "shares": 0,
+   "subs": 3,
+   "likes_per_1k": 10.7,
+   "subs_per_1k": 2.9,
+   "age_days": 2,
+   "too_new": false
   },
   {
    "video_id": "99m1Dr1dxL8",
@@ -640,6 +644,28 @@
    "topic_type": "what if / you (mascot)",
    "experiment": "SHOW-IT remake: same voice/script as 2QHXAi_CAeU, only visuals changed (topic-specific library pieces vs generic sets) — clean A/B on visuals",
    "bucket": 2,
+   "views": null,
+   "avg_view_pct": null,
+   "avg_view_sec": null,
+   "likes": null,
+   "comments": null,
+   "shares": null,
+   "subs": null,
+   "age_days": 2,
+   "too_new": true
+  },
+  {
+   "video_id": "QViKHC6p14s",
+   "date": "2026-12-15",
+   "title": "Why Your Skin Still Thinks You Have Fur 🥶 #shorts",
+   "format": "2d3d",
+   "duration": 22.6,
+   "hook": "Your skin still thinks you have fur.",
+   "ending": null,
+   "story_file": null,
+   "topic_type": "your body & brain — 'you' fun fact (orange-top You mascot)",
+   "experiment": "SHORTEST script yet: 59 words / 7 lines / 22.6 s with a seamless loop last line ('…nobody told your skin' → 'Your skin still thinks you have fur') to lift % watched back above 100% (3D median fell to 64%); also first bucket-5 video",
+   "bucket": 5,
    "views": null,
    "avg_view_pct": null,
    "avg_view_sec": null,

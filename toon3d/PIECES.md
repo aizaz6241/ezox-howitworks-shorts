@@ -15,6 +15,7 @@ Pieces (each file's docstring lists its options):
 | file | sets | props |
 |---|---|---|
 | `earth_space.py` | `space` (stars + nebula), `tunnel` (falling through the planet: crust → mantle → glowing core, walls rush past) | `earth` (realistic planet, clouds, glow), `earth_cut` (cut-away layers + tunnel + falling 'you' dot) |
+| `sea_life.py` | `underwater` (sea floor, light rays, seaweed, sparkles, bubbles) | `jellyfish` (cute, pulsing, moods, shrink/appear), `jelly_blob`, `polyp` (grows, buds baby jellyfish), `fish`, `tank` (aquarium) |
 | `ground_water.py` | `ocean` (open sea to the horizon) | `hole` (real pit cut into any ground), `splash` (droplets + ripples), `stopwatch` (time passing) |
 
 Read a file's docstring before using it (it is short). Add a row here for every new file.
