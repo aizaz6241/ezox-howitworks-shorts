@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """EZOXIFY toon2d — 2D characters in a 3D world. One story.json -> a finished vertical Short.
 
-  python3 make2d.py --project P --voice          # ElevenLabs "Mike Mills" with word timings (needs ELEVEN_API_KEY)
+  python3 make2d.py --project P --voice          # ElevenLabs "Nixon" with word timings (needs ELEVEN_API_KEY)
   python3 make2d.py --project P --stills         # spec.json + one still per shot -> P/out/contact.jpg   (~1 min)
   python3 make2d.py --project P --render         # frames + music + sfx + voice -> P/out/short.mp4        (~0.7 s/frame)
 
@@ -12,8 +12,9 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 ENGINE = HERE / "engine"
-VOICE_ID = "sEvGe9OwdHzYMnAxOHZM"          # "Mike Mills" — the channel voice since 2026-12-16 (Jon before)
-VOICE_FALLBACK = "MFZUKuGQUsGJPQjTS4wC"    # "Jon" if Mike is ever missing from the account
+VOICE_ID = "x0zyVzEOyBsW5ZIYSbLe"          # "Nixon" — the channel voice since 2026-12-16 (Aizaz's pick)
+VOICE_FALLBACKS = ["sEvGe9OwdHzYMnAxOHZM", "MFZUKuGQUsGJPQjTS4wC"]   # Mike Mills, Jon — if Nixon is ever missing
+VOICE_SPEED = 1.06                          # a touch quicker than natural — Shorts pacing
 LEAD = 0.15                                 # silence before the first word
 SR = 44100
 
@@ -35,24 +36,27 @@ def voice(P, story):
     if not key:
         sys.exit("ELEVEN_API_KEY missing")
     body = json.dumps({"text": say_text(story), "model_id": story.get("tts_model", "eleven_v4"),
-                       "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True}}).encode()
+                       "voice_settings": {"stability": 0.3, "similarity_boost": 0.8, "style": 0.5, "use_speaker_boost": True, "speed": VOICE_SPEED}}).encode()
     d = None
-    for vid in (VOICE_ID, VOICE_FALLBACK):
+    for vid in [VOICE_ID] + VOICE_FALLBACKS:
         req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps?output_format=mp3_44100_128",
                                      data=body, headers={"xi-api-key": key, "Content-Type": "application/json"})
         try:
             d = json.load(urllib.request.urlopen(req, timeout=120)); break
         except urllib.error.HTTPError as e:
             msg = e.read()[:300].decode(errors="ignore")
-            if vid == VOICE_ID and (e.code == 404 or "voice_not_found" in msg):
-                print("Mike Mills voice not found on this account -> using Jon", file=sys.stderr); continue
+            if vid != VOICE_FALLBACKS[-1] and (e.code == 404 or "voice_not_found" in msg):
+                print(f"voice {vid} not found on this account -> trying the next one", file=sys.stderr); continue
             sys.exit(f"ElevenLabs HTTP {e.code}: {msg}")
     (P / "audio").mkdir(parents=True, exist_ok=True)
     json.dump({"voice": vid}, open(P / "audio" / "voice_used.json", "w"))
     (P / "audio" / "vo.mp3").write_bytes(base64.b64decode(d["audio_base64"]))
     a = d.get("alignment") or d["normalized_alignment"]
-    words, cur, s0, pe = [], "", None, None
+    words, cur, s0, pe, tag = [], "", None, None, False
     for ch, s, e in zip(a["characters"], a["character_start_times_seconds"], a["character_end_times_seconds"]):
+        if ch == "[": tag = True; continue           # audio tags ([whispers], [excited], [pause]…) are acted, not spoken
+        if tag:
+            tag = ch != "]"; continue
         if ch.isspace():
             if cur: words.append([cur, s0, pe]); cur = ""
             continue
@@ -64,13 +68,18 @@ def voice(P, story):
 
 
 # ------------------------------------------------------------------ spec (timeline)
+def spoken_words(say):
+    """the words that are really spoken (audio tags like [whispers] removed)"""
+    return re.sub(r"\[[^\]]*\]", " ", say).split()
+
+
 def norm(w):
     return re.sub(r"[^\w']", "", w.lower())
 
 
 def build_spec(P, story):
     words = json.load(open(P / "audio" / "words.json"))
-    per_line = [len(l["say"].split()) for l in story["lines"]]
+    per_line = [len(spoken_words(l["say"])) for l in story["lines"]]
     if sum(per_line) != len(words):
         sys.exit(f"word count mismatch: script {sum(per_line)} vs voice {len(words)} — re-run --voice")
     idx, line_words = 0, []
@@ -239,7 +248,7 @@ def earshot_cues(spec, story):
         while j + 1 < len(shots) and ambience_for(shots[j + 1]) == a: j += 1
         if a:
             st, en = shots[i]["start"], shots[j]["end"]
-            cues.append(dict(want=a, dur=round(min(120, en - st + 0.6), 1), at=max(0, st - 0.2), gain=1.8, align="start", fade=0.35))  # beds come out ~-30 LUFS
+            cues.append(dict(want=a, dur=round(min(120, en - st + 0.6), 1), at=max(0, st - 0.2), gain=0.8, align="start", fade=0.35))  # beds come out ~-30 LUFS; keep them a whisper under the voice
         i = j + 1
     for k, s in enumerate(shots):
         a, b = s["start"], s["end"]; L = b - a; ground = GROUND.get(s.get("set", "park"), "gravel")
@@ -341,15 +350,19 @@ def mix(P, spec, story, out, silent):
     sf.write(out / "music.wav", (0.8 * music(spec["duration"], story.get("music", "warm"), rng)).astype(np.float32), SR)
     real = sfx_earshot(P, spec, story, seed=int(spec["duration"] * 100) % 9973)
     sf.write(out / "sfx.wav", (real if real is not None else 0.8 * sfx(spec, rng)).astype(np.float32), SR)
-    sfx_vol = 1.4 if real is not None else 0.55
+    sfx_vol = 0.5 if real is not None else 0.3
     final = out / "short.mp4"
     d = spec["duration"]
+    # voice first: clean low rumble, add presence, even out the level; music and effects sit far under it and duck
+    # whenever the narrator speaks (Aizaz 2026-12-16: "the voice was hard to hear, the background was too loud")
     fc = (f"[0:v]scale=1080:1920:flags=lanczos,format=yuv420p[v];"
-          f"[1:a]adelay={int(LEAD * 1000)}|{int(LEAD * 1000)},apad,atrim=0:{d}[vo];"
-          f"[2:a]volume=0.32,highshelf=f=2500:g=-4[mu];[mu][vo]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=300[mud];"
-          f"[3:a]volume={sfx_vol}[fx];[vo][mud][fx]amix=inputs=3:duration=first:normalize=0,afade=t=out:st={d - 0.35:.2f}:d=0.35,loudnorm=I=-14:TP=-1.5[a]")
-    # the voice is used twice (sidechain key + mix), so split it first
-    fc = fc.replace(f"apad,atrim=0:{d}[vo];", f"apad,atrim=0:{d},asplit=2[vo][key];").replace("[mu][vo]sidechaincompress", "[mu][key]sidechaincompress")
+          f"[1:a]adelay={int(LEAD * 1000)}|{int(LEAD * 1000)},apad,atrim=0:{d},highpass=f=75,"
+          f"equalizer=f=3000:t=q:w=1.2:g=3,acompressor=threshold=0.08:ratio=3:attack=8:release=120:makeup=2,"
+          f"volume=1.6,asplit=3[vo][key1][key2];"
+          f"[2:a]volume=0.16,highshelf=f=2500:g=-4[mu];[mu][key1]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350[mud];"
+          f"[3:a]volume={sfx_vol}[fx0];[fx0][key2]sidechaincompress=threshold=0.03:ratio=4:attack=10:release=250[fx];"
+          f"[vo][mud][fx]amix=inputs=3:duration=first:normalize=0,afade=t=out:st={d - 0.35:.2f}:d=0.35,"
+          f"loudnorm=I=-14:TP=-1.5:LRA=7[a]")
     run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(P / "audio" / "vo.mp3"), "-i", str(out / "music.wav"), "-i", str(out / "sfx.wav"),
          "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "20", "-maxrate", "8M", "-bufsize", "16M", "-preset", "slow", "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", "-shortest", str(final)])
     dur = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(final)]).stdout)

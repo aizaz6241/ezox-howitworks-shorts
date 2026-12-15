@@ -60,7 +60,9 @@ Don't repeat anything in `toon/log.json`. **Check facts with 2–3 web searches 
    {"id": 1, "text": "...", "spoken": "...", "hero": "...", "typed": "", "gap_after": 0.2,
     "shot": { ...see menu... }} ]}]}
 ```
-- Voice (guarded, ElevenLabs "Mike Mills" default (since 2026-12-16; Jon fallback) — don't pass --voice):
+`"spoken"` may hold ONE audio tag per line for voice acting (`[whispers]`, `[excited]`, `[pause]`… — playbook C2);
+never put tags in `"text"` (the caption).
+- Voice (guarded, ElevenLabs "Nixon" default (since 2026-12-16; Mike Mills / Jon fallback) — don't pass --voice):
 ```bash
 cd $P && ELEVEN_API_KEY=... python3 $R/tools/credits.py --project $P   # exit 3/4 → captions-only video, tell Aizaz
 ELEVEN_API_KEY=... python3 $R/tools/tts_eleven.py --project $P

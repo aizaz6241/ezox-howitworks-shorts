@@ -1,9 +1,9 @@
-"""Voice-over (English by default: Mike Mills) for one Short, line by line, with ElevenLabs (word timings included).
+"""Voice-over (English by default: Nixon) for one Short, line by line, with ElevenLabs (word timings included).
 
     ELEVEN_API_KEY=... python3 tts_eleven.py --project <dir> [--voice ID] [--model eleven_v4]
 
-Default voice: Mike Mills (American male, since 2026-12-16; Jon before). If a voice is missing from the account it falls back
-Mike -> Jon -> James -> Michael -> George (premade); George is also used if the plan refuses library voices.
+Default voice: Nixon (since 2026-12-16; Jon before). If a voice is missing from the account it falls back
+Nixon -> Mike -> Jon -> James -> Michael -> George (premade); George is also used if the plan refuses library voices.
 Older Urdu voices (Aizaz clone, Saira) still work with --voice.
 
 Reads <project>/script.json (takes -> lines with "spoken"), writes:
@@ -16,7 +16,8 @@ import argparse, base64, json, os, pathlib, subprocess, sys, time, urllib.error,
 
 import numpy as np
 
-MIKE = "sEvGe9OwdHzYMnAxOHZM"       # Mike Mills - natural, approachable American male; channel voice since 2026-12-16 (Aizaz's pick)
+NIXON = "x0zyVzEOyBsW5ZIYSbLe"      # Nixon - warm, natural male storyteller; channel voice since 2026-12-16 (Aizaz's pick)
+MIKE = "sEvGe9OwdHzYMnAxOHZM"       # Mike Mills - natural American male (first fallback)
 JON = "MFZUKuGQUsGJPQjTS4wC"        # Jon - Warm & Grounded Storyteller (English, male, hyper-real); default 2026-11-30 → 12-15
 JAMES = "EkK5I93UQWFDigLMpZcX"      # James - Husky, Engaging and Bold (English alternative)
 MICHAEL = "uju3wxzG5OhpWcoi3SMy"    # Michael C. Vincent - Confident, Expressive (English alternative)
@@ -26,7 +27,7 @@ FALLBACK = "JBFqnCBsd6RMkjVDRZzb"   # George (premade; works on the free plan)
 SR = 48000
 
 
-VOICE_SETTINGS = {"stability": 0.45, "similarity_boost": 0.8, "style": 0.3, "use_speaker_boost": True}
+VOICE_SETTINGS = {"stability": 0.3, "similarity_boost": 0.8, "style": 0.5, "use_speaker_boost": True, "speed": 1.06}  # expressive: audio tags work
 
 
 def tts(key, voice, model, text, prev_text=None, next_text=None):
@@ -71,8 +72,11 @@ def trim(a, thr_db=-46, pad=0.04):
 
 def word_times(text, alignment, offset):
     chars = alignment["characters"]; starts = alignment["character_start_times_seconds"]
-    out, i, cur, t0 = [], 0, "", None
+    out, i, cur, t0, tag = [], 0, "", None, False
     for ch, st in zip(chars, starts):
+        if ch == "[": tag = True; continue          # audio tags like [whispers] are acted, not spoken: skip them
+        if tag:
+            tag = ch != "]"; continue
         if ch.isspace():
             if cur: out.append({"w": cur, "t": round(max(0.0, t0 - offset), 3)})
             cur, t0 = "", None
@@ -86,7 +90,7 @@ def word_times(text, alignment, offset):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--project", required=True)
-    ap.add_argument("--voice", default=MIKE)
+    ap.add_argument("--voice", default=NIXON)
     ap.add_argument("--model", default="eleven_v4")
     a = ap.parse_args()
     key = os.environ.get("ELEVEN_API_KEY") or sys.exit("set ELEVEN_API_KEY")
@@ -102,7 +106,7 @@ def main():
         try:
             d = tts(key, voice, a.model, l["spoken"], prev_t, next_t)
         except RuntimeError as e:
-            nxt = {MIKE: JON, JON: JAMES, JAMES: MICHAEL, MICHAEL: FALLBACK, AIZAZ: SAIRA}.get(voice)
+            nxt = {NIXON: MIKE, MIKE: JON, JON: JAMES, JAMES: MICHAEL, MICHAEL: FALLBACK, AIZAZ: SAIRA}.get(voice)
             if nxt and ("404" in str(e) or "voice_not_found" in str(e)):
                 print(f"voice {voice} not found on this account -> falling back to {nxt}", file=sys.stderr)
                 return main_with_voice(a, nxt)

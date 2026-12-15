@@ -34,10 +34,10 @@ back to the hook, hookscore + beats check once). Extra rule learned on day 1: **
  "music": "warm | sad | epic | none",
  "location": {"text": "USA, 1923", "line": 2},
  "hero": [{"text": "2,551 MILES", "line": 1, "at": 0.5, "hold": 1.7}],
- "lines": [ {"say": "A lost dog walked across America… alone.", "hi": ["across", "America", "alone"],
+ "lines": [ {"say": "[excited] A lost dog walked across America… alone.", "hi": ["across", "America", "alone"],
              "shot": { ...one shot per line, see menu... }} ]}
 ```
-`hi` = words shown yellow in the captions. `hero` = a BIG pop-up word on screen (1 or 2 per video).
+`hi` = words shown yellow in the captions. `say` may hold ONE audio tag per line (playbook C2: `[whispers]`, `[excited]`, `[pause]`…); captions drop it. `hero` = a BIG pop-up word on screen (1 or 2 per video).
 
 **SHOW-IT RULE (Aizaz, 2026-12-14): every shot shows what its line says — playbook D0.** If a set/prop/animal the
 story needs is not in the menu below, add it to the 2D engine as a new kind (keep the drawing style), use it,
@@ -80,7 +80,7 @@ and list it in this menu for next time. Never swap it for a generic set.
 ## 4. Voice, check, render
 ```bash
 cd $P && ELEVEN_API_KEY=... python3 $R/tools/credits.py --project $P   # exit 3/4 → no voice possible, tell Aizaz
-ELEVEN_API_KEY=... python3 $T2/make2d.py --project $P --voice     # Mike Mills voice (Jon fallback) + word timings (~10 s)
+ELEVEN_API_KEY=... python3 $T2/make2d.py --project $P --voice     # Nixon voice (Mike Mills / Jon fallback) + word timings (~10 s)
 python3 $T2/make2d.py --project $P --stills                       # ~15 s → $P/out/contact.jpg (one still per shot)
 ```
 LOOK at the contact sheet once. Fix only real problems (someone cut by the frame edge, a face hidden behind a

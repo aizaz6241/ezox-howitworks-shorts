@@ -89,6 +89,21 @@ Lin Wang the war elephant · Laika only if the ending is warm · Mary Anning, th
   our best video was watched 196% because of this). Never end with "subscribe" or a question in the voice.
 - Words a 10-year-old knows; "…" before every reveal; one idea per line.
 
+## C2. Delivery = voice acting (Aizaz's rule, 2026-12-16): never one flat pace
+A narrator on one speed and one pitch is boring; the reels that hook people speed up, slow down, whisper, get
+excited and leave pauses. The voice (ElevenLabs Nixon, model eleven_v4) ACTS audio tags written in square brackets
+— tested: tags are not spoken (`[whispers]` 0.06 s) and `[pause]` gives a real ~0.7 s pause. Put them ONLY in the
+spoken text (`"say"` in toon2d, `"spoken"` in toon3d) — never in captions/`"text"`; the tools skip them for timing.
+Run hookscore/beats on the lines WITHOUT tags.
+- Every video: 4–6 tags, at most one per line, so the voice changes at least 4 times:
+  - hook: `[excited]` (wow fact) or `[curious]` (question) or `[whispers]` (a secret: "[whispers] Your brain does this every night…")
+  - setup / details: `[rushed]` on a fast list of facts (energy), plain on calm lines (contrast needs calm lines too)
+  - before the twist: `[pause]` then the "But…" line with `[dramatic tone]`
+  - the emotional beat: `[softly]` or `[sad]`; a funny beat: `[laughs]`
+  - payoff: `[excited]` or `[warm]`; the loop line back to the hook: `[whispers]` works well
+- Punctuation shapes pace too: "…" = a beat, "!" = lift, "?" = rising question, short sentences = speed.
+- Other tags it acts: `[sighs]`, `[gasps]`, `[short pause]`, `[long pause]`, `[slows down]`, `[shouts]` (rarely).
+
 ## D. Visuals (the 3D look is the brand — make shot 1 irresistible)
 - **D0 — SHOW IT (Aizaz's rule since 2026-12-14, both styles, overrides everything below):** every shot shows
   the exact thing its line says; the story must work with the sound OFF. The 12-14 Earth video failed this (only
