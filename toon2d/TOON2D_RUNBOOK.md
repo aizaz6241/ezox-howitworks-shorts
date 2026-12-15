@@ -109,7 +109,7 @@ then `python3 $R/tools/thumbnail.py --frame $P/out/clean.png --font $R/fonts/Pop
 
 ## 5–7. Publish, upload, post, log
 Exactly as the 3D runbook steps 5–7 (branch `media-toon`, one YouTube `upload_video` with `short.mp4`, one Buffer
-call to TikTok with `short_hi.mp4` and the Hindi caption). Differences: log `"shape": "2d3d"` and `"style": "mix2d3d"`; save `$P/story.json` as
+call to TikTok and one to Instagram, both with `short_hi.mp4` and the Hindi caption — Instagram details in the 3D runbook step 5–6). Differences: log `"shape": "2d3d"` and `"style": "mix2d3d"`; save `$P/story.json` as
 `toon2d/stories/<date>-<slug>.json`.
 
 **Upload links:** give Zapier/Buffer the COMMIT-pinned raw URLs — `https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/<media-toon commit sha>/short.mp4` (and `/short_hi.mp4`, `/thumb.jpg`) — not the branch URL: the branch URL can serve the previous video for ~5 min after a push. Keep `short.mp4` under 100 MB (GitHub limit; make2d caps the bitrate at 8 Mbps).

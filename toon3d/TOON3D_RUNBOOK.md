@@ -29,7 +29,7 @@ P=$W/proj; mkdir -p $P/audio $P/out
 
 ## 1b. Learn from the last videos FIRST (every run) → `toon3d/GROWTH_PLAYBOOK.md`
 Read `toon3d/GROWTH_PLAYBOOK.md` (whole file, it's short) and do its section A: ONE Zapier YouTube Analytics
-call → `tools/yt_stats.py` → append 1–3 lessons to `toon3d/LEARNINGS.md` → pick today's one experiment.
+call on Mondays/Thursdays only (other days: the saved `toon3d/yt_report_latest.json`) → `tools/yt_stats.py` → append 1–3 lessons to `toon3d/LEARNINGS.md` → pick today's one experiment.
 Then choose the story with its section B (8 candidates, scored), write the script with C, plan shots with D,
 title/description with E. Where the playbook is stricter than steps 2–3 below, the playbook wins.
 
@@ -163,8 +163,14 @@ Thumbnail: `python3 $R/tools/thumbnail.py --tag "TRUE STORY"` on a strong frame 
 `14 YEARS`). Never leave the old default tag ("HOW IT WORKS" — wrong for these stories).
 
 ## 5–6. Publish, upload, post — same as toon/TOON_RUNBOOK.md step 8 (branch `media-toon`, one YouTube
-`upload_video` call with `short.mp4` (English), one Buffer call to TikTok with `short_hi.mp4` (Hindi; English
-`short.mp4` if there is no Hindi file), Zapier free plan: retry a failed call once only).
+`upload_video` call with `short.mp4` (English), one Buffer call to TikTok and one to Instagram, both with
+`short_hi.mp4` (Hindi; English `short.mp4` if there is no Hindi file), Zapier free plan: retry a failed call once only).
+**Instagram (Buffer):** find its channel id for free (no task) with `inspect_zapier_actions` → tool_name
+`buffer_add_to_queue`, `enum_property` `channelId`, params `{"organizationId": "6b063f43eae0fc1b09bd1e73"}` — the
+channel whose label says Instagram. None listed → skip Instagram and say "Instagram Buffer mein nahi mila" in the
+final message. Then call `inspect_zapier_actions` again with params `{organizationId, channelId, "method": "share_now",
+"attachment": "video"}` to see Instagram's extra fields (post type → **Reel**, share to feed yes) and fill them.
+Instagram caption: the same Roman-Hindi lines as TikTok, hashtags `#reels #truestory #kahani #hindi #storytime #EZOXIFY`.
 TikTok caption (Hindi version): 1 Roman-Hindi hook line (e.g. "Ek kutta 2,551 meel chal kar ghar wapas aaya 🐶")
 + blank line + 1 curiosity question in Roman Hindi + `#truestory #kahani #hindi #storytime #fyp #EZOXIFY`.
 YouTube: category `24`, public, not for kids, `default_language`/`default_audio_language` `en`, description =

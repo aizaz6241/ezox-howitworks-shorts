@@ -131,8 +131,11 @@ Thumbnail: a strong still without caption → `repo/tools/thumbnail.py` with ONE
   tags 8–12, `default_language`/`default_audio_language` `en`.
 - TikTok via Buffer (`buffer_add_to_queue`, channel from ../social.json, `share_now`, `scheduling_type: direct`):
   caption = title without #shorts + blank line + 1 curiosity line + `#truestory #history #storytime #fyp #EZOXIFY`.
-- Zapier budget: free plan = 100 tasks/month, shared with the How-it-works pipeline. Exactly one YouTube call and
-  one Buffer call per toon video; retry a failed call once only.
+- Since 2026-12-16 (Aizaz): YouTube gets the ENGLISH `short.mp4`; TikTok AND Instagram (both through Buffer) get
+  the HINDI `short_hi.mp4` — or the English `short.mp4` when no Hindi file was made. Instagram channel lookup and
+  Reel fields: toon3d/TOON3D_RUNBOOK.md step 5–6.
+- Zapier budget: free plan = 100 tasks/month. Per video exactly one YouTube call, one Buffer call to TikTok, one
+  Buffer call to Instagram; the analytics read only on Mondays/Thursdays (playbook A). Retry a failed call once only.
 
 ## 9. Log, save the story code, clean up
 Append to `toon/log.json`: `{"date","story","shape","title","video_id","duration","tiktok","fact_notes"}`.

@@ -6,11 +6,17 @@ WATCH TO THE END / REWATCH, and LIKE/SHARE). Our job each day: learn from the la
 next one sharper on exactly those three things.
 
 ## A. Learn (every run, before the topic)
-1. ONE Zapier call (YouTube "Make API GET Request", tool_name `youtube_make_api_get_request`):
+**Zapier budget (since 2026-12-16):** the free plan has 100 tasks a month and every run now posts 3 times
+(YouTube + TikTok + Instagram). So the analytics read below runs ONLY on **Mondays and Thursdays** (Asia/Karachi),
+and saves its result to `toon3d/yt_report_latest.json` (commit it). On the other days skip the Zapier call and
+run step 2 on `toon3d/yt_report_latest.json` (it is 1–3 days old — fine, analytics lags anyway).
+1. Mondays/Thursdays: ONE Zapier call (YouTube "Make API GET Request", tool_name `youtube_make_api_get_request`):
    url `https://youtubeanalytics.googleapis.com/v2/reports`, fail_on_errors `false`, querystring
    `{"ids":"channel==MINE","startDate":"<today − 45 days>","endDate":"<today>","dimensions":"video",
    "metrics":"views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained",
-   "sort":"-views","maxResults":"50"}`. Save the whole result JSON to `$P/yt_report.json`.
+   "sort":"-views","maxResults":"50"}`. Save the whole result JSON to `$P/yt_report.json` AND copy it to
+   `toon3d/yt_report_latest.json`. (Other days: `cp $R/toon3d/yt_report_latest.json $P/yt_report.json`; if that
+   file is missing, use an empty `{}`.)
    (If it fails: retry once, then skip this section and say so in the final message. Never block the video.)
 2. `python3 $R/tools/yt_stats.py --report $P/yt_report.json --repo $R --today <YYYY-MM-DD>` → prints the
    report and writes `toon3d/performance.json`. Analytics lags 2–3 days: "too new" is normal.
