@@ -165,11 +165,12 @@ Thumbnail: `python3 $R/tools/thumbnail.py --tag "TRUE STORY"` on a strong frame 
 ## 5–6. Publish, upload, post — same as toon/TOON_RUNBOOK.md step 8 (branch `media-toon`, one YouTube
 `upload_video` call with `short.mp4` (English), one Buffer call to TikTok and one to Instagram, both with
 `short_hi.mp4` (Hindi; English `short.mp4` if there is no Hindi file), Zapier free plan: retry a failed call once only).
-**Instagram (Buffer):** find its channel id for free (no task) with `inspect_zapier_actions` → tool_name
-`buffer_add_to_queue`, `enum_property` `channelId`, params `{"organizationId": "6b063f43eae0fc1b09bd1e73"}` — the
-channel whose label says Instagram. None listed → skip Instagram and say "Instagram Buffer mein nahi mila" in the
-final message. Then call `inspect_zapier_actions` again with params `{organizationId, channelId, "method": "share_now",
-"attachment": "video"}` to see Instagram's extra fields (post type → **Reel**, share to feed yes) and fill them.
+**Instagram (Buffer, channel `curiboo_toons`, id `6b21c1bdb77058c040d9f997`, same organization
+`6b063f43eae0fc1b09bd1e73` as TikTok):** one `buffer_add_to_queue` call with `method` `share_now`, `attachment`
+`video`, and `dynamic_properties` `{"ig_post_type": "reels", "video": "<short_hi.mp4 raw URL>", "ig_share_to_feed":
+"true", "scheduling_type": "direct"}`. If that id ever fails, look the id up for free (no task) with
+`inspect_zapier_actions` → tool_name `buffer_add_to_queue`, `enum_property` `channelId`, params
+`{"organizationId": "6b063f43eae0fc1b09bd1e73"}` (label "… Instagram Professional Account").
 Instagram caption: the same Roman-Hindi lines as TikTok, hashtags `#reels #truestory #kahani #hindi #storytime #EZOXIFY`.
 TikTok caption (Hindi version): 1 Roman-Hindi hook line (e.g. "Ek kutta 2,551 meel chal kar ghar wapas aaya 🐶")
 + blank line + 1 curiosity question in Roman Hindi + `#truestory #kahani #hindi #storytime #fyp #EZOXIFY`.
