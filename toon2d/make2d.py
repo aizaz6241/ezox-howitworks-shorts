@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """EZOXIFY toon2d — 2D characters in a 3D world. One story.json -> a finished vertical Short.
 
-  python3 make2d.py --project P --voice          # ElevenLabs "Jon" with word timings (needs ELEVEN_API_KEY)
+  python3 make2d.py --project P --voice          # ElevenLabs "Mike Mills" with word timings (needs ELEVEN_API_KEY)
   python3 make2d.py --project P --stills         # spec.json + one still per shot -> P/out/contact.jpg   (~1 min)
   python3 make2d.py --project P --render         # frames + music + sfx + voice -> P/out/short.mp4        (~0.7 s/frame)
 
@@ -12,7 +12,8 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 ENGINE = HERE / "engine"
-VOICE_ID = "MFZUKuGQUsGJPQjTS4wC"          # "Jon" — the channel voice
+VOICE_ID = "sEvGe9OwdHzYMnAxOHZM"          # "Mike Mills" — the channel voice since 2026-12-16 (Jon before)
+VOICE_FALLBACK = "MFZUKuGQUsGJPQjTS4wC"    # "Jon" if Mike is ever missing from the account
 LEAD = 0.15                                 # silence before the first word
 SR = 44100
 
@@ -35,13 +36,19 @@ def voice(P, story):
         sys.exit("ELEVEN_API_KEY missing")
     body = json.dumps({"text": say_text(story), "model_id": story.get("tts_model", "eleven_v4"),
                        "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True}}).encode()
-    req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}/with-timestamps?output_format=mp3_44100_128",
-                                 data=body, headers={"xi-api-key": key, "Content-Type": "application/json"})
-    try:
-        d = json.load(urllib.request.urlopen(req, timeout=120))
-    except urllib.error.HTTPError as e:
-        sys.exit(f"ElevenLabs HTTP {e.code}: {e.read()[:300].decode(errors='ignore')}")
+    d = None
+    for vid in (VOICE_ID, VOICE_FALLBACK):
+        req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps?output_format=mp3_44100_128",
+                                     data=body, headers={"xi-api-key": key, "Content-Type": "application/json"})
+        try:
+            d = json.load(urllib.request.urlopen(req, timeout=120)); break
+        except urllib.error.HTTPError as e:
+            msg = e.read()[:300].decode(errors="ignore")
+            if vid == VOICE_ID and (e.code == 404 or "voice_not_found" in msg):
+                print("Mike Mills voice not found on this account -> using Jon", file=sys.stderr); continue
+            sys.exit(f"ElevenLabs HTTP {e.code}: {msg}")
     (P / "audio").mkdir(parents=True, exist_ok=True)
+    json.dump({"voice": vid}, open(P / "audio" / "voice_used.json", "w"))
     (P / "audio" / "vo.mp3").write_bytes(base64.b64decode(d["audio_base64"]))
     a = d.get("alignment") or d["normalized_alignment"]
     words, cur, s0, pe = [], "", None, None

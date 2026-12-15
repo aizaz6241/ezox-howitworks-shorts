@@ -4,7 +4,7 @@
 
 One run = one new vertical Short (1080x1920, 30 fps, **60–90 s**): ONE true story with a twist, told as an old
 hand-inked cartoon cel, drawn entirely in code (Python → SVG → rsvg-convert → Pillow/numpy → ffmpeg). No AI image
-or video generators, no stock art, no photos. English voice (ElevenLabs "Jon"), English captions, English title.
+or video generators, no stock art, no photos. English voice (ElevenLabs "Mike Mills", Jon fallback), English captions, English title.
 Uploaded **public** to YouTube EZOXIFY and posted to TikTok. Owner's standing instruction: no approval, never stop
 to ask, take the most reasonable choice and keep going.
 
@@ -55,7 +55,7 @@ never draw a real living person.** Don't repeat a story in `toon/log.json`; alte
 ```bash
 cd $W && python3 $S/new_project.py proj; P=$W/proj        # write $P/script.json
 ELEVEN_API_KEY=... python3 repo/tools/credits.py --project $P      # 3/4 → skip the run and tell Aizaz; 5 → shorten
-ELEVEN_API_KEY=... python3 repo/tools/tts_eleven.py --project $P   # Jon, default — don't pass --voice
+ELEVEN_API_KEY=... python3 repo/tools/tts_eleven.py --project $P   # Mike Mills, default — don't pass --voice
 python3 $S/build_narration.py --project $P --lead 0.3 --tail 1.0
 ```
 `audio/timing.json total_duration` must be 58–92 s. Right after voicing, push script.json + audio/ to

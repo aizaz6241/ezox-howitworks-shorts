@@ -80,7 +80,7 @@ and list it in this menu for next time. Never swap it for a generic set.
 ## 4. Voice, check, render
 ```bash
 cd $P && ELEVEN_API_KEY=... python3 $R/tools/credits.py --project $P   # exit 3/4 → no voice possible, tell Aizaz
-ELEVEN_API_KEY=... python3 $T2/make2d.py --project $P --voice     # Jon voice + word timings (~10 s)
+ELEVEN_API_KEY=... python3 $T2/make2d.py --project $P --voice     # Mike Mills voice (Jon fallback) + word timings (~10 s)
 python3 $T2/make2d.py --project $P --stills                       # ~15 s → $P/out/contact.jpg (one still per shot)
 ```
 LOOK at the contact sheet once. Fix only real problems (someone cut by the frame edge, a face hidden behind a

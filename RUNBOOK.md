@@ -89,7 +89,7 @@ ELEVEN_API_KEY=<key> python3 repo/tools/credits.py --project $P   # exit 3 = not
 ELEVEN_API_KEY=<key> python3 repo/tools/tts_eleven.py --project $P
 python3 $S/build_narration.py --project $P --lead 0.2 --tail 0.9
 ```
-- **Voice = Jon** (ElevenLabs `MFZUKuGQUsGJPQjTS4wC`, "Warm & Grounded Storyteller", male, American) — the default of
+- **Voice = Mike Mills** (ElevenLabs `sEvGe9OwdHzYMnAxOHZM`, natural American male, owner's pick 2026-12-16; Jon `MFZUKuGQUsGJPQjTS4wC` is the fallback) — the default of
   tts_eleven.py since 2026-11-30 at Aizaz's request (he wanted a hyper-realistic English voice). Don't pass `--voice`.
   Model `eleven_v4`. If Jon is missing the tool falls back James → Michael → George; say so in the final message.
   Log `"voice": "Jon (ElevenLabs)"` (or the fallback actually used — see `audio/voice_used.json`).
