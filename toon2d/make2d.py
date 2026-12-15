@@ -203,25 +203,144 @@ def sfx(spec, rng):
     return out / (np.abs(out).max() + 1e-9)
 
 
-def render(P, spec, story):
+# ------------------------------------------------------------------ real sound design with earshot (MIT, github.com/Leonxlnx/earshot)
+# Sounds learned from public-domain recordings, rendered on the CPU: ambience per set, footsteps per ground, animal
+# voices, whooshes/impacts on cuts, a riser into each hero word. Falls back to the simple sfx() when earshot is missing.
+AMB = {"snow": "cold wind in snowy mountains", "desert": "dry desert wind ambience", "beach": "ocean waves on a beach ambience",
+       "space": "a low deep space drone ambience", "home": "quiet room tone ambience", "classroom": "quiet room tone ambience",
+       "station": "a train station platform ambience", "town": "a quiet town street ambience",
+       "park": "birds singing in a park, ambience", "road": "birds singing in a field, ambience", "camp": "birds singing in a field, ambience"}
+GROUND = {"snow": "snow", "desert": "sand", "beach": "sand", "home": "a wooden floor", "classroom": "a wooden floor", "space": "gravel",
+          "station": "concrete", "town": "gravel", "road": "gravel", "park": "grass", "camp": "grass"}
+
+
+def ambience_for(s):
+    st, tm, fx = s.get("set", "park"), s.get("time", "day"), s.get("fx", [])
+    if st == "studio": return None
+    if "rain" in fx: return "light rain ambience"
+    if st == "snow" or "snow" in fx or tm == "snow": return AMB["snow"]
+    if tm == "night" and st not in ("home", "classroom", "space"): return "crickets at night"
+    return AMB.get(st)
+
+
+def earshot_cues(spec, story):
+    """-> list of cues {want, dur, at, gain, align ('start'|'peak'), fade}"""
+    cues, shots = [], spec["shots"]
+    i = 0                                                       # ambience: merge neighbouring shots with the same bed
+    while i < len(shots):
+        a = ambience_for(shots[i]); j = i
+        while j + 1 < len(shots) and ambience_for(shots[j + 1]) == a: j += 1
+        if a:
+            st, en = shots[i]["start"], shots[j]["end"]
+            cues.append(dict(want=a, dur=round(min(120, en - st + 0.6), 1), at=max(0, st - 0.2), gain=1.8, align="start", fade=0.35))  # beds come out ~-30 LUFS
+        i = j + 1
+    for k, s in enumerate(shots):
+        a, b = s["start"], s["end"]; L = b - a; ground = GROUND.get(s.get("set", "park"), "gravel")
+        walkers = [c for c in s.get("chars", []) if c.get("pose") in ("walk", "run", "limp")]
+        if walkers:
+            run = any(c.get("pose") == "run" for c in walkers)
+            animal = all(c.get("kind") != "human" for c in walkers)
+            cues.append(dict(want=f"{'running ' if run else ''}footsteps on {ground}", dur=round(min(L, 12), 1), at=a + 0.05,
+                             gain=0.22 if animal else 0.32, align="start", fade=0.15))
+        for c in s.get("chars", []):
+            happy = c.get("pose") in ("happy", "jump", "cheer", "wave") or c.get("expr") == "happy"
+            if c.get("kind") == "dog" and happy: cues.append(dict(want="a dog barking happily", at=a + 0.3, gain=0.42, align="start"))
+            # (no "dog whimpering": earshot has none and picks a baby crying — tested 2026-12-16)
+            if c.get("kind") == "cat" and happy: cues.append(dict(want="a cat meowing", at=a + 0.3, gain=0.4, align="start"))
+            if c.get("kind") == "bear" and happy: cues.append(dict(want="a small bear growling playfully", at=a + 0.3, gain=0.3, align="start"))
+        cheer = [c for c in s.get("chars", []) if c.get("kind") == "human" and c.get("pose") in ("cheer", "jump", "hug")]
+        if len(cheer) >= 2: cues.append(dict(want="a small group of people cheering", at=a + 0.15, gain=0.32, align="start"))
+        for p in s.get("props", []):
+            if p.get("kind") == "car": cues.append(dict(want="an old car engine idling", dur=round(min(L, 10), 1), at=a, gain=0.16, align="start", fade=0.3))
+            if p.get("kind") == "fire": cues.append(dict(want="a crackling campfire", dur=round(min(L + 0.4, 20), 1), at=a, gain=0.35, align="start", fade=0.3))
+        if k > 0:
+            tr = s.get("trans", "cut")
+            if tr == "flash":
+                cues.append(dict(want="a big cinematic whoosh", at=a, gain=0.42, align="peak"))
+                cues.append(dict(want="a bright cinematic impact hit", at=a, gain=0.5, align="start"))
+            elif tr == "black": cues.append(dict(want="a deep cinematic impact boom", at=a, gain=0.6, align="start"))
+            else: cues.append(dict(want="a soft quick whoosh", at=a, gain=0.22, align="peak"))
+        cam = s.get("cam", {})
+        if cam.get("move") == "punch": cues.append(dict(want="a fast whoosh", at=a + 0.1, gain=0.3, align="peak"))
+        if cam.get("shake_at") is not None: cues.append(dict(want="a deep cinematic impact boom", at=a + cam["shake_at"], gain=0.62, align="start"))
+    for hw in spec.get("hero", []):
+        cues.append(dict(want="a short cinematic riser", at=hw["start"], gain=0.32, align="peak"))
+        cues.append(dict(want="a cinematic impact hit", at=hw["start"], gain=0.55, align="start"))
+    return cues
+
+
+def sfx_earshot(P, spec, story, seed):
+    import shutil, soundfile as sf
+    if not shutil.which("earshot"): return None
+    cues = earshot_cues(spec, story)
+    uniq = {}
+    for c in cues:
+        key = (c["want"], c.get("dur")); c["name"] = uniq.setdefault(key, f"s{len(uniq)}")
+    d = P / "out" / "earshot"; d.mkdir(parents=True, exist_ok=True)
+    json.dump({"sounds": [dict(name=n, want=w, **({"dur": du} if du else {})) for (w, du), n in uniq.items()]}, open(d / "spec.json", "w"))
+    r = subprocess.run(["earshot", "make", "--spec", str(d / "spec.json"), "-o", str(d), "--format", "wav", "--seed", str(seed)], capture_output=True, text=True, timeout=600)
+    (d / "earshot.log").write_text(r.stdout + r.stderr)
+    if r.returncode != 0 or not (d / "manifest.json").exists(): print("earshot failed — simple sfx used"); return None
+    files = {x["name"]: d / x["file"] for x in json.load(open(d / "manifest.json"))["sounds"] if x.get("file")}
+    n = int(spec["duration"] * SR); out = np.zeros(n); cache = {}
+    def load(name):
+        if name not in cache:
+            x, sr = sf.read(str(files[name]), always_2d=True); x = x.mean(1)
+            if sr != SR:
+                try:
+                    import soxr; x = soxr.resample(x, sr, SR)
+                except Exception:
+                    x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x)
+            cache[name] = x
+        return cache[name]
+    placed = 0
+    for c in cues:
+        if c["name"] not in files: continue
+        x = load(c["name"]).copy()
+        if c.get("fade"):
+            f = int(c["fade"] * SR); f = min(f, len(x) // 2)
+            if f > 0: x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
+        at = c["at"] - (int(np.argmax(np.abs(x))) / SR if c["align"] == "peak" else 0)
+        i = int(at * SR); j0 = max(0, -i); i = max(0, i); m = min(len(x) - j0, n - i)
+        if m > 0: out[i:i + m] += c["gain"] * x[j0:j0 + m]; placed += 1
+    pk = np.abs(out).max()
+    if pk > 0.95: out *= 0.95 / pk
+    print(f"earshot: {placed} sound cues from {len(files)} designs")
+    return out
+
+
+def render(P, spec, story, remix=False):
     out = P / "out"; out.mkdir(parents=True, exist_ok=True)
     silent = out / "silent.mp4"
+    if remix and silent.exists():
+        print("remix: keeping the rendered picture, redoing the sound", flush=True)
+    else:
+        render_frames(P, silent)
+    mix(P, spec, story, out, silent)
+
+
+def render_frames(P, silent):
     env = node_env(P)
     print("rendering frames…", flush=True)
     p = subprocess.Popen(["node", str(ENGINE / "render.mjs"), "video", str(silent), "30"], env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     for line in p.stdout:
         if line.startswith("frame") or "error" in line.lower(): print(line.rstrip(), flush=True)
     if p.wait() != 0: sys.exit("render failed")
+
+
+def mix(P, spec, story, out, silent):
     import soundfile as sf
     rng = np.random.default_rng(len(story["lines"]) * 97 + int(spec["duration"] * 10))
     sf.write(out / "music.wav", (0.8 * music(spec["duration"], story.get("music", "warm"), rng)).astype(np.float32), SR)
-    sf.write(out / "sfx.wav", (0.8 * sfx(spec, rng)).astype(np.float32), SR)
+    real = sfx_earshot(P, spec, story, seed=int(spec["duration"] * 100) % 9973)
+    sf.write(out / "sfx.wav", (real if real is not None else 0.8 * sfx(spec, rng)).astype(np.float32), SR)
+    sfx_vol = 1.4 if real is not None else 0.55
     final = out / "short.mp4"
     d = spec["duration"]
     fc = (f"[0:v]scale=1080:1920:flags=lanczos,format=yuv420p[v];"
           f"[1:a]adelay={int(LEAD * 1000)}|{int(LEAD * 1000)},apad,atrim=0:{d}[vo];"
           f"[2:a]volume=0.32,highshelf=f=2500:g=-4[mu];[mu][vo]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=300[mud];"
-          f"[3:a]volume=0.55[fx];[vo][mud][fx]amix=inputs=3:duration=first:normalize=0,afade=t=out:st={d - 0.35:.2f}:d=0.35,loudnorm=I=-14:TP=-1.5[a]")
+          f"[3:a]volume={sfx_vol}[fx];[vo][mud][fx]amix=inputs=3:duration=first:normalize=0,afade=t=out:st={d - 0.35:.2f}:d=0.35,loudnorm=I=-14:TP=-1.5[a]")
     # the voice is used twice (sidechain key + mix), so split it first
     fc = fc.replace(f"apad,atrim=0:{d}[vo];", f"apad,atrim=0:{d},asplit=2[vo][key];").replace("[mu][vo]sidechaincompress", "[mu][key]sidechaincompress")
     run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(P / "audio" / "vo.mp3"), "-i", str(out / "music.wav"), "-i", str(out / "sfx.wav"),
@@ -237,6 +356,7 @@ def main():
     ap.add_argument("--stills", action="store_true")
     ap.add_argument("--only", default="", help="comma list of shot numbers for --stills")
     ap.add_argument("--render", action="store_true")
+    ap.add_argument("--remix", action="store_true", help="redo only the sound (music, sfx, voice) on the existing out/silent.mp4")
     ap.add_argument("--clean-still", type=float, default=None, help="time (s): one frame without captions/words -> out/clean.png (for the thumbnail)")
     a = ap.parse_args()
     P = pathlib.Path(a.project).resolve(); story = json.load(open(P / "story.json"))
@@ -245,6 +365,8 @@ def main():
         spec = build_spec(P, story)
         if a.stills: stills(P, spec, [int(x) for x in a.only.split(",") if x])
         if a.render: render(P, spec, story)
+    if a.remix and not a.render:
+        spec = build_spec(P, story); render(P, spec, story, remix=True)
     if a.clean_still is not None:
         spec = build_spec(P, story); spec.update(captions=[], hero=[]); spec.pop("location", None)
         json.dump(spec, open(P / "spec_clean.json", "w"))

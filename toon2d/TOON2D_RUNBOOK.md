@@ -15,6 +15,7 @@ git -C repo fetch -q --depth 1 origin media-toon:media-toon 2>/dev/null || true
 R=$W/repo; T2=$R/toon2d
 (cd $T2/engine && npm install --no-audit --no-fund --ignore-scripts --silent)       # three + playwright + font
 pip install --break-system-packages -q soundfile opencv-python-headless numpy
+pip install --break-system-packages -q "earshot @ git+https://github.com/Leonxlnx/earshot"   # real sound effects (MIT, ~10 s)
 mkdir -p $R/fonts && curl -sL -o $R/fonts/Poppins-ExtraBold.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-ExtraBold.ttf
 P=$W/proj; mkdir -p $P
 ```
@@ -89,7 +90,9 @@ shots with `--stills --only 2,4`. If the voice is over 31 s, cut words and re-ru
 nohup python3 $T2/make2d.py --project $P --render > $P/render.log 2>&1 &   # 30 s video ≈ 8–11 min
 ```
 Wait with `sleep 300` calls and read only `tail -2 $P/render.log` until it says `done:`. Output `$P/out/short.mp4`
-(1080x1920, 30 fps, voice + music + effects + yellow captions). Check duration 15–31 s and 3 frames.
+(1080x1920, 30 fps, voice + music + real sound effects from earshot + yellow captions — the log says `earshot: N sound cues`;
+`earshot failed` only means the simple built-in effects were used, the video is still fine). To redo only the sound
+after a fix: `python3 $T2/make2d.py --project $P --remix` (~2 min, keeps the rendered picture). Check duration 15–31 s and 3 frames.
 Thumbnail: `python3 $T2/make2d.py --project $P --clean-still 1.6` (a frame of shot 1 without captions → `$P/out/clean.png`),
 then `python3 $R/tools/thumbnail.py --frame $P/out/clean.png --font $R/fonts/Poppins-ExtraBold.ttf --out $P/out/thumb.jpg
 --line "2,551 MILES" --line "HOME" --hi HOME --tag "TRUE STORY"` (1–2 short lines, one highlighted word).
