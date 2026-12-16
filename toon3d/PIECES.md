@@ -17,6 +17,7 @@ Pieces (each file's docstring lists its options):
 | `earth_space.py` | `space` (stars + nebula), `tunnel` (falling through the planet: crust → mantle → glowing core, walls rush past) | `earth` (realistic planet, clouds, glow), `earth_cut` (cut-away layers + tunnel + falling 'you' dot) |
 | `sea_life.py` | `underwater` (sea floor, light rays, seaweed, sparkles, bubbles) | `jellyfish` (cute, pulsing, moods, shrink/appear), `jelly_blob`, `polyp` (grows, buds baby jellyfish), `fish`, `tank` (aquarium) |
 | `ground_water.py` | `ocean` (open sea to the horizon) | `hole` (real pit cut into any ground), `splash` (droplets + ripples), `stopwatch` (time passing) |
+| `kitchen_science.py` | `molecules` (inside your food: cute water molecules twisting, `heat` speeds them up + orange glow) | `microwave` (hollow, see-through door, bowl, `xray` + `waves`, `door_open`, `steam`), `choc_bar` (`melt`, `upright` for a pocket), `radar` (1940s magnetron rig), `popcorn` (kernels pop out), `egg_boom` (egg bursts, `splat` onto a face), `molecule`, `waves` |
 
 Read a file's docstring before using it (it is short). Add a row here for every new file.
 Worked example of a SHOW-IT video: `toon3d/stories/2026-12-14-what-if-fell-through-earth-v2-showit.json`.

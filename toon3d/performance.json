@@ -675,6 +675,28 @@
    "subs": null,
    "age_days": 1,
    "too_new": true
+  },
+  {
+   "video_id": "CM_Tr7fPIVY",
+   "date": "2026-12-16",
+   "title": "This Jellyfish Never Dies of Old Age 🪼 #shorts",
+   "format": "3d",
+   "duration": 21.8,
+   "hook": "This tiny jellyfish… never dies of old age.",
+   "ending": "A fish can still eat it… but old age? Never.",
+   "story_file": "toon3d/stories/2026-12-16-immortal-jellyfish.json",
+   "topic_type": "nature extreme with a cute animal hero (bucket 7)",
+   "experiment": "back to a STATEMENT hook about one cute hero (vs the 'What if you…' question hook) in a non-animal bucket; 7 lines / 60 words / 21.8 s, loop line echoes 'old age… never'; new sea_life library (underwater set, jellyfish, blob, polyp, fish, tank)",
+   "bucket": 7,
+   "views": null,
+   "avg_view_pct": null,
+   "avg_view_sec": null,
+   "likes": null,
+   "comments": null,
+   "shares": null,
+   "subs": null,
+   "age_days": 0,
+   "too_new": true
   }
  ]
 }
