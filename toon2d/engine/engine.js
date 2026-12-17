@@ -240,6 +240,20 @@ const SETS = {
     for (let i = 0; i < 26; i++) g.add(pine(-16 + rnd() * 34, -13 - rnd() * 16, 1.2 + rnd() * 1.4));
     return g;
   },
+  prison() {      // 1920s stone cell block: stone floor + walls, barred cell doors, high barred window with sun beam
+    const g = new THREE.Group();
+    g.add(ground(speckle('#8d8a84', ['#7c7973', '#a29e97', '#6f6c67'], 5000, [10, 10]), 30));
+    const stone = canvasTex(512, 512, (c, w, h) => { c.fillStyle = '#b9b2a6'; c.fillRect(0, 0, w, h); for (let y = 0, r = 0; y < h; y += 48, r++) for (let x = (r % 2) * -48; x < w; x += 96) { c.fillStyle = ['#b2aa9d', '#c2bbaf', '#a9a194'][(x + y) % 3 === 0 ? 0 : (x / 96 + r) % 2 ? 1 : 2]; c.fillRect(x + 3, y + 3, 90, 42); } }, [4, 2]);
+    const wall = (w, h, x, y, z, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: stone, roughness: 1 })); m.position.set(x, y, z); m.rotation.y = ry; m.receiveShadow = true; return m; };
+    g.add(wall(14, 4, 0, 2, -2.6, 0)); g.add(wall(10, 4, -4.4, 2, 0, Math.PI / 2)); g.add(wall(10, 4, 4.4, 2, 0, -Math.PI / 2));
+    for (const x of [-2.6, 2.6]) { g.add(mesh(new THREE.PlaneGeometry(1.3, 2.1), new THREE.MeshBasicMaterial({ color: col('#3a3631') }), x, 1.05, -2.58, { cast: false })); g.add(propMesh({ kind: 'bars', x, z: -2.5, w: 1.3, h: 2.1 })); }
+    g.add(mesh(new THREE.PlaneGeometry(0.9, 0.6), new THREE.MeshBasicMaterial({ color: col('#fff1c8') }), 0, 3.05, -2.58, { cast: false }));
+    g.add(propMesh({ kind: 'bars', x: 0, y: 2.75, z: -2.55, w: 0.9, h: 0.6 }));
+    const beam = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 4.2), new THREE.MeshBasicMaterial({ color: col('#fff4d0'), transparent: true, opacity: 0.12, depthWrite: false })); beam.position.set(0, 2.2, -2.3); beam.rotation.x = -0.35; g.add(beam);
+    const lamp = new THREE.PointLight(0xffd59a, 6, 8, 1.5); lamp.position.set(0, 2.9, -0.6); g.add(lamp); glowLights.push(lamp);
+    g.add(propMesh({ kind: 'bench', x: -2.6, z: -1.6, ry: 0 }));
+    return g;
+  },
 };
 
 // ------------------------------------------------------------------ PROPS (3D)
@@ -261,6 +275,11 @@ function propMesh(p) {
     g.add(mesh(new THREE.BoxGeometry(1.15, 0.45, 1.12), new THREE.MeshStandardMaterial({ color: col('#9fc3d8'), roughness: 0.2 }), -0.3, 1.18, 0, { cast: false }));
     for (const [x, z] of [[-0.9, 0.62], [0.9, 0.62], [-0.9, -0.62], [0.9, -0.62]]) { const w = mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.16, 20), STD('#1c1c1e'), x, 0.33, z); w.rotation.x = Math.PI / 2; g.add(w); }
     for (const z of [0.4, -0.4]) g.add(mesh(new THREE.SphereGeometry(0.1, 10, 8), new THREE.MeshBasicMaterial({ color: col('#fff3c4') }), 1.32, 0.75, z));
+  }
+  else if (k === 'bars') {          // iron cell bars, w x h (default 2.4 x 2.2), placeable in front of a character
+    const w = p.w || 2.4, h = p.h || 2.2, n = Math.max(3, Math.round(w / 0.24)), iron = STD('#3b3d42', { metalness: 0.5, roughness: 0.5 });
+    for (let i = 0; i <= n; i++) g.add(mesh(new THREE.CylinderGeometry(0.025, 0.025, h, 8), iron, -w / 2 + (i * w) / n, h / 2, 0));
+    for (const y of [0.04, h * 0.55, h - 0.04]) g.add(mesh(new THREE.BoxGeometry(w + 0.06, 0.06, 0.06), iron, 0, y, 0));
   }
   else if (k === 'snowman') { g.add(mesh(new THREE.SphereGeometry(0.4, 16, 12), STD('#f6f8fb'), 0, 0.38, 0)); g.add(mesh(new THREE.SphereGeometry(0.28, 16, 12), STD('#f6f8fb'), 0, 0.95, 0)); }
   g.position.set(p.x || 0, p.y || 0, p.z || 0); g.rotation.y = p.ry || 0; if (p.scale) g.scale.setScalar(p.scale);
@@ -515,7 +534,7 @@ function showSet(name) { for (const [k, g] of Object.entries(setGroups)) g.visib
 let curShot = -1, actors = [], propsGroup = null;
 function enterShot(i) {
   curShot = i; const s = SPEC.shots[i];
-  showSet(s.set || 'park'); applyTime(s.time || (['home', 'classroom', 'studio'].includes(s.set) ? 'indoor' : s.set === 'space' ? 'space' : 'day'));
+  showSet(s.set || 'park'); applyTime(s.time || (['home', 'classroom', 'studio', 'prison'].includes(s.set) ? 'indoor' : s.set === 'space' ? 'space' : 'day'));
   if (s.set === 'studio') { setGroups.studio.userData.bgMat.color.set(s.bg || '#f2b33d'); sky.visible = false; scene.fog.color.set(s.bg || '#f2b33d'); } else sky.visible = true;
   for (const a of actors) scene.remove(a.obj); actors = [];
   if (propsGroup) scene.remove(propsGroup); propsGroup = new THREE.Group(); scene.add(propsGroup);

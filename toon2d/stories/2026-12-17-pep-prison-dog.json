@@ -1,0 +1,525 @@
+{
+ "title": "This Dog Was Sent to Prison for Life 🐶 #shorts",
+ "description": "In 1924 a happy black dog walked into a real prison… with his own mugshot and inmate number.\nThe newspapers had a wild story about why.\nWould you want a prison dog as your roommate? 🐾",
+ "tags": [
+  "pep the prison dog",
+  "dog story",
+  "true story",
+  "weird history",
+  "funny history",
+  "cute dog",
+  "animated story",
+  "eastern state penitentiary",
+  "1920s history",
+  "cute animation",
+  "shorts"
+ ],
+ "music": "warm",
+ "location": {
+  "text": "USA, 1924",
+  "line": 2
+ },
+ "hero": [
+  {
+   "text": "FOR LIFE",
+   "text_hi": "UMRQAID",
+   "line": 1,
+   "at": 0.6,
+   "hold": 1.5
+  },
+  {
+   "text": "C-2559",
+   "line": 3,
+   "at": 0.5,
+   "hold": 1.6
+  }
+ ],
+ "lines": [
+  {
+   "say": "[excited] A dog was sent to prison for life.",
+   "hi": [
+    "prison",
+    "life"
+   ],
+   "say_hi": "[excited] एक कुत्ते को उम्रक़ैद की सज़ा मिली।",
+   "cap_hi": "Ek kutte ko umrqaid ki saza mili.",
+   "hi_hi": [
+    "umrqaid"
+   ],
+   "shot": {
+    "set": "prison",
+    "time": "indoor",
+    "props": [
+     {
+      "kind": "bars",
+      "x": 0,
+      "z": 0.55,
+      "w": 2.6,
+      "h": 2.2
+     }
+    ],
+    "chars": [
+     {
+      "id": "pep",
+      "kind": "dog",
+      "view": "front",
+      "look": {
+       "fur": "#33302c",
+       "belly": "#5e554c",
+       "ears": "floppy",
+       "collar": "#d33b3b"
+      },
+      "x": 0,
+      "z": 0,
+      "pose": "happy",
+      "expr": "happy"
+     }
+    ],
+    "cam": {
+     "move": "punch",
+     "target": "pep",
+     "target_y": 0.75,
+     "dist": 2.9,
+     "height": 0.5,
+     "lens": 40
+    }
+   }
+  },
+  {
+   "say": "Newspapers said he killed the governor's cat.",
+   "hi": [
+    "killed",
+    "cat"
+   ],
+   "say_hi": "अख़बारों ने कहा, उसने गवर्नर की बिल्ली मार दी।",
+   "cap_hi": "Akhbaaron ne kaha, usne governor ki billi maar di.",
+   "hi_hi": [
+    "billi"
+   ],
+   "shot": {
+    "set": "home",
+    "time": "indoor",
+    "props": [
+     {
+      "kind": "sign",
+      "x": -0.55,
+      "z": -0.9,
+      "text": "CAT KILLER?!",
+      "scale": 0.8
+     }
+    ],
+    "chars": [
+     {
+      "id": "gov",
+      "kind": "human",
+      "view": "front",
+      "look": {
+       "skin": "#f0c8a0",
+       "hair": "#8a8580",
+       "top": "#2f3446",
+       "bottom": "#2f3446",
+       "shoes": "#1c1c1e",
+       "hat": "bowler",
+       "hat_color": "#2a2a2e",
+       "age": "adult",
+       "moustache": true
+      },
+      "x": 0.6,
+      "z": -0.3,
+      "pose": "idle",
+      "expr": "normal",
+      "at": 1.0,
+      "to_pose": "shock",
+      "to_expr": "shock"
+     },
+     {
+      "id": "pep",
+      "kind": "dog",
+      "view": "front",
+      "look": {
+       "fur": "#33302c",
+       "belly": "#5e554c",
+       "ears": "floppy",
+       "collar": "#d33b3b"
+      },
+      "x": -0.05,
+      "z": 0.3,
+      "pose": "idle",
+      "expr": "normal",
+      "at": 1.2,
+      "to_expr": "shock"
+     }
+    ],
+    "cam": {
+     "move": "push",
+     "target": [
+      0,
+      0.8,
+      0
+     ],
+     "dist": 5.8,
+     "height": 1.0,
+     "lens": 36
+    }
+   }
+  },
+  {
+   "say": "[rushed] He even got a mugshot… and a prison number.",
+   "hi": [
+    "mugshot",
+    "number"
+   ],
+   "say_hi": "[rushed] उसकी मगशॉट भी खिंची… और क़ैदी नंबर भी मिला।",
+   "cap_hi": "Uski mugshot bhi khinchi… aur qaidi number bhi mila.",
+   "hi_hi": [
+    "mugshot",
+    "number"
+   ],
+   "shot": {
+    "set": "studio",
+    "bg": "#a9b3bf",
+    "trans": "flash",
+    "props": [
+     {
+      "kind": "sign",
+      "x": 0.55,
+      "z": 0.35,
+      "text": "C-2559",
+      "scale": 0.45
+     }
+    ],
+    "chars": [
+     {
+      "id": "pep",
+      "kind": "dog",
+      "view": "front",
+      "look": {
+       "fur": "#33302c",
+       "belly": "#5e554c",
+       "ears": "floppy",
+       "collar": "#d33b3b"
+      },
+      "x": -0.25,
+      "z": 0,
+      "pose": "idle",
+      "expr": "normal",
+      "at": 1.3,
+      "to_expr": "shock"
+     }
+    ],
+    "cam": {
+     "move": "punch",
+     "target": [
+      0.1,
+      0.75,
+      0
+     ],
+     "dist": 3.4,
+     "height": 0.5,
+     "lens": 40,
+     "shake_at": 1.3
+    }
+   }
+  },
+  {
+   "say": "[dramatic tone] But the cat story… was never true.",
+   "hi": [
+    "never",
+    "true"
+   ],
+   "say_hi": "[dramatic tone] लेकिन बिल्ली वाली बात… कभी सच थी ही नहीं।",
+   "cap_hi": "Lekin billi wali baat… kabhi sach thi hi nahi.",
+   "hi_hi": [
+    "kabhi",
+    "sach"
+   ],
+   "shot": {
+    "set": "home",
+    "time": "sunset",
+    "trans": "black",
+    "props": [
+     {
+      "kind": "sign",
+      "x": -0.55,
+      "z": -0.9,
+      "text": "NO CAT!",
+      "scale": 0.8
+     }
+    ],
+    "chars": [
+     {
+      "id": "gov",
+      "kind": "human",
+      "view": "front",
+      "look": {
+       "skin": "#f0c8a0",
+       "hair": "#8a8580",
+       "top": "#2f3446",
+       "bottom": "#2f3446",
+       "shoes": "#1c1c1e",
+       "hat": "bowler",
+       "hat_color": "#2a2a2e",
+       "age": "adult",
+       "moustache": true
+      },
+      "x": 0.6,
+      "z": -0.3,
+      "pose": "idle",
+      "expr": "normal",
+      "at": 1.1,
+      "to_pose": "point",
+      "to_expr": "happy"
+     },
+     {
+      "id": "pep",
+      "kind": "dog",
+      "view": "front",
+      "look": {
+       "fur": "#33302c",
+       "belly": "#5e554c",
+       "ears": "floppy",
+       "collar": "#d33b3b"
+      },
+      "x": -0.05,
+      "z": 0.3,
+      "pose": "idle",
+      "expr": "sad",
+      "at": 1.3,
+      "to_pose": "happy",
+      "to_expr": "happy"
+     }
+    ],
+    "cam": {
+     "move": "orbit",
+     "target": [
+      0,
+      0.8,
+      0
+     ],
+     "dist": 5.8,
+     "height": 1.0,
+     "lens": 36,
+     "angle": 0.25
+    }
+   }
+  },
+  {
+   "say": "[softly] The governor sent him to cheer the prisoners up.",
+   "hi": [
+    "cheer"
+   ],
+   "say_hi": "[softly] गवर्नर ने उसे क़ैदियों का दिल बहलाने भेजा था।",
+   "cap_hi": "Governor ne use qaidiyon ka dil behlane bheja tha.",
+   "hi_hi": [
+    "dil",
+    "behlane"
+   ],
+   "shot": {
+    "set": "prison",
+    "time": "indoor",
+    "chars": [
+     {
+      "id": "inmate1",
+      "kind": "human",
+      "view": "front",
+      "look": {
+       "skin": "#e0b48c",
+       "hair": "#2a1d14",
+       "top": "#8f949c",
+       "bottom": "#8f949c",
+       "shoes": "#2a2a2e",
+       "hat": "cap",
+       "hat_color": "#7c818a",
+       "age": "adult"
+      },
+      "x": -0.9,
+      "z": -0.6,
+      "pose": "sad",
+      "expr": "sad",
+      "at": 1.2,
+      "to_pose": "cheer",
+      "to_expr": "happy"
+     },
+     {
+      "id": "inmate2",
+      "kind": "human",
+      "view": "front",
+      "look": {
+       "skin": "#c98e62",
+       "hair": "#4a3020",
+       "top": "#8f949c",
+       "bottom": "#8f949c",
+       "shoes": "#2a2a2e",
+       "age": "adult",
+       "moustache": true
+      },
+      "x": 0.45,
+      "z": -0.6,
+      "pose": "sad",
+      "expr": "sad",
+      "at": 1.4,
+      "to_pose": "wave",
+      "to_expr": "happy"
+     },
+     {
+      "id": "pep",
+      "kind": "dog",
+      "view": "side",
+      "look": {
+       "fur": "#33302c",
+       "belly": "#5e554c",
+       "ears": "floppy",
+       "collar": "#d33b3b"
+      },
+      "x": 1.3,
+      "z": 0.4,
+      "pose": "run",
+      "walk_to": [
+       -0.2,
+       0.45
+      ],
+      "expr": "happy"
+     }
+    ],
+    "cam": {
+     "move": "pull",
+     "target": [
+      -0.2,
+      0.8,
+      -0.2
+     ],
+     "dist": 7.0,
+     "height": 1.1,
+     "lens": 36
+    }
+   }
+  },
+  {
+   "say": "[laughs] So many treats… they put him on a diet!",
+   "hi": [
+    "treats",
+    "diet"
+   ],
+   "say_hi": "[laughs] इतनी ट्रीट्स मिलीं… कि उसे डाइट पर डालना पड़ा!",
+   "cap_hi": "Itni treats milin… ke use diet par daalna pada!",
+   "hi_hi": [
+    "treats",
+    "diet"
+   ],
+   "shot": {
+    "set": "prison",
+    "time": "indoor",
+    "props": [
+     {
+      "kind": "bowl",
+      "x": -0.45,
+      "z": 0.55,
+      "color": "#d24b4b"
+     },
+     {
+      "kind": "bowl",
+      "x": 0.4,
+      "z": 0.6,
+      "color": "#3d7bd2"
+     },
+     {
+      "kind": "bowl",
+      "x": -0.1,
+      "z": 0.8,
+      "color": "#e2a53c"
+     },
+     {
+      "kind": "sign",
+      "x": 0.7,
+      "z": -0.6,
+      "text": "DIET!",
+      "scale": 0.6
+     }
+    ],
+    "chars": [
+     {
+      "id": "pep",
+      "kind": "dog",
+      "view": "front",
+      "look": {
+       "fur": "#33302c",
+       "belly": "#5e554c",
+       "ears": "floppy",
+       "collar": "#d33b3b"
+      },
+      "x": -0.15,
+      "z": 0.1,
+      "pose": "happy",
+      "expr": "happy",
+      "scale": 1.25,
+      "at": 1.2,
+      "to_pose": "sad",
+      "to_expr": "shock"
+     }
+    ],
+    "cam": {
+     "move": "push",
+     "target": [
+      0,
+      0.75,
+      0.2
+     ],
+     "dist": 4.3,
+     "height": 0.7,
+     "lens": 38
+    }
+   }
+  },
+  {
+   "say": "[whispers] That's why a happy dog went to prison… for life.",
+   "hi": [
+    "happy",
+    "life"
+   ],
+   "say_hi": "[whispers] इसीलिए एक प्यारे कुत्ते को… उम्रक़ैद मिली।",
+   "cap_hi": "Isiliye ek pyaare kutte ko… umrqaid mili.",
+   "hi_hi": [
+    "pyaare",
+    "umrqaid"
+   ],
+   "shot": {
+    "set": "prison",
+    "time": "indoor",
+    "props": [
+     {
+      "kind": "bars",
+      "x": 0,
+      "z": 0.55,
+      "w": 2.6,
+      "h": 2.2
+     }
+    ],
+    "chars": [
+     {
+      "id": "pep",
+      "kind": "dog",
+      "view": "front",
+      "look": {
+       "fur": "#33302c",
+       "belly": "#5e554c",
+       "ears": "floppy",
+       "collar": "#d33b3b"
+      },
+      "x": 0,
+      "z": 0,
+      "pose": "wave",
+      "expr": "happy"
+     }
+    ],
+    "cam": {
+     "move": "push",
+     "target": "pep",
+     "target_y": 0.75,
+     "dist": 2.9,
+     "height": 0.5,
+     "lens": 40
+    }
+   }
+  }
+ ]
+}

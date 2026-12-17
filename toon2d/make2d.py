@@ -370,9 +370,10 @@ def sfx(spec, rng):
 AMB = {"snow": "cold wind in snowy mountains", "desert": "dry desert wind ambience", "beach": "ocean waves on a beach ambience",
        "space": "a low deep space drone ambience", "home": "quiet room tone ambience", "classroom": "quiet room tone ambience",
        "station": "a train station platform ambience", "town": "a quiet town street ambience",
-       "park": "birds singing in a park, ambience", "road": "birds singing in a field, ambience", "camp": "birds singing in a field, ambience"}
+       "park": "birds singing in a park, ambience", "road": "birds singing in a field, ambience", "camp": "birds singing in a field, ambience",
+       "prison": "a quiet echoing stone hall ambience"}
 GROUND = {"snow": "snow", "desert": "sand", "beach": "sand", "home": "a wooden floor", "classroom": "a wooden floor", "space": "gravel",
-          "station": "concrete", "town": "gravel", "road": "gravel", "park": "grass", "camp": "grass"}
+          "station": "concrete", "town": "gravel", "road": "gravel", "park": "grass", "camp": "grass", "prison": "concrete"}
 
 
 def ambience_for(s):
@@ -380,7 +381,7 @@ def ambience_for(s):
     if st == "studio": return None
     if "rain" in fx: return "light rain ambience"
     if st == "snow" or "snow" in fx or tm == "snow": return AMB["snow"]
-    if tm == "night" and st not in ("home", "classroom", "space"): return "crickets at night"
+    if tm == "night" and st not in ("home", "classroom", "space", "prison"): return "crickets at night"
     return AMB.get(st)
 
 

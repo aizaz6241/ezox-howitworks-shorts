@@ -52,14 +52,15 @@ and list it in this menu for next time. Never swap it for a generic set.
   pines + mountains, falling snow), `desert` (cactus, mesas), `park` (trees, pond, flowers, bench), `home` (cosy
   room: table, sofa, rug, window), `station` (platform, rails, station house), `camp` (army tents, crates),
   `space` (Moon surface, Earth + stars — time `space`), `beach` (sand, sea, palms), `classroom` (blackboard, desks),
+  `prison` (1920s stone cell block: barred cell doors, high barred window — time `indoor`),
   `studio` + `"bg": "#hex"` (clean coloured backdrop for numbers, "BUT…", abstract what-if moments).
 - **time**: `day`, `sunset`, `night` (stars, lamps glow), `snow` (soft white light), `indoor` (home/classroom/studio
   default), `space` (space default).
 - **fx** (optional): `["snow"]`, `["rain"]`, `["dust"]`, `["fireflies"]` (snow set adds snow by itself).
 - **trans** (into this shot): `cut` (default), `black` (dip to black — use on the "But…" turn), `flash` (white pop
   — use on the big surprise).
-- **props**: `{"kind": "car|crate|bench|table|sofa|suitcase|ball|bowl|fire|sign|snowman", "x":0, "z":0, "ry":0,
-  "color": "#hex", "text": "FOR sign", "scale": 1}`.
+- **props**: `{"kind": "car|crate|bench|table|sofa|suitcase|ball|bowl|fire|sign|snowman|bars", "x":0, "z":0, "ry":0,
+  "color": "#hex", "text": "FOR sign", "scale": 1}`. `bars` = iron cell bars (`"w"`, `"h"`, default 2.4×2.2) — put at z 0.55 in front of a char at z 0 for "behind bars"; keep sign text ≤ 10 chars and signs within x −0.6…+0.7 or the frame cuts them.
 - **chars**: `{"id": "bobbie", "kind": "human|dog|cat|bear", "view": "front|side", "look": {...}, "x":0, "z":0,
   "pose": "...", "expr": "normal|happy|sad|shock|tired", "walk_to": [x, z], "at": 1.0, "to_pose": "...",
   "to_expr": "...", "phase": 0.5, "scale": 1}` — keep the SAME `look` for a character in every shot.
