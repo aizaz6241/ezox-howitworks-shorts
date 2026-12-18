@@ -1,0 +1,592 @@
+{
+ "title": "A Kid Forgot His Drink… and Invented Popsicles 🧊 #shorts",
+ "description": "In 1905, an 11-year-old left his soda outside on a cold night.\nWhat he found the next morning is probably in your freezer right now.",
+ "tags": [
+  "popsicle",
+  "Frank Epperson",
+  "invented by a kid",
+  "kid inventor",
+  "accidental invention",
+  "true story",
+  "cute",
+  "animated story",
+  "3d animation",
+  "history for kids",
+  "shorts"
+ ],
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "This kid forgot his drink and invented popsicles!",
+     "spoken": "[excited] This kid forgot his drink and invented popsicles!",
+     "text_hi": "Is bachche ne drink bhool kar popsicle bana di!",
+     "spoken_hi": "[excited] इस बच्चे ने ड्रिंक भूलकर पॉप्सिकल बना दी!",
+     "hero": "INVENTED BY A KID",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "porch",
+      "time": "day",
+      "frost": 1,
+      "sparkle": true,
+      "mood": "cinema",
+      "chars": [
+       {
+        "look": "kid",
+        "pos": [
+         0.25,
+         0.9
+        ],
+        "face": -20,
+        "pose": "stand",
+        "to_pose": "shock",
+        "at": 0.35,
+        "style": {
+         "top": "#3d6fb6",
+         "bottom": "#5a4632",
+         "hair": "#5a3a22",
+         "hairstyle": "short"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "popsicle",
+        "shape": "cup",
+        "pos": [
+         -0.12,
+         -0.3,
+         0.36
+        ],
+        "rot": 0,
+        "scale": 3.4,
+        "sparkle": true,
+        "anim": {
+         "bob": 0.02,
+         "spin": 40,
+         "ease": "linear"
+        }
+       },
+       {
+        "type": "soda_cup",
+        "empty": true,
+        "pos": [
+         0.65,
+         0.7,
+         0
+        ],
+        "rot": 0,
+        "scale": 2.2
+       }
+      ],
+      "cam": {
+       "target": [
+        0.05,
+        0.4,
+        0.55
+       ],
+       "dist": 3.8,
+       "height": 0.7,
+       "angle": 0,
+       "move": "push",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.6
+      },
+      "still_at": 0.5
+     }
+    },
+    {
+     "id": 2,
+     "text": "In 1905, Frank stirred soda powder into water.",
+     "spoken": "In 1905, Frank stirred soda powder into water.",
+     "text_hi": "1905 mein, Frank ne paani mein soda powder ghola.",
+     "spoken_hi": "उन्नीस सौ पाँच में, फ्रैंक ने पानी में सोडा पाउडर घोला।",
+     "hero": "1905",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "kitchen",
+      "trans": "slide",
+      "chars": [
+       {
+        "look": "kid",
+        "pos": [
+         -0.42,
+         0.85
+        ],
+        "face": 45,
+        "pose": "hold",
+        "style": {
+         "top": "#3d6fb6",
+         "bottom": "#5a4632",
+         "hair": "#5a3a22",
+         "hairstyle": "short"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "table",
+        "pos": [
+         0.3,
+         1.15,
+         0
+        ],
+        "rot": 0,
+        "scale": 1
+       },
+       {
+        "type": "soda_cup",
+        "stir": true,
+        "pos": [
+         0.02,
+         1.0,
+         0.755
+        ],
+        "rot": 0,
+        "scale": 2.4
+       },
+       {
+        "type": "bowl",
+        "pos": [
+         0.45,
+         1.25,
+         0.755
+        ],
+        "rot": 0,
+        "scale": 0.7,
+        "color": "#ff9aa6"
+       }
+      ],
+      "cam": {
+       "target": [
+        -0.08,
+        1.0,
+        0.8
+       ],
+       "dist": 5.0,
+       "height": 1.3,
+       "angle": -15,
+       "move": "orbit",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.8
+      },
+      "still_at": 0.5
+     }
+    },
+    {
+     "id": 3,
+     "text": "Then he left it outside… with the stick still in.",
+     "spoken": "[rushed] Then he left it outside… with the stick still in.",
+     "text_hi": "Phir woh use bahar bhool gaya… dandi andar hi thi.",
+     "spoken_hi": "[rushed] फिर वो उसे बाहर भूल गया… डंडी अंदर ही थी।",
+     "hero": "STICK STILL IN",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "porch",
+      "time": "sunset",
+      "trans": "slide",
+      "chars": [
+       {
+        "look": "kid",
+        "pos": [
+         0.18,
+         1.1
+        ],
+        "face": 180,
+        "pose": "walk",
+        "walk_to": [
+         0.35,
+         2.0
+        ],
+        "style": {
+         "top": "#3d6fb6",
+         "bottom": "#5a4632",
+         "hair": "#5a3a22",
+         "hairstyle": "short"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "soda_cup",
+        "pos": [
+         -0.2,
+         0.2,
+         0
+        ],
+        "rot": 0,
+        "scale": 2.6
+       }
+      ],
+      "cam": {
+       "target": [
+        -0.02,
+        0.6,
+        0.3
+       ],
+       "dist": 3.8,
+       "height": 0.55,
+       "angle": 10,
+       "move": "pan_left",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.8
+      },
+      "still_at": 0.5
+     }
+    },
+    {
+     "id": 4,
+     "text": "But that night, it got freezing cold.",
+     "spoken": "[dramatic tone] But that night, it got freezing cold.",
+     "text_hi": "Lekin us raat… kadaake ki thand padi.",
+     "spoken_hi": "[dramatic tone] लेकिन उस रात… कड़ाके की ठंड पड़ी।",
+     "hero": "FREEZING!",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "porch",
+      "time": "night",
+      "frost": [
+       0.05,
+       0.9
+      ],
+      "sparkle": true,
+      "trans": "black",
+      "chars": [],
+      "props": [
+       {
+        "type": "soda_cup",
+        "freeze": [
+         0.15,
+         0.9
+        ],
+        "pos": [
+         0.0,
+         0.3,
+         0
+        ],
+        "rot": 0,
+        "scale": 2.8
+       },
+       {
+        "type": "thermometer",
+        "drop": [
+         0.1,
+         0.8
+        ],
+        "pos": [
+         0.55,
+         2.24,
+         0.55
+        ],
+        "rot": 0,
+        "scale": 1.7
+       }
+      ],
+      "cam": {
+       "target": [
+        0.15,
+        0.8,
+        0.4
+       ],
+       "dist": 3.4,
+       "height": 0.6,
+       "angle": -10,
+       "move": "push",
+       "amount": 0.7,
+       "lens": 50,
+       "fstop": 2.8
+      },
+      "still_at": 0.8
+     }
+    },
+    {
+     "id": 5,
+     "text": "By morning… his soda was ice, on a stick!",
+     "spoken": "[gasps] By morning… his soda was ice, on a stick!",
+     "text_hi": "Subah tak… soda barf ban gaya, dandi par!",
+     "spoken_hi": "[gasps] सुबह तक… सोडा बर्फ बन गया, डंडी पर!",
+     "hero": "ICE ON A STICK!",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "porch",
+      "time": "day",
+      "frost": 1,
+      "sparkle": true,
+      "chars": [
+       {
+        "look": "kid",
+        "pos": [
+         -0.28,
+         0.9
+        ],
+        "face": 40,
+        "pose": "stand",
+        "to_pose": "shock",
+        "at": 0.45,
+        "style": {
+         "top": "#3d6fb6",
+         "bottom": "#5a4632",
+         "hair": "#5a3a22",
+         "hairstyle": "short"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "soda_cup",
+        "empty": true,
+        "pos": [
+         0.15,
+         0.5,
+         0
+        ],
+        "rot": 0,
+        "scale": 2.6
+       },
+       {
+        "type": "popsicle",
+        "shape": "cup",
+        "pos": [
+         0.15,
+         0.5,
+         -0.14
+        ],
+        "rot": 0,
+        "scale": 2.6,
+        "sparkle": true,
+        "anim": {
+         "move_to": [
+          0.15,
+          0.5,
+          0.42
+         ],
+         "from": 0.2,
+         "until": 0.55,
+         "ease": "out"
+        }
+       }
+      ],
+      "cam": {
+       "target": [
+        0.0,
+        0.65,
+        0.45
+       ],
+       "dist": 4.2,
+       "height": 0.7,
+       "angle": 0,
+       "move": "punch",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.6,
+       "shake": 0.6,
+       "shake_at": 0.45
+      },
+      "still_at": 0.7
+     }
+    },
+    {
+     "id": 6,
+     "text": "Years later, his kids named it… Pop's 'sicle!",
+     "spoken": "[laughs] Years later, his kids named it… Pop's 'sicle!",
+     "text_hi": "Saalon baad, uske bachchon ne naam rakha… Pop's-sicle!",
+     "spoken_hi": "[laughs] सालों बाद, उसके बच्चों ने नाम रखा… पॉप्स-सिकल!",
+     "hero": "POP'S 'SICLE",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "sea",
+      "time": "day",
+      "trans": "dissolve",
+      "chars": [
+       {
+        "look": "man",
+        "pos": [
+         0,
+         1.3
+        ],
+        "face": 0,
+        "pose": "happy",
+        "style": {
+         "top": "#3d6fb6",
+         "bottom": "#5a4632",
+         "hair": "#5a3a22",
+         "hairstyle": "short"
+        }
+       },
+       {
+        "look": "kid",
+        "pos": [
+         -0.8,
+         0.85
+        ],
+        "face": 35,
+        "pose": "cheer",
+        "style": {
+         "top": "#ffd23f",
+         "hair": "#3a2516"
+        }
+       },
+       {
+        "look": "kid",
+        "pos": [
+         0.8,
+         0.85
+        ],
+        "face": -35,
+        "pose": "cheer",
+        "style": {
+         "top": "#59c36a",
+         "hair": "#3a2516",
+         "hairstyle": "long"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "popsicle",
+        "shape": "bar",
+        "color": "#ff8a2a",
+        "pos": [
+         -0.62,
+         0.6,
+         0.55
+        ],
+        "rot": 0,
+        "scale": 1.8,
+        "anim": {
+         "bob": 0.03
+        }
+       },
+       {
+        "type": "popsicle",
+        "shape": "bar",
+        "color": "#3aa0ff",
+        "pos": [
+         0.62,
+         0.6,
+         0.55
+        ],
+        "rot": 0,
+        "scale": 1.8,
+        "anim": {
+         "bob": 0.03
+        }
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        1.0,
+        0.6
+       ],
+       "dist": 6.0,
+       "height": 1.1,
+       "angle": -10,
+       "move": "orbit",
+       "amount": 0.5,
+       "lens": 60,
+       "fstop": 2.0
+      },
+      "still_at": 0.5
+     }
+    },
+    {
+     "id": 7,
+     "text": "All because one kid… forgot his drink.",
+     "spoken": "[whispers] All because one kid… forgot his drink.",
+     "text_hi": "Sab isliye… kyunki ek bachcha drink bhool gaya.",
+     "spoken_hi": "[whispers] सब इसलिए… क्योंकि एक बच्चा ड्रिंक भूल गया।",
+     "hero": "2 BILLION A YEAR",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "porch",
+      "time": "day",
+      "frost": 1,
+      "sparkle": true,
+      "mood": "cinema",
+      "trans": "fade",
+      "chars": [
+       {
+        "look": "kid",
+        "pos": [
+         0.25,
+         0.9
+        ],
+        "face": -20,
+        "pose": "happy",
+        "style": {
+         "top": "#3d6fb6",
+         "bottom": "#5a4632",
+         "hair": "#5a3a22",
+         "hairstyle": "short"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "popsicle",
+        "shape": "cup",
+        "pos": [
+         -0.12,
+         -0.3,
+         0.36
+        ],
+        "rot": 0,
+        "scale": 3.4,
+        "sparkle": true,
+        "anim": {
+         "bob": 0.02,
+         "spin": 40,
+         "ease": "linear"
+        }
+       },
+       {
+        "type": "pop_pile",
+        "pos": [
+         -0.95,
+         1.0,
+         0
+        ],
+        "r": 0.45,
+        "count": 60,
+        "pop_in": [
+         0.05,
+         0.7
+        ],
+        "rot": 0,
+        "scale": 2.2
+       }
+      ],
+      "cam": {
+       "target": [
+        0.05,
+        0.4,
+        0.55
+       ],
+       "dist": 3.8,
+       "height": 0.7,
+       "angle": 0,
+       "move": "rise",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.6
+      },
+      "still_at": 0.8
+     }
+    }
+   ]
+  }
+ ]
+}

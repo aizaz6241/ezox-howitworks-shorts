@@ -225,5 +225,25 @@
   "hook": "A dog was sent to prison for life.",
   "experiment": "'famous rumour → real truth' twist: hook states the shocking rumour, the 'But…' line flips it, payoff is a laugh (treats → diet) to lift likes/shares; hook 2.4 s, 59 words, 22.7 s",
   "score": "24"
+ },
+ {
+  "date": "2026-12-18",
+  "story": "Frank Epperson, the 11-year-old who invented the popsicle: in 1905 (San Francisco) he left soda powder + water with a stirring stick on the porch on a record-cold night; by morning it was ice on a stick. Patented 1923/24 as the Epsicle; his kids renamed it Pop's 'sicle.",
+  "shape": "3d",
+  "style": "blender3d",
+  "title": "A Kid Forgot His Drink… and Invented Popsicles 🧊 #shorts",
+  "video_id": "Gz_tTGuUrbw",
+  "duration": 27.2,
+  "tiktok": "ok (Buffer share_now, Hindi)",
+  "tiktok_lang": "hi",
+  "instagram": "ok (Buffer Reel, Hindi)",
+  "fact_notes": "NPR The Salt 2015 + Lemelson-MIT: age 11, 1905, soda powder + water + stirring stick left out overnight on the porch, froze (record low temps); patent 1923 (applied)/1924; name Epsicle → his kids called it Pop's 'sicle; NPR: ~2 billion Popsicles sold a year (hero word).",
+  "bucket": 6,
+  "topic_type": "kid who did something huge (accidental invention)",
+  "hook": "This kid forgot his drink and invented popsicles!",
+  "experiment": "strange OBJECT first: frame 1 = giant sparkling ice pop on a stick in the foreground, shocked kid behind (earlier first frames = hero alone); statement hook 3.1 s, 57 words, loop line echoes 'forgot his drink'",
+  "score": 23,
+  "sync": "ok (en 27.20 s / hi 27.20 s)",
+  "pieces": "toon3d/pieces/frozen_treats.py (porch, soda_cup, popsicle, pop_pile, thermometer)"
  }
 ]
