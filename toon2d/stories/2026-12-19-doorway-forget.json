@@ -1,0 +1,441 @@
+{
+ "title": "Why Doors Make You Forget Things 🚪 #shorts",
+ "description": "You walk into a room… and forget why. It's not just you.\nScientists found the sneaky reason.\nWhat's the last thing a door made YOU forget? 🚪",
+ "tags": [
+  "doorway effect",
+  "why do i forget",
+  "brain facts",
+  "fun facts",
+  "psychology facts",
+  "memory",
+  "you",
+  "animated story",
+  "cute animation",
+  "2d animation",
+  "shorts"
+ ],
+ "music": "warm",
+ "location": {
+  "text": "USA, 2011",
+  "line": 4
+ },
+ "hero": [
+  {
+   "text": "NEW SCENE!",
+   "text_hi": "NAYA SCENE!",
+   "line": 6,
+   "at": 0.5,
+   "hold": 1.5
+  },
+  {
+   "text": "BLAME THE DOOR",
+   "text_hi": "DARWAAZA!",
+   "line": 7,
+   "at": 0.9,
+   "hold": 1.6
+  }
+ ],
+ "lines": [
+  {
+   "say": "[excited] Walking through a door makes you forget.",
+   "hi": [
+    "door",
+    "forget"
+   ],
+   "say_hi": "[excited] दरवाज़े से गुज़रते ही आप भूल जाते हैं।",
+   "cap_hi": "Darwaaze se guzarte hi aap bhool jaate hain.",
+   "hi_hi": [
+    "Darwaaze",
+    "bhool"
+   ],
+   "shot": {
+    "set": "home",
+    "time": "indoor",
+    "props": [
+     {
+      "kind": "doorway",
+      "x": 0,
+      "z": -0.9
+     }
+    ],
+    "chars": [
+     {
+      "id": "you",
+      "kind": "human",
+      "view": "front",
+      "look": {
+       "hair": "#3a2516",
+       "top": "#e2643c",
+       "bottom": "#2f3446"
+      },
+      "x": 0,
+      "z": 0,
+      "pose": "idle",
+      "expr": "shock"
+     }
+    ],
+    "cam": {
+     "move": "punch",
+     "target": "you",
+     "target_y": 0.8,
+     "dist": 2.9,
+     "height": 0.5,
+     "lens": 40
+    }
+   }
+  },
+  {
+   "say": "You go to the kitchen for one thing…",
+   "hi": [
+    "kitchen",
+    "one"
+   ],
+   "say_hi": "आप किचन में कुछ लेने जाते हैं…",
+   "cap_hi": "Aap kitchen mein kuch lene jaate hain…",
+   "hi_hi": [
+    "kitchen"
+   ],
+   "shot": {
+    "set": "home",
+    "time": "indoor",
+    "props": [
+     {
+      "kind": "doorway",
+      "x": -0.3,
+      "z": -1.0
+     }
+    ],
+    "chars": [
+     {
+      "id": "you",
+      "kind": "human",
+      "view": "front",
+      "look": {
+       "hair": "#3a2516",
+       "top": "#e2643c",
+       "bottom": "#2f3446"
+      },
+      "x": 1.3,
+      "z": 0.3,
+      "pose": "walk",
+      "expr": "happy",
+      "walk_to": [
+       -0.2,
+       -0.45
+      ]
+     }
+    ],
+    "cam": {
+     "move": "pan_left",
+     "target": "you",
+     "target_y": 0.8,
+     "dist": 4.6,
+     "height": 0.7,
+     "lens": 36,
+     "amount": 0.5
+    }
+   }
+  },
+  {
+   "say": "[pause] But you step through the door… and it's gone.",
+   "hi": [
+    "gone"
+   ],
+   "say_hi": "[pause] लेकिन दरवाज़ा पार किया… और सब ग़ायब!",
+   "cap_hi": "Lekin darwaaza paar kiya… aur sab ghaayab!",
+   "hi_hi": [
+    "ghaayab"
+   ],
+   "shot": {
+    "set": "home",
+    "time": "indoor",
+    "trans": "black",
+    "props": [
+     {
+      "kind": "doorway",
+      "x": -0.5,
+      "z": -1.0,
+      "glow": "#d9ecff"
+     },
+     {
+      "kind": "fridge",
+      "x": 0.5,
+      "z": -0.65,
+      "ry": -0.3
+     }
+    ],
+    "chars": [
+     {
+      "id": "you",
+      "kind": "human",
+      "view": "front",
+      "look": {
+       "hair": "#3a2516",
+       "top": "#e2643c",
+       "bottom": "#2f3446"
+      },
+      "x": -0.3,
+      "z": 0.1,
+      "pose": "idle",
+      "expr": "happy",
+      "at": 1.1,
+      "to_pose": "shock",
+      "to_expr": "shock"
+     }
+    ],
+    "cam": {
+     "move": "push",
+     "target": "you",
+     "target_y": 0.8,
+     "dist": 4.3,
+     "height": 0.6,
+     "lens": 38,
+     "shake_at": 1.1
+    }
+   }
+  },
+  {
+   "say": "[rushed] Scientists tested it: no door, people remembered more.",
+   "hi": [
+    "no",
+    "door",
+    "more"
+   ],
+   "say_hi": "[rushed] साइंटिस्ट्स ने टेस्ट किया: बिना दरवाज़े के, ज़्यादा याद रहा।",
+   "cap_hi": "Scientists ne test kiya: bina darwaaze ke, zyada yaad raha.",
+   "hi_hi": [
+    "bina",
+    "zyada"
+   ],
+   "shot": {
+    "set": "classroom",
+    "time": "indoor",
+    "props": [
+     {
+      "kind": "sign",
+      "x": -0.75,
+      "z": -0.2,
+      "text": "NO DOOR",
+      "scale": 0.65
+     }
+    ],
+    "chars": [
+     {
+      "id": "sci",
+      "kind": "human",
+      "view": "front",
+      "look": {
+       "skin": "#e9c29c",
+       "hair": "#d8d4cc",
+       "top": "#f2f2f0",
+       "bottom": "#4a4f5c",
+       "age": "old",
+       "glasses": true
+      },
+      "x": 0.68,
+      "z": -0.2,
+      "pose": "point",
+      "expr": "happy"
+     },
+     {
+      "id": "you",
+      "kind": "human",
+      "view": "front",
+      "look": {
+       "hair": "#3a2516",
+       "top": "#e2643c",
+       "bottom": "#2f3446"
+      },
+      "x": 0.12,
+      "z": 0.25,
+      "pose": "idle",
+      "expr": "normal",
+      "at": 1.2,
+      "to_pose": "cheer",
+      "to_expr": "happy"
+     }
+    ],
+    "cam": {
+     "move": "orbit",
+     "target": [
+      0,
+      0.85,
+      0
+     ],
+     "dist": 6.2,
+     "height": 0.9,
+     "lens": 36,
+     "amount": 0.6
+    }
+   }
+  },
+  {
+   "say": "Your brain saves your day in scenes… like a movie.",
+   "hi": [
+    "scenes",
+    "movie"
+   ],
+   "say_hi": "आपका दिमाग़ दिन को सीन्स में सेव करता है… फ़िल्म की तरह।",
+   "cap_hi": "Aapka dimaagh din ko scenes mein save karta hai… film ki tarah.",
+   "hi_hi": [
+    "scenes",
+    "film"
+   ],
+   "shot": {
+    "set": "studio",
+    "bg": "#2b2f4a",
+    "props": [
+     {
+      "kind": "film",
+      "x": 0,
+      "y": 1.95,
+      "z": -0.6,
+      "w": 3.0
+     }
+    ],
+    "chars": [
+     {
+      "id": "you",
+      "kind": "human",
+      "view": "front",
+      "look": {
+       "hair": "#3a2516",
+       "top": "#e2643c",
+       "bottom": "#2f3446"
+      },
+      "x": 0.1,
+      "z": 0.2,
+      "pose": "point",
+      "expr": "happy"
+     }
+    ],
+    "cam": {
+     "move": "rise",
+     "target": [
+      0,
+      1.2,
+      0
+     ],
+     "dist": 4.6,
+     "height": 0.6,
+     "lens": 36,
+     "amount": 0.6
+    }
+   }
+  },
+  {
+   "say": "[excited] A door says 'new scene!'… and files the old one.",
+   "hi": [
+    "new",
+    "scene"
+   ],
+   "say_hi": "[excited] दरवाज़ा कहता है 'नया सीन!'… और पुराना फ़ाइल हो जाता है।",
+   "cap_hi": "Darwaaza kehta hai 'naya scene!'… aur puraana file ho jaata hai.",
+   "hi_hi": [
+    "naya",
+    "scene"
+   ],
+   "shot": {
+    "set": "home",
+    "time": "indoor",
+    "trans": "flash",
+    "props": [
+     {
+      "kind": "doorway",
+      "x": 0,
+      "z": -0.9
+     }
+    ],
+    "chars": [
+     {
+      "id": "you",
+      "kind": "human",
+      "view": "front",
+      "look": {
+       "hair": "#3a2516",
+       "top": "#e2643c",
+       "bottom": "#2f3446"
+      },
+      "x": 0,
+      "z": -0.6,
+      "pose": "walk",
+      "expr": "happy",
+      "walk_to": [
+       0,
+       0.2
+      ],
+      "at": 0.6,
+      "to_pose": "shock",
+      "to_expr": "shock"
+     }
+    ],
+    "cam": {
+     "move": "punch",
+     "target": [
+      0,
+      1.1,
+      0
+     ],
+     "dist": 4.2,
+     "height": 0.8,
+     "lens": 36,
+     "shake_at": 0.6
+    }
+   }
+  },
+  {
+   "say": "[whispers] So if you forget something… blame the door.",
+   "hi": [
+    "blame",
+    "door"
+   ],
+   "say_hi": "[whispers] तो अगली बार कुछ भूलें… तो दरवाज़े को ब्लेम करें!",
+   "cap_hi": "To agli baar kuch bhoolein… to darwaaze ko blame karein!",
+   "hi_hi": [
+    "darwaaze",
+    "blame"
+   ],
+   "shot": {
+    "set": "home",
+    "time": "indoor",
+    "props": [
+     {
+      "kind": "doorway",
+      "x": 0,
+      "z": -0.9
+     }
+    ],
+    "chars": [
+     {
+      "id": "you",
+      "kind": "human",
+      "view": "front",
+      "look": {
+       "hair": "#3a2516",
+       "top": "#e2643c",
+       "bottom": "#2f3446"
+      },
+      "x": 0,
+      "z": 0,
+      "pose": "idle",
+      "expr": "happy",
+      "at": 0.8,
+      "to_pose": "point",
+      "to_expr": "happy"
+     }
+    ],
+    "cam": {
+     "move": "push",
+     "target": [
+      0,
+      1.3,
+      0
+     ],
+     "dist": 4.4,
+     "height": 0.8,
+     "lens": 36
+    }
+   }
+  }
+ ]
+}

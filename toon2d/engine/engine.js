@@ -281,6 +281,34 @@ function propMesh(p) {
     for (let i = 0; i <= n; i++) g.add(mesh(new THREE.CylinderGeometry(0.025, 0.025, h, 8), iron, -w / 2 + (i * w) / n, h / 2, 0));
     for (const y of [0.04, h * 0.55, h - 0.04]) g.add(mesh(new THREE.BoxGeometry(w + 0.06, 0.06, 0.06), iron, 0, y, 0));
   }
+  else if (k === 'doorway') {       // wall with an open door to a bright next room: w = wall width (default 4.2), color = wall
+    const W = p.w || 4.2, H = 2.5, ow = 0.95, oh = 2.05, side = (W - ow) / 2, wallM = STD(p.color || '#e9cfa6'), trim = STD('#7a4e2c');
+    for (const s of [-1, 1]) g.add(mesh(new THREE.BoxGeometry(side, H, 0.12), wallM, s * (ow / 2 + side / 2), H / 2, 0));
+    g.add(mesh(new THREE.BoxGeometry(ow, H - oh, 0.12), wallM, 0, oh + (H - oh) / 2, 0));
+    for (const s of [-1, 1]) g.add(mesh(new THREE.BoxGeometry(0.09, oh, 0.18), trim, s * (ow / 2 + 0.03), oh / 2, 0));
+    g.add(mesh(new THREE.BoxGeometry(ow + 0.15, 0.09, 0.18), trim, 0, oh + 0.03, 0));
+    g.add(mesh(new THREE.PlaneGeometry(ow + 0.6, oh + 0.4), new THREE.MeshBasicMaterial({ color: col(p.glow || '#fff1cf') }), 0, oh / 2, -0.7, { cast: false }));
+    const leaf = new THREE.Group(); leaf.position.set(-ow / 2, 0, 0.02); leaf.rotation.y = p.open == null ? 1.15 : p.open;
+    leaf.add(mesh(new THREE.BoxGeometry(ow - 0.04, oh - 0.04, 0.06), STD(p.door || '#8a5a34'), (ow - 0.04) / 2, oh / 2, 0));
+    leaf.add(mesh(new THREE.SphereGeometry(0.045, 10, 8), STD('#d8b44a', { metalness: 0.6 }), ow - 0.13, oh * 0.48, 0.05)); g.add(leaf);
+  }
+  else if (k === 'fridge') {        // kitchen fridge
+    const c = STD(p.color || '#eef1f4', { roughness: 0.35 }); g.add(mesh(new THREE.BoxGeometry(0.8, 1.75, 0.7), c, 0, 0.875, 0));
+    g.add(mesh(new THREE.BoxGeometry(0.81, 0.025, 0.71), STD('#9aa3ad'), 0, 1.15, 0));
+    for (const y of [0.75, 1.4]) g.add(mesh(new THREE.BoxGeometry(0.04, 0.32, 0.05), STD('#8d959e', { metalness: 0.5 }), 0.3, y, 0.37));
+  }
+  else if (k === 'film') {          // glowing film strip of "scenes" (memories), w default 3.2; frames draw little day scenes
+    const W = p.w || 3.2, n = 4, t = canvasTex(1024, 256, (c, w, h) => {
+      c.fillStyle = '#1d1a1f'; c.fillRect(0, 0, w, h); c.fillStyle = '#f3ead8';
+      for (let x = 10; x < w; x += 34) { c.fillRect(x, 10, 18, 22); c.fillRect(x, h - 32, 18, 22); }
+      const skies = ['#8fd0f0', '#ffc98a', '#b6e3a6', '#c9b6f0'], fw = (w - 20) / n;
+      for (let i = 0; i < n; i++) { const x0 = 10 + i * fw + 8, y0 = 44, ww = fw - 16, hh = h - 88;
+        c.fillStyle = skies[i % 4]; c.fillRect(x0, y0, ww, hh); c.fillStyle = '#7bb35a'; c.fillRect(x0, y0 + hh * 0.7, ww, hh * 0.3);
+        c.fillStyle = '#e2643c'; c.fillRect(x0 + ww * 0.42, y0 + hh * 0.42, ww * 0.16, hh * 0.3); c.fillStyle = '#f0c39b'; c.beginPath(); c.arc(x0 + ww * 0.5, y0 + hh * 0.33, hh * 0.1, 0, 7); c.fill();
+        if (i === 1) { c.fillStyle = '#7a4e2c'; c.fillRect(x0 + ww * 0.72, y0 + hh * 0.2, ww * 0.16, hh * 0.5); } }
+    });
+    g.add(mesh(new THREE.PlaneGeometry(W, W / 4), new THREE.MeshBasicMaterial({ map: t }), 0, p.y == null ? 0 : 0, 0, { cast: false }));
+  }
   else if (k === 'snowman') { g.add(mesh(new THREE.SphereGeometry(0.4, 16, 12), STD('#f6f8fb'), 0, 0.38, 0)); g.add(mesh(new THREE.SphereGeometry(0.28, 16, 12), STD('#f6f8fb'), 0, 0.95, 0)); }
   g.position.set(p.x || 0, p.y || 0, p.z || 0); g.rotation.y = p.ry || 0; if (p.scale) g.scale.setScalar(p.scale);
   return g;

@@ -59,8 +59,8 @@ and list it in this menu for next time. Never swap it for a generic set.
 - **fx** (optional): `["snow"]`, `["rain"]`, `["dust"]`, `["fireflies"]` (snow set adds snow by itself).
 - **trans** (into this shot): `cut` (default), `black` (dip to black — use on the "But…" turn), `flash` (white pop
   — use on the big surprise).
-- **props**: `{"kind": "car|crate|bench|table|sofa|suitcase|ball|bowl|fire|sign|snowman|bars", "x":0, "z":0, "ry":0,
-  "color": "#hex", "text": "FOR sign", "scale": 1}`. `bars` = iron cell bars (`"w"`, `"h"`, default 2.4×2.2) — put at z 0.55 in front of a char at z 0 for "behind bars"; keep sign text ≤ 10 chars and signs within x −0.6…+0.7 or the frame cuts them.
+- **props**: `{"kind": "car|crate|bench|table|sofa|suitcase|ball|bowl|fire|sign|snowman|bars|doorway|fridge|film", "x":0, "z":0, "ry":0,
+  "color": "#hex", "text": "FOR sign", "scale": 1}`. `bars` = iron cell bars (`"w"`, `"h"`, default 2.4×2.2) — put at z 0.55 in front of a char at z 0 for "behind bars"; `doorway` = wall (`"w"` 4.2, `"color"`) with an open door to a bright next room (`"glow"`, `"open"` angle) — put at z −0.9 behind a char at z 0; `fridge` (kitchen); `film` = glowing film strip of little day "scenes" (memories), place with `"y"` ~1.95 above a char on a studio shot (`"w"` 3.0); keep sign text ≤ 10 chars and signs within x −0.6…+0.7 or the frame cuts them.
 - **chars**: `{"id": "bobbie", "kind": "human|dog|cat|bear", "view": "front|side", "look": {...}, "x":0, "z":0,
   "pose": "...", "expr": "normal|happy|sad|shock|tired", "walk_to": [x, z], "at": 1.0, "to_pose": "...",
   "to_expr": "...", "phase": 0.5, "scale": 1}` — keep the SAME `look` for a character in every shot.

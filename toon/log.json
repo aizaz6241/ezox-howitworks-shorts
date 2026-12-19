@@ -245,5 +245,26 @@
   "score": 23,
   "sync": "ok (en 27.20 s / hi 27.20 s)",
   "pieces": "toon3d/pieces/frozen_treats.py (porch, soda_cup, popsicle, pop_pile, thermometer)"
+ },
+ {
+  "date": "2026-12-19",
+  "story": "The doorway effect: walking through a door makes you forget what you came for — your brain saves the day in 'scenes' (event models) and a doorway is an event boundary that files the old scene away. Told to the orange-top 'You' mascot.",
+  "shape": "2d3d",
+  "style": "mix2d3d",
+  "title": "Why Doors Make You Forget Things 🚪 #shorts",
+  "video_id": "sdnEHwzWVdw",
+  "duration": 22.6,
+  "tiktok": "ok (Buffer share_now, Hindi)",
+  "tiktok_lang": "hi",
+  "instagram": "ok (Buffer Reel, Hindi)",
+  "fact_notes": "Radvansky, Krawietz & Tamplin 2011 (Quarterly Journal of Experimental Psychology; Notre Dame news release): people forgot more after walking through a doorway than after walking the same distance within one room; the doorway acts as an 'event boundary' that files the episode away. Search: bps.org.uk research digest, provost.nd.edu, scientificamerican.com.",
+  "bucket": 5,
+  "topic_type": "relatable everyday moment told to 'you' (body & brain fun fact)",
+  "hook": "Walking through a door makes you forget.",
+  "experiment": "relatable everyday-moment hook (something every viewer has lived, no hero fact/number) 2.5 s + laugh payoff 'blame the door'; 7 lines, 60 words, 22.6 s (shortest 2D+3D yet)",
+  "score": 23,
+  "candidates": "doorway forgetting 23 · taller in the morning 20 · can't tickle yourself 20 · contagious yawns 18 · brain hides your nose 18 · new stomach lining 15",
+  "sync": "ok (en 22.57 s / hi 22.57 s)",
+  "pieces": "toon2d engine props doorway, fridge, film"
  }
 ]
