@@ -266,5 +266,26 @@
   "candidates": "doorway forgetting 23 · taller in the morning 20 · can't tickle yourself 20 · contagious yawns 18 · brain hides your nose 18 · new stomach lining 15",
   "sync": "ok (en 22.57 s / hi 22.57 s)",
   "pieces": "toon2d engine props doorway, fridge, film"
+ },
+ {
+  "date": "2026-12-20",
+  "story": "Paul the octopus (Sea Life Oberhausen, Germany): at the 2010 World Cup two clear boxes with a mussel and a team flag were lowered into his tank; the box he opened first = his pick. He picked all 7 of Germany's games and the final right (8/8), including Spain over Germany in the semi — German fans joked about grilling him. Pure chance: 1 in 256.",
+  "shape": "3d",
+  "style": "blender3d",
+  "title": "This Octopus Never Lost a World Cup Bet 🐙 #shorts",
+  "video_id": "B5v1Rfm6QNo",
+  "duration": 30.5,
+  "tiktok": "ok (Buffer share_now, Hindi)",
+  "tiktok_lang": "hi",
+  "instagram": "ok (Buffer Reel, Hindi)",
+  "fact_notes": "Wikipedia 'Paul the Octopus'; Channel 4 News 'Eight out of eight' (12 Jul 2010); NPR 'The German soccer team's octopus oracle'; FourFourTwo 'Germans call for octopus grilling'; CBS 'Oracle octopus picks Spain over Germany'. 0.5^8 = 1/256.",
+  "bucket": 1,
+  "topic_type": "animal with a human-style job (oracle) + laugh twist",
+  "hook": "This octopus never lost a World Cup bet.",
+  "experiment": "laugh payoff + curiosity gap closed by a NUMBER ('pure luck, 1 in 256' hero word); first frame = crowned octopus between two flag boxes (strange object + hero); hook 2.8 s; 8 lines, ~55 words, 30.5 s",
+  "score": 23,
+  "candidates": "Paul the octopus 23 · Owen & Mzee 23 · Hachiko 23 · Togo serum run 21 · Simon ship's cat 19 · Cher Ami 19",
+  "sync": "ok (en 30.47 s / hi 30.47 s)",
+  "pieces": "toon3d/pieces/octopus_oracle.py: octopus, flag_box, soccer_ball, frying_pan, stadium set"
  }
 ]

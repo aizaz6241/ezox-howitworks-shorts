@@ -1,0 +1,723 @@
+{
+ "title": "This Octopus Never Lost a World Cup Bet 🐙 #shorts",
+ "description": "Two boxes, two flags, one hungry octopus.\nThe true story of Paul, the octopus the whole world watched in 2010.",
+ "tags": [
+  "octopus",
+  "paul the octopus",
+  "world cup",
+  "football",
+  "true story",
+  "cute",
+  "animated story",
+  "3d animation",
+  "animal facts",
+  "psychic octopus",
+  "shorts"
+ ],
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "This octopus never lost a World Cup bet.",
+     "spoken": "[excited] This octopus never lost a World Cup bet.",
+     "text_hi": "Yeh octopus World Cup mein kabhi galat nahi hua!",
+     "spoken_hi": "[excited] यह ऑक्टोपस वर्ल्ड कप में कभी गलत नहीं हुआ!",
+     "hero": "NEVER WRONG",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "underwater",
+      "mood": "cinema",
+      "chars": [],
+      "props": [
+       {
+        "type": "octopus",
+        "pos": [
+         0,
+         0.95,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "crown": true,
+        "hug": true,
+        "mood": "happy"
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         -0.4,
+         0.35,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "flag": "germany"
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         0.4,
+         0.35,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "flag": "spain",
+        "glow": true
+       },
+       {
+        "type": "soccer_ball",
+        "pos": [
+         0.75,
+         0.05,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "anim": {
+         "spin": 90,
+         "ease": "linear"
+        }
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.7,
+        0.48
+       ],
+       "dist": 4.6,
+       "height": 0.75,
+       "angle": 0,
+       "move": "punch",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.6
+      },
+      "still_at": 0.6
+     }
+    },
+    {
+     "id": 2,
+     "text": "Two boxes. Two flags. One snack each.",
+     "spoken": "Two boxes. Two flags. One snack each.",
+     "text_hi": "Do dibbe, do jhande, har ek mein khana.",
+     "spoken_hi": "दो डिब्बे, दो झंडे, हर एक में खाना।",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "underwater",
+      "trans": "slide",
+      "chars": [],
+      "props": [
+       {
+        "type": "octopus",
+        "pos": [
+         0,
+         1.7,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "mood": "happy",
+        "wave": 0.6
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         -0.42,
+         0.55,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "flag": "germany",
+        "lower": [
+         0.0,
+         0.45
+        ]
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         0.42,
+         0.55,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "flag": "australia",
+        "lower": [
+         0.15,
+         0.6
+        ]
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.8,
+        0.4
+       ],
+       "dist": 4.6,
+       "height": 1.0,
+       "angle": -20,
+       "move": "orbit",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 2.0
+      },
+      "still_at": 0.8
+     }
+    },
+    {
+     "id": 3,
+     "text": "Whichever box Paul opened first… won.",
+     "spoken": "[curious] Whichever box Paul opened first… won.",
+     "text_hi": "Paul jo dibba pehle kholta… wahi team jeetti.",
+     "spoken_hi": "[curious] पॉल जो डिब्बा पहले खोलता… वही टीम जीतती।",
+     "hero": "PAUL",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "underwater",
+      "trans": "cut",
+      "chars": [],
+      "props": [
+       {
+        "type": "octopus",
+        "pos": [
+         0,
+         0.85,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "hug": true,
+        "mood": "happy"
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         0,
+         0.42,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "flag": "germany",
+        "open": [
+         0.35,
+         0.65
+        ],
+        "glow": true
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.6,
+        0.5
+       ],
+       "dist": 3.7,
+       "height": 0.9,
+       "angle": 15,
+       "move": "push",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.6
+      },
+      "still_at": 0.75
+     }
+    },
+    {
+     "id": 4,
+     "text": "He picked Germany… and Germany kept winning!",
+     "spoken": "[rushed] He picked Germany… and Germany kept winning!",
+     "text_hi": "Usne Germany chuna… aur Germany jeetta gaya!",
+     "spoken_hi": "[rushed] उसने जर्मनी चुना… और जर्मनी जीतता गया!",
+     "hero": "GERMANY",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "stadium",
+      "time": "night",
+      "confetti": true,
+      "trans": "white",
+      "chars": [
+       {
+        "look": "man",
+        "pos": [
+         -0.45,
+         0.8
+        ],
+        "face": 15,
+        "pose": "cheer",
+        "style": {
+         "top": "#dd1f26",
+         "hair": "#3a2516"
+        }
+       },
+       {
+        "look": "woman",
+        "pos": [
+         0.45,
+         0.8
+        ],
+        "face": -15,
+        "pose": "cheer",
+        "style": {
+         "top": "#ffce00",
+         "hair": "#5a3a22"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "soccer_ball",
+        "pos": [
+         0,
+         0.2,
+         0
+        ],
+        "rot": 0,
+        "scale": 1.4,
+        "anim": {
+         "spin": 200,
+         "ease": "linear"
+        }
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.8,
+        0.75
+       ],
+       "dist": 5.8,
+       "height": 1.0,
+       "angle": -15,
+       "move": "orbit_left",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.8
+      },
+      "still_at": 0.5
+     }
+    },
+    {
+     "id": 5,
+     "text": "But then… he picked Spain over Germany.",
+     "spoken": "[dramatic tone] But then… he picked Spain over Germany.",
+     "text_hi": "Lekin phir… usne Germany ke khilaf Spain chuna.",
+     "spoken_hi": "[dramatic tone] लेकिन फिर… उसने जर्मनी के खिलाफ स्पेन चुना।",
+     "hero": "SPAIN",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "underwater",
+      "mood": "cinema",
+      "trans": "black",
+      "chars": [],
+      "props": [
+       {
+        "type": "octopus",
+        "pos": [
+         0.35,
+         0.95,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "hug": true,
+        "mood": "happy"
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         0.35,
+         0.42,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "flag": "spain",
+        "open": [
+         0.45,
+         0.75
+        ],
+        "glow": true
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         -0.45,
+         0.45,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "flag": "germany"
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.65,
+        0.45
+       ],
+       "dist": 4.9,
+       "height": 0.8,
+       "angle": -10,
+       "move": "push",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.6,
+       "shake": 0.7,
+       "shake_at": 0.5
+      },
+      "still_at": 0.8
+     }
+    },
+    {
+     "id": 6,
+     "text": "Fans joked about cooking him… Spain won.",
+     "spoken": "[laughs] Fans joked about cooking him… Spain won.",
+     "text_hi": "Fans bole, ise paka do… Spain jeet gaya.",
+     "spoken_hi": "[laughs] फैंस बोले, इसे पका दो… स्पेन जीत गया।",
+     "hero": "SPAIN WON",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "kitchen",
+      "trans": "slide",
+      "chars": [
+       {
+        "look": "chef",
+        "pos": [
+         -0.45,
+         1.0
+        ],
+        "face": 55,
+        "pose": "angry",
+        "style": {
+         "top": "#ffffff"
+        }
+       }
+      ],
+      "props": [
+       {
+        "type": "table",
+        "pos": [
+         0.35,
+         0.95,
+         0
+        ],
+        "rot": 0,
+        "scale": 1
+       },
+       {
+        "type": "octopus",
+        "pos": [
+         0.38,
+         0.9,
+         0.755
+        ],
+        "rot": 0,
+        "scale": 0.45,
+        "mood": "shock"
+       },
+       {
+        "type": "frying_pan",
+        "pos": [
+         -0.25,
+         0.85,
+         1.38
+        ],
+        "rot": -10,
+        "scale": 1.2,
+        "anim": {
+         "bob": 0.04
+        }
+       }
+      ],
+      "cam": {
+       "target": [
+        -0.05,
+        0.9,
+        0.85
+       ],
+       "dist": 5.6,
+       "height": 1.2,
+       "angle": 10,
+       "move": "push",
+       "amount": 0.6,
+       "lens": 60,
+       "fstop": 1.8
+      },
+      "still_at": 0.5
+     }
+    },
+    {
+     "id": 7,
+     "text": "Eight for eight… pure luck, 1 in 256!",
+     "spoken": "[excited] Eight for eight… pure luck, one in two hundred fifty six!",
+     "text_hi": "Aath mein se aath… bas kismat, 256 mein ek!",
+     "spoken_hi": "[excited] आठ में से आठ… बस किस्मत, दो सौ छप्पन में एक!",
+     "hero": "1 IN 256",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "underwater",
+      "trans": "dissolve",
+      "chars": [],
+      "props": [
+       {
+        "type": "octopus",
+        "pos": [
+         0,
+         1.55,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "crown": true,
+        "mood": "happy"
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         -0.57,
+         0.75,
+         0
+        ],
+        "rot": 0,
+        "scale": 0.55,
+        "flag": "germany",
+        "tick": true,
+        "pop": [
+         0.05,
+         0.15
+        ]
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         -0.18999999999999995,
+         0.75,
+         0
+        ],
+        "rot": 0,
+        "scale": 0.55,
+        "flag": "serbia",
+        "tick": true,
+        "pop": [
+         0.12000000000000001,
+         0.22
+        ]
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         0.19000000000000006,
+         0.75,
+         0
+        ],
+        "rot": 0,
+        "scale": 0.55,
+        "flag": "germany",
+        "tick": true,
+        "pop": [
+         0.19,
+         0.29000000000000004
+        ]
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         0.5700000000000002,
+         0.75,
+         0
+        ],
+        "rot": 0,
+        "scale": 0.55,
+        "flag": "germany",
+        "tick": true,
+        "pop": [
+         0.26,
+         0.36
+        ]
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         -0.57,
+         0.2,
+         0
+        ],
+        "rot": 0,
+        "scale": 0.55,
+        "flag": "germany",
+        "tick": true,
+        "pop": [
+         0.33,
+         0.43000000000000005
+        ]
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         -0.18999999999999995,
+         0.2,
+         0
+        ],
+        "rot": 0,
+        "scale": 0.55,
+        "flag": "spain",
+        "tick": true,
+        "pop": [
+         0.4,
+         0.5
+        ]
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         0.19000000000000006,
+         0.2,
+         0
+        ],
+        "rot": 0,
+        "scale": 0.55,
+        "flag": "germany",
+        "tick": true,
+        "pop": [
+         0.47000000000000003,
+         0.5700000000000001
+        ]
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         0.5700000000000002,
+         0.2,
+         0
+        ],
+        "rot": 0,
+        "scale": 0.55,
+        "flag": "spain",
+        "tick": true,
+        "pop": [
+         0.54,
+         0.64
+        ]
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.8,
+        0.5
+       ],
+       "dist": 5.4,
+       "height": 0.9,
+       "angle": 0,
+       "move": "rise",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 2.2
+      },
+      "still_at": 0.85
+     }
+    },
+    {
+     "id": 8,
+     "text": "And still… this octopus never lost a World Cup bet.",
+     "spoken": "[whispers] And still… this octopus never lost a World Cup bet.",
+     "text_hi": "Aur phir bhi… yeh octopus kabhi galat nahi hua.",
+     "spoken_hi": "[whispers] और फिर भी… यह ऑक्टोपस कभी गलत नहीं हुआ।",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "underwater",
+      "mood": "cinema",
+      "chars": [],
+      "props": [
+       {
+        "type": "octopus",
+        "pos": [
+         0,
+         0.95,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "crown": true,
+        "hug": true,
+        "mood": "happy"
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         -0.4,
+         0.35,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "flag": "germany"
+       },
+       {
+        "type": "flag_box",
+        "pos": [
+         0.4,
+         0.35,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "flag": "spain",
+        "glow": true
+       },
+       {
+        "type": "soccer_ball",
+        "pos": [
+         0.75,
+         0.05,
+         0
+        ],
+        "rot": 0,
+        "scale": 1,
+        "anim": {
+         "spin": 90,
+         "ease": "linear"
+        }
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.7,
+        0.48
+       ],
+       "dist": 4.6,
+       "height": 0.75,
+       "angle": 0,
+       "move": "push",
+       "amount": 0.5,
+       "lens": 60,
+       "fstop": 1.6
+      },
+      "still_at": 0.6,
+      "trans": "fade"
+     }
+    }
+   ]
+  }
+ ]
+}

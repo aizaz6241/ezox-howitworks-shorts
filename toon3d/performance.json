@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "source": "YouTube Analytics API (channel==MINE, dimensions=video)",
  "summary": {
   "n_3d_with_data": 9,
@@ -29,7 +29,7 @@
    "subs": 0,
    "likes_per_1k": 14.4,
    "subs_per_1k": 0.0,
-   "age_days": 27,
+   "age_days": 28,
    "too_new": false
   },
   {
@@ -53,7 +53,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 26,
+   "age_days": 27,
    "too_new": false
   },
   {
@@ -77,7 +77,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 25,
+   "age_days": 26,
    "too_new": false
   },
   {
@@ -101,7 +101,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 24,
+   "age_days": 25,
    "too_new": false
   },
   {
@@ -125,7 +125,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 24,
+   "age_days": 25,
    "too_new": false
   },
   {
@@ -149,7 +149,7 @@
    "subs": 0,
    "likes_per_1k": 14.7,
    "subs_per_1k": 0.0,
-   "age_days": 23,
+   "age_days": 24,
    "too_new": false
   },
   {
@@ -173,7 +173,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 23,
+   "age_days": 24,
    "too_new": false
   },
   {
@@ -197,7 +197,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 22,
+   "age_days": 23,
    "too_new": false
   },
   {
@@ -221,7 +221,7 @@
    "subs": 0,
    "likes_per_1k": 10.8,
    "subs_per_1k": 0.0,
-   "age_days": 22,
+   "age_days": 23,
    "too_new": false
   },
   {
@@ -245,7 +245,7 @@
    "subs": 1,
    "likes_per_1k": 6.4,
    "subs_per_1k": 0.8,
-   "age_days": 21,
+   "age_days": 22,
    "too_new": false
   },
   {
@@ -269,7 +269,7 @@
    "subs": 1,
    "likes_per_1k": 3.8,
    "subs_per_1k": 3.8,
-   "age_days": 21,
+   "age_days": 22,
    "too_new": false
   },
   {
@@ -293,7 +293,7 @@
    "subs": 1,
    "likes_per_1k": 22.7,
    "subs_per_1k": 22.7,
-   "age_days": 20,
+   "age_days": 21,
    "too_new": false
   },
   {
@@ -317,7 +317,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 20,
+   "age_days": 21,
    "too_new": false
   },
   {
@@ -341,7 +341,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 19,
+   "age_days": 20,
    "too_new": false
   },
   {
@@ -365,7 +365,7 @@
    "subs": 1,
    "likes_per_1k": 29.6,
    "subs_per_1k": 4.9,
-   "age_days": 18,
+   "age_days": 19,
    "too_new": false
   },
   {
@@ -389,7 +389,7 @@
    "subs": 3,
    "likes_per_1k": 17.0,
    "subs_per_1k": 3.4,
-   "age_days": 17,
+   "age_days": 18,
    "too_new": false
   },
   {
@@ -413,7 +413,7 @@
    "subs": 1,
    "likes_per_1k": 16.2,
    "subs_per_1k": 1.2,
-   "age_days": 12,
+   "age_days": 13,
    "too_new": false
   },
   {
@@ -437,7 +437,7 @@
    "subs": 2,
    "likes_per_1k": 16.4,
    "subs_per_1k": 1.9,
-   "age_days": 12,
+   "age_days": 13,
    "too_new": false
   },
   {
@@ -461,7 +461,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 11,
+   "age_days": 12,
    "too_new": false
   },
   {
@@ -485,7 +485,7 @@
    "subs": 3,
    "likes_per_1k": 8.2,
    "subs_per_1k": 2.2,
-   "age_days": 10,
+   "age_days": 11,
    "too_new": false
   },
   {
@@ -509,7 +509,7 @@
    "subs": 4,
    "likes_per_1k": 23.0,
    "subs_per_1k": 3.8,
-   "age_days": 9,
+   "age_days": 10,
    "too_new": false
   },
   {
@@ -533,7 +533,7 @@
    "subs": 1,
    "likes_per_1k": 6.9,
    "subs_per_1k": 1.0,
-   "age_days": 8,
+   "age_days": 9,
    "too_new": false
   },
   {
@@ -557,7 +557,7 @@
    "subs": 1,
    "likes_per_1k": 10.9,
    "subs_per_1k": 0.9,
-   "age_days": 7,
+   "age_days": 8,
    "too_new": false
   },
   {
@@ -581,7 +581,7 @@
    "subs": 2,
    "likes_per_1k": 14.0,
    "subs_per_1k": 2.0,
-   "age_days": 6,
+   "age_days": 7,
    "too_new": false
   },
   {
@@ -605,7 +605,7 @@
    "subs": 1,
    "likes_per_1k": 18.0,
    "subs_per_1k": 1.0,
-   "age_days": 6,
+   "age_days": 7,
    "too_new": false
   },
   {
@@ -629,7 +629,7 @@
    "subs": 3,
    "likes_per_1k": 10.6,
    "subs_per_1k": 2.9,
-   "age_days": 5,
+   "age_days": 6,
    "too_new": false
   },
   {
@@ -653,7 +653,7 @@
    "subs": 1,
    "likes_per_1k": 18.1,
    "subs_per_1k": 1.0,
-   "age_days": 5,
+   "age_days": 6,
    "too_new": false
   },
   {
@@ -675,7 +675,7 @@
    "comments": null,
    "shares": null,
    "subs": null,
-   "age_days": 4,
+   "age_days": 5,
    "too_new": false
   },
   {
@@ -697,8 +697,8 @@
    "comments": null,
    "shares": null,
    "subs": null,
-   "age_days": 3,
-   "too_new": true
+   "age_days": 4,
+   "too_new": false
   },
   {
    "video_id": "RAsPH8a_B04",
@@ -719,8 +719,8 @@
    "comments": null,
    "shares": null,
    "subs": null,
-   "age_days": 3,
-   "too_new": true
+   "age_days": 4,
+   "too_new": false
   },
   {
    "video_id": "CC1zuWt40O8",
@@ -741,7 +741,7 @@
    "comments": null,
    "shares": null,
    "subs": null,
-   "age_days": 2,
+   "age_days": 3,
    "too_new": true
   },
   {
@@ -756,6 +756,28 @@
    "topic_type": "kid who did something huge (accidental invention)",
    "experiment": "strange OBJECT first: frame 1 = giant sparkling ice pop on a stick in the foreground, shocked kid behind (earlier first frames = hero alone); statement hook 3.1 s, 57 words, loop line echoes 'forgot his drink'",
    "bucket": 6,
+   "views": null,
+   "avg_view_pct": null,
+   "avg_view_sec": null,
+   "likes": null,
+   "comments": null,
+   "shares": null,
+   "subs": null,
+   "age_days": 2,
+   "too_new": true
+  },
+  {
+   "video_id": "sdnEHwzWVdw",
+   "date": "2026-12-19",
+   "title": "Why Doors Make You Forget Things 🚪 #shorts",
+   "format": "2d3d",
+   "duration": 22.6,
+   "hook": "Walking through a door makes you forget.",
+   "ending": null,
+   "story_file": null,
+   "topic_type": "relatable everyday moment told to 'you' (body & brain fun fact)",
+   "experiment": "relatable everyday-moment hook (something every viewer has lived, no hero fact/number) 2.5 s + laugh payoff 'blame the door'; 7 lines, 60 words, 22.6 s (shortest 2D+3D yet)",
+   "bucket": 5,
    "views": null,
    "avg_view_pct": null,
    "avg_view_sec": null,
