@@ -287,5 +287,26 @@
   "candidates": "Paul the octopus 23 · Owen & Mzee 23 · Hachiko 23 · Togo serum run 21 · Simon ship's cat 19 · Cher Ami 19",
   "sync": "ok (en 30.47 s / hi 30.47 s)",
   "pieces": "toon3d/pieces/octopus_oracle.py: octopus, flag_box, soccer_ball, frying_pan, stadium set"
+ },
+ {
+  "date": "2026-12-21",
+  "story": "What if the Sun vanished? You'd still see it for ~8 min 20 s (light travel time), playing under a Sun that's already gone; then lights out, Earth flies off in a straight line, within weeks the world freezes. Relax: ~5 billion years left. Told to the orange-top 'You' mascot.",
+  "shape": "2d3d",
+  "style": "mix2d3d",
+  "title": "The Sun Could Vanish and You'd Still See It ☀️ #shorts",
+  "video_id": "n6N3QYC_onY",
+  "duration": 28.2,
+  "tiktok": "ok (Buffer share_now, Hindi)",
+  "tiktok_lang": "hi",
+  "instagram": "ok (Buffer Reel, Hindi)",
+  "fact_notes": "Live Science 'What would happen to Earth if the sun suddenly vanished?': 'For at least 8 minutes, 20 seconds, no one would know'; planets fly off in their direction of travel; ~5 billion years left (also National Geographic). Freezing time differs by source (Live Science 2-3 days, Futurism first week, IFLScience ~20 days) → script says 'within weeks'.",
+  "bucket": 2,
+  "topic_type": "what if told to 'you' (space)",
+  "hook": "If the Sun vanished, you'd still see it!",
+  "experiment": "repeat the Popsicle winner's lever in 2D+3D: giant strange OBJECT fills frame 1 (Sun with a face) and pops out of existence at 0.9 s; what-if told as a statement, hook 2.7 s; 8 lines, 64 words, 28.2 s",
+  "score": 24,
+  "candidates": "Sun vanished 24 · everyone jumps at once 22 · Moon vanished 21 · never slept 19 · Earth stops spinning 19 · frozen 100 years 17",
+  "sync": "ok (en 28.23 s / hi 28.23 s)",
+  "pieces": "toon2d engine: deepspace set, props sun, planet, beam, icecube, shot option time_to/time_at"
  }
 ]

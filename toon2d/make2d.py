@@ -368,7 +368,7 @@ def sfx(spec, rng):
 # Sounds learned from public-domain recordings, rendered on the CPU: ambience per set, footsteps per ground, animal
 # voices, whooshes/impacts on cuts, a riser into each hero word. Falls back to the simple sfx() when earshot is missing.
 AMB = {"snow": "cold wind in snowy mountains", "desert": "dry desert wind ambience", "beach": "ocean waves on a beach ambience",
-       "space": "a low deep space drone ambience", "home": "quiet room tone ambience", "classroom": "quiet room tone ambience",
+       "space": "a low deep space drone ambience", "deepspace": "a low deep space drone ambience", "home": "quiet room tone ambience", "classroom": "quiet room tone ambience",
        "station": "a train station platform ambience", "town": "a quiet town street ambience",
        "park": "birds singing in a park, ambience", "road": "birds singing in a field, ambience", "camp": "birds singing in a field, ambience",
        "prison": "a quiet echoing stone hall ambience"}
@@ -381,7 +381,7 @@ def ambience_for(s):
     if st == "studio": return None
     if "rain" in fx: return "light rain ambience"
     if st == "snow" or "snow" in fx or tm == "snow": return AMB["snow"]
-    if tm == "night" and st not in ("home", "classroom", "space", "prison"): return "crickets at night"
+    if tm == "night" and st not in ("home", "classroom", "space", "deepspace", "prison"): return "crickets at night"
     return AMB.get(st)
 
 

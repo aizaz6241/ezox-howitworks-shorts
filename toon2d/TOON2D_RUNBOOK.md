@@ -52,6 +52,7 @@ and list it in this menu for next time. Never swap it for a generic set.
   pines + mountains, falling snow), `desert` (cactus, mesas), `park` (trees, pond, flowers, bench), `home` (cosy
   room: table, sofa, rug, window), `station` (platform, rails, station house), `camp` (army tents, crates),
   `space` (Moon surface, Earth + stars — time `space`), `beach` (sand, sea, palms), `classroom` (blackboard, desks),
+  `deepspace` (only stars, no ground — for sun/planet shots; time `space`),
   `prison` (1920s stone cell block: barred cell doors, high barred window — time `indoor`),
   `studio` + `"bg": "#hex"` (clean coloured backdrop for numbers, "BUT…", abstract what-if moments).
 - **time**: `day`, `sunset`, `night` (stars, lamps glow), `snow` (soft white light), `indoor` (home/classroom/studio
@@ -61,6 +62,11 @@ and list it in this menu for next time. Never swap it for a generic set.
   — use on the big surprise).
 - **props**: `{"kind": "car|crate|bench|table|sofa|suitcase|ball|bowl|fire|sign|snowman|bars|doorway|fridge|film", "x":0, "z":0, "ry":0,
   "color": "#hex", "text": "FOR sign", "scale": 1}`. `bars` = iron cell bars (`"w"`, `"h"`, default 2.4×2.2) — put at z 0.55 in front of a char at z 0 for "behind bars"; `doorway` = wall (`"w"` 4.2, `"color"`) with an open door to a bright next room (`"glow"`, `"open"` angle) — put at z −0.9 behind a char at z 0; `fridge` (kitchen); `film` = glowing film strip of little day "scenes" (memories), place with `"y"` ~1.95 above a char on a studio shot (`"w"` 3.0); keep sign text ≤ 10 chars and signs within x −0.6…+0.7 or the frame cuts them.
+  Space/what-if props (2026-12-21, all billboards facing the camera): `sun` (giant hand-drawn Sun with a face: `"w"` diameter, `"expr"`, `"glasses": true`,
+  `"vanish_at"` seconds → puff + dashed ghost outline, `"ghost": true` = outline only; put at y ~2, z −1.6 behind a char) · `planet` (Earth with a face: `"w"`, `"expr"`, `"at"`+`"to_expr"`,
+  `"move_to": [x,y,z]` flies with speed lines, `"spin"`, `"dark"`; w 1.7 at y −0.78 = a mini planet a char can stand on) · `beam` (light dots `"from"`→`"to"`, `"n"`, `"reach"`) ·
+  `icecube` (see-through ice block around a char, `"w"`, `"h"`, `"at"` = pops in at that second).
+  Shot option `"time_to": "night", "time_at": 1.2` = the light changes inside the shot (lights out).
 - **chars**: `{"id": "bobbie", "kind": "human|dog|cat|bear", "view": "front|side", "look": {...}, "x":0, "z":0,
   "pose": "...", "expr": "normal|happy|sad|shock|tired", "walk_to": [x, z], "at": 1.0, "to_pose": "...",
   "to_expr": "...", "phase": 0.5, "scale": 1}` — keep the SAME `look` for a character in every shot.
