@@ -223,7 +223,9 @@ function updateMeasure(m, lt, setOff) {
   const k = m.grow ? EASE.inout(clamp((lt - m.grow[0]) / (m.grow[1] - m.grow[0]))) : 1, top = m.top * k, w = m.w || 2.2;
   MEAS.g.position.copy(setOff).add(V([m.x || 0, m.y || 0, m.z || 0]));
   MEAS.bar.scale.set(w, Math.max(0.01, top), w); MEAS.bar.position.y = top / 2; MEAS.cap0.scale.set(w * 8, w, w); MEAS.cap1.scale.set(w * 8, w, w); MEAS.cap1.position.y = top; MEAS.cap1.visible = k > 0.02;
-  MEAS.draw(`${Math.round(m.top * k)} ${m.unit || 'm'}`); const sz = m.label || 0.11; MEAS.spr.scale.set(sz * 2.67, sz, 1); MEAS.spr.position.set(w * 4.5, top, 0);   // screen-size label just left of the growing top
+  MEAS.draw(`${Math.round(m.top * k)} ${m.unit || 'm'}`); const sz = m.label || 0.08; MEAS.spr.scale.set(sz * 2.67, sz, 1); MEAS.g.updateMatrixWorld(true); const tp = V([0, top, 0]).applyMatrix4(MEAS.g.matrixWorld).project(camera);   // keep the counter inside the frame
+  MEAS.spr.position.set(0, top, 0); if (tp.x < -0.3) MEAS.spr.center.set(-0.12, 0.3); else if (tp.x > 0.3) MEAS.spr.center.set(1.12, 0.3); else MEAS.spr.center.set(0.5, tp.y > 0.8 ? 1.25 : -0.35);
+  if (tp.y > 0.86) MEAS.spr.center.y = 1.1;
 }
 // ------------------------------------------------------------------ OFFICE high up in the tower (city visible below)
 const OFFICE = { group: null, lamp: null, cup: null, liquid: null, drops: [], y: 430 };
@@ -602,7 +604,6 @@ window.renderAt = (t) => {
     for (const m of TOWER.xray) { m.opacity = lerp(1, 0.09, k); m.depthWrite = k < 0.4; }
     TOWER.floors.visible = k > 0.25; TOWER.slabM.opacity = 0.3 * clamp((k - 0.25) / 0.5); TOWER.ball.visible = k > 0.45; TOWER.ball.scale.setScalar(Math.max(0.001, EASE.out(clamp((k - 0.45) / 0.4)))); }
   else { TOWER.floors.visible = false; }
-  updateMeasure(fx.measure, lt, toWorld(s.set, [0, 0, 0]));
   // office: lamp pendulum, coffee slosh, room tilt
   if (groups.office.visible) {
     OFFICE.lamp.visible = !fx.nolamp;
@@ -618,6 +619,7 @@ window.renderAt = (t) => {
   let fm = 1; if (s.trans === 'zoom') fm *= lerp(0.55, 1, EASE.out(clamp(lt / 0.4)));
   { const nx = SPEC.shots[i + 1]; if (nx && nx.trans === 'zoom') fm *= lerp(1, 0.6, EASE.in(clamp((lt - (dur - 0.22)) / 0.22))); } cp.fov *= fm;
   camera.position.copy(cp.pos); camera.up.set(Math.sin(cp.roll * Math.PI / 180), Math.cos(cp.roll * Math.PI / 180), 0); camera.lookAt(cp.look); camera.fov = cp.fov; camera.updateProjectionMatrix();
+  camera.updateMatrixWorld(true); updateMeasure(fx.measure, lt, toWorld(s.set, [0, 0, 0]));
   for (const a of actors) { a.position.copy(toWorld(s.set, a.userData.local || a.userData.c.pos));
     if (fx.quake) { a.position.x += Math.sin(t * 37 + a.userData.c.pos[0]) * 0.03; }
     a.rotation.y = Math.atan2(camera.position.x - a.position.x, camera.position.z - a.position.z); }
