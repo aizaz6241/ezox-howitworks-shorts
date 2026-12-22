@@ -1,0 +1,1491 @@
+{
+ "title": "Why This Skyscraper Hides a 660-Ton Ball 🏙️ #shorts",
+ "description": "Engineers hung a giant steel ball near the top of Taipei 101. On purpose.\nHere's the wild reason why.\nWould you go see it? 👀",
+ "tags": [
+  "taipei 101",
+  "tuned mass damper",
+  "skyscraper",
+  "engineering",
+  "how it works",
+  "typhoon",
+  "earthquake",
+  "science facts",
+  "animation",
+  "shorts"
+ ],
+ "voice": "iP95p4xoKVk53GoZ742B",
+ "kokoro_voice": "am_michael",
+ "lines": [
+  {
+   "say": "Engineers hung a 660-ton steel ball inside a skyscraper.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "damper",
+     "fx": {
+      "ball": [
+       0.012,
+       1.0
+      ]
+     },
+     "chars": [
+      {
+       "id": "eng",
+       "look": "eng",
+       "pos": [
+        3.0,
+        -7,
+        3.9
+       ],
+       "pose": "think",
+       "expr": "normal"
+      }
+     ],
+     "cam": {
+      "from": [
+       7.6,
+       -6.1,
+       7.4
+      ],
+      "to": [
+       6.7,
+       -5.5,
+       6.5
+      ],
+      "look": [
+       0,
+       -0.6,
+       0
+      ],
+      "look_to": [
+       0,
+       0.5,
+       0
+      ],
+      "fov": 56,
+      "ease": "out"
+     },
+     "shadow": 14
+    },
+    {
+     "w": 3,
+     "set": "damper",
+     "fx": {
+      "ball": [
+       0.012,
+       1.0
+      ]
+     },
+     "cam": {
+      "from": [
+       5.2,
+       2.4,
+       5.0
+      ],
+      "to": [
+       4.6,
+       2.9,
+       4.6
+      ],
+      "look": [
+       0,
+       0.4,
+       0
+      ],
+      "fov": 50,
+      "dof": {
+       "aperture": 0.0001
+      }
+     }
+    },
+    {
+     "w": 6,
+     "set": "city",
+     "cam": {
+      "from": [
+       70,
+       372,
+       95
+      ],
+      "to": [
+       240,
+       430,
+       390
+      ],
+      "look": [
+       0,
+       360,
+       0
+      ],
+      "look_to": [
+       0,
+       330,
+       0
+      ],
+      "fov": 38,
+      "ease": "inout"
+     }
+    }
+   ]
+  },
+  {
+   "say": "On purpose.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "damper",
+     "fx": {
+      "ball": [
+       0.012,
+       1.0
+      ]
+     },
+     "chars": [
+      {
+       "id": "eng",
+       "look": "eng",
+       "pos": [
+        0,
+        -1,
+        -9.0
+       ],
+       "pose": "think",
+       "expr": "normal",
+       "mouth": "smirk"
+      }
+     ],
+     "cam": {
+      "from": [
+       0.15,
+       0.08,
+       -12.4
+      ],
+      "to": [
+       0.12,
+       0.06,
+       -12.1
+      ],
+      "look": [
+       0,
+       -0.12,
+       -9.0
+      ],
+      "fov": 38,
+      "dof": {
+       "aperture": 0.0005,
+       "max": 0.012
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "This is Taipei 101. When it opened, it was the tallest building on Earth. Half a kilometer high.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "city",
+     "cam": {
+      "from": [
+       60,
+       1.8,
+       420
+      ],
+      "to": [
+       60,
+       24,
+       405
+      ],
+      "look": [
+       15,
+       170,
+       0
+      ],
+      "look_to": [
+       12,
+       200,
+       0
+      ],
+      "fov": 50
+     }
+    },
+    {
+     "w": 4,
+     "set": "city",
+     "cam": {
+      "orbit": {
+       "c": [
+        0,
+        250,
+        0
+       ],
+       "r": 300,
+       "a0": 0.6,
+       "a1": 1.05,
+       "h": 230,
+       "h_to": 330
+      },
+      "look": [
+       0,
+       250,
+       0
+      ],
+      "look_to": [
+       0,
+       320,
+       0
+      ],
+      "fov": 40
+     }
+    },
+    {
+     "w": 9,
+     "set": "city",
+     "cam": {
+      "orbit": {
+       "c": [
+        0,
+        440,
+        0
+       ],
+       "r": 130,
+       "a0": 2.0,
+       "a1": 2.45,
+       "h": 455,
+       "h_to": 495
+      },
+      "look": [
+       0,
+       445,
+       0
+      ],
+      "fov": 42
+     }
+    },
+    {
+     "w": 14,
+     "set": "city",
+     "fx": {
+      "ruler": 1
+     },
+     "cam": {
+      "from": [
+       -340,
+       250,
+       390
+      ],
+      "to": [
+       -320,
+       252,
+       365
+      ],
+      "look": [
+       -25,
+       250,
+       0
+      ],
+      "fov": 46
+     }
+    }
+   ]
+  },
+  {
+   "say": "But Taiwan gets hit by typhoons… and earthquakes.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "city",
+     "env": "storm",
+     "trans": "dip",
+     "fx": {
+      "rain": 1,
+      "sway": [
+       0.006,
+       1.1
+      ],
+      "wind": 1.2
+     },
+     "cam": {
+      "from": [
+       380,
+       300,
+       420
+      ],
+      "to": [
+       330,
+       320,
+       370
+      ],
+      "look": [
+       0,
+       300,
+       0
+      ],
+      "fov": 40
+     }
+    },
+    {
+     "w": 6,
+     "set": "city",
+     "fx": {
+      "quake": 1,
+      "shake": 1.3
+     },
+     "chars": [
+      {
+       "id": "kid",
+       "look": "kid",
+       "pos": [
+        -28.1,
+        0,
+        41.3
+       ],
+       "pose": "scared",
+       "expr": "shock",
+       "mouth": "o"
+      },
+      {
+       "id": "worker",
+       "look": "worker",
+       "pos": [
+        -27.25,
+        0,
+        41.9
+       ],
+       "pose": "scared",
+       "expr": "worried",
+       "mouth": "wavy"
+      }
+     ],
+     "cam": {
+      "from": [
+       -30.5,
+       1.2,
+       45.8
+      ],
+      "look": [
+       -26.9,
+       1.35,
+       40.3
+      ],
+      "fov": 40
+     },
+     "shadow": 14
+    }
+   ]
+  },
+  {
+   "say": "Up top, strong winds can make a tower sway. Lamps swing. Coffee sloshes. People feel seasick.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "city",
+     "fx": {
+      "sway": [
+       0.02,
+       1.3
+      ]
+     },
+     "cam": {
+      "from": [
+       95,
+       405,
+       125
+      ],
+      "to": [
+       85,
+       412,
+       112
+      ],
+      "look": [
+       0,
+       385,
+       0
+      ],
+      "fov": 36
+     }
+    },
+    {
+     "w": 9,
+     "set": "office",
+     "fx": {
+      "office_sway": 1
+     },
+     "cam": {
+      "from": [
+       1.7,
+       1.75,
+       -0.4
+      ],
+      "look": [
+       0.4,
+       2.0,
+       -2.4
+      ],
+      "fov": 42
+     }
+    },
+    {
+     "w": 11,
+     "set": "office",
+     "fx": {
+      "office_sway": 1,
+      "spill": 0.35
+     },
+     "cam": {
+      "from": [
+       0.0,
+       1.02,
+       -1.72
+      ],
+      "to": [
+       -0.06,
+       0.99,
+       -1.8
+      ],
+      "look": [
+       -0.45,
+       0.86,
+       -2.15
+      ],
+      "fov": 30,
+      "dof": {
+       "aperture": 0.0012,
+       "max": 0.01
+      }
+     }
+    },
+    {
+     "w": 13,
+     "set": "office",
+     "fx": {
+      "office_sway": 1
+     },
+     "chars": [
+      {
+       "id": "worker",
+       "look": "worker",
+       "pos": [
+        -0.3,
+        0,
+        -1.5
+       ],
+       "pose": "hold",
+       "expr": "sick",
+       "mouth": "wavy",
+       "hold": "cup",
+       "sway": [
+        0.06,
+        1.6
+       ]
+      }
+     ],
+     "cam": {
+      "from": [
+       0.35,
+       1.15,
+       0.95
+      ],
+      "look": [
+       -0.3,
+       0.92,
+       -1.5
+      ],
+      "fov": 38,
+      "roll": -3,
+      "roll_to": 3
+     }
+    }
+   ]
+  },
+  {
+   "say": "The obvious fix?",
+   "shots": [
+    {
+     "w": 0,
+     "set": "city",
+     "chars": [
+      {
+       "id": "boss",
+       "look": "boss",
+       "pos": [
+        -26.6,
+        0,
+        49.0
+       ],
+       "pose": "think",
+       "expr": "smug",
+       "mouth": "smirk"
+      }
+     ],
+     "cam": {
+      "from": [
+       -27.9,
+       1.55,
+       52.0
+      ],
+      "to": [
+       -27.7,
+       1.52,
+       51.6
+      ],
+      "look": [
+       -26.6,
+       1.45,
+       49.0
+      ],
+      "fov": 40,
+      "dof": {
+       "aperture": 0.0004
+      }
+     },
+     "shadow": 12
+    }
+   ]
+  },
+  {
+   "say": "Just pile on more steel!",
+   "speaker": "boss",
+   "shots": [
+    {
+     "w": 0,
+     "set": "city",
+     "fx": {
+      "beams": 1,
+      "beams_drop": 0.15
+     },
+     "chars": [
+      {
+       "id": "boss",
+       "look": "boss",
+       "pos": [
+        -26.6,
+        0,
+        49.0
+       ],
+       "pose": "point",
+       "expr": "happy"
+      }
+     ],
+     "cam": {
+      "from": [
+       -29.4,
+       1.3,
+       53.1
+      ],
+      "look": [
+       -24.8,
+       1.2,
+       47.2
+      ],
+      "fov": 42,
+      "dof": {
+       "aperture": 0.0003
+      }
+     },
+     "shadow": 12
+    },
+    {
+     "w": 3,
+     "set": "city",
+     "fx": {
+      "beams": 1
+     },
+     "chars": [
+      {
+       "id": "boss",
+       "look": "boss",
+       "pos": [
+        -26.6,
+        0,
+        49.0
+       ],
+       "pose": "cheer",
+       "expr": "happy"
+      }
+     ],
+     "cam": {
+      "from": [
+       -21.5,
+       1.0,
+       53.5
+      ],
+      "to": [
+       -22.2,
+       1.2,
+       52.8
+      ],
+      "look": [
+       -24.4,
+       1.0,
+       46.8
+      ],
+      "fov": 48
+     },
+     "shadow": 12
+    }
+   ]
+  },
+  {
+   "say": "But the engineers had a crazier idea.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "office",
+     "chars": [
+      {
+       "id": "eng",
+       "look": "eng",
+       "pos": [
+        0.55,
+        0,
+        -3.15
+       ],
+       "pose": "present",
+       "expr": "happy",
+       "mouth": "grin"
+      }
+     ],
+     "cam": {
+      "from": [
+       0.55,
+       2.1,
+       -1.55
+      ],
+      "to": [
+       0.55,
+       2.0,
+       -1.65
+      ],
+      "look": [
+       0.55,
+       0.8,
+       -2.48
+      ],
+      "fov": 46
+     },
+     "fx": {
+      "nolamp": 1
+     }
+    }
+   ]
+  },
+  {
+   "say": "What if we hang a giant ball… up top?",
+   "speaker": "eng",
+   "shots": [
+    {
+     "w": 0,
+     "set": "office",
+     "fx": {
+      "nolamp": 1
+     },
+     "chars": [
+      {
+       "id": "eng",
+       "look": "eng",
+       "pos": [
+        0.55,
+        0,
+        -3.15
+       ],
+       "pose": "present",
+       "expr": "happy"
+      }
+     ],
+     "cam": {
+      "from": [
+       0.65,
+       1.2,
+       -0.35
+      ],
+      "to": [
+       0.62,
+       1.18,
+       -0.55
+      ],
+      "look": [
+       0.55,
+       0.95,
+       -3.15
+      ],
+      "fov": 40
+     }
+    },
+    {
+     "w": 4,
+     "set": "office",
+     "chars": [
+      {
+       "id": "boss",
+       "look": "boss",
+       "pos": [
+        -0.35,
+        0,
+        -1.4
+       ],
+       "pose": "idle",
+       "expr": "normal",
+       "mouth": "line",
+       "at": 0.25,
+       "to_expr": "shock",
+       "to_mouth": "o",
+       "to_pose": "shrug"
+      }
+     ],
+     "cam": {
+      "from": [
+       0.2,
+       1.15,
+       1.4
+      ],
+      "to": [
+       0.12,
+       1.13,
+       1.1
+      ],
+      "look": [
+       -0.35,
+       0.92,
+       -1.4
+      ],
+      "fov": 38
+     }
+    }
+   ]
+  },
+  {
+   "say": "41 steel plates, stacked into a ball five and a half meters wide, hung from 92 cables, near the top.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "damper",
+     "fx": {
+      "build": 1,
+      "build_dur": 1.7
+     },
+     "cam": {
+      "from": [
+       9.4,
+       0.5,
+       -7.8
+      ],
+      "to": [
+       8.9,
+       0.8,
+       -7.2
+      ],
+      "look": [
+       0,
+       -0.3,
+       0
+      ],
+      "fov": 44
+     }
+    },
+    {
+     "w": 7,
+     "set": "damper",
+     "chars": [
+      {
+       "id": "eng",
+       "look": "eng",
+       "pos": [
+        3.9,
+        -7,
+        2.0
+       ],
+       "pose": "wave",
+       "expr": "happy"
+      }
+     ],
+     "fx": {
+      "ball": [
+       0.006,
+       1.0
+      ]
+     },
+     "cam": {
+      "from": [
+       10.5,
+       -6.0,
+       8.0
+      ],
+      "to": [
+       10.0,
+       -5.6,
+       7.2
+      ],
+      "look": [
+       1.0,
+       -3.0,
+       0.5
+      ],
+      "fov": 48
+     },
+     "shadow": 14
+    },
+    {
+     "w": 13,
+     "set": "damper",
+     "fx": {
+      "ball": [
+       0.006,
+       1.0
+      ]
+     },
+     "cam": {
+      "from": [
+       3.0,
+       1.8,
+       4.2
+      ],
+      "to": [
+       2.6,
+       3.5,
+       3.6
+      ],
+      "look": [
+       0,
+       2.5,
+       0
+      ],
+      "look_to": [
+       0,
+       14,
+       0
+      ],
+      "fov": 50
+     }
+    },
+    {
+     "w": 17,
+     "set": "xray",
+     "fx": {
+      "xray": 1
+     },
+     "cam": {
+      "from": [
+       105,
+       395,
+       150
+      ],
+      "to": [
+       95,
+       390,
+       135
+      ],
+      "look": [
+       0,
+       368,
+       0
+      ],
+      "fov": 38
+     }
+    }
+   ]
+  },
+  {
+   "say": "A wrecking ball… inside our own building?!",
+   "shots": [
+    {
+     "w": 0,
+     "set": "damper",
+     "fx": {
+      "ball": [
+       0.01,
+       1.0
+      ]
+     },
+     "chars": [
+      {
+       "id": "boss",
+       "look": "boss",
+       "pos": [
+        0,
+        -1,
+        -9.1
+       ],
+       "pose": "scared",
+       "expr": "worried",
+       "mouth": "wavy"
+      }
+     ],
+     "cam": {
+      "from": [
+       0.35,
+       0.08,
+       -12.6
+      ],
+      "to": [
+       0.25,
+       0.06,
+       -12.1
+      ],
+      "look": [
+       0,
+       -0.1,
+       -9.1
+      ],
+      "fov": 38,
+      "dof": {
+       "aperture": 0.0005,
+       "max": 0.012
+      }
+     }
+    }
+   ],
+   "speaker": "boss"
+  },
+  {
+   "say": "Then, in 2015, Typhoon Soudelor slammed into Taipei.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "city",
+     "env": "storm",
+     "trans": "dip",
+     "fx": {
+      "rain": 1,
+      "sway": [
+       0.01,
+       1.2
+      ],
+      "wind": 1.4
+     },
+     "cam": {
+      "from": [
+       -320,
+       240,
+       520
+      ],
+      "to": [
+       -270,
+       265,
+       440
+      ],
+      "look": [
+       0,
+       280,
+       0
+      ],
+      "fov": 42
+     }
+    },
+    {
+     "w": 5,
+     "set": "city",
+     "env": "storm",
+     "fx": {
+      "rain": 1,
+      "shake": 0.4,
+      "wind": 1.6
+     },
+     "cam": {
+      "from": [
+       60,
+       1.8,
+       420
+      ],
+      "to": [
+       60,
+       2.2,
+       400
+      ],
+      "look": [
+       15,
+       140,
+       0
+      ],
+      "fov": 50
+     },
+     "shadow": 20
+    }
+   ]
+  },
+  {
+   "say": "The tower leaned one way. The ball swung the other. A full meter. Its biggest swing ever.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "xray",
+     "env": "storm",
+     "fx": {
+      "xray": 1,
+      "rain": 1,
+      "sway": [
+       0.014,
+       1.2
+      ]
+     },
+     "cam": {
+      "from": [
+       115,
+       388,
+       175
+      ],
+      "look": [
+       0,
+       362,
+       0
+      ],
+      "fov": 38
+     }
+    },
+    {
+     "w": 5,
+     "set": "damper",
+     "fx": {
+      "ball": [
+       0.068,
+       1.2
+      ]
+     },
+     "chars": [
+      {
+       "id": "eng",
+       "look": "eng",
+       "pos": [
+        3.0,
+        -1,
+        -9.7
+       ],
+       "pose": "shrug",
+       "expr": "shock",
+       "mouth": "o"
+      },
+      {
+       "id": "boss",
+       "look": "boss",
+       "pos": [
+        3.8,
+        -1,
+        -10.0
+       ],
+       "pose": "scared",
+       "expr": "shock",
+       "mouth": "o"
+      }
+     ],
+     "cam": {
+      "from": [
+       5.6,
+       1.1,
+       -14.8
+      ],
+      "to": [
+       5.3,
+       1.0,
+       -14.2
+      ],
+      "look": [
+       0.3,
+       -0.4,
+       0
+      ],
+      "fov": 46
+     },
+     "shadow": 16
+    },
+    {
+     "w": 10,
+     "set": "damper",
+     "fx": {
+      "ball": [
+       0.068,
+       1.2
+      ],
+      "marks": 1
+     },
+     "cam": {
+      "from": [
+       1.1,
+       -0.3,
+       -7.9
+      ],
+      "to": [
+       1.0,
+       -0.5,
+       -7.6
+      ],
+      "look": [
+       0.3,
+       -2.8,
+       0
+      ],
+      "fov": 58
+     }
+    },
+    {
+     "w": 13,
+     "set": "damper",
+     "fx": {
+      "ball": [
+       0.068,
+       1.2
+      ]
+     },
+     "chars": [
+      {
+       "id": "eng",
+       "look": "eng",
+       "pos": [
+        -0.35,
+        -1,
+        -9.0
+       ],
+       "pose": "cheer",
+       "expr": "happy",
+       "mouth": "grin"
+      },
+      {
+       "id": "kid",
+       "look": "kid",
+       "pos": [
+        0.4,
+        -1,
+        -9.2
+       ],
+       "pose": "cheer",
+       "expr": "happy",
+       "mouth": "grin"
+      }
+     ],
+     "cam": {
+      "from": [
+       0.05,
+       0.0,
+       -12.4
+      ],
+      "look": [
+       0,
+       -0.15,
+       -9.0
+      ],
+      "fov": 40,
+      "dof": {
+       "aperture": 0.0005,
+       "max": 0.012
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "The wind's push went into the ball, not the people. Up to 40% less sway.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "damper",
+     "fx": {
+      "ball": [
+       0.05,
+       1.2
+      ]
+     },
+     "cam": {
+      "from": [
+       6.2,
+       -4.6,
+       3.2
+      ],
+      "to": [
+       5.6,
+       -4.2,
+       2.6
+      ],
+      "look": [
+       0,
+       -3.6,
+       0
+      ],
+      "fov": 42
+     }
+    },
+    {
+     "w": 7,
+     "set": "office",
+     "fx": {
+      "office_sway": 0.05
+     },
+     "chars": [
+      {
+       "id": "worker",
+       "look": "worker",
+       "pos": [
+        -0.3,
+        0,
+        -1.5
+       ],
+       "pose": "hold",
+       "expr": "happy",
+       "mouth": "smile",
+       "hold": "cup"
+      }
+     ],
+     "cam": {
+      "from": [
+       0.6,
+       1.12,
+       1.05
+      ],
+      "look": [
+       -0.3,
+       0.92,
+       -1.5
+      ],
+      "fov": 38
+     }
+    },
+    {
+     "w": 10,
+     "set": "xray",
+     "fx": {
+      "xray": 1,
+      "sway": [
+       0.014,
+       1.3,
+       0.35
+      ]
+     },
+     "cam": {
+      "from": [
+       -120,
+       398,
+       165
+      ],
+      "to": [
+       -110,
+       394,
+       150
+      ],
+      "look": [
+       0,
+       366,
+       0
+      ],
+      "fov": 38
+     }
+    }
+   ]
+  },
+  {
+   "say": "Told you.",
+   "speaker": "eng",
+   "shots": [
+    {
+     "w": 0,
+     "set": "damper",
+     "fx": {
+      "ball": [
+       0.02,
+       1.1
+      ]
+     },
+     "chars": [
+      {
+       "id": "eng",
+       "look": "eng",
+       "pos": [
+        0,
+        -1,
+        -9.0
+       ],
+       "pose": "hips",
+       "expr": "smug"
+      }
+     ],
+     "cam": {
+      "from": [
+       0.15,
+       0.08,
+       -12.4
+      ],
+      "to": [
+       0.12,
+       0.06,
+       -12.1
+      ],
+      "look": [
+       0,
+       -0.12,
+       -9.0
+      ],
+      "fov": 38,
+      "dof": {
+       "aperture": 0.0005,
+       "max": 0.012
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "Today, it's painted gold, and you can go see it.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "damper",
+     "trans": "flash",
+     "fx": {
+      "ball": [
+       0.008,
+       1.0
+      ]
+     },
+     "cam": {
+      "orbit": {
+       "c": [
+        0,
+        0,
+        0
+       ],
+       "r": 11.6,
+       "a0": 4.1,
+       "a1": 4.85,
+       "h": 1.6,
+       "h_to": 2.0
+      },
+      "look": [
+       0,
+       -0.6,
+       0
+      ],
+      "fov": 55
+     }
+    },
+    {
+     "w": 4,
+     "set": "damper",
+     "fx": {
+      "ball": [
+       0.008,
+       1.0
+      ]
+     },
+     "chars": [
+      {
+       "id": "kid",
+       "look": "kid",
+       "pos": [
+        0.3,
+        -1,
+        -9.0
+       ],
+       "pose": "phone",
+       "expr": "happy",
+       "mouth": "grin",
+       "hold": "phone"
+      },
+      {
+       "id": "worker",
+       "look": "worker",
+       "pos": [
+        -0.5,
+        -1,
+        -9.25
+       ],
+       "pose": "wave",
+       "expr": "happy"
+      }
+     ],
+     "cam": {
+      "from": [
+       0.7,
+       0.0,
+       -12.8
+      ],
+      "look": [
+       0,
+       -0.15,
+       -9.1
+      ],
+      "fov": 40,
+      "dof": {
+       "aperture": 0.0005,
+       "max": 0.012
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "The 660-ton ball… that keeps a skyscraper standing still.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "xray",
+     "fx": {
+      "xray": 1
+     },
+     "cam": {
+      "from": [
+       260,
+       430,
+       400
+      ],
+      "to": [
+       150,
+       405,
+       230
+      ],
+      "look": [
+       0,
+       370,
+       0
+      ],
+      "fov": 38
+     }
+    },
+    {
+     "w": 3,
+     "set": "damper",
+     "fx": {
+      "ball": [
+       0.012,
+       1.0
+      ]
+     },
+     "chars": [
+      {
+       "id": "eng",
+       "look": "eng",
+       "pos": [
+        3.0,
+        -7,
+        3.9
+       ],
+       "pose": "think",
+       "expr": "normal"
+      }
+     ],
+     "cam": {
+      "from": [
+       7.6,
+       -6.1,
+       7.4
+      ],
+      "to": [
+       6.7,
+       -5.5,
+       6.5
+      ],
+      "look": [
+       0,
+       -0.6,
+       0
+      ],
+      "look_to": [
+       0,
+       0.5,
+       0
+      ],
+      "fov": 56,
+      "ease": "inout"
+     },
+     "shadow": 14
+    }
+   ]
+  }
+ ]
+}
