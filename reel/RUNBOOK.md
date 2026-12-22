@@ -27,11 +27,20 @@ Never use Poly Haven trees (1.6 M triangles each — the engine has cheap stylis
   tower) → "On purpose." → stakes (prize, danger, deadline) → the obvious fix (a character says it) → the "crazy"
   fix (another character says it) → the test (storm/race/disaster) → the payoff with a number → a smug one-liner
   → loop back to the first shot. 50–65 s is fine when every 1.5 s shows something new.
-- Best topic type: **"why is this real thing built so weirdly?"** (engineering/nature secrets with a visible object):
-  expansion loops in pipelines, the Taipei 101 damper, why plane windows are round, Panama canal locks, the Leaning
-  Tower fix, the Falkirk Wheel, the Thames Barrier, the Tacoma Narrows bridge (no deaths of people — skip gore).
-- 2–3 web searches + open the pages (web-fetch agent); every number on screen must be in a source. Dialogue lines are
-  a dramatisation by unnamed cartoon characters — never put words in a real person's mouth.
+- **Channel niche (Aizaz, 2026-12-22): "the hidden reason behind real things"** — so YouTube learns who the channel is
+  for. Rotate ONLY these 3 lanes (log `"bucket"` as the lane name; never the same lane twice in a row):
+  1. `engineering` — why a famous structure/machine is built so weirdly (pipeline expansion loops, the Taipei 101
+     damper, round plane windows, Panama canal locks, the Leaning Tower fix, the Falkirk Wheel, the Thames Barrier).
+  2. `nature` — how nature or space solves an extreme problem, told as "built like this" (giraffe blood pressure,
+     the bombardier beetle, why the Moon always shows one face, honeycomb hexagons).
+  3. `inventions` — the true accident/fix/rivalry behind an everyday thing (the microwave and the chocolate bar,
+     why the QWERTY keyboard, the black box recorder) — no gore, no politics, no living private people.
+- **Pick the BEST topic, not the first one:** list 6 candidates in today's lane, score each 1–5 on: strange thing
+  visible in frame 1 · a question everybody wants answered · stakes/conflict for 2 characters · a payoff with a number
+  · can we show it beautifully (library + what we can build well). Make the highest total; write the scores in the log.
+- Research properly: 2–3 web searches, then OPEN the pages your facts rest on (web-fetch agent); every number on
+  screen must be in a source (list the URLs in the log). Dialogue lines are a dramatisation by unnamed cartoon
+  characters — never put words in a real person's mouth.
 
 ## 2. Story file → `$P/story.json`
 ```json
@@ -88,11 +97,26 @@ Never use Poly Haven trees (1.6 M triangles each — the engine has cheap stylis
 - Grain is off, vignette light, bloom low — keep it that way. Prefer day light; storm only for the storm beat.
 - Every number appears ON the picture (measure line, label, counter), not just in the voice.
 
-## 3c. Testing — never render the whole video to test (Aizaz's rule)
-1. `--stills` (one frame per shot) → look, fix.  2. `--check` (3 frames per shot + automatic tests: head cut by the
-frame, character hidden behind something, caption over a face, tiny character, black/flat frame, shot < 0.5 s) →
-fix until it prints `CHECK OK`.  3. `--preview A-B` renders at most 10 s with voice for motion/transition tests (only
-the parts that move in new ways).  4. Only then the full render, ONCE.
+## 3c. SCENE BY SCENE (Aizaz's system, 2026-12-22) — plan, build, render and review one small scene at a time
+1. **Scene plan first** (`$P/scene_plan.md`, before any building): split the script into scenes of 5–10 s (a 50 s
+   video = 6–10 scenes) and give every line a `"scene": "<name>"` in story.json. For each scene write: what is on
+   screen, which library items are used and what must be BUILT new (check LIBRARY.md), the hero object and its
+   highlight colour, the camera move(s), the characters and their poses, the transition in and out.
+2. **Build anything missing** properly (LIBRARY.md rule) — detailed, realistic textures, good-looking — and add it to the
+   library (engine function + `library/<name>.jpg` + a line in LIBRARY.md).
+3. **One scene at a time, in order** (no parallel agents): `--build` → `--stills --only <its shots>` (look) →
+   `--check-scene N` (must print CHECK OK) → `--scene N` (renders only that scene, 2–5 min) → LOOK at
+   `out/scenes/sNN.jpg` (a frame every 0.5 s): hands/limbs in place, nobody inside a wall or prop, nothing cut,
+   one clear subject, clean and pretty, the animation reads. Anything wrong → fix → `--scene N` again (only that
+   scene). Then the next scene. If one scene still fails after 3 fixes, SIMPLIFY it (fewer things, simpler camera)
+   instead of blocking the video.
+4. If you change engine code that earlier scenes use, re-render those scenes too (`--assemble` refuses scenes whose
+   shots/captions changed, but cannot see engine changes).
+5. **Assemble + final review**: `--assemble` joins the scene files (exact frames, so the zoom/dip/flash transitions
+   baked into the frames stay seamless), adds voice + music + sfx and runs the FINAL REVIEW: length and frame count,
+   loudness (−14 LUFS), true peak, voice gaps > 0.8 s, and `out/final_review.jpg` (frames just before/after every
+   scene cut + every 2 s). It must print REVIEW OK and you must LOOK at the sheet. Never post a video that fails.
+`--preview A-B` (≤ 10 s with voice) is still there for a quick motion test. Never render the whole video to test.
 
 ## 4. Commands
 ```bash
@@ -102,12 +126,14 @@ python3 $R/reel/make_reel.py --project $P --stills     # one still per shot -> $
 python3 $R/reel/make_reel.py --project $P --build --stills --only 4,19   # after editing shots (no new TTS)
 python3 $R/reel/make_reel.py --project $P --check      # automatic test of every shot (must say CHECK OK)
 python3 $R/reel/make_reel.py --project $P --preview 12-20   # <=10 s motion test with voice -> out/preview.mp4
-SPEC=$P/spec.json nohup node $R/reel/engine/render.mjs video $P/out/silent.mp4 30 > $P/render.log 2>&1 &   # ~3.4 s/frame
-python3 $R/reel/make_reel.py --project $P --mix        # music + earshot sfx + voice -> $P/out/short.mp4
+python3 $R/reel/make_reel.py --project $P --check-scene 3     # automatic test of scene 3's shots
+python3 $R/reel/make_reel.py --project $P --scene 3           # render scene 3 only -> out/scenes/s03.mp4 + s03.jpg
+python3 $R/reel/make_reel.py --project $P --assemble          # join scenes + sound + FINAL REVIEW -> out/short.mp4
+python3 $R/reel/make_reel.py --project $P --review            # final review again (after a --mix)
 python3 $R/reel/make_reel.py --project $P --thumb 0.6  # clean frame for the thumbnail
 ```
-Look at the whole contact sheet, fix every shot that is cut, blocked, too close or has a caption over a face, and
-re-check only those. Then render (a 60 s video ≈ 1.5 h — wait with long sleeps, read `grep frame render.log | tail -1`).
+Rendering speed ≈ 1.3–3.5 s per frame (30 fps): a 7 s scene ≈ 5–10 min. Run long renders with
+`setsid nohup … &` and wait with long sleeps (a foreground `timeout` kills them).
 If ElevenLabs fails (401/402 payment): `--kokoro` makes a free voice (Kokoro-82M, voice `am_michael`) — say so.
 
 ## 5. Publish (English everywhere)

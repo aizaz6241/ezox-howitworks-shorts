@@ -66,7 +66,7 @@ if (mode === 'check') {          // node render.mjs check t1,t2,... out.json [st
 } else {
   const fps = Number(b || 30), dur = await page.evaluate(() => window.DURATION);
   const from = Number(c || 0), to = Math.min(Number(d || dur), dur);
-  const n0 = Math.round(from * fps), n1 = Math.floor(to * fps);
+  const n0 = Math.round(from * fps), n1 = d != null ? Math.round(to * fps) : Math.floor(to * fps);   // scenes: exact, contiguous frame ranges
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', a], { stdio: ['pipe', 'inherit', 'inherit'] });
   const T0 = Date.now();
   for (let n = n0; n < n1; n++) {

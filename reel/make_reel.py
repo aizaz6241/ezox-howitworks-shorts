@@ -186,11 +186,94 @@ def build(P, story):
     shots.sort(key=lambda s: s["start"])
     for i, s in enumerate(shots): s["end"] = round(shots[i + 1]["start"] if i + 1 < len(shots) else end_t, 3)
     talk = json.loads((P / "talk.json").read_text()) if (P / "talk.json").exists() else []
-    spec = {"duration": round(end_t, 3), "shots": shots, "captions": caps, "talk": talk}
+    spec = {"duration": round(end_t, 3), "shots": shots, "captions": caps, "talk": talk, "scenes": make_scenes(story, shots)}
     json.dump(spec, open(P / "spec.json", "w"), indent=1)
+    print("scenes: " + "  ".join(f"{c['n']}:{c['name']} {c['end']-c['start']:.1f}s" for c in spec["scenes"]))
     lens = [s["end"] - s["start"] for s in shots]
     print(f"spec: {len(shots)} shots, {spec['duration']:.1f} s, shot length avg {np.mean(lens):.2f} s (min {min(lens):.2f}, max {max(lens):.2f})")
     return spec
+
+
+def make_scenes(story, shots):
+    """split the video into scenes of ~5-10 s. A line's "scene": "<name>" starts a new named scene;
+    otherwise scenes close at a line boundary once they are >= 5 s, or at any shot once >= 10 s."""
+    named = any("scene" in l for l in story["lines"]); scenes, cur = [], None
+    for i, s in enumerate(shots):
+        line = story["lines"][s["line"] - 1]; first_of_line = i == 0 or shots[i - 1]["line"] != s["line"]
+        new = cur is None
+        if not new and named: new = first_of_line and "scene" in line
+        if not new and not named: d = s["start"] - cur["start"]; new = (first_of_line and d >= 5) or d >= 10
+        if new:
+            cur = {"n": len(scenes) + 1, "name": line.get("scene", f"scene{len(scenes) + 1}"), "start": s["start"], "shots": []}; scenes.append(cur)
+        cur["shots"].append(i + 1); cur["end"] = s["end"]
+    return scenes
+
+
+def scene_key(spec, sc):
+    import hashlib
+    sh = [spec["shots"][i - 1] for i in sc["shots"]]
+    caps = [c for c in spec["captions"] if c[1] > sc["start"] and c[0] < sc["end"]]
+    talk = [t for t in spec.get("talk", []) if t["start"] < sc["end"] and t["start"] + len(t["env"]) / t["fps"] > sc["start"]]
+    return hashlib.sha1(json.dumps([sh, caps, talk, sc["start"], sc["end"]], sort_keys=True).encode()).hexdigest()[:12]
+
+
+def frames_sheet(video, times, out, cols=8, w=180):
+    import cv2
+    ims = []
+    for t in times:
+        r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", str(video), "-frames:v", "1", "-f", "image2pipe", "-vcodec", "mjpeg", "-"], capture_output=True)
+        im = cv2.imdecode(np.frombuffer(r.stdout, np.uint8), 1) if r.stdout else None
+        if im is None: continue
+        im = cv2.resize(im, (w, int(w * 16 / 9))); cv2.putText(im, f"{t:.1f}", (5, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 255), 2); ims.append(im)
+    while len(ims) % cols: ims.append(np.zeros_like(ims[0]))
+    cv2.imwrite(str(out), np.vstack([np.hstack(ims[k:k + cols]) for k in range(0, len(ims), cols)]), [cv2.IMWRITE_JPEG_QUALITY, 80])
+    return out
+
+
+def render_scene(P, n):
+    """render ONE scene (its exact frame range) -> out/scenes/sNN.mp4 + a review sheet sNN.jpg (a frame every 0.5 s)"""
+    spec = json.load(open(P / "spec.json")); sc = spec["scenes"][n - 1]; d = P / "out" / "scenes"; d.mkdir(parents=True, exist_ok=True)
+    f = d / f"s{n:02d}.mp4"; tmp = d / f"s{n:02d}.part.mp4"
+    r = node(["video", str(tmp), "30", str(sc["start"]), str(sc["end"])], P)
+    if not tmp.exists() or tmp.stat().st_size < 1000: print(r.stdout[-800:], r.stderr[-800:]); raise SystemExit(f"scene {n} render failed")
+    tmp.replace(f); (d / f"s{n:02d}.json").write_text(json.dumps({"key": scene_key(spec, sc), "start": sc["start"], "end": sc["end"]}))
+    dur = sc["end"] - sc["start"]; ts = [min(dur - 0.05, k * 0.5 + 0.1) for k in range(int(dur / 0.5) + 1)]
+    frames_sheet(f, ts, d / f"s{n:02d}.jpg")
+    print(f"scene {n} ({sc['name']}, shots {sc['shots'][0]}-{sc['shots'][-1]}, {dur:.1f} s) -> {f}\nreview sheet -> {d / f's{n:02d}.jpg'}")
+
+
+def assemble(P, story):
+    """join the scene files (exact frames, so every transition baked into the frames stays seamless), add the sound,
+    then the FINAL REVIEW: frames around every scene cut + audio level / peaks / gaps / length."""
+    spec = json.load(open(P / "spec.json")); d = P / "out" / "scenes"; stale = []
+    for sc in spec["scenes"]:
+        j = d / f"s{sc['n']:02d}.json"
+        if not j.exists() or json.loads(j.read_text())["key"] != scene_key(spec, sc): stale.append(sc["n"])
+    if stale: raise SystemExit(f"scenes not rendered or out of date: {stale} — run --scene N for each")
+    lst = d / "list.txt"; lst.write_text("".join(f"file 's{sc['n']:02d}.mp4'\n" for sc in spec["scenes"]))
+    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(P / "out" / "silent.mp4")])
+    mix(P, story); final_review(P)
+
+
+def final_review(P):
+    spec = json.load(open(P / "spec.json")); v = P / "out" / "short.mp4"; problems = []
+    dur = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(v)]).stdout)
+    if abs(dur - spec["duration"]) > 0.25: problems.append(f"length {dur:.2f}s but the plan says {spec['duration']:.2f}s")
+    nf = int(run(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", str(v)]).stdout.strip() or 0)
+    if abs(nf - round(spec["duration"] * 30)) > 2: problems.append(f"{nf} frames, expected {round(spec['duration'] * 30)} (a scene is missing or doubled)")
+    e = subprocess.run(["ffmpeg", "-i", str(v), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    I = re.findall(r"I:\s+(-?[\d.]+) LUFS", e); TP = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", e)
+    if I and not -17 <= float(I[-1]) <= -11: problems.append(f"loudness {I[-1]} LUFS (want about -14)")
+    if TP and float(TP[-1]) > -0.5: problems.append(f"true peak {TP[-1]} dBFS (clipping risk)")
+    W = json.load(open(P / "words.json"))["words"]
+    for a, b in zip(W, W[1:]):
+        if b[1] - a[2] > 0.8: problems.append(f"voice gap {b[1] - a[2]:.2f}s after '{a[0]}' at {a[2]:.1f}s")
+    cuts = [sc["start"] for sc in spec["scenes"][1:]]
+    ts = sorted(set([round(x, 2) for c in cuts for x in (c - 0.2, c + 0.05, c + 0.3)] + [k * 2.0 + 0.5 for k in range(int(dur / 2))]))
+    frames_sheet(v, [t for t in ts if 0 <= t < dur - 0.05], P / "out" / "final_review.jpg", cols=10, w=150)
+    print(f"final: {dur:.2f}s, {nf} frames, loudness {I[-1] if I else '?'} LUFS, true peak {TP[-1] if TP else '?'} dBFS -> {P / 'out' / 'final_review.jpg'}")
+    print("REVIEW OK — numbers fine; now LOOK at final_review.jpg (every scene cut)" if not problems else "REVIEW FOUND PROBLEMS:\n  " + "\n  ".join(problems))
+    return problems
 
 
 # ------------------------------------------------------------------ stills / render
@@ -215,12 +298,13 @@ def stills(P, only=None):
     print("contact:", P / "out" / "contact.jpg")
 
 
-def check(P):
+def check(P, only=None):
     """automatic test of every shot at 3 moments: characters in frame / not hidden / face not under the caption,
     no blank or flat frames, no too-short shots. Writes out/check.json + out/check.jpg (3 small frames per shot)."""
     import cv2
     spec = json.load(open(P / "spec.json")); times, owner = [], []
     for i, s in enumerate(spec["shots"]):
+        if only and i + 1 not in only: continue
         d = s["end"] - s["start"]
         for f in (0.12, 0.5, 0.88): times.append(round(s["start"] + f * d, 2)); owner.append(i + 1)
     d = P / "out" / "check"; d.mkdir(parents=True, exist_ok=True)
@@ -229,6 +313,7 @@ def check(P):
     if not (P / "out" / "check.json").exists(): print(r.stdout[-1500:], r.stderr[-1500:]); raise SystemExit("check failed to run")
     res = json.load(open(P / "out" / "check.json")); problems = []
     for i, s in enumerate(spec["shots"]):
+        if only and i + 1 not in only: continue
         if s["end"] - s["start"] < 0.5: problems.append(f"shot {i+1}: only {s['end']-s['start']:.2f}s long")
     for r_ in res:
         tag = f"shot {r_['shot']} @{r_['t']:.2f}s"
@@ -375,11 +460,19 @@ def main():
     for f in ("voice", "kokoro", "build", "stills", "check", "render", "mix"): ap.add_argument(f"--{f}", action="store_true")
     ap.add_argument("--preview", default="", help="A-B seconds, max 10 s")
     ap.add_argument("--only", default=""); ap.add_argument("--thumb", type=float)
+    ap.add_argument("--scene", type=int, help="render ONE scene -> out/scenes/sNN.mp4 + review sheet")
+    ap.add_argument("--check-scene", type=int, help="automatic check of one scene's shots")
+    ap.add_argument("--assemble", action="store_true", help="join all scenes + sound + final review")
+    ap.add_argument("--review", action="store_true", help="final review of out/short.mp4 only")
     a = ap.parse_args(); P = pathlib.Path(a.project).resolve(); story = json.load(open(P / "story.json"))
     if a.voice or a.kokoro: do_voice(P, story, force_kokoro=a.kokoro)
     if a.build or a.voice or a.kokoro: build(P, story)
     if a.stills: stills(P, [int(x) for x in a.only.split(",") if x] or None)
-    if a.check: check(P)
+    if a.check: check(P, [int(x) for x in a.only.split(",") if x] or None)
+    if a.check_scene: check(P, json.load(open(P / "spec.json"))["scenes"][a.check_scene - 1]["shots"])
+    if a.scene: render_scene(P, a.scene)
+    if a.assemble: assemble(P, story)
+    if a.review: final_review(P)
     if a.preview: x, y = map(float, a.preview.split("-")); preview(P, x, y)
     if a.render: render(P); mix(P, story)
     elif a.mix: mix(P, story)
