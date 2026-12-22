@@ -1,0 +1,408 @@
+{
+ "title": "This Frog Freezes Solid… Then Wakes Up 🐸 #shorts",
+ "description": "Every winter it turns into ice. No heartbeat, no breath.\nThe real frog that comes back to life every spring.",
+ "tags": [
+  "wood frog",
+  "frog",
+  "frozen frog",
+  "alaska",
+  "nature facts",
+  "animal facts",
+  "true story",
+  "cute",
+  "animated story",
+  "3d animation",
+  "shorts"
+ ],
+ "takes": [
+  {
+   "take": "T01",
+   "lines": [
+    {
+     "id": 1,
+     "text": "This frog freezes solid, then wakes up!",
+     "spoken": "[excited] This frog freezes solid, then wakes up!",
+     "text_hi": "Yeh mendhak poora jam jaata hai, phir jaag jaata hai!",
+     "spoken_hi": "[excited] यह मेंढक पूरा जम जाता है, फिर जाग जाता है!",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "snow_forest",
+      "season": "winter",
+      "time": "day",
+      "mood": "cinema",
+      "chars": [],
+      "props": [
+       {
+        "type": "ice_block",
+        "pos": [
+         0,
+         0.6,
+         0
+        ],
+        "rot": 0,
+        "scale": 1.5,
+        "shatter_at": 0.5
+       },
+       {
+        "type": "frog",
+        "pos": [
+         0,
+         0.6,
+         0
+        ],
+        "rot": 0,
+        "scale": 1.5,
+        "sleep": true,
+        "wake_at": 0.52,
+        "kick_at": 0.62,
+        "mood": "happy"
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.6,
+        0.5
+       ],
+       "dist": 4.5,
+       "height": 0.65,
+       "angle": 0,
+       "move": "push",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.6,
+       "shake": 0.8,
+       "shake_at": 0.5
+      },
+      "still_at": 0.3
+     }
+    },
+    {
+     "id": 2,
+     "text": "Every winter in Alaska, ice fills its body.",
+     "spoken": "Every winter in Alaska, ice fills its body.",
+     "text_hi": "Har sardi Alaska mein, iske shareer mein barf bhar jaati hai.",
+     "spoken_hi": "हर सर्दी अलास्का में, इसके शरीर में बर्फ भर जाती है।",
+     "hero": "ALASKA",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "snow_forest",
+      "season": "winter",
+      "time": "day",
+      "trans": "dissolve",
+      "chars": [],
+      "props": [
+       {
+        "type": "frog",
+        "pos": [
+         0,
+         0.6,
+         0
+        ],
+        "rot": 0,
+        "scale": 1.5,
+        "freeze": [
+         0.25,
+         0.85
+        ],
+        "sleep_at": 0.6
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.6,
+        0.45
+       ],
+       "dist": 4.2,
+       "height": 0.8,
+       "angle": 20,
+       "move": "pull",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 2.0
+      },
+      "still_at": 0.8
+     }
+    },
+    {
+     "id": 3,
+     "text": "No heartbeat. No breathing. Up to eight months.",
+     "spoken": "[whispers] No heartbeat. No breathing. Up to eight months.",
+     "text_hi": "Na dhadkan, na saans. Aath mahine tak!",
+     "spoken_hi": "[whispers] ना धड़कन, ना साँस। आठ महीने तक!",
+     "hero": "8 MONTHS",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "snow_forest",
+      "season": "winter",
+      "time": "day",
+      "trans": "cut",
+      "chars": [],
+      "props": [
+       {
+        "type": "frog",
+        "pos": [
+         0,
+         0.6,
+         0
+        ],
+        "rot": 0,
+        "scale": 1.5,
+        "xray": true,
+        "frozen": true,
+        "sleep": true,
+        "heart": "still"
+       }
+      ],
+      "cam": {
+       "target": [
+        0.0,
+        0.6,
+        0.42
+       ],
+       "dist": 4.3,
+       "height": 0.55,
+       "angle": -15,
+       "move": "push",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.6
+      },
+      "still_at": 0.6,
+      "mood": "cinema"
+     }
+    },
+    {
+     "id": 4,
+     "text": "But… its liver has a secret.",
+     "spoken": "[dramatic tone] But… its liver has a secret.",
+     "text_hi": "Lekin… iske liver mein ek raaz hai.",
+     "spoken_hi": "[dramatic tone] लेकिन… इसके लिवर में एक राज़ है।",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "snow_forest",
+      "season": "winter",
+      "time": "night",
+      "trans": "black",
+      "mood": "cinema",
+      "chars": [],
+      "props": [
+       {
+        "type": "frog",
+        "pos": [
+         0,
+         0.6,
+         0
+        ],
+        "rot": 0,
+        "scale": 1.5,
+        "xray": true,
+        "frozen": true,
+        "sleep": true,
+        "heart": "still",
+        "liver_glow": 0.45
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.6,
+        0.32
+       ],
+       "dist": 3.4,
+       "height": 0.45,
+       "angle": 10,
+       "move": "push",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.6,
+       "shake": 0.6,
+       "shake_at": 0.45
+      },
+      "still_at": 0.8
+     }
+    },
+    {
+     "id": 5,
+     "text": "It fills every cell with sugar, like antifreeze!",
+     "spoken": "[rushed] It fills every cell with sugar, like antifreeze!",
+     "text_hi": "Yeh har cell mein cheeni bhar deta hai, antifreeze ki tarah!",
+     "spoken_hi": "[rushed] यह हर सेल में चीनी भर देता है, एंटीफ्रीज़ की तरह!",
+     "hero": "SUGAR",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "snow_forest",
+      "season": "winter",
+      "time": "day",
+      "trans": "white",
+      "chars": [],
+      "props": [
+       {
+        "type": "frog",
+        "pos": [
+         0,
+         0.6,
+         0
+        ],
+        "rot": 0,
+        "scale": 1.5,
+        "xray": true,
+        "frozen": true,
+        "sleep": true,
+        "heart": "still",
+        "liver_glow": true,
+        "sugar": true
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.6,
+        0.42
+       ],
+       "dist": 3.4,
+       "height": 0.7,
+       "angle": -25,
+       "move": "orbit",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.6
+      },
+      "still_at": 0.6
+     }
+    },
+    {
+     "id": 6,
+     "text": "In spring it thaws. Heart first, then brain, then legs!",
+     "spoken": "[excited] In spring it thaws. Heart first, then brain, then legs!",
+     "text_hi": "Basant mein barf pighalti hai. Pehle dil, phir dimaag, phir taangein!",
+     "spoken_hi": "[excited] बसंत में बर्फ पिघलती है। पहले दिल, फिर दिमाग, फिर टाँगें!",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "snow_forest",
+      "season": "spring",
+      "time": "day",
+      "trans": "slide",
+      "chars": [],
+      "props": [
+       {
+        "type": "frog",
+        "pos": [
+         0,
+         0.6,
+         0
+        ],
+        "rot": 0,
+        "scale": 1.5,
+        "xray": true,
+        "thaw": [
+         0.0,
+         0.3
+        ],
+        "heart_start": 0.33,
+        "brain_at": 0.58,
+        "sleep": true,
+        "wake_at": 0.6,
+        "kick_at": 0.82
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.6,
+        0.42
+       ],
+       "dist": 4.0,
+       "height": 0.5,
+       "angle": 12,
+       "move": "rise",
+       "amount": 1,
+       "lens": 60,
+       "fstop": 1.6
+      },
+      "still_at": 0.7
+     }
+    },
+    {
+     "id": 7,
+     "text": "Then it hops away… to freeze solid again.",
+     "spoken": "[whispers] Then it hops away… to freeze solid again.",
+     "text_hi": "Phir yeh kood kar chala jaata hai… phir se jamne ke liye.",
+     "spoken_hi": "[whispers] फिर यह कूद कर चला जाता है… फिर से जमने के लिए।",
+     "hero": "",
+     "typed": "",
+     "gap_after": 0.1,
+     "shot": {
+      "set": "snow_forest",
+      "season": "winter",
+      "time": "day",
+      "mood": "cinema",
+      "trans": "fade",
+      "chars": [],
+      "props": [
+       {
+        "type": "frog",
+        "pos": [
+         0,
+         0.6,
+         0
+        ],
+        "rot": 0,
+        "scale": 1.5,
+        "hop_from": [
+         -1.4,
+         -0.2
+        ],
+        "hop": [
+         0.0,
+         0.45
+        ],
+        "hops": 3,
+        "sleep_at": 0.66
+       },
+       {
+        "type": "ice_block",
+        "pos": [
+         0,
+         0.6,
+         0
+        ],
+        "rot": 0,
+        "scale": 1.5,
+        "grow": [
+         0.6,
+         0.85
+        ]
+       }
+      ],
+      "cam": {
+       "target": [
+        0,
+        0.6,
+        0.5
+       ],
+       "dist": 4.5,
+       "height": 0.65,
+       "angle": 0,
+       "move": "push",
+       "amount": 0.5,
+       "lens": 60,
+       "fstop": 1.6
+      },
+      "still_at": 0.95
+     }
+    }
+   ]
+  }
+ ]
+}

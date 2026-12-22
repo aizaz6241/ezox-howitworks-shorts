@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "source": "YouTube Analytics API (channel==MINE, dimensions=video)",
  "summary": {
   "n_3d_with_data": 12,
@@ -29,7 +29,7 @@
    "subs": 0,
    "likes_per_1k": 14.4,
    "subs_per_1k": 0.0,
-   "age_days": 29,
+   "age_days": 30,
    "too_new": false
   },
   {
@@ -53,7 +53,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 28,
+   "age_days": 29,
    "too_new": false
   },
   {
@@ -77,7 +77,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 27,
+   "age_days": 28,
    "too_new": false
   },
   {
@@ -101,7 +101,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 26,
+   "age_days": 27,
    "too_new": false
   },
   {
@@ -125,7 +125,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 26,
+   "age_days": 27,
    "too_new": false
   },
   {
@@ -149,7 +149,7 @@
    "subs": 0,
    "likes_per_1k": 14.7,
    "subs_per_1k": 0.0,
-   "age_days": 25,
+   "age_days": 26,
    "too_new": false
   },
   {
@@ -173,7 +173,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 25,
+   "age_days": 26,
    "too_new": false
   },
   {
@@ -197,7 +197,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 24,
+   "age_days": 25,
    "too_new": false
   },
   {
@@ -221,7 +221,7 @@
    "subs": 0,
    "likes_per_1k": 10.8,
    "subs_per_1k": 0.0,
-   "age_days": 24,
+   "age_days": 25,
    "too_new": false
   },
   {
@@ -245,7 +245,7 @@
    "subs": 1,
    "likes_per_1k": 6.4,
    "subs_per_1k": 0.8,
-   "age_days": 23,
+   "age_days": 24,
    "too_new": false
   },
   {
@@ -269,7 +269,7 @@
    "subs": 1,
    "likes_per_1k": 3.8,
    "subs_per_1k": 3.8,
-   "age_days": 23,
+   "age_days": 24,
    "too_new": false
   },
   {
@@ -293,7 +293,7 @@
    "subs": 1,
    "likes_per_1k": 22.2,
    "subs_per_1k": 22.2,
-   "age_days": 22,
+   "age_days": 23,
    "too_new": false
   },
   {
@@ -317,7 +317,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 22,
+   "age_days": 23,
    "too_new": false
   },
   {
@@ -341,7 +341,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 21,
+   "age_days": 22,
    "too_new": false
   },
   {
@@ -365,7 +365,7 @@
    "subs": 1,
    "likes_per_1k": 29.4,
    "subs_per_1k": 4.9,
-   "age_days": 20,
+   "age_days": 21,
    "too_new": false
   },
   {
@@ -389,7 +389,7 @@
    "subs": 3,
    "likes_per_1k": 17.0,
    "subs_per_1k": 3.4,
-   "age_days": 19,
+   "age_days": 20,
    "too_new": false
   },
   {
@@ -413,7 +413,7 @@
    "subs": 1,
    "likes_per_1k": 16.1,
    "subs_per_1k": 1.2,
-   "age_days": 14,
+   "age_days": 15,
    "too_new": false
   },
   {
@@ -437,7 +437,7 @@
    "subs": 2,
    "likes_per_1k": 16.4,
    "subs_per_1k": 1.9,
-   "age_days": 14,
+   "age_days": 15,
    "too_new": false
   },
   {
@@ -461,7 +461,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 13,
+   "age_days": 14,
    "too_new": false
   },
   {
@@ -485,7 +485,7 @@
    "subs": 3,
    "likes_per_1k": 8.2,
    "subs_per_1k": 2.2,
-   "age_days": 12,
+   "age_days": 13,
    "too_new": false
   },
   {
@@ -509,7 +509,7 @@
    "subs": 4,
    "likes_per_1k": 23.0,
    "subs_per_1k": 3.8,
-   "age_days": 11,
+   "age_days": 12,
    "too_new": false
   },
   {
@@ -533,7 +533,7 @@
    "subs": 1,
    "likes_per_1k": 6.9,
    "subs_per_1k": 1.0,
-   "age_days": 10,
+   "age_days": 11,
    "too_new": false
   },
   {
@@ -557,7 +557,7 @@
    "subs": 1,
    "likes_per_1k": 10.8,
    "subs_per_1k": 0.9,
-   "age_days": 9,
+   "age_days": 10,
    "too_new": false
   },
   {
@@ -581,7 +581,7 @@
    "subs": 2,
    "likes_per_1k": 14.0,
    "subs_per_1k": 2.0,
-   "age_days": 8,
+   "age_days": 9,
    "too_new": false
   },
   {
@@ -605,7 +605,7 @@
    "subs": 1,
    "likes_per_1k": 18.0,
    "subs_per_1k": 1.0,
-   "age_days": 8,
+   "age_days": 9,
    "too_new": false
   },
   {
@@ -629,7 +629,7 @@
    "subs": 3,
    "likes_per_1k": 10.8,
    "subs_per_1k": 2.9,
-   "age_days": 7,
+   "age_days": 8,
    "too_new": false
   },
   {
@@ -653,7 +653,7 @@
    "subs": 1,
    "likes_per_1k": 17.7,
    "subs_per_1k": 1.0,
-   "age_days": 7,
+   "age_days": 8,
    "too_new": false
   },
   {
@@ -677,7 +677,7 @@
    "subs": 1,
    "likes_per_1k": 17.7,
    "subs_per_1k": 0.7,
-   "age_days": 6,
+   "age_days": 7,
    "too_new": false
   },
   {
@@ -701,7 +701,7 @@
    "subs": 0,
    "likes_per_1k": 3.9,
    "subs_per_1k": 0.0,
-   "age_days": 5,
+   "age_days": 6,
    "too_new": false
   },
   {
@@ -725,7 +725,7 @@
    "subs": 0,
    "likes_per_1k": 0.0,
    "subs_per_1k": 0.0,
-   "age_days": 5,
+   "age_days": 6,
    "too_new": false
   },
   {
@@ -749,7 +749,7 @@
    "subs": 0,
    "likes_per_1k": 20.0,
    "subs_per_1k": 0.0,
-   "age_days": 4,
+   "age_days": 5,
    "too_new": false
   },
   {
@@ -773,7 +773,7 @@
    "subs": 2,
    "likes_per_1k": 7.0,
    "subs_per_1k": 0.9,
-   "age_days": 3,
+   "age_days": 4,
    "too_new": false
   },
   {
@@ -795,7 +795,7 @@
    "comments": null,
    "shares": null,
    "subs": null,
-   "age_days": 2,
+   "age_days": 3,
    "too_new": true
   },
   {
@@ -810,6 +810,28 @@
    "topic_type": "animal with a human-style job (oracle) + laugh twist",
    "experiment": "laugh payoff + curiosity gap closed by a NUMBER ('pure luck, 1 in 256' hero word); first frame = crowned octopus between two flag boxes (strange object + hero); hook 2.8 s; 8 lines, ~55 words, 30.5 s",
    "bucket": 1,
+   "views": null,
+   "avg_view_pct": null,
+   "avg_view_sec": null,
+   "likes": null,
+   "comments": null,
+   "shares": null,
+   "subs": null,
+   "age_days": 2,
+   "too_new": true
+  },
+  {
+   "video_id": "n6N3QYC_onY",
+   "date": "2026-12-21",
+   "title": "The Sun Could Vanish and You'd Still See It ☀️ #shorts",
+   "format": "2d3d",
+   "duration": 28.2,
+   "hook": "If the Sun vanished, you'd still see it!",
+   "ending": null,
+   "story_file": null,
+   "topic_type": "what if told to 'you' (space)",
+   "experiment": "repeat the Popsicle winner's lever in 2D+3D: giant strange OBJECT fills frame 1 (Sun with a face) and pops out of existence at 0.9 s; what-if told as a statement, hook 2.7 s; 8 lines, 64 words, 28.2 s",
+   "bucket": 2,
    "views": null,
    "avg_view_pct": null,
    "avg_view_sec": null,

@@ -308,5 +308,24 @@
   "candidates": "Sun vanished 24 · everyone jumps at once 22 · Moon vanished 21 · never slept 19 · Earth stops spinning 19 · frozen 100 years 17",
   "sync": "ok (en 28.23 s / hi 28.23 s)",
   "pieces": "toon2d engine: deepspace set, props sun, planet, beam, icecube, shot option time_to/time_at"
+ },
+ {
+  "date": "2026-12-22",
+  "story": "The wood frog freezes solid every winter: in Alaska ice fills its body, no heartbeat and no breathing for up to ~8 months (down to about -18 C); its liver floods every cell with glucose (sugar) that works like antifreeze; in spring it thaws from the inside out — heart first, then brain, then legs — and hops away. (NPS Gates of the Arctic, UAF 2014)",
+  "shape": "3d",
+  "style": "blender3d",
+  "bucket": 7,
+  "title": "This Frog Freezes Solid… Then Wakes Up 🐸 #shorts",
+  "video_id": "0BPDPkaC7NE",
+  "duration": 26.2,
+  "tiktok": "ok (Buffer share_now)",
+  "tiktok_lang": "hi",
+  "instagram": "ok (Buffer reel, hi)",
+  "fact_notes": "NPS: 'No heartbeat. No breathing.' 'freeze solid for up to eight months'; liver glucose into every cell; thaws heart first, then brain, then legs. UAF: survives ~-18 C, up to 218 days.",
+  "topic_type": "nature extreme: animal that survives the impossible (bucket 7)",
+  "hook": "This frog freezes solid, then wakes up!",
+  "experiment": "Popsicle lever in Blender style: giant strange OBJECT (frog frozen inside an ice block) fills frame 1 + an EVENT in the first ~1.4 s (block shatters, frog wakes and jumps); first x-ray inside-view shots; loop = ice re-forms",
+  "score": 24,
+  "sync": "ok"
  }
 ]
