@@ -19,7 +19,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ENGINE = HERE / "engine"
 SR = 44100
 VOICE_DEFAULT = "x0zyVzEOyBsW5ZIYSbLe"        # Nixon (Aizaz's pick) — natural settings, no audio tags
-EL_SETTINGS = {"stability": 0.5, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True, "speed": 1.06}
+EL_SETTINGS = {"stability": 0.4, "similarity_boost": 0.8, "style": 0.3, "use_speaker_boost": True, "speed": 1.05}   # natural ups and downs, no acting
 EL_MODEL = "eleven_multilingual_v2"            # the most natural narration model; no [tags], no acting
 
 
@@ -215,6 +215,52 @@ def stills(P, only=None):
     print("contact:", P / "out" / "contact.jpg")
 
 
+def check(P):
+    """automatic test of every shot at 3 moments: characters in frame / not hidden / face not under the caption,
+    no blank or flat frames, no too-short shots. Writes out/check.json + out/check.jpg (3 small frames per shot)."""
+    import cv2
+    spec = json.load(open(P / "spec.json")); times, owner = [], []
+    for i, s in enumerate(spec["shots"]):
+        d = s["end"] - s["start"]
+        for f in (0.12, 0.5, 0.88): times.append(round(s["start"] + f * d, 2)); owner.append(i + 1)
+    d = P / "out" / "check"; d.mkdir(parents=True, exist_ok=True)
+    for f in d.glob("*.jpg"): f.unlink()
+    r = node(["check", ",".join(map(str, times)), str(P / "out" / "check.json"), str(d)], P)
+    if not (P / "out" / "check.json").exists(): print(r.stdout[-1500:], r.stderr[-1500:]); raise SystemExit("check failed to run")
+    res = json.load(open(P / "out" / "check.json")); problems = []
+    for i, s in enumerate(spec["shots"]):
+        if s["end"] - s["start"] < 0.5: problems.append(f"shot {i+1}: only {s['end']-s['start']:.2f}s long")
+    for r_ in res:
+        tag = f"shot {r_['shot']} @{r_['t']:.2f}s"
+        if r_["contrast"] < 0.035: problems.append(f"{tag}: flat/blank frame (contrast {r_['contrast']})")
+        if r_["lum"] < 0.06: problems.append(f"{tag}: frame almost black (lum {r_['lum']})")
+        for c in r_["chars"]:
+            if not c["inFrame"]: problems.append(f"{tag}: {c['id']} head cut by the frame (x {c['x']}, y {c['y']})")
+            elif c["occluded"]: problems.append(f"{tag}: {c['id']} hidden behind {c['occluded']}")
+            if c["captionOnFace"]: problems.append(f"{tag}: caption covers {c['id']}'s face (y {c['y']})")
+            if c["headSize"] < 0.025: problems.append(f"{tag}: {c['id']} is tiny ({c['headSize']})")
+    ims = []
+    for t, i in zip(times, owner):
+        im = cv2.imread(str(d / f"c_{t:.2f}.jpg"));
+        if im is None: continue
+        im = cv2.resize(im, (180, 320)); cv2.putText(im, f"{i}", (6, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 255, 255), 2); ims.append(im)
+    per = 12
+    while len(ims) % per: ims.append(np.zeros_like(ims[0]))
+    cv2.imwrite(str(P / "out" / "check.jpg"), np.vstack([np.hstack(ims[k:k + per]) for k in range(0, len(ims), per)]), [cv2.IMWRITE_JPEG_QUALITY, 80])
+    print(f"check: {len(res)} frames of {len(spec['shots'])} shots -> {P / 'out' / 'check.jpg'}")
+    print("CHECK OK — no problems found" if not problems else "CHECK FOUND PROBLEMS:\n  " + "\n  ".join(problems))
+    return problems
+
+
+def preview(P, a, b):
+    """render only a <=10 s window (motion test) with its voice -> out/preview.mp4"""
+    b = min(b, a + 10); out = P / "out"; out.mkdir(exist_ok=True)
+    node(["video", str(out / "preview_silent.mp4"), "30", str(a), str(b)], P)
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(out / "preview_silent.mp4"), "-ss", str(a), "-t", str(b - a), "-i", str(P / "audio" / "voice.wav"),
+         "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-shortest", str(out / "preview.mp4")])
+    print(f"preview: {out / 'preview.mp4'} ({b - a:.1f} s)")
+
+
 def render(P, parts=1, part=None):
     spec = json.load(open(P / "spec.json")); out = P / "out"; out.mkdir(exist_ok=True)
     d = spec["duration"]
@@ -326,12 +372,15 @@ def mix(P, story):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--project", required=True)
-    for f in ("voice", "kokoro", "build", "stills", "render", "mix"): ap.add_argument(f"--{f}", action="store_true")
+    for f in ("voice", "kokoro", "build", "stills", "check", "render", "mix"): ap.add_argument(f"--{f}", action="store_true")
+    ap.add_argument("--preview", default="", help="A-B seconds, max 10 s")
     ap.add_argument("--only", default=""); ap.add_argument("--thumb", type=float)
     a = ap.parse_args(); P = pathlib.Path(a.project).resolve(); story = json.load(open(P / "story.json"))
     if a.voice or a.kokoro: do_voice(P, story, force_kokoro=a.kokoro)
     if a.build or a.voice or a.kokoro: build(P, story)
     if a.stills: stills(P, [int(x) for x in a.only.split(",") if x] or None)
+    if a.check: check(P)
+    if a.preview: x, y = map(float, a.preview.split("-")); preview(P, x, y)
     if a.render: render(P); mix(P, story)
     elif a.mix: mix(P, story)
     if a.thumb is not None:

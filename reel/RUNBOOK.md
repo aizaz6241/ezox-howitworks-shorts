@@ -45,8 +45,9 @@ Never use Poly Haven trees (1.6 M triangles each — the engine has cheap stylis
   Cast voices (ElevenLabs premade): boss = Bill, eng = Liam, kid = Laura, worker = Jessica (`cast_voices` to change).
 - 2–3 character lines per video (short, punchy, funny) — they make it a story instead of a lecture.
 - `shots[].w` = the word of that line where the cut happens. Aim for a new shot every 1.2–2 s (35–40 shots / minute).
-- No audio tags, no "…" drama on every line: the narrator reads naturally (model eleven_multilingual_v2, stability 0.5,
-  style 0.15, speed 1.06); `tighten()` cuts any pause longer than 0.3 s.
+- Voice = natural storyteller, not drama and not flat (Aizaz): eleven_multilingual_v2, stability 0.4 (natural ups and
+  downs), style 0.3, speed 1.05, NO audio tags; punctuation does the acting ("?" lifts, "!" punches, short sentences =
+  pace). `tighten()` cuts any pause longer than 0.3 s. Each line is generated with its neighbours as context.
 
 ## 3. Shots (engine keys)
 - `set`: `city` (real-scale city, Taipei 101 at the origin, plaza "stage" for characters around angle 2.16 rad,
@@ -63,12 +64,35 @@ Never use Poly Haven trees (1.6 M triangles each — the engine has cheap stylis
   "at": s, "to_pose", "to_expr", "walk_to": [x,z], "sway": [amp, speed]}`. Poses: idle point wave cheer shrug hold
   present scared hips phone think talk. Expressions: normal happy smug shock worried sick closed angry.
 - `fx`: `rain`, `wind`, `sway: [amp, speed, end_scale]` (tower), `ball: [angle, speed]`, `build` (plates stack),
-  `beams`/`beams_drop`, `quake`, `shake`, `office_sway`, `spill`, `nolamp`, `ruler`, `marks`, `xray`.
+  `beams`/`beams_drop`, `quake`, `shake`, `office_sway`, `spill`, `nolamp`, `marks`,
+  `clean: 1` = **highlight mode**: every other building turns clean white so the hero building pops (Aizaz's favourite
+  look — use it on every "this building/object" explainer shot),
+  `xray: {"fade": [t0, t1]}` = the hero's walls fade to glass between t0 and t1 s, inner floors + the hidden object appear,
+  `measure: {"x","z","top": 508, "grow": [t0, t1], "unit": "m"}` = a yellow line that grows from the ground with a live
+  counter ("0 m" → "508 m"); pair it with a `keys` camera that climbs ground → top → pulls back.
+- `cam.keys`: `[{"t":0,"pos":[..],"look":[..],"fov":42}, {"t":0.62,...}, {"t":1,...}]` = one continuous move through
+  several points (each segment eases) — use for reveals ("start at the base, rise to the top, then zoom out").
+- `trans`: `zoom` (punch-in out of the old shot, settle into the new — the default "scene change" look), `dip` (turn
+  of the story), `flash` (one big reveal), none = hard cut. Use a mix: mostly cuts + 4–6 zooms + 1 dip + 1 flash.
+- `set: "studio"` = a clean seamless light-grey cyclorama (any topic): put props/characters there for cut-away
+  explanations (what's inside, how it moves) when the real location would be cluttered.
 - **Portrait framing rules (learned the hard way):** the visible half-width is `dist × tan(fov/2) × 0.5625` — at 3 m and
   fov 40 that is only 0.6 m, so characters must stand within ±0.5 m of the look line. Captions sit at 65 % of the
   height: for a close-up put the camera at head-height − 1.1 m and look 0.3 m BELOW the head so the face is in the top
   third (office: cam y≈1.15, look y≈0.92; balcony: cam y≈0.05, look y≈-0.12). Check what is behind the camera
   (podium box x −15…95, z −30…50; the TAIPEI 101 sign at z 34) — a camera inside a box gives a black/wall frame.
+
+## 3b. Clean, professional look (Aizaz 2026-12-22: "gandi / mixed — I can't tell what is what")
+- ONE subject per shot, readable in 0.5 s: hero object big and centred, background calmer (clean mode, DOF, sky).
+- No clutter in front of the subject (cables, rods, signs, trees between camera and subject).
+- Grain is off, vignette light, bloom low — keep it that way. Prefer day light; storm only for the storm beat.
+- Every number appears ON the picture (measure line, label, counter), not just in the voice.
+
+## 3c. Testing — never render the whole video to test (Aizaz's rule)
+1. `--stills` (one frame per shot) → look, fix.  2. `--check` (3 frames per shot + automatic tests: head cut by the
+frame, character hidden behind something, caption over a face, tiny character, black/flat frame, shot < 0.5 s) →
+fix until it prints `CHECK OK`.  3. `--preview A-B` renders at most 10 s with voice for motion/transition tests (only
+the parts that move in new ways).  4. Only then the full render, ONCE.
 
 ## 4. Commands
 ```bash
@@ -76,6 +100,8 @@ export ELEVEN_API_KEY=...                     # env only, never in a file
 python3 $R/reel/make_reel.py --project $P --voice      # per-line TTS (cached in $P/audio/lines), word timings, lip-sync, spec.json
 python3 $R/reel/make_reel.py --project $P --stills     # one still per shot -> $P/out/contact.jpg  (~2 min)
 python3 $R/reel/make_reel.py --project $P --build --stills --only 4,19   # after editing shots (no new TTS)
+python3 $R/reel/make_reel.py --project $P --check      # automatic test of every shot (must say CHECK OK)
+python3 $R/reel/make_reel.py --project $P --preview 12-20   # <=10 s motion test with voice -> out/preview.mp4
 SPEC=$P/spec.json nohup node $R/reel/engine/render.mjs video $P/out/silent.mp4 30 > $P/render.log 2>&1 &   # ~3.4 s/frame
 python3 $R/reel/make_reel.py --project $P --mix        # music + earshot sfx + voice -> $P/out/short.mp4
 python3 $R/reel/make_reel.py --project $P --thumb 0.6  # clean frame for the thumbnail

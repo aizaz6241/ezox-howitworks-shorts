@@ -28,16 +28,16 @@ const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, sample
 const composer = new EffectComposer(renderer, rt);
 composer.addPass(new RenderPass(scene, camera));
 const bokeh = new BokehPass(scene, camera, { focus: 10, aperture: 0.0002, maxblur: 0.008 }); composer.addPass(bokeh);
-const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.18, 0.5, 0.92); composer.addPass(bloom);
+const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.1, 0.4, 0.95); composer.addPass(bloom);
 composer.addPass(new OutputPass());
 const grade = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, time: { value: 0 }, tint: { value: new THREE.Vector3(1, 1, 1) }, sat: { value: 1.08 }, vig: { value: 0.28 } },
+  uniforms: { tDiffuse: { value: null }, time: { value: 0 }, tint: { value: new THREE.Vector3(1, 1, 1) }, sat: { value: 1.05 }, vig: { value: 0.12 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
   fragmentShader: `uniform sampler2D tDiffuse; uniform float time, sat, vig; uniform vec3 tint; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + time*17.0) * 43758.5453); }
     void main(){ vec4 c = texture2D(tDiffuse, vUv); float l = dot(c.rgb, vec3(.299,.587,.114));
       c.rgb = mix(vec3(l), c.rgb, sat) * tint; vec2 d = vUv - 0.5; d.x *= 0.5625;
-      c.rgb *= mix(1.0 - vig, 1.0, smoothstep(0.75, 0.25, length(d))); c.rgb += (h(vUv * 1200.0) - 0.5) * 0.018; gl_FragColor = c; }`,
+      c.rgb *= mix(1.0 - vig, 1.0, smoothstep(0.75, 0.25, length(d))); gl_FragColor = c; }`,
 });
 composer.addPass(grade);
 
@@ -87,14 +87,15 @@ const ENVS = {
   day: { hdr: 'kloofendal_48d_partly_cloudy_puresky', bgI: 1.0, envI: 1.0, sun: [0xfff1dc, 3.4], sunDir: [0.55, 0.62, 0.45], fog: [0xb9cde0, 0.00016], exp: 1.0, tint: [1.02, 1.0, 0.97], char: 0xffffff },
   storm: { hdr: 'kloofendal_48d_partly_cloudy_puresky', bgI: 0.16, blur: 0.25, envI: 0.35, sun: [0x9fb2c8, 0.6], sunDir: [-0.4, 0.8, 0.3], fog: [0x3d4651, 0.0009], exp: 1.0, tint: [0.8, 0.9, 1.05], sat: 0.55, char: 0xb9c3cf },
   interior: { hdr: 'entrance_hall', bgI: 0, envI: 0.55, sun: [0xffe2bc, 1.4], sunDir: [0.3, 0.9, 0.35], fog: [0x0e0d0c, 0.0], exp: 1.05, tint: [1.04, 1.0, 0.94], char: 0xfff6ea },
+  studio: { hdr: 'entrance_hall', bgI: 0, bgCol: '#eef2f6', envI: 0.7, sun: [0xffffff, 2.4], sunDir: [0.4, 0.9, 0.5], fog: [0xeef2f6, 0.0], exp: 1.0, tint: [1, 1, 1], char: 0xffffff },
   office: { hdr: 'kloofendal_48d_partly_cloudy_puresky', bgI: 1.0, envI: 0.8, sun: [0xfff1dc, 2.6], sunDir: [0.35, 0.5, -0.8], fog: [0xc9d9ea, 0.00055], exp: 1.0, tint: [1.02, 1.0, 0.97], char: 0xffffff },
 };
 let curEnv = null;
 function applyEnv(name) {
   const e = ENVS[name] || ENVS.day; if (curEnv === name) return; curEnv = name;
   const h = ENV[e.hdr]; scene.environment = h.env; scene.environmentIntensity = e.envI;
-  if (e.bgI > 0) { scene.background = h.bg; scene.backgroundIntensity = e.bgI; scene.backgroundBlurriness = e.blur || 0; } else scene.background = col('#15120f');
-  grade.uniforms.sat.value = e.sat ?? 1.08;
+  if (e.bgI > 0) { scene.background = h.bg; scene.backgroundIntensity = e.bgI; scene.backgroundBlurriness = e.blur || 0; } else scene.background = col(e.bgCol || '#15120f');
+  grade.uniforms.sat.value = e.sat ?? 1.05;
   sun.color.set(e.sun[0]); sun.intensity = e.sun[1]; scene.fog = e.fog[1] > 0 ? new THREE.FogExp2(e.fog[0], e.fog[1]) : null;
   renderer.toneMappingExposure = e.exp; grade.uniforms.tint.value.set(...e.tint);
   for (const c of charMats) c.color.set(e.char);
@@ -131,11 +132,12 @@ function boxUV(w, h, d, mpu = 12, mpv = 4) {      // a box whose UVs are in metr
   }
   return g;
 }
-const TOWER = { group: null, sway: null, xray: [], ball: null };
+const TOWER = { group: null, sway: null, xray: [], ball: null, mats: [], floors: null };
+const CITY = { inst: [], mats: [], clean: null, ground: null, gmat: null, roads: [], rmat: null };
 function buildTower() {
   const pivot = new THREE.Group(); const T = new THREE.Group(); pivot.add(T); TOWER.sway = pivot;
-  const glassTex = facadeTex('#2f6d6a', '#9fb8b2', 8, 8);
-  const glass = (rep, xr) => { const t = glassTex.clone(); t.needsUpdate = true; t.repeat.set(...rep); const m = new THREE.MeshStandardMaterial({ map: t, metalness: 0.55, roughness: 0.18, color: 0xd9efea, envMapIntensity: 1.2 }); if (xr) TOWER.xray.push(m); return m; };
+  const glassTex = facadeTex('#2c6f6b', '#b9cdc8', 4, 6);
+  const glass = (rep, xr) => { const t = glassTex.clone(); t.needsUpdate = true; t.repeat.set(...rep); const m = new THREE.MeshStandardMaterial({ map: t, metalness: 0.7, roughness: 0.1, color: 0xd9efea, envMapIntensity: 1.4, emissive: 0x0d4a46, emissiveIntensity: 0 }); TOWER.mats.push(m); if (xr) TOWER.xray.push(m); return m; };
   const frust = (rb, rt, h, y, xr) => { const g = new THREE.CylinderGeometry(rt * Math.SQRT2, rb * Math.SQRT2, h, 4, 1, false, Math.PI / 4); g.computeVertexNormals(); const m = mesh(g, glass([4 * Math.round(rb / 4), h / 4.2], xr), 0, y + h / 2, 0); T.add(m); return m; };
   const ledge = (r, y) => T.add(mesh(new THREE.BoxGeometry(r * 2 + 1.2, 1.1, r * 2 + 1.2), new THREE.MeshStandardMaterial({ color: 0xc9d6d2, metalness: 0.4, roughness: 0.35 }), 0, y, 0));
   // podium (mall) + tapered trunk
@@ -149,16 +151,22 @@ function buildTower() {
   const gold = new THREE.MeshStandardMaterial({ color: 0xd8a83c, metalness: 1, roughness: 0.3 });
   for (const s of [-1, 1]) { const c = mesh(new THREE.CylinderGeometry(7, 7, 1.2, 40), gold, 0, 88, s * 23.2); c.rotation.x = Math.PI / 2; T.add(c); }
   // x-ray ball (exaggerated so it reads from far away), shown only in "xray" shots
-  const xb = new THREE.Group(); xb.position.set(0, 375, 0); const xball = mesh(new THREE.SphereGeometry(7, 48, 32), new THREE.MeshStandardMaterial({ color: 0xffc547, metalness: 1, roughness: 0.22, emissive: 0x6b4200, emissiveIntensity: 0.6 }), 0, -14, 0);
-  xb.add(xball); for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; const c = mesh(new THREE.CylinderGeometry(0.25, 0.25, 14, 6), new THREE.MeshStandardMaterial({ color: 0x333333 }), Math.cos(a) * 3.5, -7, Math.sin(a) * 3.5); xb.add(c); }
+  const xb = new THREE.Group(); xb.position.set(0, 375, 0); const xball = mesh(new THREE.SphereGeometry(8.5, 48, 32), new THREE.MeshStandardMaterial({ color: 0xffc547, metalness: 0.9, roughness: 0.25, emissive: 0xb87400, emissiveIntensity: 0.9, transparent: true, opacity: 1 }), 0, -14, 0); xball.renderOrder = 10;
+  xb.add(xball); for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; const c = mesh(new THREE.CylinderGeometry(0.3, 0.3, 14, 6), new THREE.MeshStandardMaterial({ color: 0x2a2a2a }), Math.cos(a) * 4, -3, Math.sin(a) * 4); c.renderOrder = 10; xb.add(c); }
   xb.visible = false; T.add(xb); TOWER.ball = xb;
+  const fl = new THREE.Group(); const slabM = new THREE.MeshStandardMaterial({ color: 0xf2f5f7, transparent: true, opacity: 0.5, roughness: 0.6, depthWrite: false });
+  for (let y = 312; y < 400; y += 8.4) { const k = y < 380 ? 19 + (24.5 - 19) * (((y - 100) % 35) / 35) : 14; const sl = mesh(new THREE.BoxGeometry(k * 1.95, 0.25, k * 1.95), slabM, 0, y, 0, false); fl.add(sl); }
+  const core = mesh(new THREE.BoxGeometry(9, 90, 9), new THREE.MeshStandardMaterial({ color: 0xcfd6da, transparent: true, opacity: 0.35, depthWrite: false }), 0, 355, 0, false); fl.add(core);
+  const glow = mesh(new THREE.SphereGeometry(9.5, 32, 20), new THREE.MeshBasicMaterial({ color: 0xffd36a, transparent: true, opacity: 0.22, depthWrite: false }), 0, -14, 0, false); glow.scale.setScalar(1.12); glow.renderOrder = 11; xb.add(glow);
+  fl.visible = false; T.add(fl); TOWER.floors = fl; TOWER.slabM = slabM;
   shadowy(T); return pivot;
 }
 async function buildCity() {
   const g = new THREE.Group();
-  const pave = await pbr('concrete_pavement', [400, 400]); const gnd = mesh(new THREE.PlaneGeometry(40000, 40000), pave, 0, 0, 0, false); pave.map.repeat.set(2600, 2600); pave.normalMap.repeat.set(2600, 2600); if (pave.roughnessMap) pave.roughnessMap.repeat.set(2600, 2600); gnd.rotation.x = -Math.PI / 2; g.add(gnd);
+  const pave = await pbr('concrete_pavement', [400, 400]); CITY.gmat = pave; const gnd = mesh(new THREE.PlaneGeometry(40000, 40000), pave, 0, 0, 0, false); pave.map.repeat.set(2600, 2600); pave.normalMap.repeat.set(2600, 2600); if (pave.roughnessMap) pave.roughnessMap.repeat.set(2600, 2600); gnd.rotation.x = -Math.PI / 2; g.add(gnd); CITY.ground = gnd;
   const asph = await pbr('clean_asphalt', [3, 300]);
-  for (let k = -12; k <= 12; k++) for (const rot of [0, 1]) { const r = mesh(new THREE.PlaneGeometry(16, 3000), asph, 0, 0.03, 0, false); r.rotation.x = -Math.PI / 2; if (rot) { r.rotation.z = Math.PI / 2; r.position.z = k * 120 + 60; } else r.position.x = k * 120 + 60; g.add(r); }
+  for (let k = -12; k <= 12; k++) for (const rot of [0, 1]) { const r = mesh(new THREE.PlaneGeometry(16, 3000), asph, 0, 0.03, 0, false); r.rotation.x = -Math.PI / 2; if (rot) { r.rotation.z = Math.PI / 2; r.position.z = k * 120 + 60; } else r.position.x = k * 120 + 60; g.add(r); CITY.roads.push(r); }
+  CITY.rmat = asph; CITY.clean = new THREE.MeshStandardMaterial({ color: 0xeceff2, roughness: 0.85 }); CITY.cleanG = new THREE.MeshStandardMaterial({ color: 0xdfe3e7, roughness: 0.95 }); CITY.cleanR = new THREE.MeshStandardMaterial({ color: 0xc9ced4, roughness: 0.95 });
   // city blocks: instanced boxes in 6 types, each type with its own facade
   const types = [['#41545f', '#b8c0c4'], ['#5d6b74', '#d8d2c6'], ['#2f4250', '#8e9aa3'], ['#6c7a7e', '#e4e0d8'], ['#3b4d45', '#a9b5ae'], ['#4d4a55', '#cfc8c0']];
   const geo = new THREE.BoxGeometry(1, 1, 1); const placed = types.map(() => []);
@@ -178,7 +186,7 @@ async function buildCity() {
     };
     const inst = new THREE.InstancedMesh(geo, mat, placed[i].length); const m4 = new THREE.Matrix4();
     placed[i].forEach(([x, z, w, h, d], k) => { m4.compose(V([x, h / 2, z]), new THREE.Quaternion(), V([w, h, d])); inst.setMatrixAt(k, m4); });
-    inst.castShadow = inst.receiveShadow = true; g.add(inst);
+    inst.castShadow = inst.receiveShadow = true; g.add(inst); CITY.inst.push(inst); CITY.mats.push(mat);
   });
   // plaza at the tower's foot: trees, lamps, benches, sign
   const STAGE = 2.16, off = (a) => Math.abs(Math.atan2(Math.sin(a - STAGE), Math.cos(a - STAGE))) < 0.42;   // keep a clear 'stage' on the plaza for character shots
@@ -202,6 +210,21 @@ async function buildCity() {
   return g;
 }
 
+// a measuring line that grows from the ground with a live number on top ("0 m" -> "508 m")
+const MEAS = (() => { const g = new THREE.Group(); const yel = new THREE.MeshBasicMaterial({ color: 0xffd23a, toneMapped: false, fog: false });
+  const bar = mesh(new THREE.BoxGeometry(1, 1, 1), yel, 0, 0.5, 0, false); g.add(bar); const cap0 = mesh(new THREE.BoxGeometry(1, 1, 1), yel, 0, 0, 0, false), cap1 = mesh(new THREE.BoxGeometry(1, 1, 1), yel, 0, 0, 0, false); g.add(cap0, cap1);
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 192; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, toneMapped: false, fog: false, depthTest: false, sizeAttenuation: false })); spr.renderOrder = 20; spr.center.set(-0.08, 0.3); g.add(spr);
+  g.visible = false; scene.add(g); let last = null;
+  const draw = (txt) => { if (txt === last) return; last = txt; const c = cv.getContext('2d'); c.clearRect(0, 0, 512, 192); c.font = '900 120px Cap, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 22; c.strokeStyle = '#000'; c.strokeText(txt, 256, 100); c.fillStyle = '#ffd23a'; c.fillText(txt, 256, 100); tex.needsUpdate = true; };
+  return { g, bar, cap0, cap1, spr, draw }; })();
+function updateMeasure(m, lt, setOff) {
+  MEAS.g.visible = !!m; if (!m) return;
+  const k = m.grow ? EASE.inout(clamp((lt - m.grow[0]) / (m.grow[1] - m.grow[0]))) : 1, top = m.top * k, w = m.w || 2.2;
+  MEAS.g.position.copy(setOff).add(V([m.x || 0, m.y || 0, m.z || 0]));
+  MEAS.bar.scale.set(w, Math.max(0.01, top), w); MEAS.bar.position.y = top / 2; MEAS.cap0.scale.set(w * 8, w, w); MEAS.cap1.scale.set(w * 8, w, w); MEAS.cap1.position.y = top; MEAS.cap1.visible = k > 0.02;
+  MEAS.draw(`${Math.round(m.top * k)} ${m.unit || 'm'}`); const sz = m.label || 0.11; MEAS.spr.scale.set(sz * 2.67, sz, 1); MEAS.spr.position.set(w * 4.5, top, 0);   // screen-size label just left of the growing top
+}
 // ------------------------------------------------------------------ OFFICE high up in the tower (city visible below)
 const OFFICE = { group: null, lamp: null, cup: null, liquid: null, drops: [], y: 430 };
 async function buildOffice() {
@@ -315,6 +338,13 @@ function updateDamper(angle, axisAngle = 0) {
   }
 }
 
+// ------------------------------------------------------------------ STUDIO: clean seamless backdrop for explainer cut-aways (any topic)
+function buildStudio() {
+  const g = new THREE.Group(); const geo = new THREE.PlaneGeometry(90, 70, 1, 70); const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) { const y = pos.getY(i); const d = y + 35; let z = -d, h = 0; if (d > 40) { const a = Math.min(Math.PI / 2, (d - 40) / 12); z = -40 - Math.sin(a) * 12; h = (1 - Math.cos(a)) * 12; if (d - 40 > 12 * Math.PI / 2) { h = 12 + (d - 40 - 12 * Math.PI / 2); z = -52; } } pos.setXYZ(i, pos.getX(i), h, z + 20); }
+  geo.computeVertexNormals(); const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xeef2f6, roughness: 0.92 })); m.receiveShadow = true; g.add(m); STUDIO.mat = m.material; return g;
+}
+const STUDIO = { mat: null };
 // ------------------------------------------------------------------ in-world text labels
 function label(text, o = {}) {
   const pxw = 1024, pxh = Math.round(1024 * (o.h || 1) / (o.w || 4));
@@ -512,6 +542,7 @@ async function init() {
   await Promise.all(names.map(async (n) => { MODEL[n] = await model(n); }));
   await document.fonts.load('800 40px Cap'); await document.fonts.load('900 40px Cap');
   groups.city = await buildCity(); groups.tower = buildTower(); groups.office = await buildOffice(); OFFICE.group = groups.office;
+  groups.studio = buildStudio(); groups.studio.position.set(8000, 0, 0);
   groups.damper = await buildDamper(); groups.damper.position.set(0, 0, 0); DAMP.group = groups.damper; groups.damper.position.set(4000, 375, 0);
   for (const g of Object.values(groups)) scene.add(g);
   renderer.compile(scene, camera);
@@ -519,31 +550,39 @@ async function init() {
 await init();
 
 // ------------------------------------------------------------------ shots
-const SETVIS = { city: ['city', 'tower'], office: ['city', 'office'], damper: ['damper'], xray: ['city', 'tower'] };
+const envOf = (s) => s.env || ({ damper: 'interior', office: 'office', studio: 'studio' }[s.set] || 'day');
+const SETVIS = { city: ['city', 'tower'], office: ['city', 'office'], damper: ['damper'], xray: ['city', 'tower'], studio: ['studio'] };
 let cur = -1, actors = [];
-const toWorld = (set, p) => { const v = V(p); if (set === 'office') v.add(groups.office.position); if (set === 'damper') v.add(groups.damper.position); return v; };
+const toWorld = (set, p) => { const v = V(p); if (groups[set] && !['city', 'xray'].includes(set)) v.add(groups[set].position); return v; };
 function enterShot(i) {
   cur = i; const s = SPEC.shots[i];
   for (const [k, g] of Object.entries(groups)) g.visible = (SETVIS[s.set] || ['city', 'tower']).includes(k);
-  applyEnv(s.env || (s.set === 'damper' ? 'interior' : s.set === 'office' ? 'office' : 'day'));
+  applyEnv(envOf(s));
   for (const a of actors) a.parent.remove(a); actors = [];
   for (const c of s.chars || []) { const o = buildChar(c); o.position.copy(toWorld(s.set, c.pos || [0, 0, 0])); c.pos = c.pos || [0, 0, 0]; scene.add(o); actors.push(o); }
   for (const c of s.chars || []) if (c.walk_to) c.walk_to = c.walk_to.length === 3 ? c.walk_to : [c.walk_to[0], 0, c.walk_to[1]];
-  for (const m of charMats) m.color.set((ENVS[s.env || (s.set === 'damper' ? 'interior' : s.set === 'office' ? 'office' : 'day')] || ENVS.day).char);
+  for (const m of charMats) m.color.set((ENVS[envOf(s)] || ENVS.day).char);
+  const clean = !!(s.fx && s.fx.clean); for (const inst of CITY.inst) inst.material = clean ? CITY.clean : CITY.mats[CITY.inst.indexOf(inst)]; CITY.ground.material = clean ? CITY.cleanG : CITY.gmat; for (const r of CITY.roads) r.material = clean ? CITY.cleanR : CITY.rmat;
+  for (const m of TOWER.mats) m.emissiveIntensity = clean ? 0.35 : 0;
   SETS.ruler.visible = !!(s.fx && s.fx.ruler); SETS.beams.visible = !!(s.fx && s.fx.beams); TOWER.ball.visible = !!(s.fx && s.fx.xray); DAMP.marks.visible = !!(s.fx && s.fx.marks);
-  for (const m of TOWER.xray) { m.transparent = !!(s.fx && s.fx.xray); m.opacity = s.fx && s.fx.xray ? 0.22 : 1; m.depthWrite = !(s.fx && s.fx.xray); m.needsUpdate = true; }
+  for (const m of TOWER.xray) { m.transparent = !!(s.fx && s.fx.xray); m.opacity = 1; m.depthWrite = true; m.needsUpdate = true; }
   for (const p of DAMP.plates) { p.visible = true; p.userData.seam.visible = true; p.position.y = p.userData.y0; }
 }
 function camPose(s, lt, dur, set) {
   const c = s.cam || {}; const e = EASE[c.ease || 'inout'](clamp(lt / dur));
   let pos, look;
   if (c.orbit) { const o = c.orbit; const a = lerp(o.a0, o.a1, e), r = lerp(o.r, o.r_to ?? o.r, e), h = lerp(o.h, o.h_to ?? o.h, e); pos = V([o.c[0] + Math.cos(a) * r, h, o.c[2] + Math.sin(a) * r]); look = V(c.look || o.c); if (c.look_to) look.lerp(V(c.look_to), e); }
+  else if (c.keys) {          // [{t:0..1, pos, look, fov}] — each segment eases in/out (e.g. ground -> top -> pull back)
+    const u = clamp(lt / dur), K = c.keys; let j = 0; while (j < K.length - 2 && u > K[j + 1].t) j++;
+    const a = K[j], b = K[j + 1], k = EASE.inout(clamp((u - a.t) / Math.max(1e-6, b.t - a.t)));
+    pos = V(a.pos).lerp(V(b.pos), k); look = V(a.look).lerp(V(b.look), k); c._fov = lerp(a.fov || c.fov || 35, b.fov || c.fov || 35, k);
+  }
   else { pos = V(c.from).lerp(V(c.to || c.from), e); look = V(c.look).lerp(V(c.look_to || c.look), e); }
   if (c.follow) { const a = actors.find((o) => o.userData.c.id === c.follow); if (a && a.userData.local) { const d = V(a.userData.local).sub(V(a.userData.c.pos)); d.y = 0; pos.add(d); look.add(d); } }
   pos = toWorld(set, pos.toArray()); look = toWorld(set, look.toArray());
   const hand = c.hand ?? 0.35; const amp = 0.012 * hand * pos.distanceTo(look) ** 0.5;
   pos.x += noise1(lt * 0.9, 1) * amp; pos.y += noise1(lt * 0.8, 2) * amp; look.x += noise1(lt * 0.7, 3) * amp * 0.5;
-  const fov = lerp(c.fov || 35, c.fov_to || c.fov || 35, e);
+  const fov = c.keys ? c._fov : lerp(c.fov || 35, c.fov_to || c.fov || 35, e);
   return { pos, look, fov, roll: lerp(c.roll || 0, c.roll_to ?? c.roll ?? 0, e) };
 }
 const capEl = document.getElementById('cap'), dipEl = document.getElementById('dip'), flashEl = document.getElementById('flash');
@@ -559,6 +598,11 @@ window.renderAt = (t) => {
   if (fx.build) { const k = clamp((lt - (fx.build_at || 0)) / (fx.build_dur || 1.6)); const n = Math.floor(k * 41); DAMP.plates.forEach((p, j) => { const vis = j <= n; p.visible = vis; p.userData.seam.visible = vis; const dk = clamp((k * 41 - j)); p.position.y = p.userData.y0 + (1 - EASE.out(dk)) * 3; p.userData.seam.position.y = p.position.y + 0.07; }); }
   if (SETS.beams.visible) SETS.beams.children.forEach((b) => { const k = fx.beams_drop != null ? EASE.out(clamp((lt - fx.beams_drop - b.userData.k * 0.07) / 0.3)) : 1; b.position.y = b.userData.y0 + (1 - k) * 9; });
   TOWER.ball.rotation.z = fx.xray ? -sway * 6 * (fx.xray_counter ?? 1) : 0;
+  if (fx.xray) { const f = fx.xray.fade || [-1, 0]; const k = EASE.inout(clamp((lt - f[0]) / Math.max(0.01, f[1] - f[0])));   // walls fade away, floors + ball appear
+    for (const m of TOWER.xray) { m.opacity = lerp(1, 0.09, k); m.depthWrite = k < 0.4; }
+    TOWER.floors.visible = k > 0.25; TOWER.slabM.opacity = 0.3 * clamp((k - 0.25) / 0.5); TOWER.ball.visible = k > 0.45; TOWER.ball.scale.setScalar(Math.max(0.001, EASE.out(clamp((k - 0.45) / 0.4)))); }
+  else { TOWER.floors.visible = false; }
+  updateMeasure(fx.measure, lt, toWorld(s.set, [0, 0, 0]));
   // office: lamp pendulum, coffee slosh, room tilt
   if (groups.office.visible) {
     OFFICE.lamp.visible = !fx.nolamp;
@@ -571,6 +615,8 @@ window.renderAt = (t) => {
   for (const a of actors) animateChar(a, lt, t, dur);
   const cp = camPose(s, lt, dur, s.set);
   if (fx.shake) { const k = typeof fx.shake === 'number' ? fx.shake : 1, a = 0.06 * k * Math.exp(-Math.max(0, lt - (fx.shake_at || 0)) * (fx.shake_decay ?? 0)); if (lt >= (fx.shake_at || 0)) { cp.pos.x += Math.sin(t * 61) * a; cp.pos.y += Math.sin(t * 47 + 1) * a * 0.7; cp.look.x += Math.sin(t * 53) * a * 0.6; } }
+  let fm = 1; if (s.trans === 'zoom') fm *= lerp(0.55, 1, EASE.out(clamp(lt / 0.4)));
+  { const nx = SPEC.shots[i + 1]; if (nx && nx.trans === 'zoom') fm *= lerp(1, 0.6, EASE.in(clamp((lt - (dur - 0.22)) / 0.22))); } cp.fov *= fm;
   camera.position.copy(cp.pos); camera.up.set(Math.sin(cp.roll * Math.PI / 180), Math.cos(cp.roll * Math.PI / 180), 0); camera.lookAt(cp.look); camera.fov = cp.fov; camera.updateProjectionMatrix();
   for (const a of actors) { a.position.copy(toWorld(s.set, a.userData.local || a.userData.c.pos));
     if (fx.quake) { a.position.x += Math.sin(t * 37 + a.userData.c.pos[0]) * 0.03; }
@@ -589,5 +635,25 @@ window.renderAt = (t) => {
   let dp = 0, fl = 0; if (s.trans === 'dip') dp = Math.max(0, 1 - lt / 0.25); const nxt = SPEC.shots[i + 1]; if (nxt && nxt.trans === 'dip') dp = Math.max(dp, clamp(1 - (s.end - t) / 0.18));
   if (s.trans === 'flash') fl = Math.max(0, 0.9 - lt * 5); dipEl.style.opacity = String(dp); flashEl.style.opacity = String(fl);
   composer.render();
+};
+// ------------------------------------------------------------------ automatic shot checks (used by make_reel.py --check)
+const ray = new THREE.Raycaster(); const small = document.createElement('canvas'); small.width = 54; small.height = 96; const sctx = small.getContext('2d', { willReadFrequently: true });
+window.checkAt = (t) => {
+  window.renderAt(t); const s = SPEC.shots[cur], out = { t, shot: cur + 1, chars: [] };
+  let cap = ''; for (const [st, en, txt] of SPEC.captions || []) if (t >= st && t < en) cap = txt;
+  for (const a of actors) {
+    const sc = a.userData.c.scale || 1, head = a.position.clone().add(V([0, (LEG + BODY + 0.2) * sc, 0])), foot = a.position.clone().add(V([0, 0.05, 0]));
+    const ph = head.clone().project(camera), pf = foot.clone().project(camera); const dist = camera.position.distanceTo(head);
+    const hr = 0.33 * sc / (dist * Math.tan(camera.fov * Math.PI / 360)); // head radius in NDC (vertical)
+    const inFrame = ph.z < 1 && Math.abs(ph.x) + hr * 1.78 < 1.02 && ph.y + hr < 1.02 && ph.y - hr > -1.02;
+    ray.set(camera.position, head.clone().sub(camera.position).normalize()); ray.far = dist - 0.4; ray.camera = camera;
+    const hits = ray.intersectObjects(scene.children, true).filter((h) => { let o = h.object; while (o) { if (o === a) return false; o = o.parent; } const m = h.object.material; if (!h.object.visible || h.object.isSprite || h.object.isLineSegments || h.object.isPoints) return false; if (m && m.transparent && (m.opacity ?? 1) < 0.6) return false; let v = h.object; while (v) { if (!v.visible) return false; v = v.parent; } return true; });
+    const capTop = 1 - 2 * (1250 / 1920), capBot = 1 - 2 * (1340 / 1920);
+    out.chars.push({ id: a.userData.c.id, x: +ph.x.toFixed(2), y: +ph.y.toFixed(2), headSize: +(hr).toFixed(3), inFrame, occluded: hits.length > 0 ? (hits[0].object.name || hits[0].object.type) : null,
+      captionOnFace: !!cap && ph.y + hr > capBot && ph.y - hr < capTop && Math.abs(ph.x) < 0.6, feetVisible: pf.y > -1 });
+  }
+  sctx.drawImage(renderer.domElement, 0, 0, 54, 96); const d = sctx.getImageData(0, 0, 54, 96).data; let sum = 0, sq = 0; const n = d.length / 4;
+  for (let k = 0; k < d.length; k += 4) { const l = (0.299 * d[k] + 0.587 * d[k + 1] + 0.114 * d[k + 2]) / 255; sum += l; sq += l * l; }
+  out.lum = +(sum / n).toFixed(3); out.contrast = +Math.sqrt(Math.max(0, sq / n - (sum / n) ** 2)).toFixed(3); return out;
 };
 window.ready = true;

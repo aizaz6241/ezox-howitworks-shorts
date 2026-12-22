@@ -48,7 +48,14 @@ await page.evaluate(() => window.ready);
 const shot = (fmt = 'png') => page.screenshot({ clip: { x: 0, y: 0, width: 1080, height: 1920 }, type: fmt, ...(fmt === 'jpeg' ? { quality: 93 } : {}) });
 
 const [mode, a, b, c, d, e] = process.argv.slice(2);
-if (mode === 'stills') {
+if (mode === 'check') {          // node render.mjs check t1,t2,... out.json [stills_dir]  -> automatic shot checks (+ small jpg per time)
+  const res = []; if (c) fs.mkdirSync(c, { recursive: true });
+  for (const t of a.split(',').map(Number)) {
+    res.push(await page.evaluate((t) => window.checkAt(t), t));
+    if (c) fs.writeFileSync(path.join(c, `c_${t.toFixed(2)}.jpg`), await page.screenshot({ clip: { x: 0, y: 0, width: 1080, height: 1920 }, type: 'jpeg', quality: 70 }));
+  }
+  fs.writeFileSync(b, JSON.stringify(res, null, 1)); console.log('checked', res.length);
+} else if (mode === 'stills') {
   fs.mkdirSync(b, { recursive: true });
   for (const t of a.split(',').map(Number)) {
     const t0 = Date.now();
