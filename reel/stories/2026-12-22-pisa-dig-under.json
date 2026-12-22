@@ -1,0 +1,1498 @@
+{
+ "title": "They Saved This Falling Tower by Digging Under It 🏛️ #shorts",
+ "description": "A tower was falling. Engineers grabbed drills and dug under it.\nSounds crazy… until you see which side they picked.\nWould you dare climb it? 👀\n\n#shorts #pisa #engineering #howitworks #leaningtower #science",
+ "tags": [
+  "leaning tower of pisa",
+  "pisa",
+  "engineering",
+  "how it works",
+  "why pisa leans",
+  "italy",
+  "science facts",
+  "construction",
+  "animation",
+  "shorts"
+ ],
+ "voice": "iP95p4xoKVk53GoZ742B",
+ "kokoro_voice": "am_michael",
+ "lines": [
+  {
+   "scene": "hook",
+   "say": "To save this falling tower, engineers dug the dirt out from under it.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "pisa",
+     "fx": {
+      "lean": [
+       5.5,
+       8,
+       0.1,
+       1.5
+      ],
+      "creak": 1,
+      "shake": 0.8
+     },
+     "cam": {
+      "from": [
+       7,
+       1.7,
+       64
+      ],
+      "to": [
+       6,
+       1.7,
+       56
+      ],
+      "look": [
+       4.5,
+       26,
+       0
+      ],
+      "look_to": [
+       5,
+       27,
+       0
+      ],
+      "fov": 58,
+      "ease": "out"
+     }
+    },
+    {
+     "w": 5,
+     "set": "pisa",
+     "fx": {
+      "tubes": 1
+     },
+     "shadow": 25,
+     "cam": {
+      "from": [
+       -34,
+       6.4,
+       8
+      ],
+      "to": [
+       -31.5,
+       5.6,
+       5
+      ],
+      "look": [
+       -10,
+       3.4,
+       0
+      ],
+      "fov": 50,
+      "ease": "inout"
+     },
+     "sunDir": [
+      -0.55,
+      0.6,
+      0.5
+     ]
+    },
+    {
+     "w": 9,
+     "set": "pisa_cut",
+     "fx": {
+      "lean": [
+       6.5,
+       6.5
+      ],
+      "drill": [
+       -1,
+       -0.5
+      ],
+      "dig": [
+       0,
+       0.8
+      ]
+     },
+     "cam": {
+      "from": [
+       -13,
+       4,
+       58
+      ],
+      "to": [
+       -10,
+       1,
+       46
+      ],
+      "look": [
+       -8,
+       1,
+       10
+      ],
+      "look_to": [
+       -7,
+       -1.5,
+       10
+      ],
+      "fov": 40,
+      "ease": "inout"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Wait… under it?!",
+   "speaker": "kid",
+   "shots": [
+    {
+     "w": 0,
+     "set": "pisa",
+     "shadow": 12,
+     "chars": [
+      {
+       "id": "kid",
+       "look": "kid",
+       "pos": [
+        -0.36,
+        0,
+        90
+       ],
+       "pose": "scared",
+       "expr": "shock",
+       "mouth": "o"
+      }
+     ],
+     "cam": {
+      "from": [
+       0,
+       0.35,
+       94
+      ],
+      "to": [
+       0,
+       0.38,
+       93.75
+      ],
+      "look": [
+       -0.24,
+       0.98,
+       90
+      ],
+      "fov": 42,
+      "ease": "inout"
+     }
+    }
+   ]
+  },
+  {
+   "scene": "pisa",
+   "say": "The Leaning Tower of Pisa. 14,500 tons of marble, standing on soft clay.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "pisa",
+     "trans": "zoom",
+     "fx": {
+      "clean": 1
+     },
+     "cam": {
+      "orbit": {
+       "c": [
+        0,
+        28,
+        0
+       ],
+       "r": 112,
+       "a0": 1.15,
+       "a1": 1.55,
+       "h": 22,
+       "h_to": 34
+      },
+      "look": [
+       2,
+       26,
+       0
+      ],
+      "fov": 42
+     }
+    },
+    {
+     "w": 5,
+     "set": "pisa",
+     "fx": {
+      "hmeasure": {
+       "screen": [
+        0,
+        0.62
+       ],
+       "value": 14500,
+       "unit": "tons",
+       "grow": [
+        0,
+        1.0
+       ],
+       "label": 0.085
+      }
+     },
+     "shadow": 40,
+     "cam": {
+      "from": [
+       12,
+       4,
+       27
+      ],
+      "to": [
+       15,
+       50,
+       34
+      ],
+      "look": [
+       4,
+       9,
+       0
+      ],
+      "look_to": [
+       4,
+       44,
+       0
+      ],
+      "fov": 46,
+      "ease": "inout"
+     }
+    },
+    {
+     "w": 9,
+     "set": "pisa_cut",
+     "fx": {
+      "lean": [
+       4.4,
+       5.5,
+       0.2,
+       1.2
+      ],
+      "clay": [
+       0.25,
+       0.6
+      ]
+     },
+     "cam": {
+      "from": [
+       0,
+       5,
+       92
+      ],
+      "to": [
+       0,
+       0,
+       78
+      ],
+      "look": [
+       0,
+       8,
+       0
+      ],
+      "look_to": [
+       0,
+       -1,
+       10
+      ],
+      "fov": 42,
+      "ease": "inout"
+     }
+    }
+   ]
+  },
+  {
+   "say": "By 1990, it leaned 15 feet too far. So they locked the doors.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "pisa",
+     "fx": {
+      "clean": 1,
+      "plumb": [
+       0.2,
+       1.2
+      ]
+     },
+     "cam": {
+      "from": [
+       5,
+       24,
+       122
+      ],
+      "to": [
+       7,
+       24,
+       112
+      ],
+      "look": [
+       5,
+       25,
+       0
+      ],
+      "fov": 40,
+      "ease": "inout"
+     }
+    },
+    {
+     "w": 4,
+     "set": "pisa",
+     "fx": {
+      "clean": 1,
+      "plumb": [
+       -1,
+       -0.5
+      ],
+      "hmeasure": {
+       "from": [
+        8,
+        0.7,
+        8.6
+       ],
+       "to": [
+        12.55,
+        0.7,
+        8.6
+       ],
+       "value": 15,
+       "unit": "ft",
+       "grow": [
+        0.05,
+        0.75
+       ],
+       "w": 0.22,
+       "at": [
+        10.3,
+        -1.5,
+        8.6
+       ],
+       "label": 0.095
+      }
+     },
+     "shadow": 25,
+     "cam": {
+      "from": [
+       12,
+       6,
+       44
+      ],
+      "to": [
+       11,
+       5,
+       38
+      ],
+      "look": [
+       9,
+       7,
+       0
+      ],
+      "look_to": [
+       9.5,
+       6.5,
+       0
+      ],
+      "fov": 42,
+      "ease": "inout"
+     }
+    },
+    {
+     "w": 8,
+     "set": "pisa",
+     "fx": {
+      "lock": 0.5
+     },
+     "shadow": 12,
+     "cam": {
+      "from": [
+       -0.6,
+       1.9,
+       17.4
+      ],
+      "to": [
+       0.3,
+       1.9,
+       14.6
+      ],
+      "look": [
+       0.25,
+       2.0,
+       7
+      ],
+      "fov": 36,
+      "ease": "inout"
+     }
+    }
+   ]
+  },
+  {
+   "scene": "lead",
+   "say": "First, they piled 600 tons of lead on the high side. It barely moved.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "pisa",
+     "trans": "zoom",
+     "fx": {
+      "lead": [
+       0.45,
+       2.6
+      ]
+     },
+     "shadow": 30,
+     "cam": {
+      "from": [
+       -34,
+       9,
+       27
+      ],
+      "to": [
+       -31,
+       8,
+       24
+      ],
+      "look": [
+       -5,
+       6,
+       0
+      ],
+      "fov": 46,
+      "ease": "inout"
+     },
+     "sunDir": [
+      -0.55,
+      0.6,
+      0.5
+     ]
+    },
+    {
+     "w": 4,
+     "set": "pisa",
+     "fx": {
+      "lead": [
+       -1.27,
+       0.9
+      ],
+      "hmeasure": {
+       "screen": [
+        0,
+        0.62
+       ],
+       "value": 600,
+       "unit": "tons",
+       "grow": [
+        0,
+        1.0
+       ],
+       "label": 0.085
+      }
+     },
+     "shadow": 22,
+     "cam": {
+      "from": [
+       -25,
+       4,
+       16
+      ],
+      "to": [
+       -24,
+       5,
+       10
+      ],
+      "look": [
+       -7.5,
+       3.5,
+       1
+      ],
+      "fov": 48,
+      "ease": "inout"
+     },
+     "sunDir": [
+      -0.55,
+      0.6,
+      0.5
+     ]
+    },
+    {
+     "w": 11,
+     "set": "pisa",
+     "fx": {
+      "lead": [
+       -3,
+       -2
+      ]
+     },
+     "shadow": 22,
+     "chars": [
+      {
+       "id": "boss",
+       "look": "boss",
+       "pos": [
+        -21.78,
+        0,
+        18.68
+       ],
+       "pose": "shrug",
+       "expr": "worried",
+       "mouth": "line"
+      }
+     ],
+     "cam": {
+      "from": [
+       -24,
+       0.55,
+       21.5
+      ],
+      "to": [
+       -23.8,
+       0.55,
+       21.28
+      ],
+      "look": [
+       -21.55,
+       1.1,
+       18.87
+      ],
+      "fov": 42,
+      "ease": "inout"
+     },
+     "sunDir": [
+      -0.55,
+      0.6,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "anchor",
+   "say": "Then they tried to anchor it down. And one night… it leaned even more.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "pisa_cut",
+     "fx": {
+      "anchor": [
+       0.35,
+       1.15
+      ]
+     },
+     "cam": {
+      "from": [
+       -2,
+       8,
+       62
+      ],
+      "to": [
+       -6,
+       -6,
+       58
+      ],
+      "look": [
+       -4,
+       5,
+       10
+      ],
+      "look_to": [
+       -7,
+       -7,
+       10
+      ],
+      "fov": 44,
+      "ease": "inout"
+     }
+    },
+    {
+     "w": 7,
+     "set": "pisa",
+     "env": "night",
+     "trans": "dip",
+     "cam": {
+      "from": [
+       -10,
+       2,
+       80
+      ],
+      "to": [
+       -7,
+       2,
+       74
+      ],
+      "look": [
+       2,
+       25,
+       0
+      ],
+      "fov": 50,
+      "ease": "inout"
+     }
+    },
+    {
+     "w": 10,
+     "set": "pisa",
+     "env": "night",
+     "fx": {
+      "lean": [
+       5.5,
+       8,
+       0.1,
+       1.0
+      ],
+      "creak": 1.5,
+      "shake": 1.1
+     },
+     "shadow": 12,
+     "chars": [
+      {
+       "id": "worker",
+       "look": "worker",
+       "pos": [
+        -0.36,
+        0,
+        90
+       ],
+       "pose": "scared",
+       "expr": "shock",
+       "mouth": "o"
+      }
+     ],
+     "cam": {
+      "from": [
+       0,
+       0.35,
+       94
+      ],
+      "to": [
+       0,
+       0.38,
+       93.8
+      ],
+      "look": [
+       -0.24,
+       0.98,
+       90
+      ],
+      "fov": 42,
+      "ease": "inout"
+     }
+    }
+   ]
+  },
+  {
+   "scene": "idea",
+   "say": "What if we dig under it?",
+   "speaker": "eng",
+   "shots": [
+    {
+     "w": 0,
+     "set": "pisa",
+     "trans": "zoom",
+     "shadow": 12,
+     "chars": [
+      {
+       "id": "eng",
+       "look": "eng",
+       "pos": [
+        -0.5,
+        0,
+        90
+       ],
+       "pose": "think",
+       "expr": "happy",
+       "mouth": "smile",
+       "to_pose": "point",
+       "at": 0.55
+      }
+     ],
+     "cam": {
+      "from": [
+       0,
+       0.35,
+       93.6
+      ],
+      "to": [
+       0,
+       0.38,
+       93.19999999999999
+      ],
+      "look": [
+       -0.24,
+       0.98,
+       90
+      ],
+      "fov": 42,
+      "ease": "inout"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Under the falling tower?!",
+   "speaker": "boss",
+   "shots": [
+    {
+     "w": 0,
+     "set": "pisa",
+     "shadow": 12,
+     "chars": [
+      {
+       "id": "boss",
+       "look": "boss",
+       "pos": [
+        0.3,
+        0,
+        90
+       ],
+       "pose": "scared",
+       "expr": "shock",
+       "mouth": "wide"
+      }
+     ],
+     "cam": {
+      "from": [
+       0,
+       0.35,
+       93.9
+      ],
+      "to": [
+       0.05,
+       0.4,
+       93.3
+      ],
+      "look": [
+       0.2,
+       0.98,
+       90
+      ],
+      "look_to": [
+       0.3,
+       1.02,
+       90
+      ],
+      "fov": 42,
+      "ease": "inout"
+     }
+    }
+   ]
+  },
+  {
+   "scene": "trick",
+   "say": "But here's the trick. They dug only under the high side.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "pisa_cut",
+     "trans": "zoom",
+     "fx": {
+      "lean": [
+       6.5,
+       6.5
+      ]
+     },
+     "cam": {
+      "from": [
+       4,
+       12,
+       100
+      ],
+      "to": [
+       -2,
+       8,
+       82
+      ],
+      "look": [
+       0,
+       16,
+       0
+      ],
+      "look_to": [
+       -2,
+       8,
+       0
+      ],
+      "fov": 42,
+      "ease": "inout"
+     }
+    },
+    {
+     "w": 4,
+     "set": "pisa_cut",
+     "fx": {
+      "lean": [
+       6.5,
+       6.5
+      ],
+      "drill": [
+       0.1,
+       0.95
+      ],
+      "high": [
+       0.85,
+       1.15
+      ]
+     },
+     "cam": {
+      "from": [
+       -10,
+       5,
+       66
+      ],
+      "to": [
+       -11,
+       4,
+       60
+      ],
+      "look": [
+       -9,
+       2.5,
+       10
+      ],
+      "fov": 42,
+      "ease": "inout"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Take a little soil out there, and the whole tower tips back.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "pisa_cut",
+     "fx": {
+      "lean": [
+       6.5,
+       6.5
+      ],
+      "drill": [
+       -2,
+       -1
+      ],
+      "dig": [
+       0.1,
+       1.0
+      ]
+     },
+     "cam": {
+      "from": [
+       -10,
+       1,
+       44
+      ],
+      "to": [
+       -9,
+       -1,
+       36
+      ],
+      "look": [
+       -8.5,
+       -1.5,
+       10
+      ],
+      "look_to": [
+       -8,
+       -2.5,
+       10
+      ],
+      "fov": 42,
+      "ease": "inout"
+     }
+    },
+    {
+     "w": 6,
+     "set": "pisa_cut",
+     "fx": {
+      "lean": [
+       6.5,
+       3.6,
+       0.25,
+       1.35
+      ],
+      "drill": [
+       -2,
+       -1
+      ],
+      "dig": [
+       -2,
+       -1
+      ],
+      "close": [
+       0.25,
+       1.35
+      ]
+     },
+     "cam": {
+      "from": [
+       -2,
+       9,
+       84
+      ],
+      "to": [
+       -1,
+       12,
+       94
+      ],
+      "look": [
+       -2,
+       12,
+       0
+      ],
+      "look_to": [
+       0,
+       17,
+       0
+      ],
+      "fov": 42,
+      "ease": "inout"
+     }
+    }
+   ]
+  },
+  {
+   "scene": "drills",
+   "say": "41 drill tubes. Less than a bathtub of dirt a day.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "pisa",
+     "trans": "zoom",
+     "fx": {
+      "tubes": 1,
+      "hmeasure": {
+       "screen": [
+        0,
+        0.62
+       ],
+       "value": 41,
+       "unit": "drills",
+       "grow": [
+        0,
+        0.9
+       ],
+       "label": 0.085
+      }
+     },
+     "shadow": 28,
+     "cam": {
+      "from": [
+       -44,
+       12,
+       13
+      ],
+      "to": [
+       -39,
+       10.5,
+       1
+      ],
+      "look": [
+       -12,
+       4.5,
+       0
+      ],
+      "fov": 48,
+      "ease": "inout"
+     },
+     "sunDir": [
+      -0.55,
+      0.6,
+      0.5
+     ]
+    },
+    {
+     "w": 3,
+     "set": "pisa",
+     "fx": {
+      "bath": [
+       -1.0,
+       1.7
+      ]
+     },
+     "shadow": 8,
+     "cam": {
+      "from": [
+       -25.2,
+       2.3,
+       20.8
+      ],
+      "to": [
+       -24.4,
+       1.9,
+       19.6
+      ],
+      "look": [
+       -24,
+       0.9,
+       14
+      ],
+      "look_to": [
+       -24,
+       0.8,
+       14
+      ],
+      "fov": 38,
+      "ease": "inout"
+     }
+    },
+    {
+     "w": 8,
+     "set": "pisa",
+     "fx": {
+      "bath": [
+       -2.4,
+       0.3
+      ]
+     },
+     "shadow": 10,
+     "chars": [
+      {
+       "id": "worker",
+       "look": "worker",
+       "pos": [
+        -25.4,
+        0,
+        13.7
+       ],
+       "pose": "hips",
+       "expr": "happy",
+       "mouth": "grin"
+      }
+     ],
+     "cam": {
+      "from": [
+       -24.4,
+       0.95,
+       22.9
+      ],
+      "to": [
+       -24.4,
+       0.95,
+       22.4
+      ],
+      "look": [
+       -24.4,
+       1.1,
+       14
+      ],
+      "fov": 38,
+      "ease": "inout"
+     }
+    }
+   ]
+  },
+  {
+   "scene": "payoff",
+   "say": "70 tons of soil later, the top had moved 17 inches.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "pisa",
+     "fx": {
+      "heap": [
+       -0.15,
+       0.8
+      ],
+      "hmeasure": {
+       "screen": [
+        0,
+        0.7
+       ],
+       "value": 70,
+       "unit": "tons",
+       "grow": [
+        0,
+        0.8
+       ],
+       "label": 0.085
+      }
+     },
+     "shadow": 14,
+     "chars": [
+      {
+       "id": "eng",
+       "look": "eng",
+       "pos": [
+        -21.9,
+        0,
+        21.5
+       ],
+       "pose": "present",
+       "expr": "happy",
+       "mouth": "grin"
+      }
+     ],
+     "cam": {
+      "from": [
+       -23.8,
+       1.5,
+       37
+      ],
+      "to": [
+       -23.8,
+       1.5,
+       35.6
+      ],
+      "look": [
+       -23.7,
+       2.0,
+       16
+      ],
+      "fov": 42,
+      "ease": "inout"
+     }
+    },
+    {
+     "w": 5,
+     "set": "pisa",
+     "trans": "flash",
+     "fx": {
+      "clean": 1,
+      "ghost": 5.5,
+      "lean": [
+       5.5,
+       5.0,
+       0.3,
+       1.25
+      ],
+      "hmeasure": {
+       "from": [
+        12.49,
+        46.62,
+        0.4
+       ],
+       "to": [
+        12.06,
+        46.62,
+        0.4
+       ],
+       "value": 17,
+       "unit": "in",
+       "grow": [
+        0.35,
+        1.25
+       ],
+       "w": 0.045,
+       "at": [
+        12.45,
+        47.6,
+        0.4
+       ],
+       "label": 0.12
+      }
+     },
+     "shadow": 25,
+     "cam": {
+      "from": [
+       12.6,
+       47.4,
+       15
+      ],
+      "to": [
+       12.3,
+       46.9,
+       9.5
+      ],
+      "look": [
+       11.6,
+       46.2,
+       0
+      ],
+      "look_to": [
+       11.9,
+       46.2,
+       0
+      ],
+      "fov": 40,
+      "ease": "inout"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Enough to keep it safe for at least 200 years.",
+   "shots": [
+    {
+     "w": 0,
+     "set": "pisa",
+     "fx": {
+      "lean": [
+       5,
+       5
+      ]
+     },
+     "cam": {
+      "from": [
+       -34,
+       6,
+       72
+      ],
+      "to": [
+       -24,
+       12,
+       78
+      ],
+      "look": [
+       1,
+       26,
+       0
+      ],
+      "fov": 48,
+      "ease": "inout"
+     }
+    },
+    {
+     "w": 8,
+     "set": "pisa",
+     "fx": {
+      "lean": [
+       5,
+       5
+      ],
+      "hmeasure": {
+       "screen": [
+        0,
+        0.78
+       ],
+       "value": 200,
+       "unit": "years",
+       "grow": [
+        0,
+        0.45
+       ],
+       "label": 0.085,
+       "pre": "+"
+      }
+     },
+     "cam": {
+      "from": [
+       4,
+       20,
+       112
+      ],
+      "to": [
+       3,
+       20,
+       106
+      ],
+      "look": [
+       3,
+       33,
+       0
+      ],
+      "fov": 44,
+      "ease": "inout"
+     }
+    }
+   ]
+  },
+  {
+   "scene": "selfie",
+   "say": "So why not make it straight?",
+   "speaker": "kid",
+   "shots": [
+    {
+     "w": 0,
+     "set": "pisa",
+     "trans": "zoom",
+     "fx": {
+      "lean": [
+       5,
+       5
+      ]
+     },
+     "shadow": 12,
+     "chars": [
+      {
+       "id": "kid",
+       "look": "kid",
+       "pos": [
+        -0.5,
+        0,
+        90
+       ],
+       "pose": "shrug",
+       "expr": "normal",
+       "mouth": "smile"
+      }
+     ],
+     "cam": {
+      "from": [
+       0,
+       0.35,
+       93.6
+      ],
+      "to": [
+       0,
+       0.38,
+       93.25
+      ],
+      "look": [
+       -0.24,
+       0.98,
+       90
+      ],
+      "fov": 42,
+      "ease": "inout"
+     }
+    }
+   ]
+  },
+  {
+   "say": "Who takes a photo with a straight tower?",
+   "speaker": "boss",
+   "shots": [
+    {
+     "w": 0,
+     "set": "pisa",
+     "fx": {
+      "lean": [
+       5,
+       5
+      ]
+     },
+     "shadow": 12,
+     "chars": [
+      {
+       "id": "boss",
+       "look": "boss",
+       "pos": [
+        0.95,
+        0,
+        90
+       ],
+       "pose": "push",
+       "expr": "smug",
+       "mouth": "smirk"
+      }
+     ],
+     "cam": {
+      "from": [
+       0,
+       0.6,
+       95.6
+      ],
+      "to": [
+       0,
+       0.6,
+       95.2
+      ],
+      "look": [
+       0.42,
+       1.1,
+       90
+      ],
+      "fov": 42,
+      "ease": "inout"
+     }
+    },
+    {
+     "w": 5,
+     "set": "pisa",
+     "fx": {
+      "lean": [
+       5,
+       5
+      ]
+     },
+     "shadow": 12,
+     "chars": [
+      {
+       "id": "boss",
+       "look": "boss",
+       "pos": [
+        0.95,
+        0,
+        90
+       ],
+       "pose": "push",
+       "expr": "smug",
+       "mouth": "smirk"
+      }
+     ],
+     "cam": {
+      "from": [
+       0.22,
+       0.5,
+       93.9
+      ],
+      "to": [
+       0.25,
+       0.5,
+       93.6
+      ],
+      "look": [
+       0.6,
+       1.0,
+       90
+      ],
+      "fov": 42,
+      "ease": "inout"
+     }
+    }
+   ]
+  },
+  {
+   "say": "And if anyone asks how they saved it…",
+   "shots": [
+    {
+     "w": 0,
+     "set": "pisa",
+     "trans": "zoom",
+     "fx": {
+      "lean": [
+       5,
+       5.5
+      ]
+     },
+     "cam": {
+      "orbit": {
+       "c": [
+        0,
+        30,
+        0
+       ],
+       "r": 95,
+       "a0": 2.1,
+       "a1": 1.75,
+       "h": 58,
+       "h_to": 40
+      },
+      "look": [
+       1,
+       28,
+       0
+      ],
+      "fov": 44
+     }
+    },
+    {
+     "w": 4,
+     "set": "pisa",
+     "fx": {
+      "lean": [
+       5.5,
+       5.5
+      ]
+     },
+     "cam": {
+      "from": [
+       12,
+       14,
+       84
+      ],
+      "to": [
+       7,
+       1.7,
+       64
+      ],
+      "look": [
+       3,
+       26,
+       0
+      ],
+      "look_to": [
+       4.5,
+       26,
+       0
+      ],
+      "fov": 58,
+      "ease": "inout"
+     }
+    }
+   ]
+  }
+ ]
+}

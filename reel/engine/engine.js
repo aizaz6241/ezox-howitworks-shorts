@@ -10,6 +10,7 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { makePisa } from './pisa.js';
 
 const W = 1080, H = 1920;
 const SPEC = await (await fetch('spec.json')).json();
@@ -88,6 +89,8 @@ const ENVS = {
   storm: { hdr: 'kloofendal_48d_partly_cloudy_puresky', bgI: 0.16, blur: 0.25, envI: 0.35, sun: [0x9fb2c8, 0.6], sunDir: [-0.4, 0.8, 0.3], fog: [0x3d4651, 0.0009], exp: 1.0, tint: [0.8, 0.9, 1.05], sat: 0.55, char: 0xb9c3cf },
   interior: { hdr: 'entrance_hall', bgI: 0, envI: 0.55, sun: [0xffe2bc, 1.4], sunDir: [0.3, 0.9, 0.35], fog: [0x0e0d0c, 0.0], exp: 1.05, tint: [1.04, 1.0, 0.94], char: 0xfff6ea },
   studio: { hdr: 'entrance_hall', bgI: 0, bgCol: '#eef2f6', envI: 0.7, sun: [0xffffff, 2.4], sunDir: [0.4, 0.9, 0.5], fog: [0xeef2f6, 0.0], exp: 1.0, tint: [1, 1, 1], char: 0xffffff },
+  diorama: { hdr: 'kloofendal_48d_partly_cloudy_puresky', bgI: 0, bgCol: '#a9d3ee', envI: 0.8, sun: [0xfff4e4, 3.0], sunDir: [-0.45, 0.62, 0.62], fog: [0xa9d3ee, 0.0], exp: 1.0, tint: [1.01, 1.0, 0.99], char: 0xffffff },
+  night: { hdr: 'qwantani_moonrise_puresky', bgI: 0.2, envI: 0.2, sun: [0xa9c4ff, 0.55], sunDir: [-0.5, 0.6, 0.5], fog: [0x141c2c, 0.0006], exp: 1.0, tint: [0.92, 0.97, 1.08], sat: 1.0, char: 0xa9b3c8 },
   office: { hdr: 'kloofendal_48d_partly_cloudy_puresky', bgI: 1.0, envI: 0.8, sun: [0xfff1dc, 2.6], sunDir: [0.35, 0.5, -0.8], fog: [0xc9d9ea, 0.00055], exp: 1.0, tint: [1.02, 1.0, 0.97], char: 0xffffff },
 };
 let curEnv = null;
@@ -226,6 +229,15 @@ function updateMeasure(m, lt, setOff) {
   MEAS.draw(`${Math.round(m.top * k)} ${m.unit || 'm'}`); const sz = m.label || 0.08; MEAS.spr.scale.set(sz * 2.67, sz, 1); MEAS.g.updateMatrixWorld(true); const tp = V([0, top, 0]).applyMatrix4(MEAS.g.matrixWorld).project(camera);   // keep the counter inside the frame
   MEAS.spr.position.set(0, top, 0); if (tp.x < -0.3) MEAS.spr.center.set(-0.12, 0.3); else if (tp.x > 0.3) MEAS.spr.center.set(1.12, 0.3); else MEAS.spr.center.set(0.5, tp.y > 0.8 ? 1.25 : -0.35);
   if (tp.y > 0.86) MEAS.spr.center.y = 1.1;
+}
+// a HORIZONTAL measuring bar with a live counter: fx.hmeasure {screen:[ndcx,ndcy]} = a floating counter ("600 tons"), or {from:[x,y,z], to:[x,y,z], value: 15, unit: "ft", grow:[t0,t1], w: thickness, label: size, dec}
+const HMEAS = (() => { const g = new THREE.Group(); const yel = new THREE.MeshBasicMaterial({ color: 0xffd23a, toneMapped: false, fog: false, depthTest: false }); const mk = () => { const m = mesh(new THREE.BoxGeometry(1, 1, 1), yel, 0, 0, 0, false); m.renderOrder = 18; g.add(m); return m; }; const bar = mk(), a = mk(), b = mk();
+  const cv = document.createElement('canvas'); cv.width = 768; cv.height = 192; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, toneMapped: false, fog: false, depthTest: false, sizeAttenuation: false })); spr.renderOrder = 20; g.add(spr); g.visible = false; scene.add(g); let last = null;
+  const draw = (txt) => { if (txt === last) return; last = txt; const c = cv.getContext('2d'); c.clearRect(0, 0, 768, 192); c.font = '900 124px Cap, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 24; c.strokeStyle = '#000'; c.strokeText(txt, 384, 100); c.fillStyle = '#ffd23a'; c.fillText(txt, 384, 100); tex.needsUpdate = true; }; return { g, bar, a, b, spr, draw }; })();
+function updateHMeasure(m, lt, off) {
+  HMEAS.g.visible = !!m; if (!m) return; if (m.screen) { m.nobar = 1; m.from = m.to = m.from || [0, 0, 0]; } const k = m.grow ? EASE.inout(clamp((lt - m.grow[0]) / (m.grow[1] - m.grow[0]))) : 1, A = V(m.from).add(off), B = A.clone().lerp(V(m.to).add(off), Math.max(0.001, k)), w = m.w || 0.3;
+  const len = A.distanceTo(B); HMEAS.bar.visible = !m.nobar; HMEAS.bar.scale.set(len, w, w); HMEAS.bar.position.copy(A).lerp(B, 0.5); HMEAS.bar.rotation.z = Math.atan2(B.y - A.y, B.x - A.x); for (const [e, p] of [[HMEAS.a, A], [HMEAS.b, B]]) { e.visible = !m.nobar; e.scale.set(w, w * 6, w); e.position.copy(p); }
+  HMEAS.draw(`${m.pre || ''}${m.dec ? (m.value * k).toFixed(m.dec) : Math.round(m.value * k).toLocaleString('en-US')} ${m.unit ?? 'm'}`); const sz = (m.label || 0.09) * (m.grow ? 1 + 0.12 * Math.sin(Math.PI * clamp((lt - m.grow[1]) / 0.25)) : 1); HMEAS.spr.scale.set(sz * 4, sz, 1); HMEAS.spr.center.set(0.5, 0.5); HMEAS.spr.position.copy(m.screen ? V([m.screen[0], m.screen[1], 0.5]).unproject(camera).sub(camera.position).normalize().multiplyScalar(8).add(camera.position) : m.at ? V(m.at).add(off) : A.clone().lerp(B, 0.5)); HMEAS.spr.visible = k > 0.02;
 }
 // ------------------------------------------------------------------ OFFICE high up in the tower (city visible below)
 const OFFICE = { group: null, lamp: null, cup: null, liquid: null, drops: [], y: 430 };
@@ -486,7 +498,7 @@ function buildChar(c) {
 // [shoulder, elbow] per side in radians: shoulder + = arm swings outwards/up, elbow + = forearm continues outwards, - = bends in
 const POSES = {
   idle: [[0.14, 0.06], [0.14, 0.06]], point: [[0.14, 0.06], [1.75, 0.15]], wave: [[0.14, 0.06], [2.3, -0.6]], cheer: [[2.5, 0.25], [2.5, 0.25]],
-  shrug: [[0.85, -1.9], [0.85, -1.9]], hold: [[0.14, 0.06], [0.35, -1.45]], present: [[1.05, 0.35], [1.05, 0.35]], scared: [[2.1, -1.5], [2.1, -1.5]],
+  push: [[1.95, 0.15], [0.75, -2.0]], shrug: [[0.85, -1.9], [0.85, -1.9]], hold: [[0.14, 0.06], [0.35, -1.45]], present: [[1.05, 0.35], [1.05, 0.35]], scared: [[2.1, -1.5], [2.1, -1.5]],
   hips: [[0.75, -2.0], [0.75, -2.0]], phone: [[0.14, 0.06], [0.45, -2.1]], think: [[0.3, -1.2], [0.4, -2.55]], talk: [[0.14, 0.06], [0.6, -1.0]],
 };
 const TALK = SPEC.talk || [];
@@ -537,23 +549,24 @@ function updateRain(t, center, on, wind = 0.5, size = 30) {
 }
 
 // ------------------------------------------------------------------ build everything, then ready
-const groups = {};
+const groups = {}; let PISA = null;
 async function init() {
-  await Promise.all(['kloofendal_48d_partly_cloudy_puresky', 'entrance_hall'].map(async (n) => { ENV[n] = await hdr(n); }));
+  await Promise.all(['kloofendal_48d_partly_cloudy_puresky', 'entrance_hall', ...(SPEC.shots.some((s) => s.env === 'night') ? ['qwantani_moonrise_puresky'] : [])].map(async (n) => { ENV[n] = await hdr(n); }));
   const names = ['metal_office_desk', 'desk_lamp_arm_01', 'office_notepads', 'potted_plant_01', 'hanging_industrial_lamp', 'street_lamp_01', 'modular_street_seating', 'modern_arm_chair_01'];
   await Promise.all(names.map(async (n) => { MODEL[n] = await model(n); }));
   await document.fonts.load('800 40px Cap'); await document.fonts.load('900 40px Cap');
   groups.city = await buildCity(); groups.tower = buildTower(); groups.office = await buildOffice(); OFFICE.group = groups.office;
   groups.studio = buildStudio(); groups.studio.position.set(8000, 0, 0);
   groups.damper = await buildDamper(); groups.damper.position.set(0, 0, 0); DAMP.group = groups.damper; groups.damper.position.set(4000, 375, 0);
+  if (SPEC.shots.some((s) => /^pisa/.test(s.set))) { PISA = await makePisa({ THREE, mesh, pbr, label, canvasTex, V, clamp, lerp, EASE, rnd, M }); groups.pisa = PISA.groups.pisa; groups.pisa_cut = PISA.groups.pisa_cut; groups.pisa.position.set(12000, 0, 0); groups.pisa_cut.position.set(14000, 0, 0); }
   for (const g of Object.values(groups)) scene.add(g);
   renderer.compile(scene, camera);
 }
 await init();
 
 // ------------------------------------------------------------------ shots
-const envOf = (s) => s.env || ({ damper: 'interior', office: 'office', studio: 'studio' }[s.set] || 'day');
-const SETVIS = { city: ['city', 'tower'], office: ['city', 'office'], damper: ['damper'], xray: ['city', 'tower'], studio: ['studio'] };
+const envOf = (s) => s.env || ({ damper: 'interior', office: 'office', studio: 'studio', pisa_cut: 'diorama' }[s.set] || 'day');
+const SETVIS = { city: ['city', 'tower'], office: ['city', 'office'], damper: ['damper'], xray: ['city', 'tower'], studio: ['studio'], pisa: ['pisa'], pisa_cut: ['pisa_cut'] };
 let cur = -1, actors = [];
 const toWorld = (set, p) => { const v = V(p); if (groups[set] && !['city', 'xray'].includes(set)) v.add(groups[set].position); return v; };
 function enterShot(i) {
@@ -565,6 +578,7 @@ function enterShot(i) {
   for (const c of s.chars || []) if (c.walk_to) c.walk_to = c.walk_to.length === 3 ? c.walk_to : [c.walk_to[0], 0, c.walk_to[1]];
   for (const m of charMats) m.color.set((ENVS[envOf(s)] || ENVS.day).char);
   const clean = !!(s.fx && s.fx.clean); for (const inst of CITY.inst) inst.material = clean ? CITY.clean : CITY.mats[CITY.inst.indexOf(inst)]; CITY.ground.material = clean ? CITY.cleanG : CITY.gmat; for (const r of CITY.roads) r.material = clean ? CITY.cleanR : CITY.rmat;
+  if (PISA) PISA.enter(s, clean);
   for (const m of TOWER.mats) m.emissiveIntensity = clean ? 0.35 : 0;
   SETS.ruler.visible = !!(s.fx && s.fx.ruler); SETS.beams.visible = !!(s.fx && s.fx.beams); TOWER.ball.visible = !!(s.fx && s.fx.xray); DAMP.marks.visible = !!(s.fx && s.fx.marks);
   for (const m of TOWER.xray) { m.transparent = !!(s.fx && s.fx.xray); m.opacity = 1; m.depthWrite = true; m.needsUpdate = true; }
@@ -613,19 +627,20 @@ window.renderAt = (t) => {
     OFFICE.drops.forEach((d, j) => { d.visible = spill > 0 && spill < 1; const [vx, vy, vz] = d.userData.v, tt = spill * 0.55; d.position.set(0.05 + vx * tt, 0.1 + vy * tt - 4.9 * tt * tt, vz * tt); });
     OFFICE.puddle.scale.setScalar(Math.max(0.001, spill)); OFFICE.cup.position.x = -0.45 + (fx.slide ? Math.sin(t * w) * 0.03 * amp : 0);
   }
+  if (PISA) PISA.update(s, lt, t);
   for (const a of actors) animateChar(a, lt, t, dur);
   const cp = camPose(s, lt, dur, s.set);
   if (fx.shake) { const k = typeof fx.shake === 'number' ? fx.shake : 1, a = 0.06 * k * Math.exp(-Math.max(0, lt - (fx.shake_at || 0)) * (fx.shake_decay ?? 0)); if (lt >= (fx.shake_at || 0)) { cp.pos.x += Math.sin(t * 61) * a; cp.pos.y += Math.sin(t * 47 + 1) * a * 0.7; cp.look.x += Math.sin(t * 53) * a * 0.6; } }
   let fm = 1; if (s.trans === 'zoom') fm *= lerp(0.55, 1, EASE.out(clamp(lt / 0.4)));
   { const nx = SPEC.shots[i + 1]; if (nx && nx.trans === 'zoom') fm *= lerp(1, 0.6, EASE.in(clamp((lt - (dur - 0.22)) / 0.22))); } cp.fov *= fm;
   camera.position.copy(cp.pos); camera.up.set(Math.sin(cp.roll * Math.PI / 180), Math.cos(cp.roll * Math.PI / 180), 0); camera.lookAt(cp.look); camera.fov = cp.fov; camera.updateProjectionMatrix();
-  camera.updateMatrixWorld(true); updateMeasure(fx.measure, lt, toWorld(s.set, [0, 0, 0]));
+  camera.updateMatrixWorld(true); updateMeasure(fx.measure, lt, toWorld(s.set, [0, 0, 0])); updateHMeasure(fx.hmeasure, lt, toWorld(s.set, [0, 0, 0]));
   for (const a of actors) { a.position.copy(toWorld(s.set, a.userData.local || a.userData.c.pos));
     if (fx.quake) { a.position.x += Math.sin(t * 37 + a.userData.c.pos[0]) * 0.03; }
     a.rotation.y = Math.atan2(camera.position.x - a.position.x, camera.position.z - a.position.z); }
   // shadow camera follows the subject
-  const tgt = cp.look; const ss = s.shadow || (s.set === 'city' || s.set === 'xray' ? 260 : 12);
-  const ed = ENVS[s.env || 'day'] || ENVS.day; sun.position.copy(tgt).add(V(ed.sunDir || [0.5, 0.6, 0.4]).normalize().multiplyScalar(ss * 2)); sun.target.position.copy(tgt);
+  const tgt = cp.look; const ss = s.shadow || (s.set === 'city' || s.set === 'xray' ? 260 : /^pisa/.test(s.set) ? 60 : 12);
+  const ed = ENVS[envOf(s)] || ENVS.day; sun.position.copy(tgt).add(V(s.sunDir || ed.sunDir || [0.5, 0.6, 0.4]).normalize().multiplyScalar(ss * 2)); sun.target.position.copy(tgt);
   const sc = sun.shadow.camera; sc.left = sc.bottom = -ss; sc.right = sc.top = ss; sc.near = 0.5; sc.far = ss * 5; sc.updateProjectionMatrix();
   updateRain(t, camera.position, fx.rain, fx.wind ?? 0.6, s.set === 'city' ? 40 : 20);
   // depth of field

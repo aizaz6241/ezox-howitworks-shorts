@@ -327,5 +327,27 @@
   "experiment": "Popsicle lever in Blender style: giant strange OBJECT (frog frozen inside an ice block) fills frame 1 + an EVENT in the first ~1.4 s (block shatters, frog wakes and jumps); first x-ray inside-view shots; loop = ice re-forms",
   "score": 24,
   "sync": "ok"
+ },
+ {
+  "date": "2026-12-22",
+  "story": "The Leaning Tower of Pisa was close to falling in 1990. 600 t of lead on the high side barely moved it, the 1995 anchor try made it lean more, so engineers drilled soil out from under the HIGH side only (41 tubes, ~120 l a day, 70 t in all) and it tipped back 17 inches; safe for 200+ years. Left leaning.",
+  "shape": "reel",
+  "style": "reel2d3d",
+  "title": "They Saved This Falling Tower by Digging Under It 🏛️ #shorts",
+  "video_id": "XD5agi5heVM",
+  "duration": 47.8,
+  "tiktok": "ok (Buffer share_now)",
+  "tiktok_lang": "en",
+  "instagram": "ok (Buffer reel)",
+  "fact_notes": "14,500 t, soft clay, 4.5 m (~15 ft) overhang in 1990, 600 t lead from 1993, 41 tubes, ~120 l/day average, 7th floor moved 440 mm (17 in): https://ingenia.org.uk/articles/the-stabilisation-of-the-leaning-tower-of-pisa/ · 70 t / 38 m3 soil, lead 48 arcsec: https://practical.engineering/blog/2023/12/19/how-engineers-straightened-the-leaning-tower-of-pisa · 1995 'Black September' night, tower moved south: https://www.pbs.org/wgbh/nova/pisa/interventions2.html · closed 1990, 15 ft, 16-17 in: https://www.history.com/this-day-in-history/leaning-tower-of-pisa-reopens · at least 200 years: https://www.scientificamerican.com/article/leaning-tower-of-pisa-corrects-itself-a-little/ (others say 300, so the script says 'at least 200'). Motion in the cut-away and night shots is exaggerated; the 17 in shot is real scale.",
+  "bucket": "engineering",
+  "topic_type": "why a famous structure was saved the weird way",
+  "hook": "To save this falling tower, engineers dug the dirt out from under it.",
+  "experiment": "first published REEL-style video (English on all 3 platforms): giant famous strange object + event (tower tips) in frame 1, 48 s (vs 22-30 s before), 34 shots (1.4 s each), a number on screen every ~5 s, sentence loop ('…how they saved it' -> 'To save this falling tower…')",
+  "score": 24,
+  "candidates": "Pisa dug from under 24 · Trans-Alaska zigzag pipeline 23 · round plane windows 21 · Falkirk Wheel 19 · Eiffel Tower grows in summer 19 · Panama locks 17",
+  "scenes": 9,
+  "review": "REVIEW OK",
+  "run": "manual"
  }
 ]

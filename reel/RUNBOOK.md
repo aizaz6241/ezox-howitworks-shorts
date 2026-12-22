@@ -18,6 +18,8 @@ python3 $R/reel/fetch_assets.py hdri:kloofendal_48d_partly_cloudy_puresky:2k hdr
   model:office_notepads:1k model:potted_plant_01:1k model:hanging_industrial_lamp:1k model:street_lamp_01:1k \
   model:modular_street_seating:1k model:modern_arm_chair_01:1k
 P=/home/claude/run/proj; mkdir -p $P
+# only for the Pisa sets / night env: hdri:qwantani_moonrise_puresky:2k tex:marble_01:1k tex:leafy_grass:1k tex:clay_roof_tiles_02:1k
+#   tex:brown_mud_dry:1k tex:dirt:1k tex:excavated_soil_wall:1k tex:clay_floor_001:1k
 ```
 Never use Poly Haven trees (1.6 M triangles each — the engine has cheap stylised trees). Search more assets with
 `curl -s "https://api.polyhaven.com/assets?t=models"` (also `t=textures`, `t=hdris`) and add them to the fetch line.
@@ -141,3 +143,15 @@ Branch `media-toon` (commit-pinned raw URLs), YouTube `upload_video` with short.
 TikTok + Instagram Reel via Buffer with the SAME English short.mp4 and an English caption
 (hook line + blank line + question + `#howitworks #engineering #science #fyp|#reels #EZOXIFY`). Log to toon/log.json with
 `"shape": "reel", "style": "reel2d3d", "tiktok_lang": "en"`, save story.json as `reel/stories/<date>-<slug>.json`.
+
+## 6. Learned while making (add 1–4 lines per video)
+- 2026-12-22 (Pisa): a new topic set goes in its OWN file (`engine/pisa.js`, a factory that gets the engine helpers) and is built only when a shot
+  uses it. Test a new set first with a 13-shot throw-away spec (`SPEC=t.json node render.mjs stills …`, 30 s) before writing the story shots.
+- Poly Haven colours are often wrong for the job (tan "marble", brown grass): recolour the diffuse map in a canvas (`regrade()` in pisa.js).
+- A white hero disappears in the white `clean` world → make the clean world blue-grey (done for Pisa). A hero side facing away from the sun
+  looks dirty grey → `sunDir` on that shot.
+- "Before/after by a few inches": a BackSide-only outline shows only the gap; camera 9–10 m away, face-on, with `hmeasure`.
+- `scared` arms are wide: at 4 m / fov 42 keep the character within ±0.36 m of centre or a hand is cut (the check only tests the head).
+- `--voice` first with dummy shots: the real word times decide where the cuts and animations go. Scene render ≈ 1.7 s per frame on 2 CPUs.
+- RUN TYPE (Aizaz): a run started by hand ALWAYS makes and posts a new video, even on a day that already has one; only the automatic
+  (scheduled) run stops when today is already posted.

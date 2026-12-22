@@ -393,7 +393,8 @@ def music(dur, rng):
 
 
 SFX = {"storm": "heavy rain and strong wind storm ambience", "city": "a busy city street ambience with distant traffic",
-       "office": "a quiet office room tone ambience", "damper": "a large echoing industrial hall ambience"}
+       "office": "a quiet office room tone ambience", "damper": "a large echoing industrial hall ambience",
+       "pisa": "birds singing in a quiet park with a light breeze", "pisa_cut": "a quiet soft wind ambience", "night": "crickets at night"}
 
 
 def sfx(P, spec, story):
@@ -404,7 +405,7 @@ def sfx(P, spec, story):
     cues = []
     for i, s in enumerate(spec["shots"]):
         fx = s.get("fx", {}); a, b = s["start"], s["end"]
-        amb = "storm" if s.get("env") == "storm" else s["set"] if s["set"] in SFX else "city"
+        amb = "storm" if s.get("env") == "storm" else "night" if s.get("env") == "night" else s["set"] if s["set"] in SFX else "city"
         cues.append(dict(want=SFX[amb], at=a, dur=round(b - a + 0.3, 2), gain=0.32 if amb == "storm" else 0.16, fade=0.12))
         if i and i % 2 == 0: cues.append(dict(want="a quick soft whoosh transition", at=a - 0.12, gain=0.18))
         if fx.get("quake") or fx.get("shake", 0) >= 1: cues.append(dict(want="a deep earthquake rumble", at=a, dur=round(b - a, 2), gain=0.45, fade=0.2))
@@ -412,6 +413,12 @@ def sfx(P, spec, story):
         if fx.get("spill") is not None: cues.append(dict(want="liquid splash spill", at=a + fx["spill"] + 0.25, gain=0.35))
         if fx.get("beams_drop") is not None: cues.append(dict(want="heavy steel beams clanging", at=a + fx["beams_drop"] + 0.3, gain=0.4))
         if fx.get("build"): cues.append(dict(want="metal plates stacking clanks", at=a + fx.get("build_at", 0), dur=1.6, gain=0.35))
+        if fx.get("lead") and fx["lead"][1] > 0: cues.append(dict(want="heavy metal blocks clanking as they stack", at=a + max(0.1, fx["lead"][0]), dur=round(min(b - a, fx["lead"][1]) - max(0.1, fx["lead"][0]), 2), gain=0.3, fade=0.05))
+        if fx.get("lock") is not None: cues.append(dict(want="a padlock snapping shut", at=a + fx["lock"], gain=0.5))
+        if fx.get("tubes") or (fx.get("drill") and fx["drill"][1] > 0) or (fx.get("dig") and fx["dig"][1] > 0): cues.append(dict(want="an electric drill motor running", at=a, dur=round(b - a, 2), gain=0.16, fade=0.15))
+        if fx.get("anchor"): cues.append(dict(want="a metal chain rattling", at=a + 0.3, gain=0.3))
+        if fx.get("bath") or fx.get("heap"): cues.append(dict(want="dirt and gravel pouring", at=a, dur=round(b - a, 2), gain=0.28, fade=0.12))
+        if fx.get("creak"): cues.append(dict(want="a deep stone creak and rumble", at=a, dur=round(b - a, 2), gain=0.35, fade=0.1))
         if s.get("trans") == "flash": cues.append(dict(want="a bright magical shimmer", at=a, gain=0.25))
         if s.get("trans") == "dip": cues.append(dict(want="a deep cinematic boom", at=a, gain=0.35))
     uniq = {}
@@ -479,6 +486,7 @@ def main():
     if a.thumb is not None:
         spec = json.load(open(P / "spec.json")); spec2 = dict(spec, captions=[]); json.dump(spec2, open(P / "spec_clean.json", "w"))
         env = dict(os.environ, SPEC=str(P / "spec_clean.json")); tmp = P / "out" / "clean"; tmp.mkdir(parents=True, exist_ok=True)
+        for f in tmp.glob("*.png"): f.unlink()      # else an older frame could be picked
         subprocess.run(["node", str(ENGINE / "render.mjs"), "stills", str(a.thumb), str(tmp)], env=env, capture_output=True, text=True, timeout=600)
         import shutil; shutil.copy(next(tmp.glob("*.png")), P / "out" / "clean.png"); print("clean frame:", P / "out" / "clean.png")
 
