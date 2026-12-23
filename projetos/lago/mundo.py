@@ -1,5 +1,5 @@
 # mundo.py : one place per scene
-from lago3d import *
+from pecas3d import *
 from plano import CLIPES, LAGO, VT
 Z0 = LAGO
 def margem_alta(giro=30, arv=True, fino=False):

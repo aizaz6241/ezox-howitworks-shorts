@@ -39,7 +39,7 @@ def pasta(h):
     if not os.path.exists(os.path.join(h,'plano.py')): sys.exit(f'Nao achei {h}/plano.py. Crie com: historia.py nova {h}')
     return h
 def cenas(h):
-    r=sp.run([sys.executable,'-c','import sys;sys.path[:0]=sys.argv[1:3];import plano\nfor c,p in plano.CLIPES.items():print(c,*p["q"])',M,h],capture_output=True,text=True,encoding='utf-8')
+    r=sp.run([sys.executable,'-c','import sys;sys.path[:0]=sys.argv[1:3]+[sys.argv[1]+"/../../biblioteca"];import plano\nfor c,p in plano.CLIPES.items():print(c,*p["q"])',M,h],capture_output=True,text=True,encoding='utf-8')
     if r.returncode: sys.exit('Erro no plano.py:\n'+r.stderr[-1500:])
     return {l.split()[0]:tuple(map(int,l.split()[1:3])) for l in r.stdout.splitlines() if l.strip()}
 def roda(c,**k): return sp.run(list(map(str,c)),cwd=M,**k)

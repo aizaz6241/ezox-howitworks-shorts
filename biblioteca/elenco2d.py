@@ -1,7 +1,7 @@
-# elenco_lago.py : cast and hand props for the lake story (reusable)
+# elenco2d.py : extra cast, hats, hand props and drawn effects (reusable in every story)
 from ajuda import *
 from ator25 import Ator2 as Ator, parede, turma
-import elenco, bonecos as B, plano
+import elenco, bonecos as B, plano, mov
 from bonecos import *
 def capacete(cor=('#F6C22E', '#FFE58A', '#C48A14'), lampada=False):
     """hard hat: dome, ridge, short brim; optional miner's lamp"""
@@ -46,7 +46,7 @@ def espirro(Q, q, P, q0, tam=1., n=26, seed=0, dur=30):
 def medida(Q, q, A, B_, q0, q1, txt, cor='#FFD23E', t=92, lado=1):
     """growing yellow measuring line between two world points, with its label"""
     if not q0 <= q < q1: return
-    k = plano.quica(q - q0, .2, .3, .2) if q - q0 < 24 else 1.; k = min(k, 1.); al = min(1, (q1 - q) / 5); A, B_ = np.array(A, float), np.array(B_, float); a, _, _ = proj(q, A); b, _, _ = proj(q, A + (B_ - A) * k); d = b - a; L = float(np.hypot(*d)) + 1e-6; n = np.array([-d[1], d[0]]) / L * 24
+    k = mov.quica(q - q0, .2, .3, .2) if q - q0 < 24 else 1.; k = min(k, 1.); al = min(1, (q1 - q) / 5); A, B_ = np.array(A, float), np.array(B_, float); a, _, _ = proj(q, A); b, _, _ = proj(q, A + (B_ - A) * k); d = b - a; L = float(np.hypot(*d)) + 1e-6; n = np.array([-d[1], d[0]]) / L * 24
     def fn(c):
         for w, cr in ((22, '#1A1420'), (11, cor)): c.drawLine(*map(float, a), *map(float, b), S(w, cr)); [c.drawLine(*map(float, e - n), *map(float, e + n), S(w, cr)) for e in (a, b)]
         m = (a + b) / 2; w_ = skia.Font(fonte(), t).measureText(txt); kk = salta(q - q0 - 5, .8, .4, .5); X = float(np.clip(m[0] + lado * (w_ / 2 + 46), w_ / 2 + 30, 1050 - w_ / 2))
@@ -59,3 +59,6 @@ def numero(Q, q, P, q0, txt, t=108, cor='#FFD23E', q1=99999):
     k = salta(q - q0, .8, .38, .6); Q.pinta(lambda c: (c.save(), c.translate(float(p[0]), float(p[1])), c.scale(k, k), letra(c, str(txt), 0, 0, t, cor), c.restore()))
 def escrito(Q, q, P, txt, tam, cor='#4A2A1C', rot=0., frente=.25): parede(Q, q, P, 1., lambda c: (c.save(), c.scale(.001, .001), letra(c, txt, 0, 0, tam * 1000, cor, esp=0), c.restore()), (-1.3, 1.3, -.4, .4), dirx=(math.cos(rot), math.sin(rot), 0), vol=False, frente=frente)
 cheio = F
+
+from elenco import AZM
+EL['us1'] = D(EL['sold'], roupa=AZM, chapeu='capazul'); EL['us2'] = D(EL['sold2'], roupa=AZM, chapeu='capazul')

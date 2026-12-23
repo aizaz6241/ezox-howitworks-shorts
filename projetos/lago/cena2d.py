@@ -1,5 +1,5 @@
 # cena2d.py : the 2D characters and drawn effects, one function per scene
-from elenco_lago import *
+from elenco2d import *
 VT = plano.VT; ZL = plano.LAGO
 def nevoa(Q, q, P, tam, a, b, n=2, seed=0, alfa=.5, vz=.9, vida=30): poeira(Q, q, P, tam, a, n, cont=(a, b), vida=vida, cor=('#CFEAF3', '#EEF9FC', '#FFFFFF'), vz=vz, seed=seed, alfa=alfa)
 @uma

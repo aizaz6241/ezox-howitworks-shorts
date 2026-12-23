@@ -1,0 +1,74 @@
+[
+ {
+  "id": "A",
+  "say": "One pizza-sized hole swallowed an entire lake.",
+  "vel": 1.0,
+  "pausa": 0.2
+ },
+ {
+  "id": "B",
+  "say": "November, 1980. Lake Peigneur, Louisiana. Ten feet deep. Very, very boring.",
+  "tts": "November, 1980. Lake Pen-yur, Louisiana. Ten feet deep. Very, very boring.",
+  "pausa": 0.16,
+  "max": 0.17
+ },
+ {
+  "id": "C",
+  "say": "An oil crew was drilling here, when the drill got stuck.",
+  "pausa": 0.06
+ },
+ {
+  "id": "C2",
+  "who": "boss",
+  "say": "Push harder!",
+  "pausa": 0.1
+ },
+ {
+  "id": "D",
+  "say": "But right under that lake was a giant salt mine, with fifty-five miners inside.",
+  "pausa": 0.12
+ },
+ {
+  "id": "E",
+  "who": "miner",
+  "say": "Uh, is it raining?",
+  "pausa": 0.14
+ },
+ {
+  "id": "F",
+  "say": "And water eats salt. So the tiny hole got bigger. And bigger.",
+  "pausa": 0.16,
+  "max": 0.2
+ },
+ {
+  "id": "G",
+  "say": "First, it took the oil rig. A hundred and fifty feet tall, gone, in a ten-foot lake!",
+  "pausa": 0.1,
+  "max": 0.14
+ },
+ {
+  "id": "H",
+  "say": "Then came the whirlpool. It ate eleven barges, a tugboat, even the trees.",
+  "pausa": 0.1
+ },
+ {
+  "id": "I",
+  "say": "It pulled so hard, a canal started flowing backwards, and became a giant waterfall!",
+  "pausa": 0.12
+ },
+ {
+  "id": "J",
+  "say": "And the miners? Every single one got out alive.",
+  "pausa": 0.12
+ },
+ {
+  "id": "K",
+  "say": "Days later, the lake was full again. And then, pop! Nine barges shot back up, like corks.",
+  "pausa": 0.16,
+  "max": 0.2
+ },
+ {
+  "id": "L",
+  "say": "Today, it's the deepest lake in Louisiana. All because of..."
+ }
+]

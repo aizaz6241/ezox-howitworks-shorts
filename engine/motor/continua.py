@@ -3,7 +3,7 @@ import sys,os,subprocess,numpy as np
 if len(sys.argv)<2:
     for h in ('h1_emus','h2_dumont','h3_monalisa','h4_otis'): print(h); subprocess.run([sys.executable,__file__,h])
     sys.exit()
-D=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[D,os.path.abspath(sys.argv[1])]; import camera as CM,plano
+D=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[D,os.path.abspath(sys.argv[1]),os.path.join(D,'..','..','biblioteca')]; import camera as CM,plano
 for c,P in plano.CLIPES.items():
     q0,q1=P['q']; V=[]
     for q in range(q0,q1):

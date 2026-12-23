@@ -1,6 +1,6 @@
-# lago3d.py : reusable 3D pieces: lake with whirlpool, bluff, oil rig, barges, boats, cutaway of the ground, salt mine, waterfall
+# pecas3d.py : reusable 3D pieces: lake with whirlpool, bluff, oil rig, barges, boats, cutaway of the ground, salt mine, waterfall
 from kit import *
-import paisagem as L, natureza as N, joias as JO, verde as VD, industria as IN, plano
+import paisagem as L, natureza as N, joias as JO, verde as VD, industria as IN, plano, mov
 from refina import chao4
 def rg(s): return np.random.default_rng(s)
 VERDE = ('#5E8E3E', '#7AAA4C', '#4A7434', '#9CC05E')
@@ -35,7 +35,7 @@ def mat_lago(nome='lago_m', r0=7.5, forca=1.):
 def lago(p, D=0., r0=7.5, forca=0., gira=0., q0=0, q1=100, raio=900., fundo=None):
     """polar water sheet. D = depth of the funnel, gira = radians per frame, fundo(q) = 0..1 how open the funnel is"""
     ns = 144; R = np.r_[0, np.geomspace(.5, raio, 88)]; a = np.linspace(0, 2 * np.pi, ns, endpoint=False); X = np.outer(R, np.cos(a)); Y = np.outer(R, np.sin(a)); Z = np.zeros_like(X); V = np.c_[X.ravel(), Y.ravel(), Z.ravel()]; I = np.arange(len(R) * ns).reshape(len(R), ns); J = np.roll(I, -1, 1); F = np.stack([I[:-1], J[:-1], J[1:], I[1:]], -1).reshape(-1, 4)
-    zf = np.array([plano.funil(x, D, r0) for x in R]) if D else np.zeros(len(R)); Vf = V.copy(); Vf[:, 2] = np.repeat(zf, ns) + (np.where(np.repeat(R, ns) < r0 * 3, .16 * np.sin(np.tile(a, len(R)) * 5 + np.log(np.repeat(R, ns) + .3) * 13), 0) if D else 0)
+    zf = np.array([mov.funil(x, D, r0) for x in R]) if D else np.zeros(len(R)); Vf = V.copy(); Vf[:, 2] = np.repeat(zf, ns) + (np.where(np.repeat(R, ns) < r0 * 3, .16 * np.sin(np.tile(a, len(R)) * 5 + np.log(np.repeat(R, ns) + .3) * 13), 0) if D else 0)
     o = malha('lago', V if fundo else Vf, F, mat_lago('lago_m%d' % int(D * 10 + forca * 100), r0, forca), liso=True); o.location = p
     if fundo: o.shape_key_add(name='b'); k = o.shape_key_add(name='f'); k.data.foreach_set('co', Vf.astype(np.float32).ravel()); [(setattr(k, 'value', fundo(q)), k.keyframe_insert('value', frame=q)) for q in range(q0 - 1, q1 + 2)]; reta(o.data.shape_keys)
     if gira: chaves(o, 'rotation_euler', [(q0 - 2, (0, 0, gira * -2)), (q1 + 2, (0, 0, gira * (q1 - q0 + 2)))])
@@ -47,10 +47,10 @@ def terreno(fz, area=(-260, 260, -40, 420), n=(150, 190), foco=(0, 4), cores=GRA
     neb = ('#CFE2F2', 80, 800, .7); return malha('chao', V, F, None, V[F.ravel()][:, :2] + V[F.ravel()][:, 2:3] * .7, liso=True, mi=(nz < .80).astype(int), mats=[chao4('grama', cores, 1., cascalho=.6, racha=.1, neb=neb), chao4('lama', LAMA, 1., cascalho=.8, racha=.25, neb=neb)])
 def barranco(X, Y):
     """bluff where people stand (z = 0) over a wide lake (LAGO)"""
-    b = 1.55 + .35 * np.sin(X * .9 + 1) + .18 * np.sin(X * 2.7) + .012 * X ** 2; t = np.clip((Y - b) / 1.6, 0, 1); z = (plano.LAGO - 3.) * t ** .8; r = np.hypot(X, Y - plano.VT[1]); far = np.clip((r - 125 - 9 * np.sin(np.arctan2(Y, X) * 7)) / 14, 0, 1); lado = np.where(Y > 6, far, 0); return z + lado * 6.2 - (r < 70) * (Y > 6) * 30. + (np.abs(X) > 14) * (t < .5) * .5 * np.sin(X * .3)
+    b = 1.55 + .35 * np.sin(X * .9 + 1) + .18 * np.sin(X * 2.7) + .012 * X ** 2; t = np.clip((Y - b) / 1.6, 0, 1); z = (getattr(plano, 'LAGO', -8.) - 3.) * t ** .8; r = np.hypot(X, Y - getattr(plano, 'VT', (0., 34.))[1]); far = np.clip((r - 125 - 9 * np.sin(np.arctan2(Y, X) * 7)) / 14, 0, 1); lado = np.where(Y > 6, far, 0); return z + lado * 6.2 - (r < 70) * (Y > 6) * 30. + (np.abs(X) > 14) * (t < .5) * .5 * np.sin(X * .3)
 def mata(raio, n, zb, seed=1, a0=.15, a1=np.pi - .15, c=None, t=(3., 6.5)):
     """far tree line"""
-    r = rg(seed); c = c or plano.VT; a = r.uniform(a0, a1, n); d = raio + r.uniform(0, 26, n); return pedras('mata', np.c_[c[0] + np.cos(a) * d, c[1] + np.sin(a) * d, np.full(n, zb)], r.uniform(*t, n), seed, 2, pal=['#4E7A3E', '#5E8C48', '#436A38', '#74A054'], ach=(.75, 1.1), irr=(.5, .3))
+    r = rg(seed); c = c or getattr(plano, 'VT', (0., 34.)); a = r.uniform(a0, a1, n); d = raio + r.uniform(0, 26, n); return pedras('mata', np.c_[c[0] + np.cos(a) * d, c[1] + np.sin(a) * d, np.full(n, zb)], r.uniform(*t, n), seed, 2, pal=['#4E7A3E', '#5E8C48', '#436A38', '#74A054'], ach=(.75, 1.1), irr=(.5, .3))
 def tufos(area, n, seed, h=(.10, .24), pal=VERDE): r = rg(seed); return VD.capim(np.c_[r.uniform(area[0], area[1], n), r.uniform(area[2], area[3], n), np.zeros(n)], r.uniform(*h, n), seed, pal, (8, 14))
 def seixos(area, n, seed=3, pal=('#8E8A84', '#B4ACA0', '#6E6A6E', '#C8BCA4')): r = rg(seed); pedras('seixos', np.c_[r.uniform(area[0], area[1], n), r.uniform(area[2], area[3], n), np.zeros(n) - .008], r.uniform(.012, .05, n), seed, 1, pal=list(pal))
 def casco(nome, comp, larg, alt, m, pai, oco=False, proa=.55, m2=None):
@@ -127,3 +127,29 @@ def vagao(p, s=1., cheio=True):
     v = vazio('vag', p); v.scale = (s,) * 3; m = mat('vagao', '#C85A2E', rug=.6, esp=.4); a = mat('vagao2', '#4A4652', rug=.5, met=.5); P = [(-.62, .30), (-.80, 1.0), (.80, 1.0), (.62, .30)]; V = [(x, y * (1 if z > .5 else .8), z) for y in (-.5, .5) for x, z in P]; malha('cacamba', V, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 3, 7, 4), (0, 4, 5, 1), (3, 2, 6, 7)], m, pai=v); [tubo('bo', [(-.8, y, 1.), (.8, y, 1.)], .04, a, 6, v) for y in (-.5, .5)]; [cil('rodav', .17, .10, (x, y, .17), a, (math.pi / 2, 0, 0), 16, pai=v) for x in (-.42, .42) for y in (-.42, .42)]
     if cheio: r = rg(7); o = pedras('salv', np.c_[r.uniform(-.6, .6, 30), r.uniform(-.32, .32, 30), np.full(30, .88)], r.uniform(.12, .24, 30), 7, 1, pal=['#FFFFFF', '#E6E0EA', '#D2CAD8']); o.parent = v
     return v
+def navio(p, rot=0., s=1., seed=0):
+    """three-masted warship: black hull, cream gun band, sails, red ensign"""
+    v = vazio('navio', p); v.scale = (s,) * 3; v.rotation_euler = (0, 0, rot); pr = mat('casco', '#23222C', rug=.55, esp=.4); cr = mat('faixa_n', '#F0DDB0', rug=.6); md = mat('mastro', '#8A5A34', rug=.7); ve = mat('vela', '#FBF3DE', rug=.9, emi=.10); vm = mat('ensign', '#D8262F', rug=.8, emi=.1)
+    u = np.linspace(-1, 1, 25); W = 1.25 * np.clip(1 - np.abs(u) ** 3.2, .04, 1); top = 1.9 + .55 * np.abs(u) ** 2.2; X = u * 5.2; perf = [(1., 1.), (1.04, .74), (1.05, .46), (.62, -.25)]; V = []; N_ = len(perf) * 2
+    for x, w, t in zip(X, W, top): V += [(x, w * a, t * b) for a, b in perf] + [(x, -w * a, t * b) for a, b in perf[::-1]]
+    F = []; mi = []
+    for j in range(len(X) - 1):
+        for i in range(N_): F.append((j * N_ + i, (j + 1) * N_ + i, (j + 1) * N_ + (i + 1) % N_, j * N_ + (i + 1) % N_)); mi.append(1 if i in (1, 5) else 0)
+    malha('casco', V, np.array(F), None, mats=[pr, cr], mi=mi, pai=v)
+    for x in np.linspace(-3.9, 3.9, 9):
+        for sd in (-1, 1): caixa('porta', (.42, .10, .36), (x, sd * 1.25 * (1 - abs(x / 5.2) ** 3.2) * 1.05, 1.18), pr, pai=v, bis=0)
+    for k, (x, h) in enumerate(((-3.0, 7.4), (0., 8.8), (3.0, 8.0))):
+        cil('mastro', .13, h, (x, 0, 1.6 + h / 2), md, r2=.06, pai=v, n=10)
+        for j, (z0, z1, w) in enumerate(((.10, .42, 2.3), (.45, .72, 1.9), (.75, .95, 1.35))):
+            a, b_ = 1.9 + h * z0, 1.9 + h * z1; g = 7; S = np.linspace(-1, 1, g); T = np.linspace(0, 1, g); VV = [(x + .75 * (1 - s_ * s_) * math.sin(math.pi * min(1, .15 + t * .8)) + .12, s_ * w * (1 - .14 * t), a + (b_ - a) * t) for t in T for s_ in S]
+            I = np.arange(g * g).reshape(g, g); malha('vela', VV, np.stack([I[:-1, :-1], I[:-1, 1:], I[1:, 1:], I[1:, :-1]], -1).reshape(-1, 4), ve, liso=True, pai=v); cil('verga', .05, 2 * w * .9, (x, 0, b_), md, (math.pi / 2, 0, 0), 8, pai=v)
+    tubo('gurupes', [(4.9, 0, 2.3), (7.4, 0, 3.5)], .09, md, 8, v); [tubo('cabo', [(7.3, 0, 3.4), (3.0, 0, z)], .025, pr, 6, v) for z in (6.2, 9.2)]; [tubo('cabo', [(a, 0, za), (b_, 0, zb)], .025, pr, 6, v) for a, za, b_, zb in ((3., 9.2, 0, 7.4), (0, 10., -3., 7.0), (-3., 8.6, -5., 2.5))]
+    malha('bandeira', [(-5.1, 0, 2.6), (-6.7, .15, 2.8), (-6.7, .15, 3.9), (-5.1, 0, 3.8)], [(0, 1, 2, 3)], vm, pai=v); return v
+def cerca(a, b, seed=0):
+    a, b = np.array(a, float), np.array(b, float); m = mtex('ripa_c', 'dormente', (1, 1.4), alt='dormente_alt', rug=.9, tinta='#D8B48C', cor_mul=1.35); n = int(np.linalg.norm(b - a) / 1.9); r = rg(seed); ang = math.atan2(b[1] - a[1], b[0] - a[0])
+    for i in range(n + 1): p = a + (b - a) * i / n; caixa('mourao', (.12, .12, 1.15), (p[0], p[1], p[2] + .5), m, (r.normal(0, .04), r.normal(0, .04), ang), bis=.014)
+    c = (a + b) / 2
+    for z in (.42, .82): caixa('trave', (np.linalg.norm(b - a), .06, .12), (c[0], c[1] - .07, z), m, (0, r.normal(0, .003), ang), bis=.012)
+def batatas(P, t, seed=1): return pedras('batata', np.asarray(P, float), np.asarray(t, float), seed, 2, pal=['#C89A5A', '#B8864A', '#DDB478', '#A87840'], ach=(.62, .85), irr=(.22, .06))
+def monte(c, n, raio, alt, seed, t=(.045, .075)):
+    r = rg(seed); a = r.uniform(0, 6.28, n); d = raio * np.sqrt(r.random(n)); z = alt * np.clip(1 - d / raio, 0, 1) * r.uniform(.5, 1, n); return batatas(np.c_[c[0] + np.cos(a) * d, c[1] + np.sin(a) * d * .8, c[2] + z], r.uniform(*t, n), seed)
