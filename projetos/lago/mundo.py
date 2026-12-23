@@ -2,8 +2,8 @@
 from lago3d import *
 from plano import CLIPES, LAGO, VT
 Z0 = LAGO
-def margem_alta(giro=30, arv=True):
-    ceu(giro); terreno(barranco, foco=(0, 1.8)); longe(-12); mata(140, 420, Z0 + 1.5, 5); tufos((-6, 6, -3.4, 1.0), 150, 4); seixos((-5, 5, -4, 1.2), 240)
+def margem_alta(giro=30, arv=True, fino=False):
+    ceu(giro); t_ = terreno(barranco, n=(330, 330) if fino else (150, 190), foco=(0, 1.8)); t_.visible_shadow = not fino; longe(-12); mata(140, 420, Z0 + 1.5, 5); tufos((-6, 6, -3.4, 1.0), 150, 4); seixos((-5, 5, -4, 1.2), 240)
     if arv: N.arvore((-4.9, 1.4, 0), 1.35, 3); N.arvore((6.6, .6, 0), 1.5, 8)
     JO.frente('verde', [(-2.0, -.5, .45), (2.1, -.3, .5), (1.7, .7, .35)])
 def tomba(v, f, q0, q1): [(setattr(v, 'location', f(q)[0]), setattr(v, 'rotation_euler', f(q)[1]), v.keyframe_insert('location', frame=q), v.keyframe_insert('rotation_euler', frame=q)) for q in range(q0 - 2, q1 + 3)]; reta(v)
@@ -54,7 +54,7 @@ def G():
     def f(q): a, z = plano.sonda_G(q); return (0, 28., Z0 + z + .05 * math.sin(q * .9) * (q > 640)), (.30 * -a * .5, -a, .25)
     tomba(s, f, q0, q1)
 def H():
-    margem_alta(30, False); q0, q1 = CLIPES['H']['q']; lago((*VT, Z0), 13., 7.5, 1., .062, q0, q1); N.arvore((5.2, .4, 0), 1.5, 8); cil('poste', .10, 2.2, (-1.05, .70, .8), mtex('pau_l', 'dormente', (1, 1), alt='dormente_alt', rug=.9, tinta='#B8865A', cor_mul=1.2), n=14)
+    margem_alta(30, False, True); q0, q1 = CLIPES['H']['q']; lago((*VT, Z0), 13., 7.5, 1., .062, q0, q1); N.arvore((5.2, .4, 0), 1.5, 8); cil('poste', .10, 2.2, (-1.05, .70, .8), mtex('pau_l', 'dormente', (1, 1), alt='dormente_alt', rug=.9, tinta='#B8865A', cor_mul=1.2), n=14)
     for i in range(11): na_espiral(barcaca(i, s=.72), i, q0, q1)
     na_espiral(rebocador(s=.95), 4.5, q0, q1, 775, .1)
     for j, k in enumerate((7.4, 9.7, 12.2)): v = vazio('arv'); r = rg(j); m = VD.mcasca('#C8B49C'); tubo('tr', [(-2.6, 0, .1), (0, .1, .2), (2.2, -.1, .3)], .24, m, 10, v); [tubo('ga', [(1.6, 0, .3), (2.9 + r.random(), y, .6 + r.random())], .09, m, 8, v) for y in (-1., 0, 1.)]; o = pedras('copa_f', np.c_[r.uniform(1.8, 3.8, 26), r.uniform(-1.3, 1.3, 26), r.uniform(.1, 1.2, 26)], r.uniform(.4, .75, 26), j, 2, pal=['#4E7A3E', '#5E8C48', '#74A054'], irr=(.5, .3)); o.parent = v; na_espiral(v, k, q0, q1, 790)
