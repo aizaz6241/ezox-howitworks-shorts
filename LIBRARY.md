@@ -21,3 +21,16 @@ Engine pieces (`engine/motor`): `natureza` arvore trigo cerca casa cata caixote 
 Cast added to the engine's 37: `pesc` fisherman, `chefe_s` foreman, `oper` `oper2` workers, `min1..min4` miners, `capit` captain, `us1` `us2` soldiers. New hats: `capacete(colour, lamp)`; vests: `colete(colour)`.
 Props: `pizza`, `mao_pizza`, `vara` (fishing rod). Effects: `espirro` splash, `medida` measuring line with label, `numero` popping number on a 3D point, `escrito` text on a board, plus the engine's `titulo`, `exclama`, `poeira`, `confete`.
 ## biblioteca/porco2d.py: `porco` (pig: eats, falls, ghost with halo) and `bandeira` (waving US and UK flags)
+
+## biblioteca/loch3d.py (deep water, Scotland, film set) - `from loch3d import *` also gives all of pecas3d
+| Piece | What it is |
+|---|---|
+| `nessie(p, rot, s, gibas=, velha=, boca=, so_pescoco=)` | 30-foot sea-monster film prop; humps are separate objects, `velha` = 47 years under water, `so_pescoco` = only head and neck; returns root, humps, head, jaw |
+| `cabeca`, `domo`, `pele` | monster head with teeth and bulging eyes, hump shell (whole or half), painted / rusty skin |
+| `robo`, `farol`, `subzinho` | yellow survey robot (torpedo), spot lamp, 1960s mini submarine |
+| `fundao(cor)` | deep dark lake bed. Needs clip keys `tons=AGUA, ar=(colour, near, far, .95), chao=None`; draw lamp beams with `feixe2d` in 2D |
+| `loch(giro, praia, castelo_=)`, `encosta`, `mat_loch`, `castelo`, `pier`, `barco_pesq` | Highland loch with heather hills and pines, castle ruin, pier, survey boat |
+| `cinecam`, `refletor`, `cadeira` | film camera on tripod, film lamp, director's chair |
+| `varrido`, `catm`, `esfera`, `tomba`, `fundo_cor` | sweep an ellipse along a curve (animals, necks), smooth curve, ball, animate by function, flat background |
+Scene ideas in `projetos/nessie/mundo.py`: water cut face `face_agua` + `tampo` (B, H, L), boat cabin with monitor (D), theatre stage with curtains (E), studio with painted backdrop and glass tank (K), submarine cut open (L).
+2D pieces added to elenco2d: `cient`, `cient2` scientists, `diretor`; `peixe`/`nada` cartoon fish; `feixe2d` beam, `neve` drifting specks, `bolhas`, `circulo` red ring, `seta` arrow, `pelicula` film strip, `clarao` flash; hand props `megafone`, `claquete`, `maquina`, `pincel`, `martelo_m`, `prancheta`, `tem_caneca`; `letra_m` for text at small scales.

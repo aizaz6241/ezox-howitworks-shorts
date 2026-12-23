@@ -1,0 +1,86 @@
+[
+ {
+  "id": "A",
+  "say": "This robot really found the Loch Ness Monster.",
+  "tts": "This robot really found the Lock Ness Monster.",
+  "vel": 1.0,
+  "pausa": 0.2
+ },
+ {
+  "id": "B",
+  "say": "Loch Ness, Scotland. Over seven hundred feet deep, and dark as coffee. Perfect for hiding something big.",
+  "tts": "Lock Ness, Scotland. Over seven hundred feet deep, and dark as coffee. Perfect for hiding something big.",
+  "pausa": 0.12,
+  "max": 0.16
+ },
+ {
+  "id": "C",
+  "say": "Almost six hundred feet down, the robot saw this. Thirty feet long. Giant neck.",
+  "pausa": 0.08,
+  "max": 0.16
+ },
+ {
+  "id": "C2",
+  "who": "miner",
+  "say": "No. Way.",
+  "pausa": 0.16,
+  "max": 0.18
+ },
+ {
+  "id": "E",
+  "say": "But she was never alive. She was a movie star!",
+  "pausa": 0.14
+ },
+ {
+  "id": "F",
+  "say": "In 1969, a film crew built her for a Sherlock Holmes movie.",
+  "pausa": 0.1
+ },
+ {
+  "id": "G",
+  "say": "She was perfect. But the director hated her humps.",
+  "pausa": 0.05
+ },
+ {
+  "id": "G2",
+  "who": "boss",
+  "say": "Lose the humps!",
+  "pausa": 0.14
+ },
+ {
+  "id": "H",
+  "say": "Small problem. The floats were inside the humps.",
+  "pausa": 0.14,
+  "max": 0.2
+ },
+ {
+  "id": "I",
+  "say": "They took them off anyway.",
+  "pausa": 0.1
+ },
+ {
+  "id": "I2",
+  "say": "Then a real submarine towed her out for a test.",
+  "pausa": 0.12
+ },
+ {
+  "id": "J",
+  "say": "She rolled over, and sank like a stone.",
+  "pausa": 0.2
+ },
+ {
+  "id": "K",
+  "say": "So they built another one. Just a head, in a studio tank.",
+  "pausa": 0.12
+ },
+ {
+  "id": "L",
+  "say": "And the big twist in that movie? The monster is really a submarine!",
+  "pausa": 0.16
+ },
+ {
+  "id": "M",
+  "say": "And the first one? Alone in the dark for forty-seven years. Until...",
+  "max": 0.2
+ }
+]
