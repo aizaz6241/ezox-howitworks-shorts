@@ -349,5 +349,21 @@
   "scenes": 9,
   "review": "REVIEW OK",
   "run": "manual"
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "lago",
+  "story": "Lake Peigneur, Louisiana, 1980: a 14-inch drill opened a salt mine under a 10-foot lake; whirlpool took the rig, 11 barges and a tugboat; the canal ran backwards; all 55 miners escaped; 9 barges popped back up",
+  "style": "historias",
+  "title": "One Pizza-Sized Hole Swallowed a Whole Lake 🍕 #shorts",
+  "video_id": "ywZbHtf_qNI",
+  "duration": 44.6,
+  "tiktok": "ok (Buffer sent)",
+  "instagram": "ok (Buffer sent)",
+  "bucket": "engineering",
+  "hook": "One pizza-sized hole swallowed an entire lake.",
+  "experiment": "first video in the 2D-in-3D \"historias\" style; giant event in frame 1; open last line that loops into line 1; 13 scenes in 44.6 s",
+  "review": "REVIEW OK",
+  "run": "manual, posted 13:20 PKT"
  }
 ]
