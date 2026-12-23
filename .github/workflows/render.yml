@@ -1,0 +1,34 @@
+name: render
+on: { push: { branches: [historias], paths: ['trabalho.json'] } }
+permissions: { contents: read }
+concurrency: { group: render, cancel-in-progress: true }
+jobs:
+  plano:
+    runs-on: ubuntu-latest
+    outputs: { m: "${{ steps.p.outputs.m }}", projeto: "${{ steps.p.outputs.projeto }}", esc: "${{ steps.p.outputs.esc }}", am: "${{ steps.p.outputs.am }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 -c "import json;t=json.load(open('trabalho.json'));print('m='+json.dumps(t['partes']));print('projeto='+t['projeto']);print('esc=%d'%t['esc']);print('am=%d'%t['amostras'])" >> $GITHUB_OUTPUT
+  quadros:
+    needs: plano
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { parte: "${{ fromJSON(needs.plano.outputs.m) }}" } }
+    env: { PROJ: "${{ needs.plano.outputs.projeto }}", ESC: "${{ needs.plano.outputs.esc }}", AM: "${{ needs.plano.outputs.am }}", PARTE: "${{ matrix.parte }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/blender, key: blender-5.2.6 }
+      - run: |
+          set -e
+          C=${PARTE%%_*}; Q=${PARTE#*_}; H=$GITHUB_WORKSPACE/projetos/$PROJ; O=$GITHUB_WORKSPACE/_f
+          [ -x ~/blender/blender ] || { mkdir -p ~/blender; curl -sSL --retry 4 https://download.blender.org/release/Blender5.2/blender-5.2.6-linux-x64.tar.xz | tar xJ -C ~/blender --strip-components=1; }
+          sudo apt-get update -qq; sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri libxi6 libxkbcommon0 libxxf86vm1 libxfixes3 libxrender1 libsm6 >/dev/null
+          pip install -q skia-python numpy scipy opencv-python-headless pillow
+          export CPU=1 ESCZ=50; cd engine/motor; mkdir -p $O
+          for v in 1 2; do ~/blender/blender -b --factory-startup -P cena3.py -- $H $C $O/$C $ESC $AM $Q > $O/log_$v.txt 2>&1 || true; grep -E '^RENDER|^[A-Za-z]*Error' $O/log_$v.txt; done
+          python compoe.py $H $C $Q 1 $O $GITHUB_WORKSPACE/_k 4 2>&1 | tail -4
+          rm -f $GITHUB_WORKSPACE/_k/*/d*.jpg; ls $GITHUB_WORKSPACE/_k/$C | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "k_${{ matrix.parte }}", path: _k, retention-days: 2, compression-level: 0 }
