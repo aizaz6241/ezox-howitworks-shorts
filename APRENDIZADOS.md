@@ -8,3 +8,7 @@ From the older styles (Dec 2026, about 25 videos):
 - Aizaz approved everything: animation, characters, sound (normal, not dramatic), voice, script and above all the loop ending.
 - "A hole..." sounded like "Behold": start line 1 with a hard clear word and no music under it.
 - Render: 1,556 frames in 20 jobs of 60-100 frames took 75 min because four slow jobs came last; 40-frame jobs balance better.
+2026-12-23, nessie (second video in this style):
+- 40-frame jobs worked: 1,503 frames in 36 jobs took about 50 min (lago needed 75). No scene had to be rendered twice, because every scene was looked at in motion (every 9th frame) before the full render.
+- Build the main object first and look at it alone. One strong 3D "actor" used in 11 of 13 scenes (old, new, without humps, only neck) carries the whole story and saves most of the building time.
+- Under water: use the clip key `ar` for the murk and draw light beams in 2D (`feixe2d`); a 3D beam disappears behind the murk. Leave `ESP`-style small text to `letra_m`, tiny font sizes space the letters badly. In cena2d.py never use the drawing helper F when there is a scene F: use `cheio`.

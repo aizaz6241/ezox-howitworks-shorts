@@ -15,6 +15,7 @@ Then read, before writing anything: this file, `LIBRARY.md`, `APRENDIZADOS.md`, 
 - List 6 candidates, score 1-5 each: visible in frame 1 / "no way" factor / stakes and comedy / payoff with a number / can we show it beautifully with what is in LIBRARY.md plus a few new pieces. Make the highest.
 - `temas_antigos.txt` lists even older topics: do not repeat those either.
 - Ideas not used yet (verify first): the Pig War of 1859 (a sample was made, never posted; pieces ready in `biblioteca/porco2d.py`); the Dutch warship disguised as a tropical island (1942); beavers dropped by parachute in Idaho (1948); Chicago lifting whole hotels with the guests inside (1850s); the baboon who worked as a railway signalman; the exploding whale of Oregon (1970); 28,000 rubber ducks lost at sea; the inflatable tanks of the Ghost Army; moving the Cape Hatteras lighthouse; the day Sweden switched sides of the road (1967); the Arctic town where the sun is a mirror.
+- Done already: Lake Peigneur (lago), the Loch Ness film monster (nessie).
 - Research: 2-3 searches, then open the pages. Every fact and number must be in at least two sources; write them in `projetos/<slug>/fontes.md`. If sources differ, use the safe wording. Dialogue lines belong to unnamed cartoon characters.
 
 ## 2. Script: 40-60 s, 105-140 words, `projetos/<slug>/falas.json`
