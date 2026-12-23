@@ -8,7 +8,7 @@ def gota(sem=0): return estalo(900 + sem * 60, 2100, .10)
 def splash(d=1.0, sem=0): t = T(d); return norm(pf(branco(d, sem), 300, 7000) * np.minimum(1, t / .012) * np.exp(-t / .22) + .8 * np.sin(2 * np.pi * np.cumsum(70 + 160 * np.exp(-t / .05)) / SR) * np.exp(-t / .12))
 def passarinho(sem=0): d = .32; t = T(d); f = 3200 + 700 * np.sin(2 * np.pi * (9 + sem) * t) - 900 * t; return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / .12) * np.minimum(1, t / .01)
 def efeitos(X):
-    X.amb(estrondo(3.6, 1), 0, 97, -23, .9); X.amb(agua(3.6, 2), 0, 97, -24, .9); X(gemido(1.2, 70, .8, 3), 30, -19, .25); X(pop(420, 1100), 26, -17, -.3); X(explode(1.4, 2), 52, -15, .2); X(norm(zunido(.5, 1400, 300)), 70, -20)
+    X.amb(estrondo(3.6, 1), 0, 97, -26, 1.6); X.amb(agua(3.6, 2), 0, 97, -27, 1.6); X(gemido(1.2, 70, .8, 3), 30, -19, .25); X(pop(420, 1100), 26, -17, -.3); X(explode(1.4, 2), 52, -15, .2); X(norm(zunido(.5, 1400, 300)), 70, -20)
     X.amb(agua(7., 4, (200, 1600), .7), 80, 268, -31); [X(passarinho(i), q, -27, p) for i, (q, p) in enumerate(((112, -.6), (124, .5), (160, .7), (168, .6), (205, -.5), (238, .4)))]; X(baque(.4, 70, 2), 105, -13); X(pop(500, 1200), 188, -17, -.4); X(norm(ronco(1.1, 3)), 228, -22, .1); X(norm(ronco(1.1, 4)), 250, -23, .1)
     X.amb(norm(motor(4., 24, 3)), 252, 366, -25); X.amb(norm(rolar(2.4, 2)), 252, 318, -24); X(pancada(150, 1., .8, 3), 321, -8, .1); X(tinido(900, .6, 2), 321, -17, .2); X(gemido(.8, 120, 1.3, 5), 324, -18); X(pancada(120, .9, .8, 4), 348, -9, .1); [X(madeira(300 + i * 40, .2, i), q, -20, .2) for i, q in enumerate((268, 280, 292, 304))]
     X.amb(norm(rolar(3., 5, (60, 420))), 352, 440, -18); X(norm(passa(1.1, .7, 200, 900, .8, 3)), 380, -20); X(baque(.6, 48, 6), 412, -10); [X(crepita(.5, 90, i), q, -26, .2 * (-1) ** i) for i, q in enumerate((374, 390, 404, 420))]
@@ -45,5 +45,5 @@ def musica(Mu):
     base(73, 77, MAI, .7, False, .5); m.mel('sopro', assobio, 73.2, 'E5:1 G5:.5 E5:.5 C5:1 D5:.5', g=-19, pan=.15, rev=-10)
     base(78, 83, MAI, 1., True, 1.); m.mel('cel', celesta, 78, 'C6:.5! E6:.5 G6:.5 C6:.5 E6:.5 A6:.5 F6:.5 A6:.5 G6:1!', g=-14)
     base(83, 88, ['F2 F4 A4 C5', 'G2 F4 G4 B4', 'E2 E4 G#4 B4'], .9, True, .5); m.mel('sopro', assobio, 83, 'A5:1! G5:.5 F5:.5 G5:1! B5:.5 A5:.5 G#5:1!', g=-18, pan=.15, rev=-10)
-    m.mudo = [(475, 512)]
+    m.mudo = [(0, 26), (475, 512)]
     return m
