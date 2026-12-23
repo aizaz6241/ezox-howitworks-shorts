@@ -1,0 +1,14 @@
+Touch screen (capacitive) — why gloves don't work
+Pressure cooker — why it whistles and cooks faster
+Petrol pump nozzle — how it stops by itself when the tank is full
+Onion tears — why cutting an onion makes you cry
+Lightning before thunder — why the boom comes late (count 3 s = 1 km)
+Fridge hot outside — why the sides/back of a fridge are warm (it moves heat out, it doesn't make cold)
+Phone auto-rotate — how the phone knows which way is down (accelerometer: tiny weight on springs + gravity)
+Smell of rain on dry soil (petrichor) — soil bacteria make geosmin; raindrops trap air bubbles that pop like soda fizz and fling the scent up; your nose catches one drop in a pool
+Pruney fingers in water — not water soaking in: nerves make the vessels under the skin shrink so the skin folds (cut nerve = no wrinkles); maybe for wet grip like tyre treads
+UPS switch-over — the 'tak' when the power goes: a relay flips the load from WAPDA to the battery in ~10-20 ms (faster than a blink), and the inverter turns the battery's one-way DC into AC that swings 50 times a second
+Barcode scan — the price is not in the barcode: red light bounces off white gaps, black bars swallow it, the pattern becomes a product number (896 = GS1 Pakistan), and the shop's computer looks the price up in its list
+Hypnic jerk — the jolt as you fall asleep: muscles go loose at sleep onset, the half-awake brain may read it as falling (leading theory) and jolts the body to catch you; ~7 in 10 people; more with tiredness or late chai
+M-Tag toll barrier — the windscreen sticker has no battery: the reader's radio waves power its thin wire antenna (passive RFID), the chip wakes and sends back its ID number faster than a blink; the computer finds the prepaid account, cuts the toll and lifts the barrier
+In-display fingerprint unlock — the glow under your thumb is the light for a tiny camera under the screen (optical sensor); ridges touching the glass bounce light back differently from the air gaps, so the pattern shows up; the phone keeps only the points where ridges end or split (minutiae) and unlocks when they match the map saved at setup
