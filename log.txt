@@ -1,0 +1,4 @@
+4
+Model name:                              AMD EPYC 7763 64-Core Processor
+RENDER 8 quadros 177.5s (22.19 s/q)
+RENDER 8 quadros 25.6s (3.20 s/q)
