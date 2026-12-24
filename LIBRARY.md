@@ -116,3 +116,17 @@ Scene ideas in `projetos/pato/mundo.py`: looking out to sea (`base_p(c)`), looki
 | `oficina`, `prensa`, `cadinho` | mint hall with furnace, screw press that turns, pot of melted silver on a fire |
 | `cofre`, `mesa_cafe` | dark museum room with red alarm lamps, modern cafe table in a city |
 ## biblioteca/moeda2d.py: `barb` barber, `reiz` king (with `orelhas` ears), `pade` baker, `moca` mint girl with goggles, `barbudo` + `barbao` huge beard, `ladrao` + `mascara_l` burglar; `navalha` razor, `rei_m` / `mao_moeda` coin in 2D and in the hand, `colher` giant spoon, `jornal` newspaper; `raspas` falling silver curls, `polegar` giant hand with thumb, `fantasma` ghost, `fedor` stink lines, `raios` holy rays. `lamina` (razor on an edge with its hand) and `_roda` (wheel tool) are in projetos/moeda/cena2d.py.
+
+## biblioteca/cidade3d.py (stone basement, farm yard with fairy chimneys, tunnel, stairs, rolling stone door, underground city cut open, old village) - `from cidade3d import *` also gives moeda3d, carro3d, loch3d, pecas3d. Numbers in `cidade_medidas.py` (`zp(k)` = ground of floor k, `celas(k)` = rooms of a floor, `POCO` = air shaft, `furo` = hole in the basement wall)
+| Piece | What it is |
+|---|---|
+| `rocha(nome, cores, ...)` | chiselled soft rock in world coordinates (`cam` = layers, `emi` = glows a little); `PAREDE`, `GRUTA`, `PISO_M` ready made |
+| `muro(...)` | wall of real blocks with a hole and missing stones; returns every block, so stones can fly out (G1) or swell as if the wall breathes (F3). `racha` = jagged crack |
+| `porao_c(q0, q1, hora, furo_)` | basement at day, night or dawn: beams, shelf with jars, work table, plaster patch; two missing stones above the hole give the wall a FACE |
+| `patio`, `vale`, `chamine`, `casa_t`, `muro_s`, `galinheiro` | farm yard, dry valley, fairy chimney, flat-roofed stone house, dry stone wall, hen house |
+| `vila_a`, `tigela`, `mesa_p`, `banquinho` | old village street, bowl of soup, table, stool |
+| `tubo_r(nome, L_, ...)` | rock-cut passage or vaulted room along any path; `pedra_roda(rolar=)` giant stone door that really rolls; `tocha_p` oil lamp in a niche |
+| `cidade_c(q0, q1, pisos, luzes=)` | the city: 18 floors x 9 rooms with furniture (`mobilia`: kitchen, stable, church, school, jars, beds, press, grain, table, wine), air shaft, yard on top. `luzes(k, q)` = lamps go out floor by floor; `muitas=False` = 5 rooms a floor for close shots |
+| `jarro`, `feno`, `tandoor`, `saco_g`, `vela` | clay jars, hay, bread oven, grain sack, candle |
+Scene ideas in `projetos/galinha/mundo.py`: room seen from inside the broken wall (G2), zigzag stairs cut open (G5, path in `mundo_y.py`), stone door (I3), hens' hall (K1).
+## biblioteca/cidade2d.py: `galinha(Q, q, P, vista=)` hen from the side (walks, pecks, sits, flaps), front and back, colours `CORES`; `vaca` cow (`so_tras` = stuck head down), `raposa` fox head; cast `dono` farmer, `esposa`, `vizin` neighbour, raiders `rai..rai3`, villagers `ald0..ald4`, `prof`, `cri1` `cri2`; `candeia` hand lamp whose flame bends, `marreta`, `coxa` drumstick, `escudo`, `lanca`, `trouxa`; `sopro` stream of air, `pedregulho` flying stones, `penas` feathers, `vapor`, `icone_x` crossed-out badge. In projetos/galinha/cena2d.py: `pinta2` (people and animals sorted by distance), `anda_h` (path of a hen), `gente` (hundreds of tiny people for far views), `_apaga` (dark rooms).

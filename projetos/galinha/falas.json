@@ -1,0 +1,90 @@
+[
+ {
+  "id": "A",
+  "say": "Something in his wall started eating chickens.",
+  "vel": 1.03,
+  "pausa": 0.2,
+  "max": 0.2
+ },
+ {
+  "id": "B",
+  "say": "You see, this man is fixing his basement, and he has twelve hens. On Monday, he counts eleven.",
+  "pausa": 0.12
+ },
+ {
+  "id": "C",
+  "say": "On Tuesday, eight. No fox. No feathers.",
+  "pausa": 0.14,
+  "max": 0.15
+ },
+ {
+  "id": "D",
+  "say": "His neighbor has a theory.",
+  "pausa": 0.1
+ },
+ {
+  "id": "D2",
+  "who": "boss",
+  "say": "Ghost!",
+  "pausa": 0.12
+ },
+ {
+  "id": "D3",
+  "say": "His wife has a better one.",
+  "pausa": 0.1
+ },
+ {
+  "id": "D4",
+  "who": "kid",
+  "say": "The neighbor.",
+  "pausa": 0.2
+ },
+ {
+  "id": "E",
+  "say": "So he sits up all night with a lamp. At sunrise, his last hen stands up, looks him in the eye, and walks right into the wall.",
+  "pausa": 0.16
+ },
+ {
+  "id": "F",
+  "say": "There's a crack, exactly one chicken wide. And the flame is bending. Because the wall is breathing.",
+  "pausa": 0.24,
+  "max": 0.17
+ },
+ {
+  "id": "G",
+  "say": "So he grabs a hammer. Behind the wall, a room. Behind the room, a tunnel. Behind the tunnel, stairs. Going down. And down.",
+  "pausa": 0.14,
+  "max": 0.13
+ },
+ {
+  "id": "H",
+  "say": "Eighteen floors down. Kitchens. Stables. A church. Even a school. And shafts for air, so it could breathe.",
+  "pausa": 0.12,
+  "max": 0.14
+ },
+ {
+  "id": "H2",
+  "say": "A secret city under his house, with room for twenty thousand people.",
+  "pausa": 0.2
+ },
+ {
+  "id": "I",
+  "say": "But who hides a city? People with an army at the door. When raiders came, the whole town went under, cows and all, and rolled a giant stone shut behind them.",
+  "pausa": 0.14
+ },
+ {
+  "id": "J",
+  "say": "Up there, the army found warm soup, and nobody to eat it.",
+  "pausa": 0.16
+ },
+ {
+  "id": "K",
+  "say": "And the chickens? They never came back. Would you?",
+  "pausa": 0.2,
+  "max": 0.2
+ },
+ {
+  "id": "L",
+  "say": "Then, slowly, the world forgot the city was there. Until one day..."
+ }
+]
