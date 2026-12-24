@@ -1,0 +1,18 @@
+[
+ {"id":"A","say":"This cowboy just ruined a whole theme park. By going to lunch.","vel":1.03,"pausa":0.18,"max":0.24},
+ {"id":"B","say":"You see, he works in the Wild West. But lunch is on the other side of the park. So he cuts through outer space.","pausa":0.12,"max":0.17},
+ {"id":"C","say":"And one little kid looks up.","pausa":0.1},
+ {"id":"C2","who":"kid","say":"Is he lost?","pausa":0.16},
+ {"id":"D","say":"And just like that, the magic is gone.","pausa":0.14,"max":0.16},
+ {"id":"E","say":"So the boss hides him. In a bush. In a box. In a horse.","pausa":0.12,"max":0.22},
+ {"id":"F","say":"But kids notice everything.","pausa":0.16},
+ {"id":"G","say":"So he builds a brand-new park, one whole floor too high. And the builders think he's lost his mind.","pausa":0.16,"max":0.17},
+ {"id":"H","say":"Opening day. The cowboy goes to lunch. He steps behind the popcorn stand, and disappears.","pausa":0.2,"max":0.2},
+ {"id":"I","say":"The kid runs after him. Nothing. Just a boring little door. And behind it, stairs.","pausa":0.24,"max":0.22},
+ {"id":"K","say":"Down there, it's a secret city. A dragon eating soup. A princess driving a golf cart. Two halves of a horse, not speaking.","pausa":0.18,"max":0.2},
+ {"id":"L","say":"Because this park isn't on the ground. You're walking on its roof. And everyone in costume crosses underneath.","pausa":0.14,"max":0.17},
+ {"id":"M","say":"Ever seen a princess on her lunch break? Exactly.","pausa":0.14,"max":0.2},
+ {"id":"N","say":"And it's real. Florida's most famous theme park is built like this.","pausa":0.18,"max":0.18},
+ {"id":"O","who":"boss","say":"You lost, partner?","pausa":0.2},
+ {"id":"P","say":"So if you ever pass a boring little door in a theme park, it's only there because..."}
+]
