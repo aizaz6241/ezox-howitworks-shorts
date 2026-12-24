@@ -1,0 +1,17 @@
+[
+ {"id":"A","say":"Four flight attendants walked into this closet. Nobody came out.","vel":1.03,"pausa":0.18,"max":0.24},
+ {"id":"B","say":"You see, this guy has the last seat on a fifteen-hour flight, and he only wants a blanket.","pausa":0.12},
+ {"id":"C","say":"So he presses the button. Nothing. So he knocks on the closet. It's locked, with a secret code.","pausa":0.08,"max":0.2},
+ {"id":"D","say":"Who puts a code on a closet?","pausa":0.12},
+ {"id":"E","say":"The lady in front says it's a toilet. The man across the aisle says they jumped. And the kid?","pausa":0.1,"max":0.16},
+ {"id":"E2","who":"kid","say":"It ate them.","pausa":0.16},
+ {"id":"F","say":"He laughs. Then he hears snoring. From the ceiling.","pausa":0.14,"max":0.26},
+ {"id":"G","say":"He looks up. Every bin has a handle. Except one. Right above his head.","pausa":0.16,"max":0.22},
+ {"id":"H","say":"And it starts to open.","pausa":0.34},
+ {"id":"I","say":"Out comes a foot. Then a whole flight attendant, in pajamas.","pausa":0.16,"max":0.24},
+ {"id":"J","say":"Ever noticed how half the crew disappears after dinner? On a flight this long, they need sleep too. So some big planes hide a bedroom, right above your seat.","pausa":0.1,"max":0.16},
+ {"id":"K","say":"The closet is a staircase. Upstairs, eight little beds. And one has a trapdoor, in case the stairs get blocked.","pausa":0.1,"max":0.17},
+ {"id":"L","say":"It comes out through a bin that was never a bin.","pausa":0.16},
+ {"id":"M","who":"EXAVITQu4vr4xnSDxMaL","say":"Blanket, sir?","pausa":0.18},
+ {"id":"N","say":"So he gets his blanket. And when the man beside him finally wakes up, he leans in and whispers..."}
+]
