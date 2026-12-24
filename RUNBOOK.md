@@ -32,9 +32,22 @@ hidden_reason: the tiny hole in every plane window; why ships have a big nose un
 - Nobody famous and alive, no politics, religion or wars of today, no gore. Never a title already in `log.json` or a topic in `temas_antigos.txt`. Done in this style: lago, nessie.
 - Research: 2-3 searches, then open the pages. Every fact and number in at least two sources, in `fontes.md`. If sources differ, use the safe wording. Dialogue lines belong to unnamed cartoon characters.
 
-## 2. Script: 40-60 s, 105-140 words, `projetos/<slug>/falas.json`
-- **Line 1 is the danger or the secret in under 2.5 s**, max 8 words, starting with a clear hard word, about YOU or about something hidden ("Your car just hit the water. Don't open the door."). 46 % of viewers swipe away in the first seconds (Studio, Dec 2026): line 1 and frame 1 have to be rewritten until a stranger would stop. No place names, dates or names in the first 5 s. No "A ..." opening (it was heard as "Behold").
-- Then a **dopamine loop**: every 3-4 s a new place, number, twist or joke. Set the scene in a few dry funny words ("Ten feet deep. Very, very boring."), problem, "But right under that lake...", it grows, it gets absurd, the human question ("And the miners?"), one last surprise.
+## 2. Script: 50-60 s, 160-195 words, `projetos/<slug>/falas.json`
+Rebuilt 2026-12-24 from seven scripts of Shorts with millions of views that Aizaz sent (measured: 149-251 words, sentences of 7-14 words; ours had 141-143 words and 5-6 word sentences that sounded like a list of headlines). Learn the shape, never copy a line, a character or a plot. Model of our own: `exemplo_roteiro.md`.
+
+**We tell ONE small story about ONE person, not a list of facts.** Write these eight beats:
+1. **A person does something that looks stupid, on purpose** (or something is going wrong right now). One sentence with the contradiction inside it, under 3 s.
+2. **"You see, ..."** what is at stake, in one or two sentences: a race, a job, a last night. There is a rival who does it the normal, "right" way.
+3. **People laugh.** A boss, a mayor, a town. A joke or a nickname that will come back at the end.
+4. **The rival is winning.** Our person looks wrong and does not explain. Never explain here.
+5. **It gets worse in threes** (day one, day two, day three; each step shorter and worse).
+6. **Disaster**, the worst moment, one clear picture.
+7. **The stupid thing saves everybody. Only now the reason**, two or three sentences at most, with one thing the viewer has felt with their own body ("Ever ...?").
+8. **The joke comes back** as the last laugh, then the open loop line.
+Checks before the voice: does every sentence follow from the one before (but, so, then, meanwhile), or could two be swapped? If they can be swapped, it is a list: rewrite. Is the answer given away before beat 6? (Nessie told that the floats were in the humps BEFORE she sank: no suspense left.) Does the viewer know what the person wants by second 8? Is every line something a person does, says or sees?
+**Truth.** The rule of nature or the trick must be real, with two sources. The little story around it may be invented when the characters are unnamed: then never say it really happened, never write "invented by" or a year, no "TRUE STORY" tag on the thumbnail, and the description says "The story is made up. The science is real." A real event keeps its real facts.
+- **Line 1** max 12 words, starts with a clear hard word. 46 % of viewers swipe away in the first seconds (Studio, Dec 2026): rewrite line 1 and frame 1 until a stranger would stop. No place names, dates or names in the first 5 s. No "A ..." opening (it was heard as "Behold").
+- Mix short and long sentences, spoken English, a new picture every 3-4 s.
 - 2 very short character lines (2-4 words, comic timing, own voice and lip-sync).
 - **Ending loops**: the last line is an open phrase that line 1 completes ("All because of..." -> "One pizza-sized hole..."), and the last picture matches the first one. Aizaz loves this; keep it every time.
 - Simple English a 12-year-old knows. Every sentence must be drawable.

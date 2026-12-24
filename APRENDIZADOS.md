@@ -15,3 +15,4 @@ From the older styles (Dec 2026, about 25 videos):
 2026-12-24, topics (owner: "the topics are useless, I would not watch it myself"; checked with data, he is right):
 - Better animation did not lift the ceiling: lago 914, nessie 1,173 views after a day, same as the old styles. The kind of topic is the ceiling. Data in `topicos_dados.md`, new rules in RUNBOOK section 1.
 - Mistake in the old scoring: it asked "is it surprising and can we show it", never "why should the viewer care". Both videos were about a stranger's problem 40-50 years ago.
+- Scripts, 2026-12-24 (seven scripts of hits sent by Aizaz, compared with ours): theirs is one person who looks wrong, is laughed at, and is proved right by a disaster; the reason comes last. Ours were lists of facts with the answer in the middle. New shape in RUNBOOK section 2, model in `exemplo_roteiro.md`.
