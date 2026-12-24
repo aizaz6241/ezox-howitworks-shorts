@@ -266,5 +266,24 @@
   "review": "REVIEW OK",
   "run": "manual, posted on YouTube, TikTok and Instagram",
   "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/1dec47e04e154cbaf7daadf643b4c6123c1bc270/short.mp4"
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "elevador",
+  "story": "Invented story: a dad with a birthday cake presses G, but the elevator falls up, past floor 21 of a building that has no 22. Behind the wall an even heavier iron block is falling down on the other end of the same rope, because the brake let go. A second brake bites the rope one floor from the roof; the elevator stops, the cake does not. Now he only rides with a weightlifter, until the weightlifter gets off early. Real: the counterweight is heavier than a nearly empty car, so with a failed brake most elevators fall up; new ones need a second brake for it",
+  "style": "historias",
+  "title": "This Elevator Fell the Wrong Way",
+  "video_id": "HxqSD65bgDU",
+  "duration": 56.2,
+  "youtube": "ok (public)",
+  "tiktok": "ok (Buffer sent)",
+  "instagram": "ok (Buffer sent)",
+  "bucket": "hidden_reason",
+  "shape": "mystery",
+  "hook": "This elevator is falling. Up.",
+  "experiment": "shortest hook so far (5 words with a contradiction); demand checked (10 of 10 rival Shorts about falling elevators over 33,000 views, best 750,157; the hidden weight 18,858 to 190,455); the danger is stopped at its peak for the explanation and goes on after it; 21 scenes in 56.2 s; seesaw as the thing the viewer has felt; loop: last frame equals first frame",
+  "review": "REVIEW OK",
+  "run": "manual, posted on YouTube, TikTok and Instagram 23:31 PKT",
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/eb93d3cf660b75fc349f8dfa9f2c8b7568010e5f/short.mp4"
  }
 ]

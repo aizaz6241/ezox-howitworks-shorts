@@ -58,7 +58,7 @@ def _D1():
     for i, a in enumerate(BATE): K[a - 4] = dict(K.get(a - 4, {}), inc=-4 - i, fr=0, ramp=3); K[a] = dict(inc=3 + i, fr=8 + 2 * i, ramp=2)
     return papa(K, [(281, 'confuso'), (322, 'foco'), (351, 'bravo'), (370, 'furia')], 281, 392, (.14, 1.05), .58, liD=lambda q: (BOT_G[0] - .03 - .20 * soco(q), BOT_G[1] - .06 - .34 * soco(q), BOT_G[2] + .02 + .16 * soco(q)), frente=uma_mao(.48), olhar=[(281, (.6, .5, 2.3)), (322, (1.3, .85, 1.0))])
 def D1(Q, q):
-    visor(Q, q, andar(plano.s_C(q)), 1); letra_G(Q, q); _D1().desenha(Q, q)
+    visor(Q, q, 12 if q < 318 else 13 if q < 362 else 14, 1); letra_G(Q, q); _D1().desenha(Q, q)
     for i, a in enumerate(BATE):
         if a <= q < a + 6: cone_luz(Q, q, BOT_G, .16 + .03 * i, a=.9 * (1 - (q - a) / 6.)); p = proj(q, BOT_G)[0]; Q.estrela(float(p[0]), float(p[1]), (150 + 30 * i) * (1 - (q - a) / 6.), '#FFF0B0', 1., i * 20, 6, .05)
     for i, a in enumerate(BATE[:4]): grito_t(Q, q, (BOT_G[0] - (.05, .30, -.05, .25)[i], 1.4, 1.72 + .16 * (i % 2)), a, a + 11, 'CLICK', 70 + 16 * i)
@@ -71,13 +71,13 @@ def D2(Q, q):
 @uma
 def _E1(): return papa({410: dict(SG, r=-48, ag=.10), 436: dict(ag=.20, E=(.26, .40, -.72), D=(.26, .40, -.72)), 456: dict(ag=.38, fr=5, ramp=12), 474: dict(ag=.58, fr=9, E=(.26, .42, -.80), D=(.26, .42, -.80), ramp=12)}, [(410, 'susto'), (448, 'medo'), (474, dict(o='meio', b='grade', s=(.02, -10)))], 410, 501, (.0, .80), .62, treme=.9, olhar=[(410, (0, .8, 3.)), (452, None)])
 def E1(Q, q):
-    linhas_v(Q, q, (-1.7, 1.35), 1.9, -3., 6., 22, 3, .75, '#FFF0D0', .5); visor(Q, q, andar(plano.s_E(q)), 1); _E1().desenha(Q, q); atrito(Q, q, 405, 505, 0., 6)
+    linhas_v(Q, q, (-1.7, 1.35), 1.9, -3., 6., 22, 3, .75, '#FFF0D0', .5); visor(Q, q, 14 if q < 440 else 15 if q < 472 else 16, 1); _E1().desenha(Q, q); atrito(Q, q, 405, 505, 0., 6)
     for i, a in enumerate((458, 466, 474)): seta(Q, q, (-.72 + .72 * i * 1.0, .6, 1.95 - .0 * i), a, 499, .34, 180, '#FF6A5A', .06)
 # ---------------------------------------------------------------- F1: three wrong ideas
 @uma
 def _F1(): return papa({483: dict(SG, r=-10, ag=.12), 500: dict(r=-24, cab=-5), 518: dict(r=24, cab=5), 542: dict(r=0, cab=0, ag=.20)}, [(483, 'medo'), (500, 'susto'), (518, 'duvida'), (542, 'confuso')], 483, 576, (.0, .92), .60, treme=.45, olhar=[(483, None), (500, (-1., .2, 2.4)), (518, (1., .2, 2.4)), (542, (0., .0, 2.7))])
 def F1(Q, q):
-    visor(Q, q, andar(plano.s_F(q)), 1); _F1().desenha(Q, q); h = (.0, .92, 1.62)
+    visor(Q, q, 16 if q < 498 else 17 if q < 534 else 18, 1); _F1().desenha(Q, q); h = (.0, .92, 1.62)
     balao(Q, q, (255, 640), 185, 501, 574, lambda c: fantasma(c, q), h); balao(Q, q, (835, 610), 185, 517, 574, lambda c: moleque(c, q), h); balao(Q, q, (545, 330), 205, 541, 574, lambda c: botao_mau(c, q), h)
 # ---------------------------------------------------------------- G1: no floor 22
 ZG = lambda q: (0, 0, plano.z_G(q))
@@ -91,7 +91,7 @@ def G1(Q, q):
 @uma
 def _H1(): return papa({659: dict(SG, r=6, ag=.24), 700: dict(r=-30, cab=-4), 722: dict(r=-62, ag=.14, inc=4), 740: dict(inc=12, ag=.30, r=-40, ramp=3)}, [(659, 'medo'), (694, 'confuso'), (738, 'susto')], 659, 767, treme=.5, olhar=[(659, None), (694, (-1.5, .8, 1.3))])
 def H1(Q, q):
-    linhas_v(Q, q, (-2.4, 1.35), 1.9, -3., 5., 14, 3, .5, '#FFF0D0', .35); visor(Q, q, andar(plano.s_H(q)), 1); _H1().desenha(Q, q); atrito(Q, q, 650, 770, 0., 3)
+    linhas_v(Q, q, (-2.4, 1.35), 1.9, -3., 5., 14, 3, .5, '#FFF0D0', .35); visor(Q, q, 20, 1); _H1().desenha(Q, q); atrito(Q, q, 650, 770, 0., 3)
     if 690 <= q < 736: [grito_t(Q, q, (-1.85, .8, 1.9), a, 738, '?', 260) for i, a in enumerate((706,))]
     if 734 <= q < 762: z = plano.ferro_H(q); [faiscas(Q, q, lambda a, s=s: (XP + s * .5, .66, min(max(plano.ferro_H(a) + 2.4, -2), 4)), 733, 756, 6, 9 + s, (.6, 2.2), (.4, 2.7), 8., 11, .022) for s in (-1, 1)]
 # ---------------------------------------------------------------- I1: the iron
