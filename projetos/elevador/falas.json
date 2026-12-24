@@ -1,0 +1,20 @@
+[
+ {"id":"A","say":"This elevator is falling. Up.","vel":1.02,"pausa":0.2,"max":0.3},
+ {"id":"B","say":"He pressed G, for ground. His daughter turns six tonight, and he has the cake.","tts":"He pressed Gee, for ground. His daughter turns six tonight, and he has the cake.","pausa":0.14,"max":0.16},
+ {"id":"C","say":"But the numbers are going the wrong way. Ten. Eleven. Twelve.","pausa":0.1,"max":0.18},
+ {"id":"D","say":"So he does what everybody does. He presses the button again. Harder.","pausa":0.08,"max":0.17},
+ {"id":"D2","who":"JBFqnCBsd6RMkjVDRZzb","say":"Down! I said down!","pausa":0.12},
+ {"id":"E","say":"It speeds up so hard, his knees start to bend.","pausa":0.12,"max":0.14},
+ {"id":"F","say":"Is it a ghost? A prank? A really mean button?","pausa":0.16,"max":0.16},
+ {"id":"G","say":"Twenty. Twenty-one. And this building has no twenty-two.","pausa":0.3,"max":0.22},
+ {"id":"H","say":"But something else is falling, too. Right behind this wall.","pausa":0.16,"max":0.2},
+ {"id":"I","say":"Almost every tall elevator hides one. A giant block of iron, on the other end of the rope.","pausa":0.12,"max":0.17},
+ {"id":"J","say":"And with just one man and one cake, the iron is heavier.","pausa":0.12,"max":0.14},
+ {"id":"K","say":"Usually, a brake holds them both. But the brake just quit. So the iron drops, and up he goes.","pausa":0.12,"max":0.18},
+ {"id":"L","say":"Ever sat on a seesaw with your dad? You didn't go down. You flew.","pausa":0.16,"max":0.18},
+ {"id":"M","say":"Then, one floor from the roof, a second brake bites the rope. New elevators need one, for exactly this.","pausa":0.14,"max":0.18},
+ {"id":"N","say":"The elevator stops. The cake doesn't.","pausa":0.34,"max":0.24},
+ {"id":"N2","who":"JBFqnCBsd6RMkjVDRZzb","say":"Happy birthday.","pausa":0.16},
+ {"id":"O","say":"So now he only rides with his neighbor, the weightlifter.","pausa":0.14,"max":0.14},
+ {"id":"P","say":"But tonight, the weightlifter gets off early. And..."}
+]

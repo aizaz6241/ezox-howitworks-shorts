@@ -73,6 +73,20 @@ Scene ideas in `projetos/aviao/mundo.py`: `aviao_cortado` = the plane cut open w
 | `sucata` | ship breaking beach: half a ship with its ribs out |
 Thick fog: `nublado` + `neblina_` in projetos/nariz/mundo.py (fog inside the materials; the clip key `ar` leaves white rims round far things).
 ## biblioteca/navio2d.py: `heroi` (goggles on a cap), `patrao` (bowler), `capk` (white captain's hat), stokers `fog1` `fog2`, `pintor`; `solda` welding light with sparks, `tocha`, `travesseiro` hugged pillow, `pa_c` shovel, `lenco`, `fones` headphones, `fumaca` funnel smoke with wind, `gaivota`, `corda2` rope, `agua_c` cut water, `curva_m` fat wave line, `seta_v` up / down arrow with a word, `ruido_o` noise waves, `brilho_m` glint. Three-number arm targets count OUTWARDS for both hands (left hand too).
+
+## biblioteca/elevador3d.py (elevator, tall building cut open, machine room, lobby, playground) - `from elevador3d import *` also gives navio3d, aviao3d, carro3d, loch3d, pecas3d. Numbers in `elevador_medidas.py`
+| Piece | What it is |
+|---|---|
+| `cabine_e(q0, q1, pos, frente, abre, cabo, aceso)` | elevator car, front cut away: walnut and brass, checker floor, doors with windows (`abre(q)` opens them), button panel with a big G (`aceso(q)` lights it), number display, steel frame and ropes outside. `pos(q)` = place in the world |
+| `predio_e(ks, q0, q1, desce, salas, abre)` | floors ks of the cut-open building: shaft with hall doors, rails, lamps, and furnished rooms on both sides (`sala`: living, bedroom, kitchen, library, bathroom, music). `desce(q)` moves the whole building past a car that stands still (best way to show speed); `abre=(floor, f)` opens the hall doors |
+| `peso_e(q0, q1, pos)` | the iron block (counterweight) in its frame; `cabos_e` steel ropes |
+| `maquina(q0, q1, gira, freio, mola_voa, garra)` | machine room: 2 m rope wheel, brake 1 (drum, two shoes, spring that can fly off), brake 2 (red jaws on the ropes) |
+| `topo_e` | roof: slab with hazard stripes, machine house, water tank, antenna; `cidade_e` dusk city round it |
+| `saguao(dial=)` | art deco lobby with brass doors and a floor dial; `bexiga` balloon, `presente` gift box |
+| `parque`, `gangorra(ang)` | sunny playground, seesaw that tilts |
+| `listrado`, `ferro_velho`, `molinha` | hazard stripes, old cast iron, coil spring |
+Scene ideas in `projetos/elevador/mundo.py`: car stands still and the building runs (A1, E1), camera goes through the wall to the iron (H1), camera rides with the iron (I1), whole building with one yellow rope (I2), both side by side (J1, K2), hall behind the open doors (P1, `corredor_e`).
+## biblioteca/elevador2d.py: `papa` (cardigan, bow tie, party hat), `menina` `amiga` `amigo` `tia` party guests, `halt` weightlifter (`barra` barbell on the shoulders, `barra_ponta` seen from its end), `paizao`, `filho`; hats `festa` `festa2` `tiara`; `bolo` cake (`mao_bolo` in both hands, `bolo_teto` on the ceiling, `bolo_cabeca` on a head), thought icons `fantasma` `moleque` `botao_mau`; `visor` red floor number, `andar_pintado` number on a wall, `faiscas` sparks, `linhas_v` speed lines, `cone_luz` glow, `grito_t` sound word that stays on the screen (use it instead of `exclama(txt=...)`: `exclama` spaces words of more than one letter badly).
 `tools/so2d.sh PROJECT SCENE FRAMES` redraws only the 2D side of test frames in 1 second.
 
 ## biblioteca/praia3d.py (sunny beach, breaking waves, rip current, bathroom) - `from praia3d import *` also gives navio3d, aviao3d, carro3d, loch3d, pecas3d. Numbers in `praia_medidas.py` (y < 0 sand, y > 0 sea, the calm strip runs along x = 0; `chao(x, y)` = height of the sand)
