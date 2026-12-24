@@ -35,7 +35,12 @@ hidden_reason: the tiny hole in every plane window; why ships have a big nose un
 ## 2. Script: 50-60 s, 160-195 words, `projetos/<slug>/falas.json`
 Rebuilt 2026-12-24 from seven scripts of Shorts with millions of views that Aizaz sent (measured: 149-251 words, sentences of 7-14 words; ours had 141-143 words and 5-6 word sentences that sounded like a list of headlines). Learn the shape, never copy a line, a character or a plot. Model of our own: `exemplo_roteiro.md`.
 
-**We tell ONE small story about ONE person, not a list of facts.** Write these eight beats:
+**We tell ONE small story about ONE person, not a list of facts.** Aizaz (2026-12-24): take the IDEAS from the hit scripts (how they open, hook, hold the suspense, end), do not write the same kind of script every day. Choose the shape that fits the topic, never the same shape twice in a row, and write it in log.json as `shape`:
+- `on_purpose`: a person does a stupid-looking thing on purpose and is proved right (the eight beats below).
+- `trick_falls`: somebody's clever trick works better and better, until one small quiet thing ruins it.
+- `you_are_there`: the viewer is inside the danger, second person, a clock is running, every instinct is wrong.
+- `mystery`: something strange keeps happening, everybody has a wrong explanation, the real one comes last.
+What stays the same in all of them: an open question in line 1, a person who wants something, each sentence caused by the one before, it gets worse before it gets better, the reason only near the end, a last laugh, the loop. The eight beats, as a guide for `on_purpose`:
 1. **A person does something that looks stupid, on purpose** (or something is going wrong right now). One sentence with the contradiction inside it, under 3 s.
 2. **"You see, ..."** what is at stake, in one or two sentences: a race, a job, a last night. There is a rival who does it the normal, "right" way.
 3. **People laugh.** A boss, a mayor, a town. A joke or a nickname that will come back at the end.
@@ -83,6 +88,9 @@ If GitHub does not work at all: render here with `ESC` 45, 6 samples through `en
 ## 6. Final
 `tools/final.sh projetos/<slug>` must end with REVIEW OK (it takes ~8 min, run it with a 10-minute timeout). Then LOOK at `_final/folha.jpg` and `_final/trocas.jpg`, and at 3 full-size frames. A visible fault: fix and redo that scene only. Never post a video that failed the review.
 Thumbnail: `$PY tools/thumbnail.py --frame <best clean frame from _k> --font engine/motor/fontes/ArchivoBlack-Regular.ttf --out projetos/<slug>/_final/thumb.jpg --line "THIS HOLE" --line "ATE A LAKE" --hi LAKE --tag "TRUE STORY" --shift 260` (3-6 words, not the title). Look at it.
+**Cover frames.** On the YouTube home shelf our custom thumbnail was not shown: YouTube took a frame from the middle ("FLOATS / the humps.") that means nothing to a stranger (Aizaz's screenshot, 24 Dec). So: every big word on screen must make sense alone and raise a question ("6 IN", "NO DRIVER!"), at most 3 words, and it must not give the answer. Check it on `_final/folha.jpg`: would a stranger stop at any of these frames?
+**Title.** Write 10, keep one. 4-8 words, 45 characters at most, no emoji, no hashtag. It holds a contradiction or an open question and NOT the answer. Test: after reading only the title, does a stranger ask "why?" or "how?", and is he unable to guess it? If he can say "ok" and scroll on, throw it away ("This Robot Really Found the Loch Ness Monster" gave the answer itself). Shapes: Why + a thing that looks wrong ("Why Perfect Railroads Don't Work"); The + person or thing + impossible verb ("The Train That Drank at 60 MPH"); Never / Don't + the instinct. The video must really answer it. Titles of other channels are examples only, never reuse them.
+**Description.** Line 1: the situation, open, no answer. Line 2: the stakes or the strangest detail, as a question. Then one easy question to answer in a comment, then "The story is made up. The science is real." when that is so, then 3-5 hashtags with #shorts. Never the ending. It matters little for views (the biggest channel of this look only repeats the title there), so do not lose time on it; 97 % of our views come from the Shorts feed, where line 1 and the first frame decide. Same teasing first line for TikTok and Instagram.
 `tools/publica.sh projetos/<slug>` prints the two public links (both must show 200).
 
 ## 7. Log and learn
