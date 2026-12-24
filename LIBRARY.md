@@ -74,3 +74,15 @@ Scene ideas in `projetos/aviao/mundo.py`: `aviao_cortado` = the plane cut open w
 Thick fog: `nublado` + `neblina_` in projetos/nariz/mundo.py (fog inside the materials; the clip key `ar` leaves white rims round far things).
 ## biblioteca/navio2d.py: `heroi` (goggles on a cap), `patrao` (bowler), `capk` (white captain's hat), stokers `fog1` `fog2`, `pintor`; `solda` welding light with sparks, `tocha`, `travesseiro` hugged pillow, `pa_c` shovel, `lenco`, `fones` headphones, `fumaca` funnel smoke with wind, `gaivota`, `corda2` rope, `agua_c` cut water, `curva_m` fat wave line, `seta_v` up / down arrow with a word, `ruido_o` noise waves, `brilho_m` glint. Three-number arm targets count OUTWARDS for both hands (left hand too).
 `tools/so2d.sh PROJECT SCENE FRAMES` redraws only the 2D side of test frames in 1 second.
+
+## biblioteca/praia3d.py (sunny beach, breaking waves, rip current, bathroom) - `from praia3d import *` also gives navio3d, aviao3d, carro3d, loch3d, pecas3d. Numbers in `praia_medidas.py` (y < 0 sand, y > 0 sea, the calm strip runs along x = 0; `chao(x, y)` = height of the sand)
+| Piece | What it is |
+|---|---|
+| `Ondas(lam, vel, f0, y0, amp, faixa, perto, cheio)` | the surf: one object shared by the 3D sea and the 2D people (`altura(x, y, q)`). `f0`, `y0` = a crest is at y0 in frame f0, so a wave can hit somebody on a word; `faixa=False` = no calm strip |
+| `mar_praia(O, q0, q1, foco, alc)` | sea with real moving breakers, white lips (`rolo`), foam lace, dark calm strip with streaks that run out |
+| `areia`, `ceu_p`, `fundo_praia` | sand (dry and wet), light, what is behind the beach: striped huts, palms, green hills |
+| `guardasol`, `toalha`, `caixa_t`, `bola_p`, `castelo_a`, `palmeira`, `cabana`, `posto`, `boia_s`, `boia_m` | umbrella, towel, cooler, beach ball, sandcastle, palm, hut, lifeguard chair (platform 2.34 m up), life ring, swimming buoy |
+| `pato(p, rot, s)` | giant inflatable duck with sunglasses, head towards +x; s = .088 = bath toy |
+| `banheiro(q0, q1, abre)` | tiled bathroom, claw-foot tub, water that starts to whirl with `abre(q)`; `louca` clean enamel, `branco_t` white painted wood |
+Scene ideas in `projetos/pato/mundo.py`: looking out to sea (`base_p(c)`), looking back to the beach (`tras=True`, use the clip key sol=SOLB), from above (`vista`), giant plug on a chain (K2). If the lens looks along the shore (+x) use `morro=False`, the far hills end there.
+## biblioteca/praia2d.py: `banh` (striped swimsuit hero, `creme` on the nose), `salva` lifeguard, `olimp` swimmer with cap and `medalha_o`, `ban0..ban9` `guri2` bathers; `nadador` + `pinta_nado` = front crawl with foam and splashes, `banhista` + `na_agua` bathers in the waves, `na_areia` people on the sand, `monta` rider in the duck, `boiando` floating on the back, `anel_agua` foam ring, `respingo` splash that does not hide the face, `cartao` postcard frame round a piece of the world, `pato_ic` duck drawing, `medida_h` measuring line with the word above, `bolha_z` foam hat, `tampinha` bath plug on a chain.

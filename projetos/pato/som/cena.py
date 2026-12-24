@@ -51,7 +51,7 @@ def efeitos(X):
     # M1, M2: float, wave, sideways
     X(norm(marola(1.4, 21)), 1376, -20); X(brilho_(('G5', 'C6', 'E6')), 1399, -17); [X(norm(zunido(.18, 700, 1400)), q, -23, .2) for q in (1413, 1427, 1441)]; X(pop(500, 1250), 1417, -14); nado(X, 1438, 1500, 13, -15); X(norm(zunido(.5, 500, 1700)), 1446, -17, -.2); X(splash(1.0, 71), 1486, -13); X(viva(1.0, 5), 1500, -19); X(brilho_(), 1500, -18)
     # N1, N2: alive ... the duck
-    [X(norm(capim(.25, i)), q, -18) for i, q in enumerate((1520, 1528, 1536))]; X(viva(1.3, 7), 1541, -16); X(brilho_(), 1541, -18); X(norm(zunido(.3, 500, 1300)), 1566, -21); [X(tinido(2300, .7, i), q, -17, .2) for i, q in enumerate((1605, 1632, 1658))]; X(quac(11), 1607, -12, .3); X(quac(12, 235), 1614, -14, .3); X(estalo(420, 900, .08), 1643, -14); [X(passo(i, 160), q, -16) for i, q in enumerate((1665, 1669, 1673))]; X(splash(.8, 81), 1676, -11); nado(X, 1688, 1720, 12, -14)
+    [X(norm(capim(.25, i)), q, -18) for i, q in enumerate((1520, 1528, 1536))]; X(viva(1.0, 7), 1556, -22); X(brilho_(), 1554, -20); X(norm(zunido(.3, 500, 1300)), 1566, -21); [X(tinido(2300, .7, i), q, -17, .2) for i, q in enumerate((1605, 1632, 1658))]; X(quac(11), 1607, -12, .3); X(quac(12, 235), 1614, -14, .3); X(estalo(420, 900, .08), 1643, -14); [X(passo(i, 160), q, -16) for i, q in enumerate((1665, 1669, 1673))]; X(splash(.8, 81), 1676, -11); nado(X, 1688, 1720, 12, -14)
 def estrondo_(d, sem=0): t = T(d); return norm(pf(branco(d, sem), 40, 420) * (.6 + .4 * np.sin(2 * np.pi * t * 1.7)) + .5 * pf(branco(d, sem + 1), 400, 3200)) * np.minimum(1, t / .05) * np.exp(-t / .5)
 def musica(Mu):
     m = Mu(15, 0); t = m.toca
@@ -83,7 +83,7 @@ def musica(Mu):
     base(83, 87, ['A2 E4 A4 C5', 'D2 F4 A4 D5'], 1.1, True, 1.); m.mel('sopro', fagote, 83, 'A3:.5! A3:.5 C4:.5 A3:.5 D4:.5! C4:.5 A3:.5 F3:.5', g=-15)
     base(87, 91, ['F2 F4 A4 C5', 'G2 F4 G4 B4'], 1., True, .5); m.mel('cel', celesta, 87.4, 'C6:.5! F6:.5 A6:1! G6:.5 D6:.5 B5:.5', g=-16)
     m.mel('cordas', arco, 91.8, 'C3+G3+E4:2.6 F3+C4+A4:2.4', g=-17); base(96, 101, ['C3 E4 G4 C5', 'F2 F4 A4 C5', 'G2 G4 B4 D5'], 1., True, 1.); m.mel('sopro', assobio, 95.8, 'G5:.5! C6:.5 E6:1! D6:.5 C6:.5 A5:.5 C6:.5 D6:1!', g=-16, pan=.15, rev=-10)
-    base(102, 105, ['C3 E4 G4 C5', 'G2 F4 G4 B4'], 1.1, True, 1.5); m.mel('sopro', metal_, 102.6, 'C5:.5! E5:.5 G5:.5! C6:1!', g=-15, pan=.1)
+    base(104, 106, ['C3 E4 G4 C5'], 1.1, True, 1.); m.mel('sopro', metal_, 103.8, 'C5:.5! G5:.5 C6:1!', g=-17, pan=.1)
     furtivo(105, 111, ['A2 E4 A4 C5', 'D2 F4 A4 D5', 'E2 E4 G#4 B4'], 1.); m.mel('sopro', fagote, 107.6, 'E3:.5! G#3:.5 B3:.5 D4:.5 C4:.5! B3:.5', g=-14); tenso(112, 114, ['A2 E4 A4 C5'], -.5)
-    m.mudo = [(0, 26), (596, 680), (936, 970), (1712, 1725)]
+    m.mudo = [(0, 26), (596, 680), (936, 970), (1530, 1555), (1712, 1725)]
     return m

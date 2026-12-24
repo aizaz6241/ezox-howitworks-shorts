@@ -112,7 +112,7 @@ def L1(Q, q): o, h, m = _L1(); na_agua(Q, q, m, O); P = plano.heroi_L(q); anel_a
 def L2(Q, q):
     h, m, g = _J(); na_agua(Q, q, m, O); dep(Q, q, g); medida_h(Q, q, (-3.5, 9., .4), (3.5, 9., .4), 1311, 1340, 'NARROW', 140); sai(Q, q, 1341, 1384, 20., 1.8)
     if 1344 <= q: titulo(Q, q, 1346, 1384, 'OUT', P=(0, 25.5, 2.6), t=150, cor='#6CE07A')
-    if q >= 1355: p, z, f = proj(q, (-3.0, 4.6, .3)); k = salta(q - 1355, .8, .38, .6) * min(1, (1384 - q) / 5.); Q.pinta(lambda c: (c.save(), c.translate(float(p[0]), float(p[1])), c.scale(k * 1.1, k * 1.1), letra(c, 'DOWN', 0, -10, 105, '#FFFFFF'), c.drawLine(-165, 42, 165, -58, S(38, '#1A1420')), c.drawLine(-165, 42, 165, -58, S(22, '#FF3B2E')), c.restore()))
+    if q >= 1355: p, z, f = proj(q, (-3.0, 4.6, .3)); k = salta(q - 1355, .8, .38, .6) * min(1, (1384 - q) / 5.); Q.pinta(lambda c: (c.save(), c.translate(max(float(p[0]), 232.), float(p[1])), c.scale(k * 1.1, k * 1.1), letra(c, 'DOWN', 0, -10, 105, '#FFFFFF'), c.drawLine(-165, 42, 165, -58, S(38, '#1A1420')), c.drawLine(-165, 42, 165, -58, S(22, '#FF3B2E')), c.restore()))
 # ---------------------------------------------------------------- M1: float, wave for help
 BOIA = lambda q: (.02 * math.sin(q * .07), 26. + .010 * (q - 1365), 0.)
 @uma
