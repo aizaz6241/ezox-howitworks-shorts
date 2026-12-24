@@ -1,0 +1,17 @@
+[
+ {"id":"A","say":"This hotel wallpaper weighs twenty-five tons.","vel":1.03,"pausa":0.16},
+ {"id":"B","say":"This guy has no idea. He just wants somebody to fix his TV.","pausa":0.1,"max":0.16},
+ {"id":"C","say":"Should be easy. The hotel has fifteen TV repairmen. Always walking. Never fixing anything.","pausa":0.12,"max":0.16},
+ {"id":"D","say":"Then he notices a truck, bringing food for a thousand people. At breakfast, there are twelve.","pausa":0.12,"max":0.16},
+ {"id":"E","say":"And the new men's room? A hundred and ten urinals.","pausa":0.12,"max":0.16},
+ {"id":"E2","who":"JBFqnCBsd6RMkjVDRZzb","say":"How strong is the coffee?","pausa":0.12},
+ {"id":"F","say":"The maid says it's haunted. The bellboy says the chef is just hungry.","pausa":0.12,"max":0.14},
+ {"id":"G","say":"So one night, he hides behind a plant. And here they come, down a hallway that goes nowhere.","pausa":0.12,"max":0.16},
+ {"id":"H","say":"They stop at the ugliest wall in the hotel. And they pull.","pausa":0.2,"max":0.18},
+ {"id":"I","say":"Behind the flowers is a steel door. And behind that? Eleven hundred beds. A hospital. A cafeteria, with painted windows.","pausa":0.14,"max":0.16},
+ {"id":"J","say":"See, in the Cold War, the government needed somewhere to hide if the bombs fell. So it hid inside a hotel.","pausa":0.1,"max":0.15},
+ {"id":"K","say":"And the repairmen kept it ready. Fresh food, clean beds. For thirty years.","pausa":0.12,"max":0.15},
+ {"id":"L","say":"But the best part? Ever been in a hotel ballroom? Thousands of guests used this one. Nobody told them it was part of the bunker.","pausa":0.12,"max":0.15},
+ {"id":"M","who":"JBFqnCBsd6RMkjVDRZzb","say":"So, my TV?","pausa":0.16},
+ {"id":"N","say":"He never got it fixed. But now, he knocks on every wall. Because..."}
+]
