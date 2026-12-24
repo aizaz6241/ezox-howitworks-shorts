@@ -1,0 +1,15 @@
+[
+ {"id": "A", "say": "This goat knows what's hidden behind Lincoln's head.", "vel": 1.04, "pausa": 0.16},
+ {"id": "B", "say": "The ranger doesn't care. He just wants his hat back.", "pausa": 0.06, "max": 0.12},
+ {"id": "B2", "who": "miner", "say": "Hey! My hat!", "pausa": 0.1},
+ {"id": "C", "say": "Every day, this goat steals something. His sandwich. His map. One boot. And every day, it runs behind the giant stone faces, and comes back with nothing.", "pausa": 0.12, "max": 0.13},
+ {"id": "D", "say": "So today, he follows it. Past Washington's nose. Past Roosevelt's mustache. And behind Lincoln's head, where no tourist can see, there's a doorway. Three times his size.", "pausa": 0.12, "max": 0.14},
+ {"id": "E", "say": "He goes in. Seventy feet of tunnel, blasted with dynamite, and at the end, nothing. Not even his boot.", "pausa": 0.14, "max": 0.16},
+ {"id": "F", "say": "Then he sees what the goat is sitting on.", "pausa": 0.12},
+ {"id": "G", "say": "A stone lid, heavy as a cow. Under it, a titanium box. And inside that, a letter. But it's not for him. It's for somebody who isn't born yet.", "pausa": 0.12, "max": 0.14},
+ {"id": "H", "say": "You see, these faces lose one inch every ten thousand years. So they'll still be here when nobody remembers who they are.", "pausa": 0.08, "max": 0.12},
+ {"id": "H2", "who": "kid", "say": "Is it a band?", "pausa": 0.12},
+ {"id": "I", "say": "Ever found an old photo, with no names on the back? That's what scared the man who carved them. So he blasted a room, to hide the answer in.", "pausa": 0.1, "max": 0.12},
+ {"id": "J", "say": "He died before it was done. They put the letter in anyway.", "pausa": 0.14, "max": 0.15},
+ {"id": "K", "say": "The ranger got his hat back. Well, half of it. And nobody's allowed up there to ask questions. But...", "max": 0.14}
+]

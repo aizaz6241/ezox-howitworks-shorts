@@ -163,3 +163,17 @@ Scene ideas in `projetos/coelho/mundo.py`: flickering light of a fire (`fogo_luz
 | `caminhao_lixo` | dirty green garbage truck with bags on top |
 | `terra_e` | space land at dusk: white rocket, domes, planets on masts, light rings (not used in the film, tested) |
 ## biblioteca/lixeira2d.py: `turi` dad with a propeller cap, `zel` janitor, `prin` princess (`oculos_p`), `drag` man in a dragon suit (`capuz_t(juba)` mane long or cut + `capuz_f` hood), `pira` pirate (`pirata_f` patch and beard, `gancho` hook hand that can hold keys or a noodle, `braco_g` only the arm), `cowb` cowboy with `cavalinho` hobby horse, `astr` astronaut with `bolha_a` helmet; `copo` soda cup, `chaves2` car keys (`mao_chaves`, `chaves_m` in the world), `saco2` trash bag, `tigela` soup, `tesoura`, `sorvete`, `casca_b` banana peel, `capa_c` barber cloth, `tufos_q` cut hair, `buraco` dug hole, `jato2` water jet.
+## biblioteca/rosto3d.py + rostos.npz (giant heads carved in stone) - numpy only
+Four finished heads (`washington`, `jefferson`, `roosevelt`, `lincoln`), 1 unit from chin to hair, face towards -y: `malha_rosto(name)` gives vertices and faces in a moment from `rostos.npz`. A new head = one function made of balls and capsules (`_face(P, larg, queixo, nariz, ...)` + hair with `_mechas`, beard, glasses) added to `QUEM`; the first run takes 30 s a head, then add it to the npz.
+## biblioteca/monte3d.py (granite mountain, hidden canyon, tunnel, buried boxes, ranger's porch, attic) - `from monte3d import *` also gives carro3d, loch3d, pecas3d
+| Piece | What it is |
+|---|---|
+| `monte(giro)` | the whole mountain with the four heads (18 m each), rubble, pine forest, and the canyon with the doorway behind the last head. `CAB` = place and turn of each head; `nc(name, point)` in projetos/bode/plano.py gives the world point of a nose, a mustache, hair |
+| `granito(name, colours, esc, racha=)`, `folha_r(name, f, us, vs, mat, amp, fr)` | granite with grain, stains and thin cracks; ANY rock wall: a sheet f(U, V) pushed out by broken-rock noise `quebra`; `mask` cuts holes |
+| `pinheiros(P, h)`, `pinhal(area, n, seed)` | fir trees, hundreds in one mesh |
+| `porta_r(q0, q1, tampa=, laje_=)` | canyon wall with an 18-foot doorway; `tampa(q)` = rock plug that vanishes at the blast; `tunel` = 70-foot rough tunnel with dynamite holes |
+| `laje`, `cofre_t(lid, tit, teca, sobe)` | granite lid; ground cut open with a titanium box, a wooden box and white plates, each cover opens with its own function |
+| `varanda(mesa_)` | log porch with checked tablecloth, forest and the small mountain far away |
+| `sotao_f` | attic with beams, round window, trunk |
+Scene ideas in `projetos/bode/mundo.py`: seesaw with the stone lid (G1), days racing over the stone (H1), glass platform of the far future with a ringed planet (H2), hanging scaffold (I2), box lowered on ropes (J2).
+## biblioteca/bode2d.py: `bode` / `Bode` goat (runs, sits, jumps, `junta` = feet together on a peak, chews, thing in the mouth `itens`, hat with bites `chapeus`), `cabeca_b` its head, `vaca` cow; `guar` ranger (`guar_c` with hat, `guar_m` half hat), `escul` sculptor, `fut1..fut3` people with antennas, `neta`; things: `mapa_d` map, `bota_d` boot, `chapeu_m` ranger hat with n bites, `pernas_ar` legs in the air. In projetos/bode/cena2d.py: `moita` bush disguise, `tocha` torch, `foto` old photo that turns round, `detonador`, `luto` shovel with hat and scarf, `nave` flying saucer.
