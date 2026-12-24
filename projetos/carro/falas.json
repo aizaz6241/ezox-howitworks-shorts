@@ -1,0 +1,20 @@
+[
+ {"id":"A","say":"Your car is floating. In one minute, it won't.","vel":1.0,"pausa":0.18,"max":0.22},
+ {"id":"B","say":"You see, you're late for your own wedding, and your phone just found a shortcut.","pausa":0.08},
+ {"id":"C","who":"kid","say":"Turn right.","pausa":0.1},
+ {"id":"D","say":"So you turn right. Into a lake.","pausa":0.14,"max":0.24},
+ {"id":"E","say":"First, you grab the door. But the whole lake is leaning on it.","pausa":0.1},
+ {"id":"F","say":"So you call for help. They need ten minutes. You have forty seconds.","pausa":0.1,"max":0.17},
+ {"id":"G","say":"But your best man has a plan. He saw it in a movie.","pausa":0.06},
+ {"id":"G2","who":"miner","say":"We just wait!","pausa":0.12},
+ {"id":"H","say":"That's the worst one. The engine is heavy, so the nose goes down, and the lake climbs up your window.","pausa":0.12},
+ {"id":"I","say":"Twenty seconds. But there's one thing the lake can't hold shut. Yet.","pausa":0.2,"max":0.24},
+ {"id":"J","say":"Seatbelt off. Window down. Kids first. Then you.","pausa":0.16,"max":0.24},
+ {"id":"K","say":"Because a door has to push the whole lake away. A window just slides.","pausa":0.1,"max":0.18},
+ {"id":"K2","say":"Ever tried to open a door in a storm? Same thing. But here, the wind is a lake.","pausa":0.1},
+ {"id":"L","say":"Wait until the water covers the glass, and the window is stuck too.","pausa":0.12},
+ {"id":"M","say":"So get out first, call later. And the car? Gone.","pausa":0.16,"max":0.2},
+ {"id":"N","say":"You walk into your wedding soaking wet, with a fish in your pocket. The whole church goes quiet. Except your phone.","pausa":0.16,"max":0.22},
+ {"id":"O","who":"kid","say":"You have arrived.","pausa":0.16},
+ {"id":"P","say":"And next time your phone finds a shortcut..."}
+]
