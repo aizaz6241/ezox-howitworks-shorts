@@ -144,3 +144,22 @@ Scene ideas in `projetos/galinha/mundo.py`: room seen from inside the broken wal
 | `lagoa(q0, q1, t0)` | pond with real rings that run out after a stone falls in frame t0 |
 Scene ideas in `projetos/coelho/mundo.py`: flickering light of a fire (`fogo_luz`), wire that snaps and falls on a car (C2), rings close up from the side (K1).
 ## biblioteca/coelho2d.py: `Coelho` = dad in a pink bunny suit (class: `pulos` real two-feet hops, ears that lag behind, `orelhas` by hand, `modo` = cartoon x-ray shock with white bones), neighbours `viz1..viz8` with `povo`, `cen` man with a carrot (`cenoura`, `mao_cen` with bites), `lili` girl with pigtails (`marias`), `celular` phone that films, `tela_911` / `fone911` emergency call with `atend` the dispatcher, `fogo` cartoon flames with smoke, `arco_e` electric arc, `chispa` zap star, `pulso_fio` light running along a wire, `proibido` red no-sign with a drawing inside (`ic_pe`, `ic_carro`). `corrente_p` (current through the legs), `pata` (big paw at the edge) and `pinta` that sorts hopping people are in projetos/coelho/cena2d.py.
+
+## biblioteca/lixeira3d.py (theme park, tunnel street under it, golf cart, trash pipes, crusher, garbage truck, park cut open, space land) - `from lixeira3d import *` also gives moeda3d, carro3d, loch3d, pecas3d and the materials of elevador3d. Numbers in `lixeira_medidas.py`
+| Piece | What it is |
+|---|---|
+| `lixeira(p, rot, s)` | trash can shaped like a dragon with an open mouth (front = +x, `lix(...)` in lixeira_medidas gives points of it); `boca_dentro` = the lens inside its mouth, looking out between the teeth |
+| `praca(q0, q1, giro, cast, roda, lojas, baloes)` | park main street: shops both sides, bunting, lamps, topiary, balloons, castle, turning big wheel, roller coaster |
+| `castelo_p`, `torre`, `roda_g`, `montanha`, `loja` (6 colour sets `LOJAS`), `toldo`, `poste_p`, `canteiro`, `topiaria`, `balao_m` | single pieces of it (own design, no real park) |
+| `muro_s(abre)` | brick wall with a door that cannot be seen until it opens, passage behind it. `tijolo_m` has the flag `ref` so that no piece gets its own tint |
+| `tunel(q0, q1)`, `corredor(q0, q1, cor)` | the street under the park, seen along +y or from the side: colour-coded walls, pipes, steel trash pipe, tube lamps, doors; `porta_t`, `cartaz`, `arara` rack of costumes, `lampada_t`, `cano_l` flanged pipe, `escotilha` trash hatch, `cozinha` serving window, `mesa_r`, `banco_r` |
+| `carrinho_g` | golf cart with striped roof, two rows (seats `CART`); far-side people must be moved in x or the near ones hide them |
+| `escadaria` | concrete stairs that come down to the lens |
+| `saco3`, `lixo` | shiny trash bag, heap of trash |
+| `prensa_l(q0, q1, desce)` | crusher hall: striped plate on two pistons, pipe mouth |
+| `dentro_cano(q0, q1, vel)` | flying inside a pipe with light rings (use a weak `EMENDAS` push, .010, or the lens leaves the pipe) |
+| `terra_corte`, `salas_t`, `aterro`, `mini_parque(sobe=)` | meadow cut open with ground water, two tunnel rooms, earth round and over them, small park on the roof that can pop up piece by piece |
+| `cano_aberto`, `trem_lixo` | pipe open to the front, endless line of flying trash in it |
+| `caminhao_lixo` | dirty green garbage truck with bags on top |
+| `terra_e` | space land at dusk: white rocket, domes, planets on masts, light rings (not used in the film, tested) |
+## biblioteca/lixeira2d.py: `turi` dad with a propeller cap, `zel` janitor, `prin` princess (`oculos_p`), `drag` man in a dragon suit (`capuz_t(juba)` mane long or cut + `capuz_f` hood), `pira` pirate (`pirata_f` patch and beard, `gancho` hook hand that can hold keys or a noodle, `braco_g` only the arm), `cowb` cowboy with `cavalinho` hobby horse, `astr` astronaut with `bolha_a` helmet; `copo` soda cup, `chaves2` car keys (`mao_chaves`, `chaves_m` in the world), `saco2` trash bag, `tigela` soup, `tesoura`, `sorvete`, `casca_b` banana peel, `capa_c` barber cloth, `tufos_q` cut hair, `buraco` dug hole, `jato2` water jet.

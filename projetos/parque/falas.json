@@ -1,0 +1,107 @@
+[
+ {
+  "id": "A",
+  "say": "This man just threw his car keys in the trash.",
+  "vel": 1.03,
+  "pausa": 0.16,
+  "max": 0.2
+ },
+ {
+  "id": "B",
+  "say": "He meant to throw the cup.",
+  "pausa": 0.16
+ },
+ {
+  "id": "C",
+  "say": "So he looks inside. Empty. The janitor has the bag.",
+  "pausa": 0.12,
+  "max": 0.18
+ },
+ {
+  "id": "D",
+  "say": "And the janitor walks straight into a wall. Gone.",
+  "pausa": 0.14,
+  "max": 0.2
+ },
+ {
+  "id": "E",
+  "say": "So he pushes the wall. It's a door.",
+  "pausa": 0.14,
+  "max": 0.2
+ },
+ {
+  "id": "F",
+  "say": "Down the stairs, there's a whole street, hidden under the theme park.",
+  "pausa": 0.12
+ },
+ {
+  "id": "G",
+  "say": "An astronaut in a golf cart. A dragon getting a haircut. And a pirate, eating soup with a hook.",
+  "pausa": 0.28,
+  "max": 0.18
+ },
+ {
+  "id": "H",
+  "who": "boss",
+  "say": "Lost something, buddy?",
+  "pausa": 0.29
+ },
+ {
+  "id": "I",
+  "say": "Then the janitor drops the bag in a hole, and whoosh!",
+  "pausa": 0.14,
+  "max": 0.16
+ },
+ {
+  "id": "J",
+  "say": "His keys are now doing sixty miles an hour. And that pipe ends in a crusher.",
+  "pausa": 0.14,
+  "max": 0.18
+ },
+ {
+  "id": "K",
+  "say": "So they all jump in the golf cart. It does twelve.",
+  "pausa": 0.16,
+  "max": 0.2
+ },
+ {
+  "id": "L",
+  "say": "The bag lands. The crusher comes down. And then, up comes the hook. With the keys.",
+  "pausa": 0.18,
+  "max": 0.22
+ },
+ {
+  "id": "M",
+  "who": "N2lVS1w4EtoT3dr4eOWO",
+  "say": "Yours?",
+  "pausa": 0.18
+ },
+ {
+  "id": "O",
+  "say": "Now think about it. Have you ever seen a garbage truck in a theme park?",
+  "pausa": 0.14,
+  "max": 0.18
+ },
+ {
+  "id": "P",
+  "say": "There's a reason. At Disney's Magic Kingdom, the trash flies.",
+  "pausa": 0.12,
+  "max": 0.18
+ },
+ {
+  "id": "Q",
+  "say": "Right under your feet, through hidden pipes, at highway speed.",
+  "pausa": 0.12,
+  "max": 0.14
+ },
+ {
+  "id": "S",
+  "say": "Soda cups. Popcorn. Somebody's birthday hat.",
+  "pausa": 0.16,
+  "max": 0.16
+ },
+ {
+  "id": "R",
+  "say": "So he walks out, keys in one hand, cup in the other, and..."
+ }
+]
