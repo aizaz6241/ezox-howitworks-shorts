@@ -130,3 +130,17 @@ Scene ideas in `projetos/pato/mundo.py`: looking out to sea (`base_p(c)`), looki
 | `jarro`, `feno`, `tandoor`, `saco_g`, `vela` | clay jars, hay, bread oven, grain sack, candle |
 Scene ideas in `projetos/galinha/mundo.py`: room seen from inside the broken wall (G2), zigzag stairs cut open (G5, path in `mundo_y.py`), stone door (I3), hens' hall (K1).
 ## biblioteca/cidade2d.py: `galinha(Q, q, P, vista=)` hen from the side (walks, pecks, sits, flaps), front and back, colours `CORES`; `vaca` cow (`so_tras` = stuck head down), `raposa` fox head; cast `dono` farmer, `esposa`, `vizin` neighbour, raiders `rai..rai3`, villagers `ald0..ald4`, `prof`, `cri1` `cri2`; `candeia` hand lamp whose flame bends, `marreta`, `coxa` drumstick, `escudo`, `lanca`, `trouxa`; `sopro` stream of air, `pedregulho` flying stones, `penas` feathers, `vapor`, `icone_x` crossed-out badge. In projetos/galinha/cena2d.py: `pinta2` (people and animals sorted by distance), `anda_h` (path of a hen), `gente` (hundreds of tiny people for far views), `_apaga` (dark rooms).
+## biblioteca/rua3d.py (quiet street at sunset, fallen power line, glowing rings, birthday garden, pond) - `from rua3d import *` also gives elevador3d, navio3d, aviao3d, carro3d, loch3d, pecas3d. Numbers in `rua_num.py`
+| Piece | What it is |
+|---|---|
+| `rua_t(giro, casas, tras, quebrado)` | whole street along y: wet asphalt, yellow lines, kerbs, pavements, eight houses, trees, mailboxes, hydrant, power poles with wires. `tras=True` = also houses and trees for a lens that looks towards -y or -x; `casas` = which houses |
+| `ceu_t` | pink and orange sunset sky with warm sun |
+| `casa_s(p, rot, cor, tel, ven, seed, lado)` | suburban house: siding, gable wing, porch with lamp, lit windows with curtains and shutters, chimney, bushes; `janela_c` one window |
+| `poste_l`, `isol`, `fio` | wooden power pole (transformer can), place of an insulator, hanging wire |
+| `cabo_vivo(f)` | cable that moves: f(q) gives its points in every frame (rebuilt per frame through `PC3.EXTRA`); `suaviza` smooth curve |
+| `fio_c` | the fallen wire on the car (path `CAIDO`), `carro_t` = the 1950s car in teal |
+| `aneis(q0, q1, raio, forca, fase, faixa, alterna)` | glowing rings in the ground: `raio(q)` how far they have come, `fase(q)` rings that travel outwards, `alterna` = two colours in turn for close-ups. Use for sound, heat, radio, shock waves |
+| `jardim`, `seis` | birthday garden with string lights, flags, table, presents, balloons; big foil number 6 |
+| `lagoa(q0, q1, t0)` | pond with real rings that run out after a stone falls in frame t0 |
+Scene ideas in `projetos/coelho/mundo.py`: flickering light of a fire (`fogo_luz`), wire that snaps and falls on a car (C2), rings close up from the side (K1).
+## biblioteca/coelho2d.py: `Coelho` = dad in a pink bunny suit (class: `pulos` real two-feet hops, ears that lag behind, `orelhas` by hand, `modo` = cartoon x-ray shock with white bones), neighbours `viz1..viz8` with `povo`, `cen` man with a carrot (`cenoura`, `mao_cen` with bites), `lili` girl with pigtails (`marias`), `celular` phone that films, `tela_911` / `fone911` emergency call with `atend` the dispatcher, `fogo` cartoon flames with smoke, `arco_e` electric arc, `chispa` zap star, `pulso_fio` light running along a wire, `proibido` red no-sign with a drawing inside (`ic_pe`, `ic_carro`). `corrente_p` (current through the legs), `pata` (big paw at the edge) and `pinta` that sorts hopping people are in projetos/coelho/cena2d.py.

@@ -1,0 +1,21 @@
+# The bunny who hops away from his car (invented story, real physics and official safety advice)
+Checked 2026-12-24. Every fact is in at least two opened sources.
+- A power line on your car: stay inside and call for help. OSHA https://www.osha.gov/sites/default/files/downed_electrical_wires.pdf ("remain calm and do not get out unless the vehicle is on fire. If possible, call for help") ; Illinois Extension https://extension.illinois.edu/energy/downed-power-line-safety ("Do not get out of the vehicle until electric utility workers say it is safe to exit", "Call 9-1-1") ; ESFI https://www.esfi.org/downed-power-line-electrical-safety-downed-and-dangerous/ ("Stay in place or inside your vehicle unless you see fire or smoke")
+- Only fire gets you out; jump clear with both feet, never touch the car and the ground at the same time: OSHA ("jump completely clear, making sure that you do not touch the equipment and the ground at the same time", "Land with both feet together and shuffle away in small steps") ; Kansas Corporation Commission / ESFI https://www.kcc.ks.gov/images/PDFs/electric/ESFI-Downed-Power-Lines.pdf ; CPUC https://www.cpuc.ca.gov/-/media/cpuc-website/about-cpuc/documents/transparency-and-reporting/fact_sheets/safearoundpowerlines.pdf
+- Hop or shuffle, both are official: Tucson Electric Power https://www.tep.com/news/vehicle-safety-around-downed-power-lines/ ("either shuffle or bunny hop as far away as you can, keeping your feet as close together as possible") ; Illinois Extension video page https://extension.illinois.edu/videos/what-do-if-you-run-over-downed-power-line ("Keeping your feet together, shuffle or 'bunny hop' to safety"). Small steps without lifting the feet: OSHA, ESA.
+- 35 feet or more: KCC / ESFI ("The ground around power lines, up to 35 feet away, may be energized") ; ESFI ("Even more in wet conditions", "Warn others to stay at least 35 feet away") ; Menlo Park https://menlopark.gov/Government/Departments/Police/Emergency-preparedness/Hazards-and-emergencies/Power-outages/Downed-power-line-safety-tips
+- Rings, one foot higher than the other: OSHA ("Electricity can spread outward through the ground in a circular shape from the point of contact", "large differences in voltages") ; Texas Dept. of Insurance https://www.tdi.texas.gov/pubs/videoresource/fspowerline.pdf ("to prevent feet landing in power ripples with different voltage") ; TEP ("electricity can enter through one foot and pass through your body before exiting out the other") ; ESA https://esasafe.com/safety/powerline-safety/vehicles/ ("A downed powerline creates a voltage gradient on the ground surface")
+- A line can look dead and be alive: OSHA ("Even if electric lines are not sparking or humming, fallen electric lines can electrocute you if you touch them or the ground nearby") ; Menlo Park, KCC ("You cannot tell whether or not a power line is energized just by looking at it")
+- Feet together "almost nowhere to go": TEP ("makes it more difficult for the electrical current to pass through your body"). So the script says "almost".
+- Invented: the dad, the bunny suit, the party, the carrot. Rings with colours are a drawing: in reality nothing is visible. No "true story" tag.
+
+## Candidates, 24 Dec 2026, fifth run (views of Shorts of the last 60 days, YouTube API; 1-5 each: care / secret or danger / demand / payoff / picture)
+| Topic | Lane | Demand found | Score |
+|---|---|---|---|
+| **A power line on your car: never take a step** | dont_do_it | 12 of 12 over 160,000; best 11,112,925, 9,074,440, 3,509,382; many small channels | 5+5+5+5+5 = 25 |
+| Hidden room behind Mount Rushmore | secret_place | 11 of 12 over 23,000; best 2,518,572 | 3+5+5+4+4 = 21 |
+| Why planes dim the lights before landing | hidden_reason | 12 of 12 over 25,000, but eleven stand at 25,000-40,000; best 1,166,398 | 4+4+4+4+4 = 20 |
+| Never throw water on an oil fire | dont_do_it | 5 of 11 over 20,000; best 5,523,596 (a firefighter with real fire) | 5+5+3+4+4 = 21 |
+| Sleep with your bedroom door closed | dont_do_it | 6 of 12 over 20,000; best 503,172 | 5+4+3+5+3 = 20 |
+| Fake town on the roof of a bomber factory | secret_place | 3 of 12 over 20,000; best 66,820, the rest under 10,000 | 3+5+2+3+5 = 18 |
+Rivals only read as titles; nothing opened or copied.

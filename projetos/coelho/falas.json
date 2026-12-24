@@ -1,0 +1,19 @@
+[
+ {"id":"A","say":"One normal step could kill this man. So he hops.","vel":1.05,"pausa":0.16,"max":0.2},
+ {"id":"B","say":"You see, his daughter turns six today, and she wants a giant bunny.","pausa":0.1},
+ {"id":"C","say":"So he's driving to her party, ears and all, when a power line drops on his car.","pausa":0.14},
+ {"id":"D","say":"No sparks. No sound. So he calls 911, and reaches for the door.","tts":"No sparks. No sound. So he calls nine-one-one, and reaches for the door.","pausa":0.06,"max":0.2},
+ {"id":"D2","who":"EXAVITQu4vr4xnSDxMaL","say":"Don't touch that door!","pausa":0.12},
+ {"id":"E","say":"So he stays. And the whole street finds a giant bunny who won't get out.","pausa":0.1},
+ {"id":"F","say":"They laugh. They film. One guy brings a carrot. He waves them away. They wave back.","pausa":0.16,"max":0.2},
+ {"id":"H","say":"Then he smells smoke. Now he can't stay. And he can't walk.","pausa":0.08,"max":0.2},
+ {"id":"I0","who":"EXAVITQu4vr4xnSDxMaL","say":"Jump! Don't touch the car!","pausa":0.1},
+ {"id":"I","say":"So he jumps clear, lands on both feet, and hops. And everybody claps.","pausa":0.16},
+ {"id":"J","say":"See, that wire is still alive, and it fills the ground with rings. Ever dropped a stone in a pond? Same rings. But these bite.","pausa":0.1,"max":0.17},
+ {"id":"K","say":"One normal step, and each foot lands in a different ring. So the power goes up one leg, and down the other.","pausa":0.1},
+ {"id":"L","say":"Feet together, it has almost nowhere to go.","pausa":0.14},
+ {"id":"M","say":"So stay in, and call 911. Only fire gets you out. Then hop or shuffle, thirty-five feet or more.","tts":"So stay in, and call nine-one-one. Only fire gets you out. Then hop or shuffle, thirty-five feet or more.","pausa":0.14,"max":0.18},
+ {"id":"N","say":"And he doesn't stop. Past the carrot guy. Into the party. Over the cake.","pausa":0.1,"max":0.17},
+ {"id":"O","who":"kid","say":"Dad, you can stop.","pausa":0.12},
+ {"id":"P","say":"But he won't. Because..."}
+]
