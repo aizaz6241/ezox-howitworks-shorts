@@ -179,7 +179,7 @@
   "style": "historias",
   "title": "Never Grab the Door of a Floating Car",
   "duration": 51.9,
-  "youtube": "FAILED: Zapier upload returned 429 Too Many Requests twice (04:18 and 04:22 UTC); checked, nothing on the channel; no more tries in this run",
+  "youtube": "FAILED: Zapier upload returned 429 Too Many Requests 4 times between 09:18 and 09:50 PKT (the last two asked for by Aizaz live); checked each time, nothing on the channel",
   "tiktok": "ok (Buffer sent)",
   "instagram": "ok (Buffer sent)",
   "bucket": "dont_do_it",
