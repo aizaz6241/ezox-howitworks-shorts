@@ -112,7 +112,7 @@ def colete_g(cor=('#D8505A', '#B02838', '#7E1826', '#5A0E1A'), camisa='#FBF6EC')
 def boina(cor=('#8E8478', '#B8AC9C', '#5E564E')): return lambda c, p: plana(c, p, cor)
 def _nuca_h(c, cor, bol=None):
     """scarf or hood seen from behind"""
-    o = cur([(-.47, .22), (-.53, -.10), (-.40, -.45), (0, -.58), (.40, -.45), (.53, -.10), (.47, .22), (.22, .50), (0, .62), (-.22, .50)], True, .8); c.drawPath(o, F(cor[0], 1, gl((-.5, -.5), (.5, .4), [cor[1], cor[0], cor[2]], None))); c.save(); c.clipPath(o, doAntiAlias=True); [c.drawPath(el(x, y, .032, .032), F(bol)) for x, y in ((-.3, -.3), (0, -.42), (.3, -.28), (-.15, -.12), (.18, -.08), (-.36, .04), (.36, .08), (0, .14), (-.2, .3), (.2, .32), (0, .46))] if bol else [c.drawPath(cur([(x, -.4), (x * 1.3, 0), (x * .8, .5)]), S(.018, cor[2])) for x in (-.2, 0, .2)]; c.restore(); c.drawPath(o, S(E))
+    o = cur([(-.47, .22), (-.53, -.10), (-.40, -.45), (0, -.58), (.40, -.45), (.53, -.10), (.47, .22), (.36, .44), (.30, .62), (0, .68), (-.30, .62), (-.36, .44)], True, .8); c.drawPath(o, F(cor[0], 1, gl((-.5, -.5), (.5, .4), [cor[1], cor[0], cor[2]], None))); c.save(); c.clipPath(o, doAntiAlias=True); [c.drawPath(cur([(x, .30), (x * 1.15, .66)]), S(.018, cor[2])) for x in (-.2, 0, .2)]; [c.drawPath(el(x, y, .032, .032), F(bol)) for x, y in ((-.3, -.3), (0, -.42), (.3, -.28), (-.15, -.12), (.18, -.08), (-.36, .04), (.36, .08), (0, .14), (-.2, .3), (.2, .32), (0, .46))] if bol else [c.drawPath(cur([(x, -.4), (x * 1.3, 0), (x * .8, .5)]), S(.018, cor[2])) for x in (-.2, 0, .2)]; c.restore(); c.drawPath(o, S(E))
 def lenco_h(cor=('#F2C23E', '#FFE48A', '#B8841E'), bol='#E8503A'):
     """headscarf tied under the chin"""
     def f(c, p):

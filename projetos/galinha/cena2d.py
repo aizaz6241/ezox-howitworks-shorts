@@ -168,7 +168,7 @@ def _H2():
     T.append(Ator('ald0', [(a, (1.25, .75, z3))], {a: dict(E=(-.36, -.02), D=(.36, -.02), r=-20)}, [(a, 'sorri')], a, b, U=.60, sem=6, frente=trouxa('D'), sombra=.3))
     T.append(Ator('ald3', [(a, (-1.62, .9, z4))], {a: dict(E=(-.44, .6), D=(.70, .10), r=40)}, [(a, 'sorri')], a, b, U=.60, sem=9, sombra=.3))
     T.append(Ator('ald4', [(a, (-1.0, .85, z5))], {a: dict(E=(.10, .40, -.34), D=(.10, .40, -.34), r=150)}, [(a, 'calmo')], a, b, U=.60, sem=12, sombra=.3)); T.append(Ator('ald2', [(a, (1.0, .8, z5))], {a: dict(E=(.10, .40, -.34), D=(.10, .40, -.34), r=-150)}, [(a, 'calmo')], a, b, U=.60, sem=15, sombra=.3)); T.append(Ator('ald1', [(a, (.0, .55, z5))], {a: dict(E=(.10, .40, -.34), D=(.10, .40, -.34), r=180, ag=.3)}, [(a, 'calmo')], a, b, U=.58, sem=18, sombra=.3))
-    T.append(Ator('prof', [(a, (1.62, 1.2, z6))], {a: dict(E=(-.44, .7), D=(.62, -.40), r=-30), 1058: dict(D=(.70, -.24)), 1068: dict(D=(.62, -.50))}, [(a, 'fala')], a, b, U=.62, sem=21, sombra=.3))
+    T.append(Ator('prof', [(a, (1.36, 1.15, z6))], {a: dict(E=(-.44, .7), D=(.62, -.40), r=-30), 1058: dict(D=(.70, -.24)), 1068: dict(D=(.62, -.50))}, [(a, 'fala')], a, b, U=.62, sem=21, sombra=.3))
     for i, (n_, x) in enumerate((('cri1', -1.35), ('cri2', -.62), ('cri1', .12))): T.append(Ator(n_, [(a, (x, 1.45, z6 + .12))], {a: dict(E=(-.36, .34), D=(.36, .34), r=20), 1052 + i * 5: dict(D=(.60, -.62) if i != 1 else (.36, .34))}, [(a, ('feliz', 'dorme' if False else 'cansado', 'feliz')[i])], a, b, U=.50, sem=24 + i, sombra=0))
     return T
 def H2(Q, q):
