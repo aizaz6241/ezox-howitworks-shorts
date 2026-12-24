@@ -12,3 +12,6 @@ From the older styles (Dec 2026, about 25 videos):
 - 40-frame jobs worked: 1,503 frames in 36 jobs took about 50 min (lago needed 75). No scene had to be rendered twice, because every scene was looked at in motion (every 9th frame) before the full render.
 - Build the main object first and look at it alone. One strong 3D "actor" used in 11 of 13 scenes (old, new, without humps, only neck) carries the whole story and saves most of the building time.
 - Under water: use the clip key `ar` for the murk and draw light beams in 2D (`feixe2d`); a 3D beam disappears behind the murk. Leave `ESP`-style small text to `letra_m`, tiny font sizes space the letters badly. In cena2d.py never use the drawing helper F when there is a scene F: use `cheio`.
+2026-12-24, topics (owner: "the topics are useless, I would not watch it myself"; checked with data, he is right):
+- Better animation did not lift the ceiling: lago 914, nessie 1,173 views after a day, same as the old styles. The kind of topic is the ceiling. Data in `topicos_dados.md`, new rules in RUNBOOK section 1.
+- Mistake in the old scoring: it asked "is it surprising and can we show it", never "why should the viewer care". Both videos were about a stranger's problem 40-50 years ago.

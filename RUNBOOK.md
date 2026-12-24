@@ -8,18 +8,32 @@ Everything lives on branch `historias`. `engine/` is an adapted copy of "Histór
 `git clone -b historias https://github.com/aizaz6241/ezox-howitworks-shorts /home/claude/hist && cd /home/claude/hist && bash tools/setup.sh`
 Then read, before writing anything: this file, `LIBRARY.md`, `APRENDIZADOS.md`, and ALL files of `projetos/lago/` (the reference). For small details read `engine/motor/*.py`.
 
-## 1. Topic (the story is most of the views)
-- **True stories that sound fake.** The viewer must think "no way", understand it in one second, and want the answer. Not something everybody has seen in every other Short, not obscure trivia nobody cares about, nothing dry.
-- Must have: ONE giant strange object or event that fills frame 1 (a giant object in frame 1 is the only thing that ever doubled views), stakes that grow, a funny human side, a surprising but satisfying end. Nobody famous and alive, no politics, religion or wars of today, no gore; pick stories where the ending is not a tragedy.
-- Vary it: engineering, nature, inventions, animals, weird history, disasters without victims. Never the same kind twice in a row, never a title already in `log.json`.
-- List 6 candidates, score 1-5 each: visible in frame 1 / "no way" factor / stakes and comedy / payoff with a number / can we show it beautifully with what is in LIBRARY.md plus a few new pieces. Make the highest.
-- `temas_antigos.txt` lists even older topics: do not repeat those either.
-- Ideas not used yet (verify first): the Pig War of 1859 (a sample was made, never posted; pieces ready in `biblioteca/porco2d.py`); the Dutch warship disguised as a tropical island (1942); beavers dropped by parachute in Idaho (1948); Chicago lifting whole hotels with the guests inside (1850s); the baboon who worked as a railway signalman; the exploding whale of Oregon (1970); 28,000 rubber ducks lost at sea; the inflatable tanks of the Ghost Army; moving the Cape Hatteras lighthouse; the day Sweden switched sides of the road (1967); the Arctic town where the sun is a mirror.
-- Done already: Lake Peigneur (lago), the Loch Ness film monster (nessie).
-- Research: 2-3 searches, then open the pages. Every fact and number must be in at least two sources; write them in `projetos/<slug>/fontes.md`. If sources differ, use the safe wording. Dialogue lines belong to unnamed cartoon characters.
+## 1. Topic (this decides the views. Owner, 2026-12-24: the style is good, the topics were boring and useless: "I would not watch it myself")
+**What the numbers say (24 Dec 2026, read `topicos_dados.md`).** 22 of our Shorts: median 1,042 views, none over 2,469. Channels with the SAME look and the SAME kind of topic ("a strange thing that happened once to someone") have the same ceiling: median 1,333 and 1,462; one of them made our lake story and got 1,402. Channels with a similar look but topics that concern the viewer or open a secret get 30,000 to millions, also when they are weeks old. So "true story that sounds fake" is NOT enough.
+
+**The test. A topic must pass all four, or it is thrown away:**
+1. **"Why should I care?"** in one second, for someone who knows nothing about it. It is about YOU (your car, house, body, dog, plane seat), or it opens something SECRET (a hidden place, a hidden trick, a reason nobody told you). A curiosity about a dead stranger, an old film, a lake or an experiment fails.
+2. **An open question in the title** that cannot be guessed, and a payoff the viewer can repeat to a friend or use one day.
+3. **Frame 1 shows a person in trouble or a door that is opening**, not only a big object.
+4. **Proven demand.** `youtube_make_api_get_request` on https://www.googleapis.com/youtube/v3/search (part snippet, type video, videoDuration short, order viewCount, publishedAfter = today - 60 days, relevanceLanguage en, regionCode US, maxResults 12, q = the topic), then /youtube/v3/videos (part statistics,snippet) for the views. Pass = at least 3 different small channels over 20,000 on that topic or the same shape of topic. Everything under 5,000 = drop it. If the topic is crowded, keep the shape and change the subject. Never copy a script, title or picture of another video. These reads are free of Zapier tasks; use at most 8 searches a run.
+
+**Three lanes, take turns (write the lane in log.json as `bucket`):**
+- `secret_place`: a hidden door, room, tunnel, city, a building that is not what it looks like. True places only.
+- `dont_do_it`: "If X happens, DON'T do Y": the thing everybody does by instinct is wrong, here is why and what works. Only official safety advice (government, fire service, aviation, Red Cross), two sources; nothing medical that needs a doctor; the correct action must be said clearly before the loop line.
+- `hidden_reason`: why an everyday or old thing is made in that strange way, with a trick or a trap inside it.
+A one-off old story is allowed only if it sits inside one of these lanes.
+
+**Bank (verify facts and demand first, cross out when used):**
+secret_place: the man who broke his basement wall and found a city for 20,000 people (Derinkuyu); the fake houses in London with nothing behind the doors (Leinster Gardens); the fake town built on the roof of a bomber factory (Boeing, Seattle); the hidden room behind Lincoln's head (Mount Rushmore); the station under New York that trains still pass but nobody may enter (old City Hall).
+dont_do_it: your car goes into water; you fall through ice; pan on fire in the kitchen; you step in quicksand; your hair stands up in a storm.
+hidden_reason: the tiny hole in every plane window; why ships have a big nose under the water; why old castles hide a trap in the stairs (check, historians disagree); why trains throw sand on the rails.
+
+- List 6 candidates from at least two lanes, score 1-5: care in one second / secret or danger / demand found (write the numbers) / payoff you can use or repeat / can we show it beautifully. Make the highest; write the table in `projetos/<slug>/fontes.md`.
+- Nobody famous and alive, no politics, religion or wars of today, no gore. Never a title already in `log.json` or a topic in `temas_antigos.txt`. Done in this style: lago, nessie.
+- Research: 2-3 searches, then open the pages. Every fact and number in at least two sources, in `fontes.md`. If sources differ, use the safe wording. Dialogue lines belong to unnamed cartoon characters.
 
 ## 2. Script: 40-60 s, 105-140 words, `projetos/<slug>/falas.json`
-- **Line 1 is the whole story in under 3 s**, max 8 words, a statement, starting with a clear hard word ("One pizza-sized hole swallowed an entire lake."). No "A ..." opening (it was heard as "Behold").
+- **Line 1 is the danger or the secret in under 2.5 s**, max 8 words, starting with a clear hard word, about YOU or about something hidden ("Your car just hit the water. Don't open the door."). 46 % of viewers swipe away in the first seconds (Studio, Dec 2026): line 1 and frame 1 have to be rewritten until a stranger would stop. No place names, dates or names in the first 5 s. No "A ..." opening (it was heard as "Behold").
 - Then a **dopamine loop**: every 3-4 s a new place, number, twist or joke. Set the scene in a few dry funny words ("Ten feet deep. Very, very boring."), problem, "But right under that lake...", it grows, it gets absurd, the human question ("And the miners?"), one last surprise.
 - 2 very short character lines (2-4 words, comic timing, own voice and lip-sync).
 - **Ending loops**: the last line is an open phrase that line 1 completes ("All because of..." -> "One pizza-sized hole..."), and the last picture matches the first one. Aizaz loves this; keep it every time.
@@ -59,6 +73,6 @@ Thumbnail: `$PY tools/thumbnail.py --frame <best clean frame from _k> --font eng
 `tools/publica.sh projetos/<slug>` prints the two public links (both must show 200).
 
 ## 7. Log and learn
-Mondays and Thursdays only: one YouTube Analytics read through Zapier (`youtube_make_api_get_request`, url https://youtubeanalytics.googleapis.com/v2/reports, querystring {"ids":"channel==MINE","startDate":"<today - 45 days>","endDate":"<today>","dimensions":"video","metrics":"views,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained","sort":"-views","maxResults":"50"}); save it as `yt_report_latest.json`, match the video ids with `log.json` (numbers lag 2-3 days). Data decides HOW (hook shape, pace, first picture, length), never narrows the topics. If it fails, go on without it.
+Mondays and Thursdays only: one YouTube Analytics read through Zapier (`youtube_make_api_get_request`, url https://youtubeanalytics.googleapis.com/v2/reports, querystring {"ids":"channel==MINE","startDate":"<today - 45 days>","endDate":"<today>","dimensions":"video","metrics":"views,engagedViews,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained","sort":"-views","maxResults":"50"}); save it as `yt_report_latest.json`, match the video ids with `log.json` (numbers lag 2-3 days). Compare the three lanes by engagedViews/views (about 50 % now; aim for 65 %+) and by views. After 9 videos in the new lanes: drop the worst lane, double the best one, and write it here. If it fails, go on without it.
 The log date is the Asia/Karachi date on which the run STARTED, even when the upload happens after midnight.
 Append to `log.json` (same fields as the last entry), add 1-3 honest lessons to `APRENDIZADOS.md`, add new pieces to LIBRARY.md, commit and push to `historias`.
