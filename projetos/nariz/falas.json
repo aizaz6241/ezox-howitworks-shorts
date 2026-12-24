@@ -1,0 +1,20 @@
+[
+ {"id":"A","say":"This man welded a giant nose onto his ship. On purpose.","vel":1.03,"pausa":0.18,"max":0.24},
+ {"id":"B","say":"You see, two ships are racing across the ocean, and the loser gets scrapped.","pausa":0.1},
+ {"id":"C","say":"The other ship is sharp as a knife. His looks like it has a cold.","pausa":0.08,"max":0.17},
+ {"id":"C2","who":"boss","say":"It's a ship, not a clown!","pausa":0.12},
+ {"id":"D","say":"So the whole harbor bets on the Knife, and they call his the Clown.","pausa":0.12},
+ {"id":"E","say":"Day one, the Knife is winning. Day two, still winning. And he just waves.","pausa":0.12,"max":0.2},
+ {"id":"F","say":"But the faster the Knife goes, the harder the sea pushes back. So it burns more coal.","pausa":0.12,"max":0.16},
+ {"id":"G","say":"Day three, the coal is gone. Day four, the chairs. Day five, the captain's bed.","pausa":0.06,"max":0.18},
+ {"id":"G2","who":"miner","say":"Not the pillow!","pausa":0.2},
+ {"id":"H","say":"Almost home, the Knife goes quiet. Nothing left to burn.","pausa":0.3,"max":0.24},
+ {"id":"I","say":"And out of the fog comes a big, red nose.","pausa":0.2},
+ {"id":"J","say":"Here's the trick. Every ship makes a wave, and has to push it all the way.","pausa":0.1,"max":0.17},
+ {"id":"K","say":"His nose makes a second wave, just a little earlier. One goes up, one goes down, and they cancel out.","pausa":0.12,"max":0.17},
+ {"id":"K2","say":"Ever put on headphones, and the whole plane just disappeared? Same trick.","pausa":0.12,"max":0.18},
+ {"id":"L","say":"Today, almost every giant ship hides one underwater.","pausa":0.14},
+ {"id":"M","say":"So the Clown throws them a rope.","pausa":0.06},
+ {"id":"M2","who":"JBFqnCBsd6RMkjVDRZzb","say":"Need a tow?","pausa":0.18},
+ {"id":"N","say":"And the next morning, the whole harbor is at his door. Because..."}
+]
