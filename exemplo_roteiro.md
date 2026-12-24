@@ -1,4 +1,4 @@
-# Model script in the eight-beat shape (written by us, 2026-12-24; not produced yet)
+# Model script in the eight-beat shape (written by us, 2026-12-24; produced the same day as `projetos/nariz`, do not use it again, only the shape)
 Topic: why big ships have a round "nose" under the water (bulbous bow). Lane: hidden_reason. Invented story, real science: check the facts in two sources before using it.
 
 1. This shipbuilder bolted a giant steel nose onto his ship. Underwater. On purpose.

@@ -57,3 +57,20 @@ Scene ideas in `projetos/carro/mundo.py`: lake with a hole for a cabin `lago_fur
 | `nuvens(list, vel)`, `ceu_por`, `clona`, `almof` | drifting 3D clouds, sunset sky, copy a piece with shared meshes (cheap), soft box |
 Scene ideas in `projetos/aviao/mundo.py`: `aviao_cortado` = the plane cut open with cabin, bedroom, stairs and hold in one picture (L1, M1, N1).
 ## biblioteca/aviao2d.py: `eu` (yellow hoodie), `vizinho`, crew `aero1..3` `com1` `com2`, `pij` (pajamas), `senh`, `guri`, `corr`; `Ator` that knows its face (`s.p`); `senta(name, x, y, ...)` sits somebody in a seat with legs; `mascara_o` sleeping mask, `manta` blanket up to the chest, `balao` thought cloud with a drawing inside (`vaso`, `cob_ic`, `monstro`), `paraquedas`, `zzz`, `dorme2d` sleeping head from the side, `tique` tick or cross, `frio` shiver lines. Arm targets with three numbers are (out, forward, UP from the neck): crossed arms need a negative last number.
+
+## biblioteca/navio3d.py (steamships, sea, harbour) - `from navio3d import *` also gives aviao3d, carro3d, loch3d, pecas3d. Numbers in `navio_medidas.py` (hull shape `meia`, `proa`, `conves`)
+| Piece | What it is |
+|---|---|
+| `navio_v(p, rot, tipo, rosto)` | whole 40 m steamship from any side, keel to funnels: `'faca'` = black, sharp bow, two funnels; `'nariz'` = teal, big red nose, striped funnel, `rosto` = clown face painted on the right side |
+| `casca(..., x0, x1)`, `nariz_v`, `decal` | hull skin (whole or cut), red steel bulb with seams and rivets, painted patch that follows the hull |
+| `cargueiro` | giant container ship with the same nose |
+| `mar(q0, q1, vel, amp, navios=((ship, foam),))` | sea with real moving waves; foam lines follow each ship |
+| `onda_proa(v, h, cresce=)` | wall of water round a bow; `balanco` = ship that rolls (people on deck: `pose_b`, `pe` at the end of projetos/nariz/plano.py) |
+| `corte_mar(yc, q0, q1, vel, h)` | sea cut open with a surface that changes shape: h(x, q); tint with `agua_c` |
+| `doca(c, giro, tipo, rosto)`, `obra` | dry dock with the ship on blocks, scaffold |
+| `cais(q0, q1, giro, z=)` | stone harbour quay with bollards, tyres, lighthouse; `armazem`, `guindaste`, `farol_t` |
+| `caldeiras(q0, q1, carvao)` | boiler room with two furnaces, coal heap that gets smaller |
+| `sucata` | ship breaking beach: half a ship with its ribs out |
+Thick fog: `nublado` + `neblina_` in projetos/nariz/mundo.py (fog inside the materials; the clip key `ar` leaves white rims round far things).
+## biblioteca/navio2d.py: `heroi` (goggles on a cap), `patrao` (bowler), `capk` (white captain's hat), stokers `fog1` `fog2`, `pintor`; `solda` welding light with sparks, `tocha`, `travesseiro` hugged pillow, `pa_c` shovel, `lenco`, `fones` headphones, `fumaca` funnel smoke with wind, `gaivota`, `corda2` rope, `agua_c` cut water, `curva_m` fat wave line, `seta_v` up / down arrow with a word, `ruido_o` noise waves, `brilho_m` glint. Three-number arm targets count OUTWARDS for both hands (left hand too).
+`tools/so2d.sh PROJECT SCENE FRAMES` redraws only the 2D side of test frames in 1 second.
