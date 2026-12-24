@@ -21,3 +21,8 @@ From the older styles (Dec 2026, about 25 videos):
 - One good hero prop (a car you can see into) carried 12 of 17 scenes. Give car, phone and window corners one shared pose function (`no_carro`) and the 2D people sit right in every scene. Actors who sit need `extra=dict(pernas=[])`, or their legs hang under the car.
 - 17 scenes with 7 places work as well as 13 places; 48 render jobs took 80 minutes. The lake cut open (`tanque` + `agua2d`) shows above and below the water in one picture: use it again.
 - Numbers of 24 Dec (45 days): best Popsicle kid 2,460 views (56 % stayed), best stay Sun 59 %, weakest of the finished ones He Sold a Country 204. Loop endings still give the longest watching (train cat 197 %, dog walk 131 %, Sun 130 %).
+2026-12-24, aviao (fourth video in this style, first secret_place and first `mystery`):
+- The YouTube upload through Zapier worked on the first try about 5 hours after the 429 of the carro run: it was a passing limit, not our file. The carro video is still missing on YouTube.
+- One place built well (plane cabin) gave 13 of 16 scenes, and cutting the same place open gave the reveal: cabin, bedroom, stairs and hold in one picture. Copies that share meshes (`clona`) keep hundreds of seats and bins cheap (47 jobs, about 85 minutes, no scene rendered twice).
+- Never let a queue of people walk between the lens and the hero: they came in from the side, so frame 1 keeps his scared face free. Clean plastic walls need their own material (`_liso`), the automatic dirt made the ceiling look rusty.
+- Two actor traps: arms with three numbers count UP from the neck (crossed arms need a negative last number), and a standing head goes through low ceilings, so check base height + 1.55 m.

@@ -45,3 +45,15 @@ Scene ideas in `projetos/nessie/mundo.py`: water cut face `face_agua` + `tampo` 
 `carro_medidas.JAN` = window corners, `carro2d_num.no_carro(pose, p)` = car coordinates to world (also in 2D).
 Scene ideas in `projetos/carro/mundo.py`: lake with a hole for a cabin `lago_furo`, shore seen from the water `margem`, wood road `estrada`, lake cut open `tanque` (above and below the water in one picture), door in a water wall (K), house cut open in a storm (L, `ceu_cinza`), church `igreja` with pews, coloured windows and carpet.
 ## biblioteca/carro2d.py: `noivo`, `padrinho`, `noiva` (with `veu`, `noivinha`, `buque`), `bombeiro`; `vidro_c` window glass that winds down, `crono` countdown, `agua2d` tint for the cut water, `empurra` pushing arrow, `tela_fone` / `fone_mao` phone with a face, `motor_rx` x-ray engine, `pinga` drips, `poca` puddle, `camada_z` drawing hidden by nearer things, `lugar` seat inside a moving car (give the actor `extra=dict(pernas=[])`). `lista` (tick list) is in `projetos/carro/cena2d.py`.
+
+## biblioteca/aviao3d.py (big twin-aisle plane, inside and outside) - `from aviao3d import *` also gives all of carro3d, loch3d, pecas3d. Numbers in `aviao_medidas.py`
+| Piece | What it is |
+|---|---|
+| `cabine(filas, y0, sem_meio, sem_esq, sem_alca, aberta, corte)` | whole cabin: carpet, oval windows with dusk, seats, curved bins with handles, reading lamps, ceiling lights. `sem_meio` / `sem_esq` = rows left out so the lens can stand there; `sem_alca` = bins without handle; `aberta(q)` opens that bin |
+| `parede_fundo(abre)` | back wall with the closet door (opens with `abre(q)`), coats inside, keypad `teclado` |
+| `assento`, `janela`, `porta_bin`, `corpo_bin`, `psu`, `carrinho`, `cobertor`, `cabides` | single seat, window, bin door and box, lamp panel, food trolley, folded blanket, coats on a rail |
+| `sotao`, `escada`, `porao` | hidden bedroom with eight beds and a trapdoor, steep stairs, hold full of suitcases |
+| `fuselagem(yj, xc, tampa)`, `asas` | whole white and coral plane; `yj` cuts a hole in the side, `tampa(q)` slides the two skin panels away; `yj=None` = closed plane |
+| `nuvens(list, vel)`, `ceu_por`, `clona`, `almof` | drifting 3D clouds, sunset sky, copy a piece with shared meshes (cheap), soft box |
+Scene ideas in `projetos/aviao/mundo.py`: `aviao_cortado` = the plane cut open with cabin, bedroom, stairs and hold in one picture (L1, M1, N1).
+## biblioteca/aviao2d.py: `eu` (yellow hoodie), `vizinho`, crew `aero1..3` `com1` `com2`, `pij` (pajamas), `senh`, `guri`, `corr`; `Ator` that knows its face (`s.p`); `senta(name, x, y, ...)` sits somebody in a seat with legs; `mascara_o` sleeping mask, `manta` blanket up to the chest, `balao` thought cloud with a drawing inside (`vaso`, `cob_ic`, `monstro`), `paraquedas`, `zzz`, `dorme2d` sleeping head from the side, `tique` tick or cross, `frio` shiver lines. Arm targets with three numbers are (out, forward, UP from the neck): crossed arms need a negative last number.
