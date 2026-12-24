@@ -1,0 +1,18 @@
+[
+ {"id":"A","say":"This barber got rich by giving coins a shave.","vel":1.03,"pausa":0.18,"max":0.22},
+ {"id":"B","say":"You see, every coin in town is solid silver. So he shaves a tiny bit off the edge, and spends it like nothing happened.","pausa":0.12},
+ {"id":"C","say":"Nobody notices. And the tiny bits add up.","pausa":0.12,"max":0.18},
+ {"id":"D","say":"First month, silver spoons. Second month, a silver bathtub. Third month? A silver toilet.","pausa":0.18,"max":0.2},
+ {"id":"E","say":"But the coins keep shrinking. And one morning, the king looks at his own face.","pausa":0.14},
+ {"id":"E2","who":"boss","say":"Where are my ears?","pausa":0.14},
+ {"id":"F","say":"So his guards search the whole town. Under the beds. Inside the beards. Nothing.","pausa":0.16,"max":0.2},
+ {"id":"G","say":"But the girl who makes the coins isn't looking for a thief. She just changes one tiny thing.","pausa":0.2},
+ {"id":"H","say":"Next day, the barber gets a shiny new coin. Same king, same silver. One quick shave.","pausa":0.16,"max":0.18},
+ {"id":"I","say":"He pays for his bread. And the whole bakery goes quiet.","pausa":0.34,"max":0.2},
+ {"id":"I2","who":"miner","say":"It's just a trim!","pausa":0.16},
+ {"id":"J","say":"Because the new coins have little lines around the edge. Shave them off, and everybody sees it.","pausa":0.14},
+ {"id":"K","say":"Ever run your thumbnail around a quarter? Those lines aren't decoration. They're a burglar alarm.","pausa":0.14,"max":0.18},
+ {"id":"L","say":"The silver is long gone. The alarm is still on.","pausa":0.16,"max":0.18},
+ {"id":"M","say":"And the toilet? The king melted it into money. So wash your hands.","pausa":0.18,"max":0.22},
+ {"id":"N","say":"And every quarter in your pocket still has those lines, because..."}
+]
