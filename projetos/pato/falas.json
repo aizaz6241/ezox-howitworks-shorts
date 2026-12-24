@@ -1,0 +1,18 @@
+[
+ {"id":"A","say":"This man is swimming to the beach, and he's moving backwards.","vel":1.05,"pausa":0.18,"max":0.16},
+ {"id":"B","say":"Ten minutes ago, he just wanted a quiet swim with his giant duck.","pausa":0.12,"max":0.14},
+ {"id":"C","say":"But it's packed, and every wave slaps him in the face.","pausa":0.14,"max":0.14},
+ {"id":"D","say":"Then he finds it. One smooth, flat strip of water. No waves. No people.","pausa":0.06,"max":0.2},
+ {"id":"D2","who":"miner","say":"All mine!","pausa":0.12},
+ {"id":"E","say":"And it gets better. He doesn't even paddle. The duck glides all by itself.","pausa":0.12,"max":0.18},
+ {"id":"F","say":"He closes his eyes. It gets quiet. Too quiet.","pausa":0.16,"max":0.26},
+ {"id":"G","say":"He opens one eye. The beach is the size of a postcard.","pausa":0.14,"max":0.24},
+ {"id":"H","say":"So he falls off, and he swims. One minute. Two. Three. And the beach gets smaller.","pausa":0.12,"max":0.2},
+ {"id":"I","say":"Then the lifeguard yells the last thing he expects.","pausa":0.08},
+ {"id":"I2","who":"boss","say":"Stop swimming!","pausa":0.18},
+ {"id":"J","say":"See, all the water those waves push in has to get back out. So it rushes through a gap in the sand, like a river.","pausa":0.12,"max":0.14},
+ {"id":"K","say":"Ever pulled the plug in a bathtub? That calm little strip was the drain.","pausa":0.14,"max":0.2},
+ {"id":"L","say":"It can be faster than an Olympic swimmer. But it's narrow, and it pulls you out, not down.","pausa":0.12,"max":0.14},
+ {"id":"M","say":"So don't fight it. Float. Wave for help. Then swim sideways, along the beach, until it lets you go.","pausa":0.16,"max":0.2},
+ {"id":"N","say":"He crawls out, alive. Then he looks back. And there's his duck, in that calm, empty water. So, ten minutes later...","max":0.2}
+]
