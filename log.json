@@ -171,5 +171,23 @@
   "experiment": "giant monster face lit by a robot in frame 1; underwater scenes with murk and light beams; year counter 1969-2016 in the last scene; last frame equals first frame; 13 scenes in 42.5 s",
   "review": "REVIEW OK",
   "run": "manual, posted 19:31 PKT"
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "carro",
+  "story": "Invented story: a groom late for his wedding follows his phone's shortcut into a lake. Door, phone call and waiting all fail; belt, window, kids, you. Real physics and official advice (Minnesota DPS manual, NHTSA paper)",
+  "style": "historias",
+  "title": "Never Grab the Door of a Floating Car",
+  "duration": 51.9,
+  "youtube": "FAILED: Zapier upload returned 429 Too Many Requests twice (04:18 and 04:22 UTC); checked, nothing on the channel; no more tries in this run",
+  "tiktok": "ok (Buffer sent)",
+  "instagram": "ok (Buffer sent)",
+  "bucket": "dont_do_it",
+  "shape": "you_are_there",
+  "hook": "Your car is floating. In one minute, it won't.",
+  "experiment": "first video in the new lanes: danger to YOU, demand checked (11 of 11 rival Shorts over 23,000 views); second person story with a running countdown; phone as a character with the last laugh; 17 short scenes in 51.9 s; loop: the car jumps into the first frame",
+  "review": "REVIEW OK",
+  "run": "manual, TikTok and Instagram posted 09:22 PKT",
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/6c5f0364419845aecbc0d5c5058d5a232d66808b/short.mp4"
  }
 ]

@@ -25,11 +25,11 @@ A one-off old story is allowed only if it sits inside one of these lanes.
 
 **Bank (verify facts and demand first, cross out when used):**
 secret_place: the man who broke his basement wall and found a city for 20,000 people (Derinkuyu); the fake houses in London with nothing behind the doors (Leinster Gardens); the fake town built on the roof of a bomber factory (Boeing, Seattle); the hidden room behind Lincoln's head (Mount Rushmore); the station under New York that trains still pass but nobody may enter (old City Hall).
-dont_do_it: your car goes into water; you fall through ice; pan on fire in the kitchen; you step in quicksand; your hair stands up in a storm.
+dont_do_it: ~~your car goes into water~~ (used 2026-12-24); you fall through ice; pan on fire in the kitchen; you step in quicksand; your hair stands up in a storm.
 hidden_reason: the tiny hole in every plane window; why ships have a big nose under the water; why old castles hide a trap in the stairs (check, historians disagree); why trains throw sand on the rails.
 
 - List 6 candidates from at least two lanes, score 1-5: care in one second / secret or danger / demand found (write the numbers) / payoff you can use or repeat / can we show it beautifully. Make the highest; write the table in `projetos/<slug>/fontes.md`.
-- Nobody famous and alive, no politics, religion or wars of today, no gore. Never a title already in `log.json` or a topic in `temas_antigos.txt`. Done in this style: lago, nessie.
+- Nobody famous and alive, no politics, religion or wars of today, no gore. Never a title already in `log.json` or a topic in `temas_antigos.txt`. Done in this style: lago, nessie, carro (sinking car).
 - Research: 2-3 searches, then open the pages. Every fact and number in at least two sources, in `fontes.md`. If sources differ, use the safe wording. Dialogue lines belong to unnamed cartoon characters.
 
 ## 2. Script: 50-60 s, 160-195 words, `projetos/<slug>/falas.json`

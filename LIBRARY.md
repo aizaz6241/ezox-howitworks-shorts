@@ -34,3 +34,14 @@ Props: `pizza`, `mao_pizza`, `vara` (fishing rod). Effects: `espirro` splash, `m
 | `varrido`, `catm`, `esfera`, `tomba`, `fundo_cor` | sweep an ellipse along a curve (animals, necks), smooth curve, ball, animate by function, flat background |
 Scene ideas in `projetos/nessie/mundo.py`: water cut face `face_agua` + `tampo` (B, H, L), boat cabin with monitor (D), theatre stage with curtains (E), studio with painted backdrop and glass tank (K), submarine cut open (L).
 2D pieces added to elenco2d: `cient`, `cient2` scientists, `diretor`; `peixe`/`nada` cartoon fish; `feixe2d` beam, `neve` drifting specks, `bolhas`, `circulo` red ring, `seta` arrow, `pelicula` film strip, `clarao` flash; hand props `megafone`, `claquete`, `maquina`, `pincel`, `martelo_m`, `prancheta`, `tem_caneca`; `letra_m` for text at small scales.
+
+## biblioteca/carro3d.py (cars, church-side story) - `from carro3d import *` also gives all of loch3d and pecas3d
+| Piece | What it is |
+|---|---|
+| `carro(p, rot, cor, cor2, fita)` | red 1950s car you can see into: opening doors, cranks, dashboard, radio, seats, chrome, wedding ribbon. x = front, y = left (driver), z = 0 under the wheels. Returns root + dict(porta, portd, man, rodas, volante) |
+| `porta_c`, `roda_c`, `paralama`, `anda_rodas` | single car door with crank, whitewall wheel, fender, wheel spin |
+| `bombeiro` | fire engine with blinking beacons, ladder, lockers |
+| `telefone` | phone on a dashboard mount (screen drawn in 2D with `tela_fone`) |
+`carro_medidas.JAN` = window corners, `carro2d_num.no_carro(pose, p)` = car coordinates to world (also in 2D).
+Scene ideas in `projetos/carro/mundo.py`: lake with a hole for a cabin `lago_furo`, shore seen from the water `margem`, wood road `estrada`, lake cut open `tanque` (above and below the water in one picture), door in a water wall (K), house cut open in a storm (L, `ceu_cinza`), church `igreja` with pews, coloured windows and carpet.
+## biblioteca/carro2d.py: `noivo`, `padrinho`, `noiva` (with `veu`, `noivinha`, `buque`), `bombeiro`; `vidro_c` window glass that winds down, `crono` countdown, `agua2d` tint for the cut water, `empurra` pushing arrow, `tela_fone` / `fone_mao` phone with a face, `motor_rx` x-ray engine, `pinga` drips, `poca` puddle, `camada_z` drawing hidden by nearer things, `lugar` seat inside a moving car (give the actor `extra=dict(pernas=[])`). `lista` (tick list) is in `projetos/carro/cena2d.py`.
