@@ -38,3 +38,9 @@ From the older styles (Dec 2026, about 25 videos):
 - One beach built once (sea with real breakers + 2D people that read the same wave numbers) gave 21 of 22 scenes. A dolly zoom (lens gets wider while the camera comes closer) shows "the beach gets smaller" without moving anything.
 - Keep music and cheers off short, soft words at the end of a phrase ("alive"): the listening test heard "fly" until the fanfare came one second later.
 - Numbers of 24 Dec (third read): nothing new yet, still Popsicle kid 2,460 views and 56 % stayed; best stay Sun 59 %.
+
+2026-12-24, moeda (first `trick_falls`, hidden_reason):
+- Zoom is the cheapest quality gain: the first test frames had small people and too much floor. One table `ZOOM` in plano.py multiplied the lens of every scene by 1.2 to 1.6 after the first look. Aim for a head of about a quarter of the picture width.
+- One macro set (`bancada` + coin on a stand + somebody behind) carried 6 of 29 scenes. Edge pieces that disappear one by one (`corta`, `some`) show shaving without any simulation. Check soft things inside a hull (foam in the tub) against the outer wall from outside: two balls poked through and had to be painted out of the finished frames.
+- The queue rule above held again (pato, then elevador were rendering): waiting cost about 75 minutes. Look at finished frames early, so a redo can go in before another run starts. Never commit trabalho.json together with the log.
+- Analytics of 24 Dec (third read of the day): no new numbers; the videos in this style are not in it yet.

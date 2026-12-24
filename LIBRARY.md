@@ -100,3 +100,19 @@ Scene ideas in `projetos/elevador/mundo.py`: car stands still and the building r
 | `banheiro(q0, q1, abre)` | tiled bathroom, claw-foot tub, water that starts to whirl with `abre(q)`; `louca` clean enamel, `branco_t` white painted wood |
 Scene ideas in `projetos/pato/mundo.py`: looking out to sea (`base_p(c)`), looking back to the beach (`tras=True`, use the clip key sol=SOLB), from above (`vista`), giant plug on a chain (K2). If the lens looks along the shore (+x) use `morro=False`, the far hills end there.
 ## biblioteca/praia2d.py: `banh` (striped swimsuit hero, `creme` on the nose), `salva` lifeguard, `olimp` swimmer with cap and `medalha_o`, `ban0..ban9` `guri2` bathers; `nadador` + `pinta_nado` = front crawl with foam and splashes, `banhista` + `na_agua` bathers in the waves, `na_areia` people on the sand, `monta` rider in the duck, `boiando` floating on the back, `anel_agua` foam ring, `respingo` splash that does not hide the face, `cartao` postcard frame round a piece of the world, `pato_ic` duck drawing, `medida_h` measuring line with the word above, `bolha_z` foam hat, `tampinha` bath plug on a chain.
+
+## biblioteca/moeda3d.py (coins, barber shop, bakery, king, old street, mint) - `from moeda3d import *` also gives carro3d, loch3d, pecas3d
+| Piece | What it is |
+|---|---|
+| `moeda(p, rot, s, R, linhas, rosto)` | big detailed coin facing -y: `rosto` 'rei' (king with ears) or 'aguia' (modern, 25); `R` < 1 = shaved; `linhas` True = lines round the edge, 'liso' = smooth edge, both in 24 arcs that `some` can hide one by one |
+| `prata`, `PRATA`, `PRATA2`, `PRATA3` | cartoon silver with bright band and tarnish (normal, dark field, fresh cut) |
+| `pilha`, `monte_m`, `aparas`, `suporte` | stack of coins, heap of coins, heap of silver curls, brass stand |
+| `barbearia`, `cadeira_b`, `poste_b`, `capa_b`, `espuma_b`, `frasco`, `bancada` | barber shop, chair, turning pole, striped cape, lather, bottles, work bench for close-ups |
+| `padaria`, `pao` | bakery with counter, shelves, brick oven; four kinds of bread |
+| `sala`, `janela_r`, `casa_b` | plain room with floor, walls, cornice; daylight window; rich living room (`cor` = damask wall) |
+| `banheira`, `privada` | silver claw-foot bathtub, silver high-tank toilet (`claro` = light parts, for dark rooms) |
+| `trono`, `coroa3` | throne room with carpet and banners, gold crown |
+| `sobrado`, `rua` | half-timbered house, cobbled old street |
+| `oficina`, `prensa`, `cadinho` | mint hall with furnace, screw press that turns, pot of melted silver on a fire |
+| `cofre`, `mesa_cafe` | dark museum room with red alarm lamps, modern cafe table in a city |
+## biblioteca/moeda2d.py: `barb` barber, `reiz` king (with `orelhas` ears), `pade` baker, `moca` mint girl with goggles, `barbudo` + `barbao` huge beard, `ladrao` + `mascara_l` burglar; `navalha` razor, `rei_m` / `mao_moeda` coin in 2D and in the hand, `colher` giant spoon, `jornal` newspaper; `raspas` falling silver curls, `polegar` giant hand with thumb, `fantasma` ghost, `fedor` stink lines, `raios` holy rays. `lamina` (razor on an edge with its hand) and `_roda` (wheel tool) are in projetos/moeda/cena2d.py.

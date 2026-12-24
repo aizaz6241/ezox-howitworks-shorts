@@ -35,7 +35,7 @@ def D1():
     p = PRATA(); caixa('quad', (2.1, .06, 1.15), (.85, 2.34, 2.05), mat('quadv', '#2E5A6E', rug=.9), bis=.02); INT.moldura((.85, 2.32, 2.05), 2.1, 1.15, .09)
     for i in range(6): x = .02 + i * .33; o = esfera('cv', (.105, .03, .15), (x, 2.24, 2.36), p, None, 20); tubo('cb', [(x, 2.24, 2.22), (x, 2.23, 1.95), (x, 2.24, 1.68)], .026, p, 12); esfera('cf', (.045, .03, .05), (x, 2.24, 1.65), p, None, 14)
 def D2():
-    casa_b(*Q_('D2'), cor='damasco_cl'); banheira((0, .2, .03), 1.15); r = rg(3); [esfera('esp', r.uniform(.07, .13), (.80 * r.uniform(-1, 1), .2 + .36 * r.uniform(-1, 1), .90 + r.uniform(-.02, .07)), mat('espuma', '#FFFFFF', rug=.5, emi=.10), None, 14) for _ in range(46)]
+    casa_b(*Q_('D2'), cor='damasco_cl'); banheira((0, .2, .03), 1.15); r = rg(3); [esfera('esp', r.uniform(.07, .115), (lambda a, d: (.68 * d * math.cos(a), .2 + .27 * d * math.sin(a), .90 + r.uniform(-.01, .06)))(r.uniform(0, 6.28), math.sqrt(r.random())), mat('espuma', '#FFFFFF', rug=.5, emi=.10), None, 14) for _ in range(46)]
 def D3():
     casa_b(*Q_('D3'), cor='damasco_no'); pd = mtex('degrau', 'marmore', (.5, .5), rug=.3, esp=.5, tinta='#F4E8E0', cor_mul=1.1); cil('ped1', 1.25, .12, (0, .35, .06), pd, n=60, bis=.01); cil('ped2', .85, .12, (0, .35, .18), pd, n=60, bis=.01); privada((0, .35, .24)); luz((0, -.6, 3.0), 90, '#FFF0B8', .3)
     for s in (-1, 1): torno('col', [(.22, 0), (.22, .10), (.16, .16), (.14, .3), (.12, 2.3), (.19, 2.4), (.20, 2.5)], (s * 1.15, 1.5, 0), pd, n=30); esfera('bolao', .20, (s * 1.15, 1.5, 2.68), INT.OURO(), None, 24)

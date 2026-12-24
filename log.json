@@ -247,5 +247,24 @@
   "review": "REVIEW OK",
   "run": "manual, posted on YouTube, TikTok and Instagram 2026-12-24 (evening PKT)",
   "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/16c67539cf57995637df29ea622adb9da9bf1fc4/short.mp4"
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "moeda",
+  "story": "Invented story: a barber shaves a sliver of silver off every coin and spends it at full value; spoons, a silver bathtub, a silver toilet; the king on the coins loses his ears; the girl who makes the coins puts little lines on the edge and the next shaved coin gives him away. Real: coin clipping and reeded edges, 119 lines on a US quarter, no silver in it today",
+  "style": "historias",
+  "title": "Your Quarter Is Hiding an Alarm",
+  "video_id": "ziZNtMOTEL0",
+  "duration": 57.7,
+  "youtube": "ok (public)",
+  "tiktok": "ok (Buffer sent)",
+  "instagram": "ok (Buffer sent)",
+  "bucket": "hidden_reason",
+  "shape": "trick_falls",
+  "hook": "This barber got rich by giving coins a shave.",
+  "experiment": "first trick_falls shape; demand checked (12 of 12 rival Shorts over 27,000 views, best 1,631,514); everyday object in the viewer's pocket; surreal first frame (giant coin in a barber chair); running gag (silver toilet) comes back as the last laugh; 29 short scenes in 57.7 s; loop: the last word 'because...' is completed by line 1, last frame = first frame",
+  "review": "REVIEW OK",
+  "run": "manual, posted on YouTube, TikTok and Instagram",
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/1dec47e04e154cbaf7daadf643b4c6123c1bc270/short.mp4"
  }
 ]
