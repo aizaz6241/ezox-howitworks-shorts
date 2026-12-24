@@ -1,5 +1,5 @@
 # cena2d.py : one function per scene
-from parque2d import *
+from lixeira2d import *
 NQ = plano.NQ; HP = plano.HP
 def junta(*L_): return lambda c, s, q: [f(c, s, q) for f in L_ if f]
 def turi(K, caras, q0, q1, p=HP, U=.60, **k): return Ator('turi', [(q0, p)] if not isinstance(p, list) else p, K, caras, q0, q1, U=U, sem=2, **k)

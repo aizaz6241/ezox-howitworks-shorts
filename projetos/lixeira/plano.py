@@ -2,7 +2,7 @@
 import json, os, math
 import numpy as np
 from mov import lisa, quica, chave as E
-from parque_medidas import *
+from lixeira_medidas import *
 H = os.path.dirname(os.path.abspath(__file__))
 NQ = 1533
 try: BOCA = json.load(open(H + '/som/tempo.json'))['boca'] or [0] * NQ

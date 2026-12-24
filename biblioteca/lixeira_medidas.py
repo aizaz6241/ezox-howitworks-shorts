@@ -1,4 +1,4 @@
-# parque_medidas.py : numbers shared by the 3D park and the 2D people
+# lixeira_medidas.py : numbers shared by the 3D park and the 2D people
 import math, numpy as np
 BOCA_L = np.array([.42, 0., .98])     # middle of the dragon bin's mouth (bin axes: +x = front)
 MURO_Y = 4.0                          # face of the wall with the hidden door (plaza axes)

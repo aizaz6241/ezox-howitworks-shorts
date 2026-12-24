@@ -1,5 +1,5 @@
 # mundo.py : one place per scene
-from parque3d import *
+from lixeira3d import *
 from aviao3d import _liso
 import plano
 from plano import CLIPES
