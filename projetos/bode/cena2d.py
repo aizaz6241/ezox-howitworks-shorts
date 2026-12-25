@@ -36,10 +36,10 @@ def sand_mao(c, s, q):
 @uma
 def _C1():
     cai = lambda q: (-.18, 1.42, -.02 - 1.75 * lisa((q - 272) / 9.)); g = Ator('guar_c', [(170, (0, 0, 0))], {140: dict(E=(.30, .55, -.18), D=(.30, .55, -.18), r=-4), 214: dict(E=(.22, .52, .10), D=(.22, .52, .10)), 235: dict(E=(.62, .5, .2), D=(.62, .5, .2), ramp=3), 246: dict(E=(.36, .55, -.05), D=(.36, .55, -.05), ramp=4), 257: dict(E=(.7, .4, .3), D=(.7, .4, .3), ramp=3), 270: dict(E=(.9, .2, .9), D=(.9, .2, .9), inc=-16, ramp=3)}, [(140, 'feliz'), (216, dict(o='fecho', b='o', s=(-.02, -8))), (235, 'susto'), (246, 'foco'), (257, 'bravo'), (269, 'grita')], 170, 298, U=.62, sem=2, sombra=0, base=cai, anda=False, extra=dict(pernas=[]), frente=sand_mao, olhar=[(140, None), (236, (1.1, 1.4, 1.2)), (246, None), (258, (-1.2, 1.4, 1.2)), (266, None)])
-    return [g, _salto_mesa(170, 298, 1.22, -1, (222, 234, 243), it_sand), _salto_mesa(170, 298, -1.55, 1, (247, 256, 264), it_mapa), _salto_mesa(170, 298, .12, 1, (268, 274, 400), it_bota, 1.62, .10)]
+    return [g, _salto_mesa(170, 298, 1.22, -1, (222, 234, 243), it_sand), _salto_mesa(170, 298, -1.55, 1, (247, 256, 264), it_mapa), _salto_mesa(170, 298, .02, 1, (268, 274, 400), it_bota, 1.62, .10)]
 def C1(Q, q):
     T = _C1(); [T[i].desenha(Q, q) for i in (3, 0, 1, 2)]
-    if q >= 279: sprite(Q, q, (-.80, 1.35, .42 + .5 * quica(q - 279, 1., .5, .25)), .78, lambda c: pernas_ar(c, q / 30.), (-.7, .7, -1.3, .7), sombra=0)
+    if q >= 279: sprite(Q, q, (-.86, 1.35, .42 + .5 * quica(q - 279, 1., .5, .25)), .78, lambda c: pernas_ar(c, q / 30.), (-.7, .7, -1.3, .7), sombra=0)
     if 270 <= q < 298: titulo(Q, q, 274, 298, 'YOINK!', xy=(540, 330), t=170)
 @uma
 def _C2(): return Bode(plano.trilha_C2, {250: dict(pesc=20)}, [(250, dict(g=(.4, 0)))], 280, 386, U=3.6, passo=1.5, itens=[(250, it_bota)], sem=1, sombra=.6, frente=2.)
@@ -121,10 +121,10 @@ def G2(Q, q):
     if q >= 1046:
         P = (0, .30, z); parede(Q, q, P, 1., lambda c: (c.save(), c.scale(.001, .001), letra(c, 'TO: ?', 0, -120, 130, '#7A2A24', esp=0), [c.drawLine(-230, y, 230 - 60 * (y % 3), y, S(13, '#A89A90')) for y in (-10, 40, 90, 140)], c.restore()), (-.4, .4, -.3, .3), vol=False, frente=.3)
     if 1052 <= q < 1077: p, zz_, f = proj(q, (0, .30, z)); Q.brilho(float(p[0]), float(p[1]), f / zz_ * .75, '#FFE9A0', .30)
-def it_placa(c, t):
-    c.save(); c.translate(.20, .12); c.rotate(14 + 4 * math.sin(t * 9)); g = ret(-.34, -.25, .34, .25, .03); c.drawPath(g, F('#FFFDF6')); c.drawPath(g, S(.034)); letra_m(c, 'TO: ?', 0, -.12, .15, '#7A2A24', esp=0); [c.drawLine(-.24, y, .24 - .05 * i, y, S(.018, '#A89A90')) for i, y in enumerate((.0, .07, .14))]; c.restore()
+def it_placa(c, t, sg=-1):
+    c.save(); c.translate(.20, .12); c.rotate(14 + 4 * math.sin(t * 9)); g = ret(-.34, -.25, .34, .25, .03); c.drawPath(g, F('#FFFDF6')); c.drawPath(g, S(.034)); c.scale(sg, 1); letra_m(c, 'TO: ?', 0, -.12, .15, '#7A2A24', esp=0); [c.drawLine(-.24, y, .24 - .05 * i, y, S(.018, '#A89A90')) for i, y in enumerate((.0, .07, .14))]; c.restore()
 def _placa_mao(c, s, q):
-    if q < 1086: a, b = np.array(mao_de(s, 'E')), np.array(mao_de(s, 'D')); m = (a + b) / 2; c.save(); c.translate(float(m[0]) - .20, float(m[1]) - .22); c.scale(1.35, 1.35); c.translate(.0, .0); it_placa(c, 0.); c.restore()
+    if q < 1086: a, b = np.array(mao_de(s, 'E')), np.array(mao_de(s, 'D')); m = (a + b) / 2; c.save(); c.translate(float(m[0]) - .20, float(m[1]) - .22); c.scale(1.35, 1.35); c.translate(.0, .0); it_placa(c, 0., 1); c.restore()
 def _bebe(c):
     """baby from the far future"""
     c.save(); c.translate(0, .12); c.scale(1.22, 1.22)
