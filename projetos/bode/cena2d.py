@@ -81,7 +81,7 @@ def _canion(q):
         if a <= q <= b: t = (q - a) / (b - a); p = np.array(A) + (np.array(B_) - np.array(A)) * t; p[2] += (3.2 if a == 578 else .8) * abs(math.sin(math.pi * t * (1 if a == 578 else (b - a) / 9.))); return tuple(p)
 @uma
 def _D4(): return Bode(_canion, {508: dict(pesc=20), 576: dict(salta=1), 592: dict(salta=0)}, [(508, dict(g=(.3, 0)))], 538, 646, U=1.5, chapeus=[(0, 6)], sem=6, dir=1, frente=1.2, sombra=.4), Ator('guar', [(538, L_(-.10, -.34, .46)), (586, L_(-.055, -.02, .59), 'freio')], {508: dict(r=165, E=(.6, .3, -.2), D=(.6, .3, -.2), fr=14, ag=.2), 590: dict(r=185, ag=.3, fr=20, E=(.8, .3, .1), D=(.8, .3, .1))}, [(508, 'foco'), (588, 'uau')], 538, 646, U=.85, sem=4, anda=False, sombra=.4)
-def D4(Q, q): g, r = _D4(); (g.desenha(Q, q) if q < 636 else None); r.desenha(Q, q, frente=1.)
+def D4(Q, q): g, r = _D4(); (g.desenha(Q, q) if q < 636 else None); (r.desenha(Q, q, frente=1.) if q <= 620 else None)   # after that he is behind the lens
 @uma
 def _D5(): return Ator('guar', [(628, (-1.55, -6.6)), (662, (-1.15, -.75), 'freio')], {598: dict(r=172, E=(.45, .1, -.8), D=(.45, .1, -.8)), 662: dict(r=166, E=(.62, .1, -.35), D=(.62, .1, -.35), fr=-14, ag=-.05)}, [(598, 'susto')], 628, 725, U=.62, sem=2, olhar=[(598, (0, 2, 4.8))])
 def D5(Q, q):
