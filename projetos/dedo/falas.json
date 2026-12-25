@@ -1,0 +1,17 @@
+[
+ {"id": "A", "say": "This man is holding a whole plane together. With one finger.", "vel": 1.05, "pausa": 0.16, "max": 0.22},
+ {"id": "B", "say": "You see, he's on a ten-hour flight, and there's a hole in his window. So he plugs it.", "pausa": 0.12},
+ {"id": "C", "say": "The guy behind him laughs. Then he checks his own window.", "pausa": 0.14},
+ {"id": "C2", "who": "miner", "say": "Oh no.", "pausa": 0.12},
+ {"id": "D", "say": "Now it's two fingers. Then ten. Then the whole left side of the plane. Then somebody remembers the right side.", "pausa": 0.12},
+ {"id": "E", "say": "Hour three, nobody can eat. Hour five, nobody can pee. Hour seven, his finger goes numb. So he switches to his toe.", "pausa": 0.14},
+ {"id": "F", "say": "And the toe slips.", "pausa": 0.20},
+ {"id": "F2", "say": "Everybody screams. And nothing happens.", "pausa": 0.18, "max": 0.45},
+ {"id": "G", "say": "The flight attendant just stares at the toe.", "pausa": 0.12},
+ {"id": "G2", "who": "EXAVITQu4vr4xnSDxMaL", "say": "Sir, we drilled that.", "pausa": 0.18},
+ {"id": "H", "say": "Here's the trick. That window is really three. Up here, the air inside pushes on it like a grand piano. The hole lets that push slip past the middle one, so the outside one holds it all.", "pausa": 0.10},
+ {"id": "I", "say": "The middle one just naps, like a spare tire, ready if the first one ever breaks.", "pausa": 0.12},
+ {"id": "J", "say": "And the third one? That's just a cover, to protect the other two. From people like him.", "pausa": 0.14, "max": 0.2},
+ {"id": "K", "say": "He never even touched the hole.", "pausa": 0.16},
+ {"id": "L", "say": "But on the flight home, he's not taking any chances. So the captain grabs the microphone. Ladies and gentlemen..."}
+]
