@@ -341,5 +341,24 @@
   "review": "REVIEW OK",
   "run": "manual, TikTok and Instagram posted 2026-12-25 07:19 PKT",
   "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/cee5cca074aa697908c4b3286f6b016542d1562c/short.mp4"
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "lixeira",
+  "story": "Invented story: a dad in a theme park throws his car keys instead of his soda cup into a dragon trash can. The janitor walks off with the bag through a brick wall that is a door; behind it a street with an astronaut in a golf cart, a dragon at the barber and a pirate who eats soup with a hook. The bag shoots through a pipe to a crusher, the golf cart follows at 12 mph, and the hook saves the keys. Real: at the Magic Kingdom the trash flies through pipes under the park at about 60 mph to a compactor",
+  "style": "historias",
+  "title": "Why Is This Trash Doing 60 MPH?",
+  "video_id": null,
+  "duration": 51.1,
+  "youtube": "not uploaded yet: Zapier upload throttled 2026-12-25 08:35 PKT, one retry planned 2026-12-25 15:00 PKT",
+  "tiktok": "ok (Buffer sent)",
+  "instagram": "ok (Buffer sent)",
+  "bucket": "secret_place",
+  "shape": "chase",
+  "hook": "This man just threw his car keys in the trash.",
+  "experiment": "new shape `chase` (one lost thing pulls the hero through stranger and stranger rooms); mistake everybody can make as the hook; dragon trash can with the lens inside its mouth; setup and payoff (hook for soup, hook for keys); 60 mph against 12 mph as the joke; question the viewer can check for himself (garbage truck in a theme park); demand checked (329,359, 31,741, 27,460 for the park, 3,807,366 and 1,903,868 for secret rooms); 25 scenes in 51.1 s; loop: last frame equals first frame",
+  "review": "REVIEW OK",
+  "run": "manual, TikTok and Instagram 2026-12-25 08:36 PKT",
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/e86f36c499ed0db4473b8c0749ee87e03555328c/short.mp4"
  }
 ]
