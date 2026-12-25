@@ -1,0 +1,18 @@
+[
+ {"id":"A","say":"Somebody on top of the Eiffel Tower just ordered soup.","vel":1.05,"pausa":0.16},
+ {"id":"B","say":"Weird, because nobody lives up there. But this waiter climbs all seventeen hundred steps, and at the top there's a little door, with a light behind it.","pausa":0.16,"max":0.15},
+ {"id":"C","who":"pqHfZKP75CvOlQylNhV4","say":"It's cold.","pausa":0.16},
+ {"id":"D","say":"The next night he runs. Something falls past his head.","pausa":0.16,"max":0.16},
+ {"id":"E","who":"pqHfZKP75CvOlQylNhV4","say":"Still cold!","pausa":0.14},
+ {"id":"F","say":"Now all of Paris wants to know who's in there. A rich lady offers a suitcase of money for one single night.","pausa":0.14,"max":0.14},
+ {"id":"F2","who":"pqHfZKP75CvOlQylNhV4","say":"No!","pausa":0.14},
+ {"id":"G","say":"So he peeks through the keyhole. A couch. A piano. A kitchen. But no bed. Who lives without a bed?","pausa":0.14,"max":0.16},
+ {"id":"H","say":"Then the men with hammers show up. This tower was only allowed to stand for twenty years. Time's up.","pausa":0.14,"max":0.15},
+ {"id":"I","say":"He runs up to warn him, and the door is open. It's not a home. It's a lab, and the man inside built the tower.","pausa":0.12,"max":0.15},
+ {"id":"J","say":"For years he's been dropping things off it, just to prove it's good for something.","pausa":0.12,"max":0.14},
+ {"id":"K","say":"Then he hung one wire from the top, and the whole tower became a giant radio. It could reach thousands of miles.","pausa":0.12,"max":0.14},
+ {"id":"L","say":"And nobody tears that down. The room is still up there today.","pausa":0.14,"max":0.14},
+ {"id":"M","say":"But wait. How does the old man get up here every day?","pausa":0.16,"max":0.14},
+ {"id":"N","who":"pqHfZKP75CvOlQylNhV4","say":"The elevator.","pausa":0.56},
+ {"id":"O","say":"So the next night, he takes the elevator. It breaks. And guess what...","max":0.2}
+]
