@@ -194,3 +194,21 @@ Scene ideas in `projetos/bode/mundo.py`: seesaw with the stone lid (G1), days ra
 | `ilha(q0, q1, abre)` | whole park as a round island seen from above; `abre(q)` lifts it like a lid and shows the coloured corridors. `roda_gig` Ferris wheel, `tenda` circus tent |
 | `piso_m(name, a, b, line, e, star)` | two-tone paving for any ground |
 ## biblioteca/parque2d.py: `caub` cowboy (`stetson` hat), `kid` with a turning propeller cap, `mae`, `chefao` boss with top hat, `astro` (+ `bolha_c` helmet), `alien` (+ `alien_c(tira)` head that comes off), `princ` princess, `drag` dragon suit (+ `asas_d`), `cav1` `cav2` front and back half of a horse (+ `cauda_c`), modern visitors `vm0..3` `vf0..2` `mini1` `mini2`; `sanduba` sandwich, `sorvete` ice cream that can fall, `bandeja_a` lunch tray, `planta_b` blueprint, `colher_s` spoon; things on two boots: `arbusto` bush, `caixa_p` box, `cavalo_p` pantomime horse; `laco` lasso (projetos/tunel/cena2d.py), `pontilhado` dotted route that draws itself, `espalha` magic stars, `vapor2` steam.
+
+## biblioteca/hotel3d.py (1960s luxury hotel and the bunker behind it) - `from hotel3d import *` also gives elevador3d, navio3d, aviao3d, carro3d, loch3d, pecas3d. Numbers in `hotel_medidas.py` (`leaf(u, v, z, a)` = a point of the secret door in the world, for 3D and 2D)
+| Piece | What it is |
+|---|---|
+| `corredor(q0, q1, abre, vasos, beco_)` | pink hotel corridor, lens looks to +y, dead end with loud flower wallpaper at y = 0; `abre(q)` = opening of the secret door in radians |
+| `porta_sec`, `beco`, `tunel` | 62 cm thick steel door with wallpaper on it, bolts, red wheel; its wall; concrete tunnel behind |
+| `papel(x0, x1, z0, z1, y, nome)` | wallpaper that runs on over neighbouring pieces: `floral` (loud, dark green) or `floral2` (pale). Drawn by `tools/feitos/faz_floral.py` |
+| `quarto`, `tv_v(tela=)`, `chuvisco` | guest room; 1960s television with moving static (or any material on the screen) |
+| `saguao_h` | lobby: checker floor, front desk with key rack and bell, columns, chandelier (`lustre`) |
+| `salao(tipo)` | huge hall: 'cafe' = yellow breakfast room with `mesas`, 'baile' = ballroom |
+| `banheiro_h(n)` | men's room with 2 n urinals running to the horizon |
+| `patio`, `caixote_c`, `fachada_h` | delivery yard at night with a truck full of crates; white grand hotel, 4 floors |
+| `dormitorio`, `beliche`, `catre` | dormitory without end, bunk bed, single cot |
+| `salas_b(cozinha=)`, `paisagem_f`, `estante` | hospital and cafeteria side by side with the wall cut open; painted fake window; shelf of cans |
+| `gabinete` | government office with red alarm lamp, desk you can hide behind, white dome outside |
+| `morro` + `sala_c` | green hill cut open under the hotel; rooms of the bunker (furnished in `bunker()`, projetos/hotel/mundo.py) |
+| `planta`, `betao`, `aco_v`, `azulejo` | potted palm to hide behind; concrete, vault steel, glazed tiles |
+## biblioteca/hotel2d.py: `hosp` guest in a bathrobe (with `MASC`), `tec` TV repairman (with `oculos` sunglasses), `tec_v` the same with a white beard, `camar` maid, `mens` bellboy, `cozi` chef; `junta(...)` = several front props at once; `mao_tv` + `SEG_TV` television in both hands, `maleta` toolbox, `espanador`, `concha`, `pilha_latas`, `lencol` bed sheet between two people, `chef_fome` thought icon, `moldura_v` red frame that draws itself round a rectangle in the world. `par_danca` (dancing couple) and `pipoca` are in projetos/hotel/cena2d.py.

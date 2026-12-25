@@ -83,3 +83,11 @@ From the older styles (Dec 2026, about 25 videos):
 - Search the exact story, not only the place: the chickens and the hidden city looked perfect on paper, but 8 of 10 Shorts were under 20,000 and all "chickens" titles near 2,600. Lincoln's room had 6 of 8 over 33,000.
 - Real faces in stone are possible with formulas (balls and capsules joined softly, `rosto3d.py`): four heads in one evening, used in 13 of 26 scenes from nose close-up to far view. Keep them in one npz, or every render job waits 2 minutes.
 - Queue: six runs on one evening made this one wait about 5 hours for its 75-minute render. A push of trabalho.json after another run always clashes in the rebase: keep your own version (run `partes.py` again), then check the run id.
+
+2026-12-24, hotel (secret_place, `mystery`; TikTok and Instagram 25 Dec 11:26 PKT):
+- Drawing one picture yourself can carry the film: a loud flower wallpaper (tile painted with skia in one minute, `tools/feitos/faz_floral.py`) made a plain steel door the strongest first frame so far. `papel` puts world coordinates into the pattern, so the seam of a hidden door cannot be seen.
+- One group of identical people (15 repairmen with sunglasses) is cheaper and funnier than many different ones: the same actor with a shifted position function, in step because the distance is one stride. Somebody who must be recognised stands in FRONT of the row, not behind it.
+- Look at all empty sets first (18 scenes, one frame each, 9 minutes), then the people, then every 9th frame at 14 % size (about 2.5 s a frame): the whole film was checked in motion in 15 minutes and no scene was rendered twice (50 jobs, 77 minutes).
+- Identical boxes in the same place (walls shared by two rooms) turn black: draw a shared wall once.
+- Five manual runs at the same time have one render queue: this one waited about nine hours. Start the next run by hand only when the last one has posted.
+- Public counters, 25 Dec 11:30 PKT: aviao 31,772, nariz 12,448, elevador 5,930, moeda 4,842, pato 2,131, carro 1,046, lago 930. Analytics still shows none of the videos in this style; best older one is Popsicle kid (2,468 views, 56 % stayed).
