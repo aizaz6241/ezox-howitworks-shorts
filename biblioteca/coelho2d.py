@@ -106,7 +106,7 @@ def povo(L_, q0, q1, caras, K=None, U=.60, r=0, sem=1, olhar=None, props=None, *
         c = [(a + (i * 5) % 9 * (a > q0), (f[(i + sem) % len(f)] if isinstance(f, (list, tuple)) else f)) for a, f in caras]; T.append(Ator(n, [(q0, (x, y))], K(i) if K else {q0: dict(r=r)}, c, q0, q1, U=U * (.86 if n == 'viz4' else .97 + .03 * (i % 3)), sem=i * 3 + sem, olhar=olhar, frente=props.get(i), **k))
     return T
 # ---------------------------------------------------------------- 911 on the phone screen
-EL['atend'] = D(EL['aero2'], roupa=lambda *a: camiseta(('#8AA8F0', '#4668C8', '#304A98', '#182A5E'))(*a), chapeu=None, cab='#5A3420', cab2='#38200F', topo=-.262, cabk=.6, sino=None)
+EL['atend'] = D(EL['aero2'], roupa=lambda *a: camiseta(('#8AA8F0', '#4668C8', '#304A98', '#182A5E'))(*a), chapeu='coque', cab='#B8622E', cab2='#7E3A16', topo=-.262, cabk=.6, sino=None)
 def tela_911(c, q, fala=0., grita=False, w=.40, h=.80, q0=0):
     """call screen: 911, red bar, dispatcher with headset. Origin at the centre, metres"""
     R = ret(-w / 2, -h / 2, w / 2, h / 2, .035); c.save(); c.clipPath(R, doAntiAlias=True); c.drawPath(R, F('#16305E', 1, gl((0, -h / 2), (0, h / 2), ['#FF6A5A', '#A82C48', '#2A1C4E'] if grita and (q // 5) % 2 == 0 else ['#3E78D0', '#24488E', '#16224E'], None)))
@@ -173,3 +173,4 @@ def ic_pe(c, q=0):
     for x, y, a in ((-.42, .10, -14), (.36, -.16, 10)): c.save(); c.translate(x, y); c.rotate(a); g = cur([(-.17, .34), (-.21, .06), (-.24, -.22), (0, -.40), (.24, -.22), (.17, .06), (.16, .34), (0, .42)], True, .7); c.drawPath(g, F('#4A3E5E')); [c.drawPath(el(-.20 + .10 * i, -.44 - .05 * math.sin(i * .8 + .3), .052, .062), F('#4A3E5E')) for i in range(5)]; c.restore()
 def ic_carro(c, q=0):
     g = cur([(-.62, .22), (-.60, -.02), (-.34, -.08), (-.20, -.36), (.22, -.36), (.38, -.08), (.62, -.02), (.62, .22)], True, .35); c.drawPath(g, F('#2FA7A0')); c.drawPath(g, S(.06)); c.drawPath(pol([(-.24, -.08), (-.13, -.29), (.17, -.29), (.27, -.08)]), F('#DFF6FF')); [(c.drawPath(el(x, .24, .15, .15), F('#2A2636')), c.drawPath(el(x, .24, .06, .06), F('#FFFFFF'))) for x in (-.33, .33)]
+B._tm.update({'#FFB6CF': ('#D4648F', '#F48FB3', '#FFCBDD'), '#FFF4D8': ('#C8A25A', '#F6D88C', '#FFF6D6'), '#FFFFFF': ('#A9A3BC', '#F1EFF8', '#FFFFFF')})   # sleeves and legs in the colour of the suit: (shade, middle, light)

@@ -222,9 +222,9 @@ def _N1():
 def N1(Q, q):
     c, h, T = _N1(); fogo_c(Q, q); pinta(Q, q, T + [c, h]); P = (.86, -13.2, 1.50); grito_t(Q, q, (.45, -13.2, 2.75), MORDE, MORDE + 22, 'CHOMP!', 150, '#FF9A3E')
     t = (q - MORDE) / 30.
-    if 0 <= t < .7:
+    if 0 <= t < .42:
         r = random.Random(4)
-        for j in range(12): a, v = r.uniform(.2, 2.9), r.uniform(1., 2.6); p, z, f = proj(q, (P[0] + math.cos(a) * v * t, P[1], P[2] + math.sin(a) * v * t - 4.6 * t * t)); k = f / z * r.uniform(.02, .045); Q.pinta(lambda c_: (c_.drawPath(ret(float(p[0]) - k, float(p[1]) - k, float(p[0]) + k, float(p[1]) + k, k * .4), F('#FF8A2A')), c_.drawPath(ret(float(p[0]) - k, float(p[1]) - k, float(p[0]) + k, float(p[1]) + k, k * .4), S(3.5))))
+        for j in range(9): a, v = r.uniform(.2, 2.9), r.uniform(2.0, 3.6); p, z, f = proj(q, (P[0] + math.cos(a) * v * t, P[1], P[2] + math.sin(a) * v * t - 4.6 * t * t)); k = f / z * r.uniform(.02, .045); Q.pinta(lambda c_: (c_.drawPath(ret(float(p[0]) - k, float(p[1]) - k, float(p[0]) + k, float(p[1]) + k, k * .4), F('#FF8A2A')), c_.drawPath(ret(float(p[0]) - k, float(p[1]) - k, float(p[0]) + k, float(p[1]) + k, k * .4), S(3.5))))
 OLHA = lambda q: tuple(np.array(salto_N2(q)) + [0, 0, 1.3])
 @uma
 def _N2():
