@@ -63,3 +63,10 @@ From the older styles (Dec 2026, about 25 videos):
 - Every transition object exists in ONE direction only: `tijolo` and `viga` are vertical, all others horizontal. A wrong pair passes every scene test and only stops `final.sh` at the end (792 of 1752 frames). Check the EMENDAS list before the render.
 - Inside narrow places (tunnel, stairs) the normal sideways run at a cut pushes the lens through the rock: give the EMENDAS entry a sixth value of .004 to .012 and test the first frame of the clip.
 - YouTube refused the upload again ("throttled") while TikTok and Instagram took the same file. Several manual runs at the same time also cost about 65 minutes of waiting for the render queue.
+
+2026-12-24, coelho (dont_do_it, third `on_purpose`):
+- Demand decides between good ideas: "power line on your car" gave 12 of 12 Shorts over 160,000 views (seven over a million), five other good topics between 2 and 11 of 12 over 20,000. A costume that fits the odd rule (bunny = hop) turned safety advice into a joke that a stranger understands in frame 1.
+- One street + one garden built well gave 28 of 29 scenes. Test the hero alone on a plain background first (1 s a picture), then the empty sets, then every scene in motion. No scene was rendered twice (59 jobs, 65 minutes).
+- `pinta` sorts people without their `base`: somebody who hops past others was drawn behind them. Use the version in projetos/coelho/cena2d.py. Sleeves: write the three tones into `B._tm`, or a light suit gets grey-purple arms.
+- Three videos in a row (tunel, galinha, coelho) were throttled by YouTube after six uploads on 24 Dec, while TikTok and Instagram took them. Plan at most five or six uploads a day.
+- Public counters on 25 Dec, 07:28 PKT: aviao 31,651, nariz 9,601, moeda 4,213, elevador 2,477, nessie 2,319, pato 1,954, carro 1,043, lago 925. Analytics itself still has none of the videos in this style.
