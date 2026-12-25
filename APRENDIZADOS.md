@@ -99,3 +99,5 @@ From the older styles (Dec 2026, about 25 videos):
 - Confirmed: refused at 12:51 and 13:02 PKT, accepted at 16:21 PKT, after the oldest of the five uploads was more than 24 hours old.
 
 2026-12-25, galinha on YouTube: the upload went through at 16:26 PKT with five uploads inside the last 24 hours (one of them 5 minutes old). So the Zapier limit does not count exactly like the publish times on the channel: one try costs nothing, look at the uploads list first and then just try.
+
+2026-12-25, bode, YouTube limit once more: at 16:32 PKT the sixth upload of the day was refused, right after five went through (16:21 to 16:30 PKT). Both days fit one rule: five uploads in a block of 24 hours that starts with the FIRST of the five, then all five places open together (24 Dec 14:57 -> 25 Dec 14:57; next block opens 26 Dec about 16:21 PKT). Two days only, not proven. At most five uploads a day.
