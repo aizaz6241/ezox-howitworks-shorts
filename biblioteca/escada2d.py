@@ -18,7 +18,7 @@ def _perna_c(c, x, y, w, cor, lw, alto=1.7, incl=-.06, barra=True):
 JEANS = ('#7CA4E8', '#4470C0', '#2A4886')
 def sapatao(c, sujo=0., q=0, laco='no', lw=.030, perna_=True, cor=COURO, brilho=1.):
     """leather shoe seen from the side. sujo 1 = covered in mud; laco: 'no' bow, 'solto' open ends are drawn by the scene, 'sem' no lace"""
-    if perna_: c.drawPath(ret(-.36, -.62, -.06, -.36, .05), S(lw)); c.drawPath(ret(-.36, -.62, -.06, -.36, .05), F('#FFF6E8')); _perna_c(c, -.21, -.56, .36, JEANS, lw, 6.4, -.22)
+    if perna_: c.drawPath(ret(-.36, -.62, -.06, -.36, .05), S(lw)); c.drawPath(ret(-.36, -.62, -.06, -.36, .05), F('#FFF6E8')); _perna_c(c, -.21, -.56, .36, JEANS, lw, 10., -.30)
     p = cur([(-.47, -.09), (-.50, -.24), (-.46, -.40), (-.41, -.50), (-.26, -.47), (-.10, -.50), (0, -.45), (.12, -.33), (.28, -.265), (.42, -.235), (.505, -.16), (.50, -.08)], False, .9); p.lineTo(-.47, -.08); p.close(); c.drawPath(p, S(lw * 2)); c.drawPath(p, F(cor[1], 1, gl((0, -.5), (.05, -.05), [cor[0], cor[1], cor[2]], [0, .5, 1])))
     c.save(); c.clipPath(p, doAntiAlias=True); q_ = cur([(.27, -.32), (.235, -.20), (.27, -.04)]); c.drawPath(q_, S(lw * .8, cor[2])); [c.drawPath(el(.252 + .012 * math.cos(i), -.27 + i * .045, .008, .008), F('#FFD9A8')) for i in range(6)]; c.drawPath(cur([(-.36, -.52), (-.27, -.30), (-.33, -.05)]), S(lw * .8, cor[2])); c.drawPath(cur([(-.27, -.47), (-.10, -.22), (.10, -.08)]), S(lw * .7, cor[2]))
     if brilho: c.drawPath(cur([(.31, -.225), (.40, -.205), (.455, -.15)]), S(.040, W2, .92 * brilho)); c.drawPath(cur([(-.44, -.37), (-.455, -.27), (-.43, -.18)]), S(.028, W2, .75 * brilho)); c.drawPath(cur([(.02, -.36), (.10, -.27), (.18, -.235)]), S(.022, W2, .55 * brilho))
@@ -37,16 +37,16 @@ def sapatao(c, sujo=0., q=0, laco='no', lw=.030, perna_=True, cor=COURO, brilho=
             c.drawPath(el(0, 0, .030, .028), F('#FFF6E0')); c.drawPath(el(0, 0, .030, .028), S(.016)); c.restore()
 def bota_g(c, q=0, lw=.030):
     """brown cowboy boot with stitching"""
-    _perna_c(c, -.20, -.80, .40, ('#9A8AC8', '#6A5AA4', '#443870'), lw, 6., -.2, False)
+    _perna_c(c, -.20, -.80, .40, ('#9A8AC8', '#6A5AA4', '#443870'), lw, 9.5, -.28, False)
     p = cur([(-.45, -.10), (-.47, -.26), (-.44, -.44), (-.45, -.95), (-.30, -1.03), (-.12, -.93), (.02, -1.02), (.05, -.62), (.10, -.42), (.26, -.32), (.44, -.24), (.55, -.13), (.50, -.07)], False, .8); p.lineTo(-.45, -.08); p.close(); c.drawPath(p, S(lw * 2)); c.drawPath(p, F('#B8703A', 1, gl((-.45, 0), (.4, 0), ['#E0A05E', '#B8703A', '#74401C'], None))); c.save(); c.clipPath(p, doAntiAlias=True)
     estrela2(c, -.21, -.68, .13, '#FFE2A8', 45); c.drawPath(cur([(-.42, -.86), (-.30, -.93), (-.12, -.84), (.0, -.92)]), S(.020, '#FFE2A8'))
     c.drawPath(cur([(-.46, -.40), (-.25, -.30), (.10, -.42)]), S(lw * .8, '#74401C')); c.drawPath(cur([(.22, -.36), (.18, -.2), (.24, -.05)]), S(lw * .8, '#74401C')); c.drawPath(cur([(.33, -.225), (.43, -.19), (.49, -.14)]), S(.040, W2, .9)); c.drawPath(cur([(-.40, -.55), (-.41, -.70), (-.40, -.82)]), S(.030, W2, .6)); c.restore()
     g = ret(-.47, -.085, .545, -.038, .02); c.drawPath(g, S(lw * 1.6)); c.drawPath(g, F('#4A2A1C')); g = pol([(-.47, -.04), (-.22, -.04), (-.26, .0), (-.45, .0)]); c.drawPath(g, S(lw)); c.drawPath(g, F('#2E1A16'))
 def salto_g(c, q=0, lw=.030):
     """red stiletto on a foot"""
-    g = cur([(-.42, -.46), (-.30, -.50), (-.17, -.47), (.06, -6.4), (-.62, -6.4)], True, .3); c.drawPath(g, S(lw * 2)); c.drawPath(g, F('#FBF0EC', 1, gl((-.5, 0), (-.1, 0), ['#FFFFFF', '#F6E8E4', '#D8BFC4'], None))); g = cur([(-.40, -.52), (-.10, -.52), (.18, -.25), (.10, -.10), (-.30, -.30)], True, .7); c.drawPath(g, S(lw * 1.6)); c.drawPath(g, F('#F9ECE8'))
+    g = cur([(-.42, -.46), (-.30, -.50), (-.17, -.47), (.10, -10.), (-.66, -10.)], True, .3); c.drawPath(g, S(lw * 2)); c.drawPath(g, F('#FBF0EC', 1, gl((-.5, 0), (-.1, 0), ['#FFFFFF', '#F6E8E4', '#D8BFC4'], None))); g = cur([(-.40, -.52), (-.10, -.52), (.18, -.25), (.10, -.10), (-.30, -.30)], True, .7); c.drawPath(g, S(lw * 1.6)); c.drawPath(g, F('#F9ECE8'))
     p = cur([(-.48, -.47), (-.40, -.50), (-.33, -.36), (-.05, -.20), (.12, -.17), (.30, -.24), (.46, -.13), (.54, -.03), (.30, -.01), (.05, -.05), (-.25, -.26), (-.40, -.34)], True, .8); c.drawPath(p, S(lw * 2)); c.drawPath(p, F('#E8285A', 1, gl((-.4, -.5), (.3, 0), ['#FF7A9A', '#E8285A', '#9A1240'], None))); g = pol([(-.47, -.42), (-.385, -.34), (-.425, .0), (-.455, .0)]); c.drawPath(g, S(lw * 1.6)); c.drawPath(g, F('#C41E4C')); c.drawPath(cur([(.30, -.175), (.40, -.13), (.46, -.08)]), S(.034, W2, .95)); c.drawPath(cur([(-.38, -.40), (-.22, -.27), (-.08, -.19)]), S(.018, W2, .7))
-def grande(Q, q, P, U, fn, lado=-1, ang=0., box=(-1.2, 1.2, -6.5, .12), **k):
+def grande(Q, q, P, U, fn, lado=-1, ang=0., box=(-1.3, 1.3, -10.2, .12), **k):
     """one big shoe (or any drawing in shoe units) in the world"""
     return sprite(Q, q, P, U, lambda c: (c.save(), c.scale(lado, 1), c.rotate(ang), fn(c), c.restore()), box, sombra=0, ks=.16, kr=.10, **k)
 def fita_c(c, L_, w, cor='#FFF6E0', ponta=True, borda=2.0):

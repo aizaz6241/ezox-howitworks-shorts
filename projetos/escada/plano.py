@@ -63,8 +63,8 @@ CLIPES = dict(
 for _c in CLIPES: CLIPES[_c]['q'] = _q(_c)
 ZOOM = dict(A1=1.08, C2=1.22, D1=1.1, E1=1.16)
 for _c, _z in ZOOM.items(): CLIPES[_c]['cam'] = [(k[0], k[1], k[2], k[3] * _z, *k[4:]) for k in CLIPES[_c]['cam']]
-_J = dict(B1=((1, 0), 'coluna'), C1=((0, -1), 'viga'), C2=((-1, 0), 'cortina'), D1=((-1, 0), 'caixotes'), E1=((0, 1), 'viga'), E2=((-1, 0), 'poste'), F1=((1, 0), 'cortina'), F2=((1, 0), 'coluna'), G1=((0, -1), 'viga'), G2=((1, 0), 'trelica'), H1=((1, 0), 'poste'), H2=((0, -1), 'tijolo'), I1=((1, 0), 'cortina', .014), I2=((0, 1), 'viga'), J1=((0, -1), 'viga'), J2=((1, 0), 'poste'), J3=((-1, 0), 'coluna'),
-          K1=((0, -1), 'viga'), K2=((0, -1), 'tijolo', .014), L2=((1, 0), 'cortina'), L1=((1, 0), 'trelica', .014), L3=((-1, 0), 'coluna'), M1=((1, 0), 'poste'), N1=((0, 1), 'viga'), N2=((-1, 0), 'cortina'), P1=((0, -1), 'tijolo'), O1=((1, 0), 'cortina'), Q1=((-1, 0), 'coluna'))
+_J = dict(B1=((1, 0), 'coluna'), C1=((0, -1), 'viga'), C2=((-1, 0), 'cortina', .014), D1=((-1, 0), 'caixotes'), E1=((0, 1), 'viga'), E2=((-1, 0), 'poste'), F1=((1, 0), 'cortina'), F2=((1, 0), 'coluna'), G1=((0, -1), 'viga'), G2=((1, 0), 'trelica'), H1=((1, 0), 'poste'), H2=((0, -1), 'tijolo'), I1=((1, 0), 'cortina', .014), I2=((0, 1), 'viga'), J1=((0, -1), 'viga'), J2=((1, 0), 'poste'), J3=((-1, 0), 'coluna'),
+          K1=((0, -1), 'viga'), K2=((0, -1), 'tijolo', .014), L2=((1, 0), 'cortina', .012), L1=((1, 0), 'trelica', .014), L3=((-1, 0), 'coluna', .012), M1=((1, 0), 'poste'), N1=((0, 1), 'viga'), N2=((-1, 0), 'cortina'), P1=((0, -1), 'tijolo'), O1=((1, 0), 'cortina'), Q1=((-1, 0), 'coluna'))
 EMENDAS = [(_O[_O.index(k) - 1], k, CORTES[k], *v) for k, v in _J.items()]
 import camera as _CM
 _CM.liga_emendas(CLIPES, EMENDAS)
