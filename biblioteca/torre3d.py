@@ -168,7 +168,7 @@ def porta_v(q0, q1, abre=None, aba=None, pai=None):
 def grade_el(q0, q1, abre=None):
     """brass elevator gate with a dial and a lit sign, in the same wall"""
     v = vazio('gel', (XEL, 0, 0)); l, n = LATE(), NOG2(); W = 1.36; H = 2.12; caixa('fun', (W + .1, .05, H), (0, .75, H / 2), CRE(), pai=v, bis=0); [caixa('fl', (.05, .8, H), (s * (W / 2 + .02), .38, H / 2), NOG(), pai=v, bis=0) for s in (-1, 1)]; [caixa('bat', (.12, .14, H + .1), (s * (W / 2 + .06), -.03, H / 2 + .05), l, pai=v, bis=.02) for s in (-1, 1)]; caixa('ver', (W + .30, .15, .14), (0, -.03, H + .09), l, pai=v, bis=.02); caixa('chao', (W, .8, .04), (0, .38, .0), XAD(.62), pai=v, bis=0); o = luz((0, .30, 1.9), 26, '#FFE0A8', .3); o.parent = v
-    torno('dial', [(.001, 0), (.27, 0), (.30, .02), (.30, .05), (.001, .05)], (0, -.09, H + .16), BRA(), (PI / 2, 0, 0), 40, pai=v); caixa('tapa', (.7, .16, .30), (0, -.08, H + .0), l, pai=v, bis=.02); p = vazio('pont', (0, -.155, H + .17), v); caixa('po', (.03, .02, .24), (0, 0, .11), VERE(), pai=p, bis=.005); chaves(p, 'rotation_euler', [(q, (0, .9 * math.sin(q * .02), 0)) for q in (q0, q1)])
+    torno('dial', [(.001, 0), (.27, 0), (.30, .02), (.30, .05), (.001, .05)], (0, -.09, H + .16), BRA(), (PI / 2, 0, 0), 40, pai=v); caixa('tapa', (1.12, .16, .30), (0, -.08, H + .0), l, pai=v, bis=.02); caixa('tapa2', (1.04, .02, .22), (0, -.165, H + .0), PRE(), pai=v, bis=.006); p = vazio('pont', (0, -.155, H + .17), v); caixa('po', (.03, .02, .24), (0, 0, .11), VERE(), pai=p, bis=.005); chaves(p, 'rotation_euler', [(q, (0, .9 * math.sin(q * .02), 0)) for q in (q0, q1)])
     for s in (-1, 1):
         g = vazio('fo', (s * W / 4, .02, 0), v); caixa('gm', (W / 2 - .01, .04, .06), (0, 0, .05), l, pai=g, bis=.01); caixa('gm', (W / 2 - .01, .04, .06), (0, 0, H - .05), l, pai=g, bis=.01); caixa('gm', (W / 2 - .01, .04, .05), (0, 0, 1.0), l, pai=g, bis=.01); [caixa('gv', (.04, .04, H), (k * (W / 4 - .02), 0, H / 2), l, pai=g, bis=.01) for k in (-1, 1)]; L_ = []; [painel(L_, (-W / 4 + .02, 0, a), (-W / 4 + .02, 0, b), (W / 4 - .02, 0, a), (W / 4 - .02, 0, b), 4, .014, .012) for a, b in ((.08, .98), (1.03, H - .08))]; vigas(L_, l, 'gx', pai=g)
         if abre: chaves(g, 'location', [(q, (s * (W / 4 + .24 * abre(q)), .02, 0)) for q in range(q0 - 1, q1 + 2)]); chaves(g, 'scale', [(q, (1 - .72 * abre(q), 1, 1)) for q in range(q0 - 1, q1 + 2)])
@@ -181,6 +181,7 @@ def topo_t(q0, q1, hora='por', giro=0, abre=None, aba=None, dentro='claro', elev
     def parede_f(a, b, z0, z1): caixa('pw', (b - a, .10, z1 - z0), ((a + b) / 2, .06, (z0 + z1) / 2), g, bis=0, eixo=2)
     PX = -PW / 2 - .10, PW / 2 + .10; vao = (XEL - .74, XEL + .74) if elev else None; jr = .235
     fr = [(PX[1], XC)] + ([(vao[1], PX[0]), (x0, vao[0])] if elev else [(x0, PX[0])]); [parede_f(a, b, 0, zs) for a, b in fr]; parede_f(PX[0], PX[1], PH + .12, zs); elev and parede_f(*vao, 2.35, zs)
+    caixa('pe', (XC - x0, .34, .09), ((XC + x0) / 2, .14, -.055), PLACA_F(), bis=0); caixa('pel', (.34, 6.4, .09), (XC - .12, 3.2, -.055), PLACA_F(), bis=0)
     caixa('lat', (.10, 6.4, zs), (XC - .05, 3.2, zs / 2), g, bis=0); caixa('cob', (XC - x0 + .7, 6.9, .16), ((XC + x0) / 2 + .1, 3.0, zs + .06), f3, bis=.03); caixa('cob2', (XC - x0 + .5, 6.7, .20), ((XC + x0) / 2 + .1, 3.05, zs + .22), FERRO2(), bis=.03)
     R_ = []
     for a, b in fr:
