@@ -97,3 +97,5 @@ From the older styles (Dec 2026, about 25 videos):
 2026-12-25, why YouTube says "throttled" (Zapier help page "Common Problems with YouTube"):
 - A free or trial Zapier plan uploads at most 5 videos to YouTube in 24 hours, counted from each upload (13:02 PKT, just after YouTube's own daily reset, was still refused). On 24 Dec exactly five went through Zapier: 14:57, 17:36, 20:49, 22:01 and 23:31 PKT. A new place opens 24 hours after each of them. Before uploading, list the uploads of the last 24 hours; with five or more, wait for the oldest one instead of trying again.
 - Confirmed: refused at 12:51 and 13:02 PKT, accepted at 16:21 PKT, after the oldest of the five uploads was more than 24 hours old.
+
+2026-12-25, galinha on YouTube: the upload went through at 16:26 PKT with five uploads inside the last 24 hours (one of them 5 minutes old). So the Zapier limit does not count exactly like the publish times on the channel: one try costs nothing, look at the uploads list first and then just try.
