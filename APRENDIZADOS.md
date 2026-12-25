@@ -57,3 +57,9 @@ From the older styles (Dec 2026, about 25 videos):
 - Stairs that go down away from the lens need their yellow edges on the FAR side of each step, or they look like a flat floor. Somebody who stands in front of the hero's way hides the key moment (the vendor at the popcorn stand): check every "he walks behind it" scene in motion.
 - YouTube upload throttled again (429) after six uploads in one day: TikTok and Instagram took the same file at once. The number of uploads a day may be the cause (not proven).
 - Analytics of 24 Dec (45 days): the videos of 23 and 24 Dec are still not in it; best is Popsicle kid with 2,460 views (56 % stayed).
+
+2026-12-24, galinha (secret_place, third `mystery`):
+- A wall can be an actor: two missing stones above a hole make a face, and moving the single blocks (`muro` returns them) lets it breathe and break. One basement carried 11 of 29 scenes, one city cut open 5 more.
+- Every transition object exists in ONE direction only: `tijolo` and `viga` are vertical, all others horizontal. A wrong pair passes every scene test and only stops `final.sh` at the end (792 of 1752 frames). Check the EMENDAS list before the render.
+- Inside narrow places (tunnel, stairs) the normal sideways run at a cut pushes the lens through the rock: give the EMENDAS entry a sixth value of .004 to .012 and test the first frame of the clip.
+- YouTube refused the upload again ("throttled") while TikTok and Instagram took the same file. Several manual runs at the same time also cost about 65 minutes of waiting for the render queue.

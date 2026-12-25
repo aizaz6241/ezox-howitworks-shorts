@@ -24,7 +24,7 @@ Then read, before writing anything: this file, `LIBRARY.md`, `APRENDIZADOS.md`, 
 A one-off old story is allowed only if it sits inside one of these lanes.
 
 **Bank (verify facts and demand first, cross out when used):**
-secret_place: the man who broke his basement wall and found a city for 20,000 people (Derinkuyu); the fake houses in London with nothing behind the doors (Leinster Gardens); the fake town built on the roof of a bomber factory (Boeing, Seattle); the hidden room behind Lincoln's head (Mount Rushmore); the station under New York that trains still pass but nobody may enter (old City Hall); ~~the crew's hidden bedroom on a plane~~ (used 2026-12-24).
+secret_place: ~~the man who broke his basement wall and found a city for 20,000 people (Derinkuyu)~~ (used 2026-12-24, `galinha`); the fake houses in London with nothing behind the doors (Leinster Gardens); the fake town built on the roof of a bomber factory (Boeing, Seattle); the hidden room behind Lincoln's head (Mount Rushmore); the station under New York that trains still pass but nobody may enter (old City Hall); ~~the crew's hidden bedroom on a plane~~ (used 2026-12-24).
 dont_do_it: ~~your car goes into water~~ (used 2026-12-24); ~~the calm strip on the beach (rip current)~~ (used 2026-12-24); stuck elevator, do not climb out (6 of 8 rivals over 49,000 on 24 Dec); you fall through ice; pan on fire in the kitchen; you step in quicksand; your hair stands up in a storm.
 hidden_reason: the tiny hole in every plane window; ~~why ships have a big nose under the water~~ (used 2026-12-24); why old castles hide a trap in the stairs (check, historians disagree); why trains throw sand on the rails (9 rivals over 28,000, best 514,181 on 24 Dec).
 
