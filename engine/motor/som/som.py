@@ -49,6 +49,7 @@ def limita(x,teto=db(-1.6)):
     for i,z in enumerate(gb): k=min(z,1-(1-k)*aB) if z>=k else z; rb[i]=k
     r=np.interp(np.arange(len(g)),np.arange(len(rb))*B+B/2,rb); r=np.minimum(suave(r,L*2),1); return x*r[:,None]
 def main(H):
+    sys.path.insert(0,os.path.abspath(D_+'/../../../tools')); import regras as RG; PISO,CORTE=(RG.PISO,14.) if RG.novo(H) else (8.5,5.5)      # new films: narrator clearly above music and effects
     sp=importlib.util.spec_from_file_location('cena_som',H+'/som/cena.py'); C=importlib.util.module_from_spec(sp); sp.loader.exec_module(C)
     tem=os.path.exists(H+'/som/voz.wav'); v,sr=sf.read(H+'/som/voz.wav') if tem else (np.zeros(n(DUR)),SR); v=v if v.ndim==2 else np.stack([v,v],1)
     if not tem: print('sem som/voz.wav: sai so musica e efeitos. Grave a sua e rode: historia.py voz')
@@ -60,10 +61,12 @@ def main(H):
     fala=np.clip((20*np.log10(segue(V.mean(1),12,170)+1e-9)+38)/14,0,1); med=np.stack([pf(M[:,k],1200,4600) for k in (0,1)],1); M=(M-med*(.45*fala)[:,None])*db(-5.5*fala)[:,None]; E=E*db(-3.0*fala)[:,None]
     for q,p,d in getattr(C,'PANCADAS',()): M*=(1-(1-db(-p))*np.where(t<s(q)-.01,0,np.exp(-np.maximum(t-s(q),0)/d)))[:,None]
     F=M+E+A; Y=V+F; Y=np.stack([pa(Y[:,k],34,3) for k in (0,1)],1); J=json.load(open(H+'/som/tempo.json'))['falas'] if tem else []; f=pf(F.mean(1),250,5500); vv=pf(V.mean(1),250,5500); print(H.split('/')[-1],'| voz acima do fundo por frase (dB):',' '.join('%.0f'%(10*np.log10((vv[n(a):n(b)]**2).mean()/(f[n(a):n(b)]**2).mean())) for a,b,*_ in J))
-    # frase que ficou com menos de 8 dB de folga: abaixa so o fundo, so nela
+    # frase que ficou com menos de PISO dB de folga: abaixa so o fundo, so nela
     G=np.zeros(N)
     for a,b,*_ in J:
-        k=10*np.log10((vv[n(a):n(b)]**2).mean()/(f[n(a):n(b)]**2).mean()); G=np.minimum(G,-min(max(8.5-k,0),5.5)*np.clip((t-a+.12)/.12,0,1)*np.clip((b+.2-t)/.2,0,1))
+        k=10*np.log10((vv[n(a):n(b)]**2).mean()/(f[n(a):n(b)]**2).mean()); G=np.minimum(G,-min(max(PISO-k,0),CORTE)*np.clip((t-a+.12)/.12,0,1)*np.clip((b+.2-t)/.2,0,1))
+    if RG.novo(H) and J:      # one line = one sentence now: glide from sentence to sentence, so the music does not jump up in every breath
+        PT=[]; [PT.extend(((x_,z),(y_,z))) for x_,y_,z in ((a,b,-min(max(PISO-10*np.log10((vv[n(a):n(b)]**2).mean()/(f[n(a):n(b)]**2).mean()),0),CORTE)) for a,b,*_ in J)]; G=np.interp(t,[p_[0] for p_ in PT],[p_[1] for p_ in PT])
     F=F*db(G)[:,None]; f=pf(F.mean(1),250,5500); Y=V+F; Y=np.stack([pa(Y[:,k],34,3) for k in (0,1)],1); print('   depois do ajuste:',' '.join('%.0f'%(10*np.log10((vv[n(a):n(b)]**2).mean()/(f[n(a):n(b)]**2).mean())) for a,b,*_ in J))
     e=20*np.log10(np.sqrt((segue(Y[:,0],8,110)**2+segue(Y[:,1],8,110)**2)/2)+1e-9); Y=Y*db(-np.clip(e+17,0,None)*.28)[:,None]
     for _ in range(4): Y=limita(Y*db(-14.0-lufs(Y)))

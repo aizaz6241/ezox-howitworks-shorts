@@ -2,6 +2,8 @@
 
 Owner's decision (Aizaz, 2026-12-23): every new video must look and feel like `projetos/lago` (video ywZbHtf_qNI, "One Pizza-Sized Hole Swallowed a Whole Lake"): the same world, characters, camera, object-passes-the-lens transitions, captions, voice, sound and ending. Do not change the engine (`engine/`), the line style, the caption style or the light. The daily work is the story, the places, the gestures, the camera and the sound.
 
+**Since 2026-12-25 section 2 decides over `projetos/lago`, every older film and every older lesson for script, hook, speed, breaths, music level, number of places, words on the screen and ending** (Aizaz's order after comparing us with 8 viral Shorts). Look, characters, camera, transitions and captions stay exactly as in lago.
+
 Everything lives on branch `historias`. `engine/` is an adapted copy of "Histórias em código" by LABS (https://github.com/paullabs/historias-em-codigo): free to use, monetise and modify, never to be sold; keep `engine/LICENSE` and the credit in README.md.
 
 ## 0. Setup (3 min)
@@ -32,40 +34,47 @@ hidden_reason: the tiny hole in every plane window; ~~why ships have a big nose 
 - Nobody famous and alive, no politics, religion or wars of today, no gore. Never a title already in `log.json` or a topic in `temas_antigos.txt`. Done in this style: lago, nessie, carro (sinking car), aviao (crew bedroom on a plane), nariz (ship with a nose), moeda (barber who shaved coins, lines on the edge), pato (rip current), elevador (elevator that falls up, hidden iron block), tunel (cowboy who vanishes, hidden floor under a theme park).
 - Research: 2-3 searches, then open the pages. Every fact and number in at least two sources, in `fontes.md`. If sources differ, use the safe wording. Dialogue lines belong to unnamed cartoon characters.
 
-## 2. Script: 50-60 s, 160-195 words, `projetos/<slug>/falas.json`
-Rebuilt 2026-12-24 from seven scripts of Shorts with millions of views that Aizaz sent (measured: 149-251 words, sentences of 7-14 words; ours had 141-143 words and 5-6 word sentences that sounded like a list of headlines). Learn the shape, never copy a line, a character or a plot. Model of our own: `exemplo_roteiro.md`.
+## 2. Script: 18-25 sentences, 170-225 words, about 60 s, `projetos/<slug>/falas.json`
+**Why these rules (measured 2026-12-25, 8 Shorts with 15-40 million views that Aizaz sent, against 12 of ours).** Aizaz: "our narrator is too fast, you forget what was said before, the story does not settle". The numbers agree. In the first 10 s they start 2.8 sentences, we started 6.8. Their sentence has 10.4 words, ours had 5.8. While speaking they do 228 words a minute, we did 264. Their voice falls at the end of 71 % of the sentences, ours of 45 %. Their narrator is 18 dB above music and effects, ours was 10. The total number of words is the same. So: not fewer words, but FEWER, FULLER SENTENCES, a natural speed and a breath after each. `tools/regras.py` checks this; a script that breaks a rule gets no voice and no render.
 
-**We tell ONE small story about ONE person, not a list of facts.** Aizaz (2026-12-24): take the IDEAS from the hit scripts (how they open, hook, hold the suspense, end), do not write the same kind of script every day. Choose the shape that fits the topic, never the same shape twice in a row, and write it in log.json as `shape`:
-- `on_purpose`: a person does a stupid-looking thing on purpose and is proved right (the eight beats below).
+**One sentence = one line of falas.json** (the breath comes between lines). The rules:
+- 18 to 25 sentences, 170 to 225 words, 8.5 to 12.5 words on average, never more than 22 in one. At most a quarter of them have 4 words or fewer: keep the short ones for a joke, a shock or a character line.
+- **Join, do not chop.** A sentence carries one whole thought: who does what, and why, or what happens because of it. Join with because, so, but, until, and, when, except. Wrong: "He presses the button. Nothing. So he knocks. It's locked." Right: "He presses the call button, but nobody comes." / "So he knocks on the closet, and finds out it's locked with a secret code."
+- **Line 1 is a small story, not a riddle:** 8 to 18 words with WHO, WHAT he does and the PROBLEM inside. Wrong: "This elevator is falling. Up." Right: "This man sails to work every day with a giant red nose on his ship, and everybody laughs." Starts with a clear hard word, no "A ..." opening (it was heard as "Behold"), no place names, dates or names in the first 5 s. Frame 1 shows exactly this problem.
+- At most 4 sentences start in the first 10 s. By then the viewer knows the person, the wish and the obstacle.
+- **One thread.** One person, one wish, one object that keeps coming back (the gap: a fist, two fingers, a matchstick). At most 6 places in the whole film, best 3 or 4: one world, seen again and again. A list of places, facts or numbers is thrown away, also when every fact is good.
+- Read it aloud once: can somebody who heard it one time retell it in three sentences? If not, simplify the story, not only the words.
+
+**We tell ONE small story about ONE person, not a list of facts.** Take the IDEAS from the hit scripts (how they open, hook, hold the suspense, end), never a line, a character or a plot. Model of our own: `exemplo_falas.json` (the crew bedroom told again under these rules; do not use the topic again). Choose the shape that fits, never the same twice in a row, and log it as `shape`:
+- `on_purpose`: a person does a stupid-looking thing on purpose and is proved right.
 - `trick_falls`: somebody's clever trick works better and better, until one small quiet thing ruins it.
 - `you_are_there`: the viewer is inside the danger, second person, a clock is running, every instinct is wrong.
 - `mystery`: something strange keeps happening, everybody has a wrong explanation, the real one comes last.
-What stays the same in all of them: an open question in line 1, a person who wants something, each sentence caused by the one before, it gets worse before it gets better, the reason only near the end, a last laugh, the loop. The eight beats, as a guide for `on_purpose`:
-1. **A person does something that looks stupid, on purpose** (or something is going wrong right now). One sentence with the contradiction inside it, under 3 s.
-2. **"You see, ..."** what is at stake, in one or two sentences: a race, a job, a last night. There is a rival who does it the normal, "right" way.
-3. **People laugh.** A boss, a mayor, a town. A joke or a nickname that will come back at the end.
-4. **The rival is winning.** Our person looks wrong and does not explain. Never explain here.
-5. **It gets worse in threes** (day one, day two, day three; each step shorter and worse).
-6. **Disaster**, the worst moment, one clear picture.
-7. **The stupid thing saves everybody. Only now the reason**, two or three sentences at most, with one thing the viewer has felt with their own body ("Ever ...?").
-8. **The joke comes back** as the last laugh, then the open loop line.
-Checks before the voice: does every sentence follow from the one before (but, so, then, meanwhile), or could two be swapped? If they can be swapped, it is a list: rewrite. Is the answer given away before beat 6? (Nessie told that the floats were in the humps BEFORE she sank: no suspense left.) Does the viewer know what the person wants by second 8? Is every line something a person does, says or sees?
+- `chase`: one lost thing pulls the hero on (inside at most 6 places).
+Guide for all: 1 the problem in one sentence; 2 what he wants and what is at stake; 3 people laugh or explain it wrongly; 4 the other side is winning, never explain here; 5 it gets worse in steps; 6 the worst moment, one clear picture; 7 only now the reason, two or three sentences, with one thing the viewer has felt with his own body ("Ever ...?"); 8 the joke comes back as the last laugh.
+Checks before the voice: does every sentence follow from the one before, or could two be swapped? If they can be swapped, it is a list: rewrite. Is the answer given away before beat 6? Is every line something a person does, says or sees?
 **Truth.** The rule of nature or the trick must be real, with two sources. The little story around it may be invented when the characters are unnamed: then never say it really happened, never write "invented by" or a year, no "TRUE STORY" tag on the thumbnail, and the description says "The story is made up. The science is real." A real event keeps its real facts.
-- **Line 1** max 12 words, starts with a clear hard word. 46 % of viewers swipe away in the first seconds (Studio, Dec 2026): rewrite line 1 and frame 1 until a stranger would stop. No place names, dates or names in the first 5 s. No "A ..." opening (it was heard as "Behold").
-- Mix short and long sentences, spoken English, a new picture every 3-4 s.
 - 2 very short character lines (2-4 words, comic timing, own voice and lip-sync).
-- **Ending loops**: the last line is an open phrase that line 1 completes ("All because of..." -> "One pizza-sized hole..."), and the last picture matches the first one. Aizaz loves this; keep it every time.
 - Simple English a 12-year-old knows. Every sentence must be drawable.
-- `tts` = spelling for hard names (same number of words). `pausa` = gap after the line (.06-.20 s), `max` = longest pause inside it.
-- `export ELEVEN_API_KEY=...` (environment only, never in a file, commit or message). `$PY tools/voz.py projetos/<slug>` then `$PY tools/narra.py projetos/<slug>`: gives NQ (total frames, 30 fps) and the frame of every word. Those numbers drive EVERYTHING. If ElevenLabs refuses: `--kokoro`.
+
+**Ending: a test, clean against loop** (Aizaz, 2026-12-25: "some clean, some loop, later we look which one gets the better response"). Run `$PY tools/regras.py fim`: it says which one this video gets, so that both get the same number. BOTH finish the story first: the question is answered and the last laugh has landed.
+- `clean`: the last line is a full sentence, the punchline, and the last picture is its picture. narra.py leaves half a second after it.
+- `loop`: after the punchline ONE short open line that ends with "..." and that line 1 completes; the last picture matches the first one. It must make sense with line 1 behind it.
+Write it in log.json as `ending` ("clean" or "loop"). Compare only when both have at least 10 videos with numbers in Analytics (averageViewPercentage, engagedViews/views, likes and subscribers per 1,000 views), inside the same lane where possible, then tell Aizaz; he decides.
+
+**Voice.** `export ELEVEN_API_KEY=...` (environment only, never in a file, commit or message). `$PY tools/regras.py texto projetos/<slug>`, then `$PY tools/voz.py projetos/<slug>`, then `$PY tools/narra.py projetos/<slug>`: gives NQ (total frames, 30 fps) and the frame of every word, and ends with RULES OK or the problem. Those numbers drive EVERYTHING, so fix the voice before drawing anything.
+- Leave `vel` out: the default is a natural speed. Never above 1.0 for the narrator.
+- `pausa` = breath after the line. Leave it out for a normal sentence (.22 gives about .3 s of real silence). .36 to .46 after a joke, a shock, the worst moment and right before the reveal: that silence lets it sink in, and the picture should hold or react there. .16 before an answer that must come fast. `max` = longest pause inside a line.
+- voz.py speaks a line again (up to 3 takes) when its last word does not come down, worst lines first, and only with credits the daily videos of the month do not need. An emphasised last word stays high: end sentences on a plain noun.
+- `tts` = spelling for hard names (same number of words). If ElevenLabs refuses: `--kokoro`.
   ($PY = ~/rt/venv/bin/python)
 
-## 3. Scenes: 11-14 of them, 2.5-5 s each. Write in this order, copying the structure of `projetos/lago`
-1. `plano.py`: NQ, CORTES (cut frames in the gaps between lines), CLIPES (camera keys with `mov.chave`), EMENDAS (a different object each time, moving the way the camera moves), shared motion functions used by both 3D and 2D.
+## 3. Scenes: 11-16 of them, 3-6 s each, in at most 6 places. Write in this order, copying the structure of `projetos/lago`
+1. `plano.py`: NQ, LUGARES = {scene: place name} (at most 6 different names, checked before the render), CORTES (cut frames in the gaps between lines), CLIPES (camera keys with `mov.chave`), EMENDAS (a different object each time, moving the way the camera moves), shared motion functions used by both 3D and 2D.
 2. `mundo.py`: `from pecas3d import *`, one function per scene. Reuse LIBRARY.md; BUILD what is missing properly (real shapes, texture, wear), never a grey box or "make do". A new reusable piece goes into `biblioteca/pecas3d.py` + a line in LIBRARY.md. Scene letters are function names: do not name helpers with them (F and S from the engine are drawing helpers: use `cheio(...)` for fills).
 3. `cena2d.py`: `from elenco2d import *`, one function per scene.
-4. `som/cena.py`: effects on the exact frame where the picture shows them, music that follows the story, silence before the biggest moment, first word of the video clean (no music in the first ~25 frames).
-Every sentence must be SHOWN while it is said: numbers as big yellow words or a measuring line, counts that pop up one by one, cutaways for what is hidden.
+4. `som/cena.py`: effects on the exact frame where the picture shows them, music that follows the story, silence in the breath before the biggest moment, first word of the video clean (no music in the first ~25 frames).
+Every sentence must be SHOWN while it is said, by what the people and things DO. **One thing at a time on the screen (2026-12-25):** the caption plus at most ONE extra (one big word, or one arrow, or one thought bubble), never two together, and none in most scenes; the viral Shorts mostly have only a small caption. Use a big word only for a number or a turn of the story. A scene now lasts as long as its sentence (3 to 6 s): let the camera and the acting carry it, no extra cuts to fill it.
 
 ### Framing rules (learned)
 - Captions sit at 72 % of the height. Keep heads and the action above that; aim the camera target low so the action moves up. Keep the right edge below the middle free (app buttons).
@@ -78,7 +87,7 @@ Every sentence must be SHOWN while it is said: numbers as big yellow words or a 
 
 ## 4. Check cheaply before the full render
 - `tools/prova.sh projetos/<slug> A 0,30,60` then `$PY tools/folha.py projetos/<slug> /tmp/f.jpg A,B 6` and LOOK at the picture. 3-4 frames per scene first; fix; then a movement check of every scene with `0-90:9`.
-- `$PY engine/motor/continua.py projetos/<slug>`: the camera never stops. `$PY engine/historia.py som projetos/<slug>`: the voice must be 8 dB or more above the background in every line.
+- `$PY engine/motor/continua.py projetos/<slug>`: the camera never stops. `$PY engine/historia.py som projetos/<slug>`: the voice must be 15 dB or more above music and effects in every line (som.py lowers the background by itself; loud effects belong into the breaths between the sentences).
 - Ask of each frame: can I tell what is happening without sound, on a phone? Is a hand, foot or face wrong? Is anything cut, floating, inside something, or jagged (ground shadows on water)?
 
 ## 5. Full render on GitHub (20 machines, 40-75 min)
@@ -94,6 +103,6 @@ Thumbnail: `$PY tools/thumbnail.py --frame <best clean frame from _k> --font eng
 `tools/publica.sh projetos/<slug>` prints the two public links (both must show 200).
 
 ## 7. Log and learn
-Mondays and Thursdays only: one YouTube Analytics read through Zapier (`youtube_make_api_get_request`, url https://youtubeanalytics.googleapis.com/v2/reports, querystring {"ids":"channel==MINE","startDate":"<today - 45 days>","endDate":"<today>","dimensions":"video","metrics":"views,engagedViews,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained","sort":"-views","maxResults":"50"}); save it as `yt_report_latest.json`, match the video ids with `log.json` (numbers lag 2-3 days). Compare the three lanes by engagedViews/views (about 50 % now; aim for 65 %+) and by views. After 9 videos in the new lanes: drop the worst lane, double the best one, and write it here. If it fails, go on without it.
+Mondays and Thursdays only: one YouTube Analytics read through Zapier (`youtube_make_api_get_request`, url https://youtubeanalytics.googleapis.com/v2/reports, querystring {"ids":"channel==MINE","startDate":"<today - 45 days>","endDate":"<today>","dimensions":"video","metrics":"views,engagedViews,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained","sort":"-views","maxResults":"50"}); save it as `yt_report_latest.json`, match the video ids with `log.json` (numbers lag 2-3 days). Compare the videos with an `ending` field in log.json (new rules) with the ones before them, clean with loop (section 2, Ending), and the three lanes, by engagedViews/views (about 50 % now; aim for 65 %+) and by views. After 9 videos in the new lanes: drop the worst lane, double the best one, and write it here. If it fails, go on without it.
 The log date is the Asia/Karachi date on which the run STARTED, even when the upload happens after midnight.
 Append to `log.json` (same fields as the last entry), add 1-3 honest lessons to `APRENDIZADOS.md`, add new pieces to LIBRARY.md, commit and push to `historias`.

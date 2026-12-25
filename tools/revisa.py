@@ -10,7 +10,9 @@ while True:
 d=len(F)/30
 if (w,h)!=(1080,1920): E.append(f'size {w}x{h}')
 if len(F)!=plano.NQ: E.append(f'{len(F)} frames, plan says {plano.NQ}')
-if not 38<=d<=62: E.append(f'length {d:.1f}s is outside 40-60')
+sys.path.insert(0,R+'/tools'); import regras as RG; NV=RG.novo(H); lo,hi=(50,68) if NV else (38,62)
+if not lo<=d<=hi: E.append(f'length {d:.1f}s is outside {lo}-{hi}')
+if NV: E+=RG.texto(H)+RG.voz(H)+RG.lugares(H,plano)
 if esc: E.append(f'{esc} black frames')
 if os.path.getsize(V)>95e6: E.append('file over 95 MB')
 subprocess.run(['ffmpeg','-v','error','-y','-i',V,'-ar','48000',H+'/_final/a.wav'],check=True); x,sr=sf.read(H+'/_final/a.wav'); l=lufs(x)

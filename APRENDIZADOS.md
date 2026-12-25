@@ -1,4 +1,5 @@
 # Lessons (newest last). Add 1-3 per video, with numbers when there are any
+**READ FIRST (2026-12-25): lessons below that praise very short hooks, fragments, many places or many words on the screen are out of date. RUNBOOK section 2 and tools/regras.py win.** Why: against 8 viral Shorts our films started 6.8 sentences in the first 10 s (they 2.8), had 5.8 words a sentence (they 10.4), spoke 264 words a minute (they 228) and kept the voice only 10 dB above the music (they 18). Our two best films so far had the longest sentences of the six on YouTube that were measured (6.1 and 6.9 words; only a hint).
 From the older styles (Dec 2026, about 25 videos):
 - Almost every Short stopped at 870-1,350 views whatever the topic or retention. The only one that broke out (Popsicle kid, 2,139) had a giant strange OBJECT filling frame 1.
 - Statement hooks beat question hooks. Hooks under 3 s. A loop line gave the best retention (Tama 197 % watched).

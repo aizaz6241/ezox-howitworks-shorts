@@ -1,0 +1,92 @@
+[
+{
+"id": "A",
+"say": "Four flight attendants walked into this tiny closet, and nobody came back out.",
+"pausa": 0.38
+},
+{
+"id": "B",
+"say": "This guy has the last seat on a fifteen-hour flight, and all he wants is a blanket."
+},
+{
+"id": "C",
+"say": "He presses the call button, but nobody comes.",
+"pausa": 0.3
+},
+{
+"id": "C2",
+"say": "So he knocks on the closet, and finds out it's locked with a secret code."
+},
+{
+"id": "D",
+"say": "The lady in front tells him it's just a toilet."
+},
+{
+"id": "D2",
+"say": "The man across the aisle swears they all jumped.",
+"pausa": 0.24
+},
+{
+"id": "E",
+"say": "But the kid next to him knows exactly what happened.",
+"pausa": 0.16
+},
+{
+"id": "E2",
+"who": "kid",
+"say": "It ate them.",
+"pausa": 0.36
+},
+{
+"id": "F",
+"say": "He laughs, until he hears somebody snoring, right above his head.",
+"pausa": 0.3
+},
+{
+"id": "G",
+"say": "He looks up and sees that every bin has a handle, except the one over his seat.",
+"pausa": 0.36
+},
+{
+"id": "H",
+"say": "Then that one slowly starts to open.",
+"pausa": 0.46
+},
+{
+"id": "I",
+"say": "Out comes a foot, and then a whole flight attendant in pajamas.",
+"pausa": 0.34
+},
+{
+"id": "J",
+"say": "You see, on a flight this long, the crew needs to sleep too."
+},
+{
+"id": "J2",
+"say": "So some big planes hide a bedroom right above the passengers."
+},
+{
+"id": "K",
+"say": "That closet is really a staircase, and at the top there are eight little beds.",
+"pausa": 0.26
+},
+{
+"id": "L",
+"say": "One of the beds has a trapdoor under it, in case the stairs get blocked."
+},
+{
+"id": "L2",
+"say": "And it opens through a bin that was never a bin.",
+"pausa": 0.38
+},
+{
+"id": "M",
+"who": "EXAVITQu4vr4xnSDxMaL",
+"say": "Blanket, sir?",
+"pausa": 0.36
+},
+{
+"id": "N",
+"say": "So he finally gets his blanket, and for the rest of the flight, he keeps one eye on the ceiling."
+}
+]
