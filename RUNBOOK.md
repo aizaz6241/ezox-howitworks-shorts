@@ -29,7 +29,7 @@ dont_do_it: ~~your car goes into water~~ (used 2026-12-24); ~~the calm strip on 
 hidden_reason: the tiny hole in every plane window; ~~why ships have a big nose under the water~~ (used 2026-12-24); why old castles hide a trap in the stairs (check, historians disagree); why trains throw sand on the rails (9 rivals over 28,000, best 514,181 on 24 Dec).
 
 - List 6 candidates from at least two lanes, score 1-5: care in one second / secret or danger / demand found (write the numbers) / payoff you can use or repeat / can we show it beautifully. Make the highest; write the table in `projetos/<slug>/fontes.md`.
-- Nobody famous and alive, no politics, religion or wars of today, no gore. Never a title already in `log.json` or a topic in `temas_antigos.txt`. Done in this style: lago, nessie, carro (sinking car), aviao (crew bedroom on a plane), nariz (ship with a nose), moeda (barber who shaved coins, lines on the edge), pato (rip current), elevador (elevator that falls up, hidden iron block).
+- Nobody famous and alive, no politics, religion or wars of today, no gore. Never a title already in `log.json` or a topic in `temas_antigos.txt`. Done in this style: lago, nessie, carro (sinking car), aviao (crew bedroom on a plane), nariz (ship with a nose), moeda (barber who shaved coins, lines on the edge), pato (rip current), elevador (elevator that falls up, hidden iron block), tunel (cowboy who vanishes, hidden floor under a theme park).
 - Research: 2-3 searches, then open the pages. Every fact and number in at least two sources, in `fontes.md`. If sources differ, use the safe wording. Dialogue lines belong to unnamed cartoon characters.
 
 ## 2. Script: 50-60 s, 160-195 words, `projetos/<slug>/falas.json`

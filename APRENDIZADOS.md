@@ -50,3 +50,10 @@ From the older styles (Dec 2026, about 25 videos):
 - A car that stands still while the whole building runs past it (`predio_e(desce=...)`) gives speed for free: camera, people and lamps stay simple. One set (car + cut-open building) carried 15 of 21 scenes; everything was seen in motion before the render and nothing was rendered twice.
 - Check numbers that the story shows (floors, days, clocks) over the WHOLE film, not scene by scene: the floor display went 18, 12, 18, 11. Repaired in the finished frames without a new render: draw the 2D twice at full size over cheap 24 % plates (old and new `cena2d.py`) and add only the difference (`tools/remenda/`), 25 minutes on this machine.
 - Waiting for another run's render cost about 45 minutes again; the render itself took 70 (58 jobs). Three runs were started close together on this day: one after the other is faster for all of them.
+
+2026-12-24, tunel (secret_place, second `on_purpose`):
+- Demand of a narrow topic can look weak while its shape is strong: "tunnels under a theme park" gave only 1 of 4 Shorts over 20,000, but "theme park secrets" 13 of 13 over 25,000. When the first search is mixed, search once for the wider shape before dropping the topic.
+- Six small sets (space, west, fairy street, dull wall, corridor, park cut open) built in one file and looked at EMPTY first (12 scenes, one frame each, 5 minutes) showed the framing faults before any character was drawn. 57 jobs took about 75 minutes and no scene was rendered twice.
+- Stairs that go down away from the lens need their yellow edges on the FAR side of each step, or they look like a flat floor. Somebody who stands in front of the hero's way hides the key moment (the vendor at the popcorn stand): check every "he walks behind it" scene in motion.
+- YouTube upload throttled again (429) after six uploads in one day: TikTok and Instagram took the same file at once. The number of uploads a day may be the cause (not proven).
+- Analytics of 24 Dec (45 days): the videos of 23 and 24 Dec are still not in it; best is Popsicle kid with 2,460 views (56 % stayed).

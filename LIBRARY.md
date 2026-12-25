@@ -177,3 +177,20 @@ Four finished heads (`washington`, `jefferson`, `roosevelt`, `lincoln`), 1 unit 
 | `sotao_f` | attic with beams, round window, trunk |
 Scene ideas in `projetos/bode/mundo.py`: seesaw with the stone lid (G1), days racing over the stone (H1), glass platform of the far future with a ringed planet (H2), hanging scaffold (I2), box lowered on ropes (J2).
 ## biblioteca/bode2d.py: `bode` / `Bode` goat (runs, sits, jumps, `junta` = feet together on a peak, chews, thing in the mouth `itens`, hat with bites `chapeus`), `cabeca_b` its head, `vaca` cow; `guar` ranger (`guar_c` with hat, `guar_m` half hat), `escul` sculptor, `fut1..fut3` people with antennas, `neta`; things: `mapa_d` map, `bota_d` boot, `chapeu_m` ranger hat with n bites, `pernas_ar` legs in the air. In projetos/bode/cena2d.py: `moita` bush disguise, `tocha` torch, `foto` old photo that turns round, `detonador`, `luto` shovel with hat and scarf, `nave` flying saucer.
+
+## biblioteca/parque3d.py (theme park: space land, wild west, fairy street, castle, hidden city under it) - `from parque3d import *` also gives elevador3d, navio3d, aviao3d, carro3d, loch3d, pecas3d
+| Piece | What it is |
+|---|---|
+| `espaco(q0, q1, giro, foco, livre=)` | whole space land: star tiles, big retro rocket (returned, can be animated), domes with neon, saucer towers, planets on poles; single pieces `foguete`, `domo_e`, `torre_e`, `planeta`, `lampada_e`, `arco_e` |
+| `faroeste()` | western street with mesas, cacti, saloon; single pieces `fachada_w` (sign centre in the docstring), `cacto`, `mesa_r`, `terra_w` ground |
+| `castelo_f(p, s, obra_=)` | our own fairy castle, 16 m, cream walls, coral and teal roofs; `obra_=True` = half built |
+| `rua_f()`, `loja`, `toldo`, `poda`, `baloes`, `pipoqueira` | pastel shopping street to the castle, shop, striped awning, ball tree in a pot, balloon bunch, popcorn stand |
+| `parede_ch(abre, ..., escada_, xp)` | dull wall with a dull door that opens (`abre(q)`), stairs going down behind it; `fundos(c)` in projetos/tunel/mundo.py = the whole place |
+| `corredor(...)` | underground street: colour bands, route lines with arrows on the floor, pipes, bulbs, shop fronts, costume racks (`arara`) |
+| `cantina`, `descanso(q0, q1, porta_)` | staff cafeteria with soup, tiny break room whose door slams in front of the lens |
+| `carrinho_g` | golf cart (seat and wheel positions in the docstring) |
+| `corte_p` | park cut open: west, castle and space on top (z = `ZT`), one long corridor below, real ground under it |
+| `obra_p` | building site: the park stands on concrete pillars, crane, ladder, bricks |
+| `ilha(q0, q1, abre)` | whole park as a round island seen from above; `abre(q)` lifts it like a lid and shows the coloured corridors. `roda_gig` Ferris wheel, `tenda` circus tent |
+| `piso_m(name, a, b, line, e, star)` | two-tone paving for any ground |
+## biblioteca/parque2d.py: `caub` cowboy (`stetson` hat), `kid` with a turning propeller cap, `mae`, `chefao` boss with top hat, `astro` (+ `bolha_c` helmet), `alien` (+ `alien_c(tira)` head that comes off), `princ` princess, `drag` dragon suit (+ `asas_d`), `cav1` `cav2` front and back half of a horse (+ `cauda_c`), modern visitors `vm0..3` `vf0..2` `mini1` `mini2`; `sanduba` sandwich, `sorvete` ice cream that can fall, `bandeja_a` lunch tray, `planta_b` blueprint, `colher_s` spoon; things on two boots: `arbusto` bush, `caixa_p` box, `cavalo_p` pantomime horse; `laco` lasso (projetos/tunel/cena2d.py), `pontilhado` dotted route that draws itself, `espalha` magic stars, `vapor2` steam.

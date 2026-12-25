@@ -285,5 +285,24 @@
   "review": "REVIEW OK",
   "run": "manual, posted on YouTube, TikTok and Instagram 23:31 PKT",
   "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/eb93d3cf660b75fc349f8dfa9f2c8b7568010e5f/short.mp4"
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "tunel",
+  "story": "Invented story: a cowboy who works in a theme park's Wild West cuts through outer space to get lunch; a kid asks 'Is he lost?' and the magic is gone. The boss hides him in a bush, a box and a horse, then builds a new park one floor too high. On opening day the cowboy vanishes behind the popcorn stand; behind a boring door the kid finds the city under the park. Real: Florida's most famous theme park is built on the second floor, with nine acres of staff corridors below",
+  "style": "historias",
+  "title": "The Popcorn Stand That Ate a Cowboy",
+  "video_id": null,
+  "duration": 55.5,
+  "youtube": "not uploaded yet: Zapier upload throttled (429), retry pending",
+  "tiktok": "ok (Buffer sent)",
+  "instagram": "ok (Buffer sent)",
+  "bucket": "secret_place",
+  "shape": "on_purpose",
+  "hook": "This cowboy just ruined a whole theme park. By going to lunch.",
+  "experiment": "second secret_place video, after aviao broke out; title repeats its pattern (thing + ate + who); demand checked (13 of 13 rival Shorts on park secrets over 25,000 views, best 3,580,230); costume gags (bush, box, horse) in the middle; one question comes back three times (lost?); 28 scenes in 55.5 s; loop: 'it's only there because...' is completed by line 1, last frame = first frame",
+  "review": "REVIEW OK",
+  "run": "manual, TikTok and Instagram posted 2026-12-25 06:15 PKT",
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/0c6cd83d19f41e024aad9b2ca6e7924dc04a2b0d/short.mp4"
  }
 ]
