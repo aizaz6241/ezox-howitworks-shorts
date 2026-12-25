@@ -91,3 +91,6 @@ From the older styles (Dec 2026, about 25 videos):
 - Identical boxes in the same place (walls shared by two rooms) turn black: draw a shared wall once.
 - Five manual runs at the same time have one render queue: this one waited about nine hours. Start the next run by hand only when the last one has posted.
 - Public counters, 25 Dec 11:30 PKT: aviao 31,772, nariz 12,448, elevador 5,930, moeda 4,842, pato 2,131, carro 1,046, lago 930. Analytics still shows none of the videos in this style; best older one is Popsicle kid (2,468 views, 56 % stayed).
+
+2026-12-25, why YouTube says "throttled" (Zapier help page "Common Problems with YouTube"):
+- A free or trial Zapier plan uploads at most 5 videos to YouTube in 24 hours, counted from each upload (13:02 PKT, just after YouTube's own daily reset, was still refused). On 24 Dec exactly five went through Zapier: 14:57, 17:36, 20:49, 22:01 and 23:31 PKT. A new place opens 24 hours after each of them. Before uploading, list the uploads of the last 24 hours; with five or more, wait for the oldest one instead of trying again.
