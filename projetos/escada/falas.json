@@ -1,97 +1,92 @@
 [
  {
   "id": "A",
-  "say": "This escalator shines shoes. Then it eats them.",
-  "vel": 1.03,
-  "pausa": 0.16,
-  "max": 0.22
+  "say": "This man shines his shoes on an escalator every day, until it eats them.",
+  "pausa": 0.34
  },
  {
   "id": "B",
-  "say": "This guy only knows the first half.",
-  "pausa": 0.14
- },
- {
-  "id": "C",
-  "say": "He rubs one shoe on those little brushes, rides up, and steps off sparkling.",
-  "pausa": 0.1
+  "say": "You see, he found out that those little brushes clean any shoe for free."
  },
  {
   "id": "D",
-  "say": "So he hangs up a sign. Shoe shine, one dollar.",
-  "pausa": 0.12
+  "say": "So he hangs up a sign, and starts charging people one dollar."
  },
  {
   "id": "E",
-  "say": "The old shoe shiner upstairs charges five. He just shakes his head.",
-  "pausa": 0.08
+  "say": "The old shoe shiner upstairs charges five, and he just shakes his head.",
+  "pausa": 0.18
  },
  {
   "id": "E2",
   "say": "Those aren't for shoes.",
   "who": "boss",
-  "pausa": 0.12
+  "pausa": 0.34
  },
  {
   "id": "F",
-  "say": "But of course he would say that. So everybody gets in line.",
-  "pausa": 0.1
+  "say": "But of course he would say that, so everybody laughs and gets in line."
  },
  {
   "id": "G",
-  "say": "First the boots. Then the high heels. Then an entire marching band.",
-  "pausa": 0.12
+  "say": "First come the boots, then the high heels, and then an entire marching band."
  },
  {
   "id": "H",
-  "say": "Business is booming. Then one shoelace comes loose.",
-  "pausa": 0.18,
-  "max": 0.22
+  "say": "Business is booming, until one of his own shoelaces comes loose.",
+  "pausa": 0.36
  },
  {
   "id": "I",
-  "say": "It slips past the brushes, into a gap he never noticed. And the stairs don't stop.",
-  "pausa": 0.1
+  "say": "It slips past the brushes, into a tiny gap he never noticed.",
+  "pausa": 0.18
+ },
+ {
+  "id": "I2",
+  "say": "And the stairs don't stop.",
+  "pausa": 0.3
  },
  {
   "id": "J",
-  "say": "The lace goes. The shoe goes. The pants go.",
-  "pausa": 0.16,
-  "max": 0.2
+  "say": "They take the lace, then the whole shoe, and then his pants.",
+  "pausa": 0.44
  },
  {
   "id": "K",
-  "say": "See, the stairs move, but the wall doesn't. So there's always a gap.",
-  "pausa": 0.1
+  "say": "See, the stairs move but the wall doesn't, so there is always a gap."
  },
  {
-  "id": "L",
-  "say": "And the brushes? Ever felt a spider on your ankle, and pulled your foot away? That's their whole job. They tickle you back to the middle.",
-  "pausa": 0.12
+  "id": "L2",
+  "say": "Ever felt a spider on your ankle, and pulled your foot away?",
+  "pausa": 0.2
+ },
+ {
+  "id": "L3",
+  "say": "Those brushes do the same, because they tickle you back to the middle.",
+  "pausa": 0.3
  },
  {
   "id": "M",
-  "say": "He's been charging people to lean in.",
-  "pausa": 0.16
+  "say": "And he's been charging people to lean in.",
+  "pausa": 0.34
  },
  {
   "id": "N",
-  "say": "Then the old man slaps the red button. Look for yours, top and bottom.",
-  "pausa": 0.1
+  "say": "So the old man slaps the red button that waits at the top and the bottom."
  },
  {
   "id": "P",
-  "say": "So stand in the middle, and tie your laces.",
-  "pausa": 0.12
+  "say": "Stand in the middle, and tie your laces.",
+  "pausa": 0.24
  },
  {
   "id": "O",
-  "say": "One shoe? Half price.",
+  "say": "One shoe is half price.",
   "who": "boss",
-  "pausa": 0.14
+  "pausa": 0.38
  },
  {
   "id": "Q",
-  "say": "Now his picture hangs right above those brushes. And it says..."
+  "say": "Now his picture hangs above those brushes, and it says..."
  }
 ]

@@ -4,7 +4,7 @@ regras.py fim          : which ending the next video gets (clean or loop), so th
 All of them print RULES OK or the problems (exit code 1). Films started before the rules (ANTIGOS) keep their old settings and are not checked."""
 import json,os,re,sys
 R=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
-ANTIGOS=set('lago nessie carro aviao nariz pato moeda elevador tunel galinha coelho lixeira bode hotel dedo escada torre'.split())
+ANTIGOS=set('lago nessie carro aviao nariz pato moeda elevador tunel galinha coelho lixeira bode hotel dedo torre'.split())
 VEL=.93; PAUSA=.22; GRANDE=.38; MAX=.22; PISO=15.            # narrator speed; pause after a sentence; after a big moment; longest pause inside a sentence; voice above music and effects (dB)
 def novo(H): return os.path.basename(os.path.abspath(H).rstrip('/')) not in ANTIGOS
 def falas(H): return json.load(open(H+'/falas.json'))

@@ -1,144 +1,153 @@
-0	5	This
-5	21	escalator
-21	30	shines
-30	48	shoes.
-48	55	Then
-55	65	it eats
-65	76	them.
-76	81	This
-81	87	guy
-87	92	only
-92	99	knows
-99	110	the first
-110	122	half.
-122	135	He rubs
-135	142	one
-142	149	shoe
-149	160	on those
-160	166	little
-166	183	brushes,
-183	195	rides
-195	200	up,
-200	223	and steps
-223	230	off
-230	250	sparkling.
-250	258	So he
-258	266	hangs
-266	272	up a
-272	287	sign.
-287	294	Shoe
-294	310	shine,
-310	317	one
-317	329	dollar.
-329	343	The old
-343	349	shoe
-349	358	shiner
-358	372	upstairs
-372	383	charges
-383	397	five.
-397	403	He
-403	409	just
-409	418	shakes
-418	430	his head.
-430	437	Those
-437	444	aren't
-444	471	for shoes.
-471	478	But of
-478	492	course
-492	502	he would
-502	507	say
-507	515	that.
-515	533	So everybody
-533	540	gets
-540	556	in line.
-556	564	First
-564	579	the boots.
-579	586	Then
-586	596	the high
-596	609	heels.
-609	618	Then
-618	634	an entire
-634	645	marching
-645	660	band.
-660	672	Business
-672	689	is booming.
-689	698	Then
-698	704	one
-704	715	shoelace
-715	722	comes
-722	737	loose.
-737	751	It slips
-751	758	past
-758	778	the brushes,
-778	785	into
-785	794	a gap
-794	804	he never
-804	817	noticed.
-817	835	And the stairs
-835	840	don't
-840	851	stop.
-851	863	The lace
-863	878	goes.
-878	891	The shoe
-891	906	goes.
-906	922	The pants
-922	940	go.
-940	952	See,
-952	966	the stairs
-966	979	move,
-979	984	but
-984	996	the wall
-996	1010	doesn't.
-1010	1022	So there's
-1022	1030	always
-1030	1045	a gap.
-1045	1053	And the
-1053	1069	brushes?
-1069	1077	Ever
-1077	1084	felt
-1084	1097	a spider
-1097	1105	on your
-1105	1113	ankle,
-1113	1125	and pulled
-1125	1135	your foot
-1135	1143	away?
-1143	1152	That's
-1152	1158	their
-1158	1165	whole
-1165	1176	job.
-1176	1183	They
-1183	1192	tickle
-1192	1202	you back
-1202	1222	to the middle.
-1222	1232	He's been
-1232	1243	charging
-1243	1252	people
-1252	1263	to lean
-1263	1276	in.
-1276	1284	Then
-1284	1292	the old
-1292	1300	man
-1300	1309	slaps
-1309	1318	the red
-1318	1329	button.
-1329	1335	Look
-1335	1349	for yours,
-1349	1356	top
-1356	1369	and bottom.
-1369	1381	So stand
-1381	1393	in the middle,
-1393	1404	and tie
-1404	1424	your laces.
-1424	1431	One
-1431	1443	shoe?
-1443	1451	Half
-1451	1469	price.
-1469	1475	Now
-1475	1490	his picture
-1490	1501	hangs
-1501	1509	right
-1509	1516	above
-1516	1523	those
-1523	1538	brushes.
-1538	1547	And it
-1547	1562	says...
+0	6	This
+6	16	man
+16	28	shines
+28	41	his shoes
+41	48	on an
+48	64	escalator
+64	74	every
+74	83	day,
+83	92	until
+92	103	it eats
+103	120	them.
+120	125	You
+125	138	see,
+138	146	he
+146	154	found
+154	161	out
+161	167	that
+167	176	those
+176	186	little
+186	202	brushes
+202	216	clean
+216	226	any
+226	234	shoe
+234	255	for free.
+255	264	So he
+264	272	hangs
+272	278	up a
+278	295	sign,
+295	311	and starts
+311	323	charging
+323	335	people
+335	344	one
+344	361	dollar.
+361	372	The old
+372	379	shoe
+379	389	shiner
+389	404	upstairs
+404	417	charges
+417	433	five,
+433	442	and he
+442	448	just
+448	457	shakes
+457	478	his head.
+478	484	Those
+484	492	aren't
+492	526	for shoes.
+526	534	But of
+534	543	course
+543	554	he would
+554	560	say
+560	571	that,
+571	594	so everybody
+594	607	laughs
+607	620	and gets
+620	642	in line.
+642	653	First
+653	660	come
+660	680	the boots,
+680	687	then
+687	697	the high
+697	713	heels,
+713	731	and then
+731	754	an entire
+754	767	marching
+767	786	band.
+786	801	Business
+801	806	is
+806	826	booming,
+826	837	until
+837	845	one of
+845	856	his own
+856	872	shoelaces
+872	879	comes
+879	901	loose.
+901	908	It
+908	919	slips
+919	929	past
+929	950	the brushes,
+950	960	into
+960	977	a tiny
+977	989	gap
+989	995	he
+995	1003	never
+1003	1023	noticed.
+1023	1040	And the stairs
+1040	1046	don't
+1046	1064	stop.
+1064	1070	They
+1070	1077	take
+1077	1102	the lace,
+1102	1109	then
+1109	1119	the whole
+1119	1138	shoe,
+1138	1150	and then
+1150	1186	his pants.
+1186	1200	See,
+1200	1217	the stairs
+1217	1226	move
+1226	1234	but the
+1234	1243	wall
+1243	1255	doesn't,
+1255	1267	so there
+1267	1279	is always
+1279	1297	a gap.
+1297	1306	Ever
+1306	1313	felt
+1313	1330	a spider
+1330	1339	on your
+1339	1349	ankle,
+1349	1364	and pulled
+1364	1375	your foot
+1375	1390	away?
+1390	1399	Those
+1399	1411	brushes
+1411	1435	do the same,
+1435	1445	because
+1445	1452	they
+1452	1462	tickle
+1462	1472	you back
+1472	1495	to the middle.
+1495	1507	And he's
+1507	1514	been
+1514	1528	charging
+1528	1538	people
+1538	1552	to lean
+1552	1569	in.
+1569	1585	So the old
+1585	1594	man
+1594	1606	slaps
+1606	1616	the red
+1616	1626	button
+1626	1632	that
+1632	1640	waits
+1640	1646	at the
+1646	1659	top
+1659	1674	and the
+1674	1692	bottom.
+1692	1703	Stand
+1703	1720	in the middle,
+1720	1735	and tie
+1735	1760	your laces.
+1760	1767	One
+1767	1774	shoe
+1774	1785	is half
+1785	1812	price.
+1812	1829	Now
+1829	1848	his picture
+1848	1857	hangs
+1857	1865	above
+1865	1872	those
+1872	1892	brushes,
+1892	1903	and it
+1903	1920	says...

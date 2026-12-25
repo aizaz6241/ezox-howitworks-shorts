@@ -15,3 +15,4 @@ Lane: hidden_reason (with a danger to YOU). Shape: `trick_falls`. The story is i
 | Old City Hall subway station | secret_place | 1 of 9 over 6,000 (193,051) | 3 5 2 3 5 = 18 |
 | Fake town on the bomber factory roof | secret_place | 2 of 12 over 6,000 (35,014) | 2 5 2 4 5 = 18 |
 | Falling in an elevator shaft / stuck elevator | dont_do_it | 6 of 8 over 49,000 (24 Dec), but we had an elevator film yesterday | 5 4 5 4 2 = 20 |
+- After the new rules of 25 Dec the script was written again (19 full sentences, 211 words, calm voice, 4 places) and every scene was moved to the new word times before the render. The red buttons: "usually" at the top and the bottom (NC DOL).
