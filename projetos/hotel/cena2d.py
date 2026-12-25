@@ -180,7 +180,7 @@ def par_danca(n1, n2, x, y, sem, q0, q1, U=.60):
 PARES = (('noivo', 'noiva', -1.15, 2.3), ('riso2', 'moderna', 1.25, 2.9), ('magn', 'ruiva', .1, 4.7), ('riso1', 'senh', -2.7, 5.2), ('juiz', 'roxa', 2.9, 5.6), ('vizinho', 'aero2', -1.3, 7.4), ('riso3', 'xale', 1.6, 7.8), ('leitor', 'tia', -3.8, 8.6), ('dumont', 'aero3', 4.2, 8.8), ('padrinho', 'moderna', .2, 10.2))
 @uma
 def _L1(): return sum([par_danca(a, b, x, y, i * 2 + 1, 1303, 1387) for i, (a, b, x, y) in enumerate(PARES[:7])], []) + [hosp({1303: dict(E=(-.48, .30, -.56), D=(.44, .1, -.85), r=6), 1340: dict(D=(.60, .34, .10), cab=6)}, [(1303, 'neutro'), (1340, 'confuso')], 1303, 1387, (.18, 1.0), frente=CAFE)]
-def L1(Q, q): pinta(Q, q, _L1()); confete(Q, q, 1300, (0, 3.4, 2.4), 60, dur=120)
+def L1(Q, q): T = _L1(); pinta(Q, q, T[:-1]); confete(Q, q, 1300, (0, 3.4, 2.4), 60, dur=120); T[-1].desenha(Q, q)
 @uma
 def _L2(): return sum([par_danca(a, b, x * 1.05, y + .4, i * 2 + 1, 1369, 1440) for i, (a, b, x, y) in enumerate(PARES)], []) + sum([par_danca('riso2', 'ruiva', x, y, i * 3 + 2, 1369, 1440) for i, (x, y) in enumerate(((-4.6, 3.0), (4.8, 3.2)))], [])
 def L2(Q, q):
