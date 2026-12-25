@@ -82,6 +82,7 @@ From the older styles (Dec 2026, about 25 videos):
 - REVIEW OK is not enough: it let a giant shirt sweep over the lens for six frames, right on the reveal of the doorway. The every-9th-frame check jumped over it too. When the camera flies past somebody, look at EVERY frame of that second, and stop drawing him before he is behind the lens. Repair: render only those plates here (`cena3.py ... 60 12 622-633`, 75 s a frame, in the background with nohup, a call dies after 10 minutes) and swap them in `_k`.
 - Search the exact story, not only the place: the chickens and the hidden city looked perfect on paper, but 8 of 10 Shorts were under 20,000 and all "chickens" titles near 2,600. Lincoln's room had 6 of 8 over 33,000.
 - Real faces in stone are possible with formulas (balls and capsules joined softly, `rosto3d.py`): four heads in one evening, used in 13 of 26 scenes from nose close-up to far view. Keep them in one npz, or every render job waits 2 minutes.
+- YouTube refused this upload at 11:59 PKT and also at 13:09 PKT on 25 Dec, so the guess "it opens again at 13:00 PKT" is wrong or not the whole story (on 24 Dec the first upload that worked came at 14:57 PKT).
 - Queue: six runs on one evening made this one wait about 5 hours for its 75-minute render. A push of trabalho.json after another run always clashes in the rebase: keep your own version (run `partes.py` again), then check the run id.
 
 2026-12-24, hotel (secret_place, `mystery`; TikTok and Instagram 25 Dec 11:26 PKT):
