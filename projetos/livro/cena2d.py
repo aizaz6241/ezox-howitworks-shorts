@@ -52,7 +52,7 @@ def golpes(L, K, cima=(.60, -.42), baixo=(.80, .16)):
 @uma
 def _C1():
     k = rapaz(golpes(TQ, baixo=(.74, .34), K={241: dict(E=(-.46, .52), D=(.62, -.46), r=26, inc=-3), 318: dict(inc=-7, cab=-5), 340: dict(inc=0), 404: dict(cab=6), 418: dict(cab=0)}), [(241, 'orgulho'), (312, 'esperto'), (386, 'feliz'), (408, 'confuso'), (433, 'feliz')], 241, 464, esp=espada_b(lambda q: giro(q, TQ, -34., 114.), plano.espada), olhar=[(241, None), (300, (-.5, -.6, 1.4)), (392, (-1.1, .8, 1.5)), (420, (-.9, 1.1, 1.4))])
-    h = heroi({241: dict(LER, r=-4), 262: dict(r=-34, cab=-4), 386: dict(inc=4), 392: dict(inc=8, ramp=3), 437: dict(inc=9, ag=.12, ramp=3), 448: dict(inc=2, ag=0)}, [(241, 'triste'), (268, 'duvida'), (330, 'confuso'), (389, 'uau'), (437, 'susto'), (450, 'esperto')], 241, 464, olhar=[(241, None), (258, (XB, 1.0, 1.45))]); return [h, k] + fundo_p(241, 464, seed=4)
+    h = heroi({241: dict(LER, r=-4), 262: dict(r=-34, cab=-4), 386: dict(inc=4), 392: dict(inc=8, ramp=3), 437: dict(inc=9, ag=.12, ramp=3), 448: dict(inc=2, ag=0)}, [(241, 'triste'), (268, 'duvida'), (330, 'confuso'), (389, 'uau'), (437, 'susto'), (450, 'esperto')], 241, 464, olhar=[(241, None), (258, (XB, 1.0, 1.45))], extra=dict(costas=None, nuca=None)); return [h, k] + fundo_p(241, 464, seed=4)
 def lam_v(q): return tom(.04, brilho=np.array((.10, .34, .36)) * min(1, plano.espada(q) * 1.2))
 def C1(Q, q):
     T = _C1(); v = plano.espada(q); pinta_luz(Q, q, T, lambda a: lam_v(q) if a and a.nome in ('leit', 'pirat') else tom(.05 + .12 * v)); brilho_lam(Q, T[1], v)
