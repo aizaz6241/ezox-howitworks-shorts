@@ -1,0 +1,93 @@
+[
+ {
+  "id": "A",
+  "say": "This man has one page left in his murder mystery, and somebody just turned off the plane.",
+  "pausa": 0.38
+ },
+ {
+  "id": "B",
+  "say": "He reaches for his little lamp, but it's the only one that's broken."
+ },
+ {
+  "id": "C",
+  "say": "So he turns to the kid beside him, a pirate with a plastic sword."
+ },
+ {
+  "id": "D",
+  "say": "The sword lights up, but only when it hits something.",
+  "pausa": 0.3
+ },
+ {
+  "id": "E",
+  "say": "So now he gets one word for every smack on the head.",
+  "pausa": 0.16
+ },
+ {
+  "id": "F",
+  "who": "boss",
+  "say": "The killer was the...",
+  "tts": "The... killer... was... the...",
+  "max": 0.34,
+  "pausa": 0.36
+ },
+ {
+  "id": "G",
+  "say": "The flight attendant takes the sword, but now the whole row wants to know."
+ },
+ {
+  "id": "H",
+  "say": "Out come phones, glow sticks, and grandma's blinking Christmas sweater.",
+  "pausa": 0.3
+ },
+ {
+  "id": "I",
+  "say": "Now his page is the brightest spot in the sky, so he leans in.",
+  "pausa": 0.16
+ },
+ {
+  "id": "J",
+  "say": "Then the wheels hit the ground, and every light goes out.",
+  "pausa": 0.46
+ },
+ {
+  "id": "K",
+  "say": "Everybody else walks out, but he can't even find his own hands.",
+  "pausa": 0.36
+ },
+ {
+  "id": "L",
+  "say": "Ever walk out of a bright room at night, and see nothing?"
+ },
+ {
+  "id": "M",
+  "say": "Your eyes need minutes to get used to the dark, but an emergency gives you seconds."
+ },
+ {
+  "id": "N",
+  "say": "So the crew dims the lights before landing, to get your eyes ready."
+ },
+ {
+  "id": "O",
+  "say": "But he was staring at a sweater.",
+  "pausa": 0.38
+ },
+ {
+  "id": "P",
+  "say": "And the little pirate kept one eye covered the whole time."
+ },
+ {
+  "id": "Q",
+  "say": "He flips up the patch, and reads the last page.",
+  "pausa": 0.16
+ },
+ {
+  "id": "R",
+  "who": "kid",
+  "say": "It was the butler.",
+  "pausa": 0.4
+ },
+ {
+  "id": "S",
+  "say": "So on the flight home he wears a patch, and starts with the last page."
+ }
+]
