@@ -37,7 +37,7 @@ def poco(p, redondo=False, fundo=3.2, aro=True, escuro=True):
         anel_(l, .006, l, z1, f); anel_(l, z1, h, z1, f); anel_(h, z1, h, z1 - .10, f); anel_(h, z1 - .10, h, -fundo, tj, True)
     if escuro: caixa('fu', (1.2, 1.2, .02), (0, 0, -fundo), mat('tp_esc', '#0E0C16', rug=1.), pai=v, bis=0)
     return v
-def pavimento(ys, x0, x1, y0, y1, m, lado=HS / 2 + .06, xc=0., z=0.):
+def pavimento(ys, x0, x1, y0, y1, m, lado=LS / 2 + .05, xc=0., z=0.):
     """flat paving with a square opening round every (xc, y)"""
     X = [x0, xc - lado, xc + lado, x1]; Y = [y0]; [Y.extend((y - lado, y + lado)) for y in sorted(ys)]; Y.append(y1); V = [(x, y, z) for y in Y for x in X]; F = []; uv = []; fu = {2 * i + 1 for i in range(len(ys))}
     for j in range(len(Y) - 1):
