@@ -22,7 +22,7 @@ def B1(Q, q):
 # ---------------------------------------------------------------- D1, I1: the spiral stairs
 def _sobe(nome_f, caras, q0, q1, K, sopa_, **k): f = getattr(plano, nome_f); return garc({a: dict(BAND, D=(.40, .30, -.40), **({'r': math.degrees(f(a)) + 180} if a == min(K) else {}), **d) for a, d in K.items()}, caras, q0, q1, lambda q: helice(f(q)), frente=sopa_, **k)
 @uma
-def _D1(): return _sobe('ang_D1', [(322, 'foco'), (374, 'bravo'), (400, 'duvida'), (432, 'susto'), (454, 'medo')], 322, 476, {322: dict(fr=8), 400: dict(fr=4), 437: dict(fr=-6, inc=-10, ramp=4), 456: dict(fr=6, inc=0)}, junta(tem_sopa('E', .80, vento=lambda q: -1.6 * (1 - .8 * lisa((q - 425) / 12.)), ang=lambda q: 14 * math.exp(-max(q - 439, 0) * .09) * math.sin((q - 439) * .5) if q > 439 else 0.), desce_suor(350, 476)), olhar=[(322, None), (403, lambda q: plano.cai_D1(q)), (455, None)])
+def _D1(): return _sobe('ang_D1', [(322, 'foco'), (374, 'bravo'), (400, 'duvida'), (432, 'susto'), (454, 'medo')], 322, 476, {322: dict(fr=8), 400: dict(fr=4), 418: dict(E=(.80, .16, -.02), r=math.degrees(plano.ang_D1(400)) + 180), 437: dict(E=(.84, .10, -.06), fr=-6, inc=-10, ramp=4, r=math.degrees(plano.ang_D1(437)) + 180), 456: dict(fr=6, inc=0)}, junta(tem_sopa('E', .80, vento=lambda q: -1.6 * (1 - .8 * lisa((q - 425) / 12.)), ang=lambda q: 14 * math.exp(-max(q - 439, 0) * .09) * math.sin((q - 439) * .5) if q > 439 else 0.), desce_suor(350, 476)), olhar=[(322, None), (403, lambda q: plano.cai_D1(q)), (455, None)])
 def D1(Q, q):
     _D1().desenha(Q, q)
     if 402 < q < 456: P = np.array(plano.cai_D1(q)); linhas_v(Q, q, (P[0] - .3, P[0] + .3), P[1], P[2] + .3, P[2] + 3., 7, 3, .0, a=.7)
@@ -37,7 +37,7 @@ def C1(Q, q):
 @uma
 def _E1(): return garc({458: dict(E=(.40, .40, -.55), D=(.60, .50, -.06), r=58, fr=14, ag=.08), 482: dict(fr=6), 500: dict(cab=-5), 520: dict(cab=6, fr=9), 536: dict(fr=-12, inc=-5, ramp=3), 548: dict(fr=0, cab=0)}, [(458, 'cansado'), (482, 'medo'), (518, 'triste'), (536, 'susto'), (550, 'furia')], 458, 585, (-.62, -.50), pano=False, frente=junta(tem_sopa('D', .78, fria=lambda q: True), desce_suor(458, 500, -1)), olhar=[(458, FEN)])
 def E1(Q, q):
-    u = plano.aba_E1(q); fenda(Q, q, u, 'bravo', lisa((q - 486) / 6.) * lisa((524 - q) / 5.), fala=0., olha=(-.7, .5)); placa_porta(Q, q); _E1().desenha(Q, q); grito_t(Q, q, (.10, -.3, 1.72), 535, 553, 'SLAM!', 190)
+    u = plano.aba_E1(q); fenda(Q, q, u, 'bravo', lisa((q - 486) / 6.) * lisa((524 - q) / 5.), fala=0., olha=(-.7, .5)); placa_porta(Q, q); _E1().desenha(Q, q); grito_t(Q, q, (.16, -.3, 2.12), 535, 553, 'SLAM!', 190)
     poeira(Q, q, (0, -.1, 1.3), .5, 535, 8, vida=16, cor=('#D8C8C0', '#F0E8E0', '#FFFFFF'), alfa=.6)
 @uma
 def _G1(): return garc({567: dict(E=(.40, .3, -.7), D=(.40, .3, -.6), r=168, fr=12, ag=.3), 586: dict(E=(.34, .62, -.30), D=(.34, .62, -.36), r=150, fr=34, ag=.86, ramp=8), 612: dict(cab=-5)}, [(567, 'esperto'), (590, 'foco'), (610, 'duvida')], 567, 633, (.52, -.92), pano=False, olhar=[(567, FECH)])
@@ -71,14 +71,12 @@ def L1(Q, q):
         if 0 <= t < 1.4: p, z, f = proj(q, (-.05 + (-1) ** j * (.42 + .25 * t), .8, 1.70 + .45 * t)); k = f / z * .16; Q.pinta(lambda c: (c.save(), c.translate(float(p[0]), float(p[1])), c.rotate(12 * math.sin(t * 6)), c.scale(k, k), [(c.drawPath(el(-.3, .4, .26, .2), P_), c.drawPath(el(.4, .3, .26, .2), P_), c.drawLine(-.08, .4, -.08, -.5, Q_), c.drawLine(.62, .3, .62, -.6, Q_), c.drawLine(-.08, -.5, .62, -.6, Q_)) for P_, Q_ in ((S(.26), S(.36)), (F('#FFD23E'), S(.14, '#FFD23E')))], c.restore()), alfa=min(1, (1.4 - t) * 3))
 # ---------------------------------------------------------------- I2, I3: the lab
 @uma
-def _I2(): return garc({911: dict(BAND, D=(.30, .60, -.10), r=180, fr=8), 936: dict(D=(.34, .50, -.10), r=184), 962: dict(cab=7, D=(.32, .54, .10)), 1000: dict(cab=-7), 1040: dict(D=(.46, .50, .30), cab=6, fr=-5, ramp=5)}, [(911, 'grita'), (936, 'confuso'), (966, 'duvida'), (1000, 'confuso'), (1038, 'uau')], 911, 1074, [(911, (.05, -.9)), (948, (.10, .62), 'freio')], frente=junta(tem_sopa('E', .80), desce_suor(911, 950)), olhar=[(911, None), (958, (-1.6, 1.4, 1.7)), (994, (1.2, 1.4, 1.2)), (1028, (-1.2, 1.6, 1.9)), (1052, None)])
+def _I2(): return garc({911: dict(BAND, D=(.30, .60, -.10), r=180, fr=8), 936: dict(D=(.34, .50, -.10), r=184), 962: dict(cab=7, D=(.32, .54, .10)), 1000: dict(cab=-7)}, [(911, 'grita'), (936, 'confuso'), (966, 'duvida'), (1000, 'uau')], 911, 1031, [(911, (.05, -.9)), (948, (.10, .62), 'freio')], frente=junta(tem_sopa('E', .80), desce_suor(911, 950)), olhar=[(911, None), (958, (-1.6, 1.4, 1.7)), (994, (1.2, 1.4, 1.2))])
 def I2(Q, q):
-    _I2().desenha(Q, q); T_ = (-1.55, .85, .14 + 1.75 * .95); f = q >= 1026
-    if f or (q // 9) % 5 == 0: (q // 6) % 3 != 2 and raio_e(Q, q, T_, (-1.0, .24, 2.2), 1)
-    if f: (q // 5) % 4 == 1 and raio_e(Q, q, T_, (-.55, .6, 2.05), 2)
+    _I2().desenha(Q, q); T_ = (-1.55, .85, .14 + 1.75 * .95); (q // 9) % 4 == 0 and raio_e(Q, q, T_, (-1.0, .24, 2.2), 1)
 @uma
-def _I3(): return velho({1056: dict(E=(.36, .52, -.20), D=(.36, .52, -.10), r=172), 1076: dict(r=8, E=(.42, .30, -.60), D=(.42, .40, -.30), ramp=9), 1102: dict(E=(.74, .20, -.10), D=(.36, .46, -.30), cab=-6), 1120: dict(E=(.76, .16, .20), cab=5)}, [(1056, 'neutro'), (1074, 'duvida'), (1090, 'sorri'), (1106, 'orgulho')], 1056, 1144, (-1.92, 3.35), olhar=[(1056, None), (1092, None)])
-def I3(Q, q): _I3().desenha(Q, q); T_ = (-3.75, 4.40, .86 + .14 + .95 * .95); (q // 5) % 3 == 0 and raio_e(Q, q, T_, (-3.35, 4.7, 2.15), 3, w=6)
+def _I3(): return velho({1013: dict(E=(.36, .52, -.20), D=(.36, .52, -.10), r=172), 1076: dict(r=8, E=(.42, .30, -.60), D=(.42, .40, -.30), ramp=9), 1102: dict(E=(.74, .20, -.10), D=(.36, .46, -.30), cab=-6), 1120: dict(E=(.76, .16, .20), cab=5)}, [(1013, 'neutro'), (1074, 'duvida'), (1090, 'sorri'), (1106, 'orgulho')], 1013, 1144, (-1.92, 3.35), olhar=[(1013, None), (1092, None)])
+def I3(Q, q): _I3().desenha(Q, q); T_ = (-3.75, 4.40, .86 + .14 + .95 * .95); (q // 5) % 3 != 2 and raio_e(Q, q, T_, (-3.35, 4.7, 2.15), 3, w=7 if q > 1060 else 11)
 # ---------------------------------------------------------------- J1: dropping things
 @uma
 def _J1():
@@ -94,6 +92,9 @@ def K2(Q, q):
     P = (0, 0, 292.); ondas2(Q, q, P, 1364, 1474, 1000, 11, 44); A, B_ = np.array((0, 9., 284.)), np.array((4., 340., 3.))
     for j in range(5):   # light running along the wire
         t = ((q - 1310) / 46. + j / 5.) % 1; w = A + (B_ - A) * (1 - t) - np.array((0, 0, 34 * 4 * t * (1 - t) * .5)); p, z, f = proj(q, w); Q.estrela(float(p[0]), float(p[1]), 60, '#FFE48A', .9 * min(1, t * 6, (1 - t) * 6 + .3), 20, 4, .05)
+    for i in range(16):   # the iron lights up from the top down
+        h = 285 - i * 18.; u = lisa((q - 1352 - i * 1.6) / 12.)
+        if u > 0: p, z, f = proj(q, (0, 0, h)); Q.brilho(float(p[0]), float(p[1]), float(f / z * (12 + 1.15 * plano.meia(h))), '#FFB03A', (.19 + .05 * math.sin(q * .5 - i * .9)) * u)
     k = 1 + .25 * math.sin(q * .8) if q > 1362 else .5 * lisa((q - 1332) / 28.); p, z, f = proj(q, P); Q.brilho(float(p[0]), float(p[1]), 170 * k + 1, '#FFD84A', .75 * min(k, 1))
     n_ = int(round(3700 * lisa((q - 1424) / 26.) / 100.)) * 100; 1424 <= q < 1463 and titulo(Q, q, 1424, 1463, f'{max(n_, 100):,} MILES', xy=(540, 1010), t=130)
 # ---------------------------------------------------------------- P1, L2: today
