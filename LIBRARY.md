@@ -248,3 +248,17 @@ Scene ideas in `projetos/escada/mundo.py` + `plano.py`: lens rides with a step (
 | `jardim_n(q0, q1, porta, olhos)` | house front with a bright doorway that falls shut, dark garden; `olhos(q)` = how much the eyes see of the night |
 | `aviao_noite(f)`, `cidade_n()` | whole plane at night (dark windows), carpet of city lights |
 ## biblioteca/livro2d.py: LIGHT ON PEOPLE: `pinta_luz(Q, q, actors, f)` draws them far to near, each tinted by f(actor) = `tom(level, brilho=(r, g, b))` (0 = night blue, 1 = lights on); `olhos_escuro` white eyes shining in the dark, `halo` glow at a world point. Cast: `leit` reader (mustard cardigan, bow tie; `oculos_l` round glasses), `pirat` boy pirate (`tapa_o(sobe, lado, raio_x)` eye patch that flips up and can turn see-through), `vovo` grandma in a sweater whose bulbs blink (`casaco_ab(abre)` coat that opens; needs `plano.pisca(q, i)`), `mord` butler. Things: `espada_b(ang, luz_)` toy sword that lights up + `brilho_lam`, `livro_m(so='E'/'D')` mystery novel held in both or one hand (use as `meio=`), `fone_l` phone lamp, `bastao` glow stick (+ `brilho_mao`), `espiral` hypnotised eyes. Three-number arm targets: BOTH hands count outwards (a negative E crosses the arms).
+
+## biblioteca/torre3d.py (Eiffel Tower and Paris) - `from torre3d import *` also gives hotel3d, aviao3d and all below. Numbers in `torre_medidas.py`
+| Piece | What it is |
+|---|---|
+| `torre_v(p, s, z0, z1, fino, topo_=)` | the whole tower as fine iron lattice, 0 to 300 m, or only a part of it; `s=.0052` = model on a table; `topo_=(4., True)` = one lit window |
+| `cidade_t(noite=)`, `ceu_t2('por'/'noite'/'dia')`, `alto(hora, giro, torre)` | Paris from above: blocks with courtyards, zinc roofs, river, park, street lamps, lit windows; `alto` = all of it far below the top gallery |
+| `escada_f`, `beiral`, `corrimao` | open iron stairs outside the tower (feet: `degrau(y)`), edge of the gallery, hand rail |
+| `espiral_t(a0, a1)`, `poco` | spiral stairs with lamps and the iron shaft round it; people on it with `helice(angle)`, lens with `_cam_h` in projetos/torre/plano.py |
+| `topo_t(q0, q1, hora, abre=, aba=, elev=)` | top gallery: green iron cabin, little red door that opens, hatch, round window, elevator gate, view over Paris |
+| `lab_t` | secret lab: coils, gauges, turning wind meters, test shapes on strings, blueprint, telescope |
+| `sala_t`, `piano_c`, `sofa_t`, `cozinha_t` | room for the keyhole view: couch, grand piano, kitchen, empty corner |
+| `pe_t(T, hora, vira)` | park under the tower with lamp posts and trees |
+| `globo_t`, `sobe_t(s)` | small planet with radio rings (not used yet), walnut elevator car with the iron running past |
+## biblioteca/torre2d.py: `garc` waiter, `velho_t` old engineer, `rica` rich lady, `mart1..4` + `chefe_m` men with hammers; `tem_sopa` tray with hot or frozen soup, `fenda` angry eyes in a hatch with a spoon arm, `fechadura` keyhole mask, `cama_pont` dashed outline of a missing thing, `licenca` paper that tears, `mala_d` suitcase of money, `jornal_q` newspaper, `luneta_m`, `vento2` gusts, `ondas2` radio rings, `raio_e` sparks. In projetos/torre/cena2d.py: `_sinal` phone with signal bars, golden light that runs down the tower (K2).
