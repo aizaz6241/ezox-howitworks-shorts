@@ -478,5 +478,25 @@
   "review": "REVIEW OK (listening test run by hand: 98.6 % of the words heard)",
   "run": "manual, started 2026-12-27 06:58 PKT; topic, sets and research from the run of 25 Dec that stopped at the usage limit before its render",
   "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/3ad81c1441ba16b0e2665dcbc80a25bc050d53ae/short.mp4"
+ },
+ {
+  "date": "2026-12-27",
+  "slug": "rampa",
+  "story": "Invented story: a trucker flies down a mountain with forty tons, a birthday cake for his six-year-old daughter and no brakes; the first house at the bottom is his. The only way out is a road that climbs a hill and goes nowhere, raked by an old man he has laughed at for twenty years. The stones swallow the truck, the cake is safe, the old man says: I just raked that. The party comes up the hill and he cuts the cake with his rake. Real: runaway truck ramps, beds of small round loose stones about three feet deep; left alone they pack down hard and trucks have rolled past the end, so they must be kept loose",
+  "style": "historias",
+  "title": "The Road to Nowhere That Eats Trucks",
+  "video_id": null,
+  "duration": 64.8,
+  "youtube": "not uploaded yet: Zapier answered 'throttled without retry' on 2026-12-27 10:29 PKT; one retry planned 2026-12-27 21:58 PKT (after the uploads of bode, escada, dedo and torre), check the channel first",
+  "tiktok": "ok (Buffer sent)",
+  "instagram": "ok (Buffer sent)",
+  "bucket": "hidden_reason",
+  "shape": "on_purpose",
+  "ending": "loop",
+  "hook": "This trucker is flying down a mountain with forty tons, one birthday cake, and no brakes.",
+  "experiment": "strongest demand found so far (12 of 12 rivals over 77,000, best 4,507,780); the danger is told from the seat of the man who laughed at the useless road; hero vehicle really drives through a mountain world; stones with faces show the science; one object (the cake) and one tool (the rake) meet in the last laugh; loop: the radio says ... line 1, last frame = first frame, only the candle changes from 7 to 6",
+  "review": "REVIEW OK",
+  "run": "manual, started 2026-12-27 06:53 PKT, TikTok and Instagram posted 2026-12-27 10:30 PKT",
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/eafb495167bace337ebbe3d6731021522e3f7589/short.mp4"
  }
 ]
