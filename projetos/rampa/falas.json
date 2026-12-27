@@ -1,0 +1,99 @@
+[
+ {
+  "id": "A",
+  "say": "This trucker is flying down a mountain with forty tons, one birthday cake, and no brakes.",
+  "pausa": 0.36
+ },
+ {
+  "id": "B",
+  "say": "The cake is for his little girl, who turns six tonight down in town."
+ },
+ {
+  "id": "C",
+  "say": "He stands on the pedal, but the brakes are too hot to work.",
+  "pausa": 0.28
+ },
+ {
+  "id": "D",
+  "say": "He races past a cow, a camper, and a policeman, who tells him to pull over.",
+  "pausa": 0.2
+ },
+ {
+  "id": "E",
+  "who": "miner",
+  "say": "I'd love to!",
+  "pausa": 0.4
+ },
+ {
+  "id": "F",
+  "say": "Then the town comes closer, and the first house is his.",
+  "pausa": 0.42
+ },
+ {
+  "id": "G",
+  "say": "There's only one way out, a road that climbs a hill and goes nowhere.",
+  "pausa": 0.26
+ },
+ {
+  "id": "H",
+  "say": "For twenty years, he has laughed at the old man who rakes it.",
+  "pausa": 0.36
+ },
+ {
+  "id": "I",
+  "say": "So he grabs the cake, and turns toward nowhere.",
+  "pausa": 0.4
+ },
+ {
+  "id": "J",
+  "say": "The truck hits the stones, sinks in, and stops.",
+  "pausa": 0.46
+ },
+ {
+  "id": "K",
+  "say": "That road is really a trap, with loose stones three feet deep."
+ },
+ {
+  "id": "L",
+  "say": "They're small and round, so they roll away, and the wheels dig in."
+ },
+ {
+  "id": "M",
+  "say": "Ever try to ride a bike on the beach?",
+  "pausa": 0.36
+ },
+ {
+  "id": "N",
+  "say": "But left alone, the stones pack down as hard as a street."
+ },
+ {
+  "id": "O",
+  "say": "Then the next truck would roll right off the end.",
+  "pausa": 0.36
+ },
+ {
+  "id": "P",
+  "say": "That's why the old man never stops raking.",
+  "pausa": 0.3
+ },
+ {
+  "id": "Q",
+  "say": "He looks at the truck, and the giant hole in his work.",
+  "pausa": 0.3
+ },
+ {
+  "id": "R",
+  "who": "boss",
+  "say": "I just raked that.",
+  "pausa": 0.46
+ },
+ {
+  "id": "S",
+  "say": "So the party comes up the hill, and he cuts the cake with his rake.",
+  "pausa": 0.38
+ },
+ {
+  "id": "T",
+  "say": "And one year later, the radio says..."
+ }
+]

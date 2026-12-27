@@ -13,7 +13,7 @@ def D1():
 def I1(): _espiral('I1', plano.ang_I1)
 def C1(): topo_t(*Q_('C1'), aba=plano.aba_C1)
 def E1(): topo_t(*Q_('E1'), hora='noite', aba=plano.aba_E1)
-def G1(): topo_t(*Q_('G1'))
+def G1(): topo_t(*Q_('G1'), hora='noite')
 def P1(): topo_t(*Q_('P1'), hora='dia', luzes=.8, tapete=False)
 def G2(): sala_t(*Q_('G2'))
 def H2(): pe_t((2., 235., 0.), giro=30, vira=True, postes=((-3.4, 7.5), (3.6, 7.5), (-4.6, 16.), (4.8, 16.)))
