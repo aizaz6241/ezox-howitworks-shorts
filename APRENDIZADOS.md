@@ -123,3 +123,11 @@ From the older styles (Dec 2026, about 25 videos):
 - One good set carries a film: the escalator mall with a new lens place and other people gave almost all of the 29 scenes. When the voice changed after the film was built, a scene-by-scene map old frame -> new frame saved everything, but things that follow a step (shoes, lace) must be tied to the step again and looked at once more: three scenes had lost their shoes.
 - Actor3 left arm: with three numbers the target counts OUTWARDS from the body, a minus sign crosses it.
 - The session stopped while the render ran and the finished film lay two days without being posted. Cloud files are deleted after 2 days, so wake yourself with a reminder instead of only waiting.
+
+2026-12-27, torre (secret_place, `mystery`; TikTok and Instagram 27 Dec 08:48 PKT):
+- A film that stopped before its render on 25 Dec was finished instead of thrown away: new script under the rules of 25 Dec, new voice, all 20 scenes moved to the new word times (6 places instead of 26 short scenes). From the start to the render about 30 minutes, because sets, people and research were there. Look for finished sets without a post (projetos/ without an entry in log.json) before building a new world.
+- The demand is split: three Shorts over 90,000 (291,414 best), nine under 7,000, nearly all with the same title "Secret Apartment". The place works, the copied title does not; ours asks about the soup.
+- A hero that runs on spiral stairs with something at his mouth height hides his own face when he looks up: move the hand outwards (E=(.80, .16, -.02)) while he looks. When the night comes between two scenes at the same door, give both the same `tons` and `hora`, or the sky jumps.
+- The listening test of final.sh was skipped (the download of the speech model got 429) and REVIEW OK came anyway. Run it by hand then: read a.wav with soundfile, make it 16 kHz mono and give the array to WhisperModel (a file path fails with the installed `av`).
+- YouTube refused with 429 again in the morning (08:48 PKT), the third day with this in the morning: plan uploads for the afternoon.
+- Public counters, 27 Dec 07:45 PKT: aviao 31,970, nariz 25,496, moeda 21,914, elevador 17,410, livro 4,026 after 10 hours.

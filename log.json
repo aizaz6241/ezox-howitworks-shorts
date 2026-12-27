@@ -458,5 +458,25 @@
   "review": "REVIEW OK",
   "run": "manual, started 2026-12-25 12:06 PKT, TikTok and Instagram posted 2026-12-27 07:09 PKT (the session slept after the render)",
   "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/5bf177b34158873e09e3026567a3ef09b582c62e/short.mp4"
+ },
+ {
+  "date": "2026-12-27",
+  "slug": "torre",
+  "topic": "secret_place: the hidden room on top of the Eiffel Tower. Invented waiter carries soup up 1,700 steps to a red door; behind it the builder's secret lab. Real: the private room, no bed in it, the 20-year permit, the drop tests, the antenna wire that saved the tower, the elevator",
+  "style": "historias",
+  "title": "Who Orders Soup on the Eiffel Tower?",
+  "video_id": null,
+  "duration": 66.5,
+  "youtube": "not uploaded yet: YouTube answered 429 on 2026-12-27 08:48 PKT; one retry planned 2026-12-27 16:37 PKT, check the channel first",
+  "tiktok": "ok (Buffer sent)",
+  "instagram": "ok (Buffer sent)",
+  "bucket": "secret_place",
+  "shape": "mystery",
+  "ending": "loop",
+  "hook": "This waiter climbs seventeen hundred steps every night, because somebody on the Eiffel Tower keeps ordering soup.",
+  "experiment": "a secret in a place everybody knows; one person, one object (the soup) that comes back; the reason is felt with the viewer's own phone; loop: 'And that's why...' runs into line 1 on the same picture; demand (27 Dec, last 60 days): 291,414 / 153,679 / 90,056, all others under 7,000, so a different title from theirs",
+  "review": "REVIEW OK (listening test run by hand: 98.6 % of the words heard)",
+  "run": "manual, started 2026-12-27 06:58 PKT; topic, sets and research from the run of 25 Dec that stopped at the usage limit before its render",
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/3ad81c1441ba16b0e2665dcbc80a25bc050d53ae/short.mp4"
  }
 ]
