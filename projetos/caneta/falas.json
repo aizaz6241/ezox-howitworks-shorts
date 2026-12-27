@@ -1,0 +1,105 @@
+[
+ {
+  "id": "A",
+  "say": "This man swallowed his pen cap during an exam, and now he whistles every time he breathes.",
+  "pausa": 0.36
+ },
+ {
+  "id": "B",
+  "say": "It's the quietest room in town, and one more sound gets him thrown out."
+ },
+ {
+  "id": "C",
+  "say": "So he holds his breath and writes faster, until he turns purple.",
+  "pausa": 0.22
+ },
+ {
+  "id": "D",
+  "say": "Then he has to breathe.",
+  "pausa": 0.42
+ },
+ {
+  "id": "E",
+  "say": "The teacher runs to the window and yells at a bird.",
+  "pausa": 0.2
+ },
+ {
+  "id": "F",
+  "say": "But the next whistle stops a soccer game, because they think it's the referee."
+ },
+ {
+  "id": "G",
+  "say": "The one after that stops a taxi.",
+  "pausa": 0.2
+ },
+ {
+  "id": "H",
+  "say": "Then the door opens, and in walks a dog.",
+  "pausa": 0.36
+ },
+ {
+  "id": "I",
+  "say": "The more he panics, the more he whistles, and more dogs show up."
+ },
+ {
+  "id": "J",
+  "say": "Now there are eleven, sitting in rows, waiting for question one.",
+  "pausa": 0.18
+ },
+ {
+  "id": "K",
+  "say": "Whose dogs are these?",
+  "who": "EXAVITQu4vr4xnSDxMaL",
+  "pausa": 0.22
+ },
+ {
+  "id": "L",
+  "say": "He opens his mouth to explain, and they all jump.",
+  "pausa": 0.36
+ },
+ {
+  "id": "M",
+  "say": "At the hospital, a tiny camera finds the cap stuck in his windpipe.",
+  "pausa": 0.28
+ },
+ {
+  "id": "N",
+  "say": "But the cap has a tiny hole, made for people who chew their pens.",
+  "pausa": 0.22
+ },
+ {
+  "id": "P",
+  "say": "Ever tried to breathe through a straw?",
+  "pausa": 0.18
+ },
+ {
+  "id": "Q",
+  "say": "It isn't much, but it can be enough air to get you to a doctor.",
+  "pausa": 0.22
+ },
+ {
+  "id": "R",
+  "say": "So the whistle that ruined his exam was him staying alive.",
+  "pausa": 0.36
+ },
+ {
+  "id": "S",
+  "say": "The doctor pulls it out, and he finally speaks.",
+  "pausa": 0.18
+ },
+ {
+  "id": "T",
+  "say": "Can I keep the dogs?",
+  "who": "boss",
+  "pausa": 0.38
+ },
+ {
+  "id": "U",
+  "say": "He did finish the exam, and two of the dogs passed too.",
+  "pausa": 0.34
+ },
+ {
+  "id": "V",
+  "say": "Now the teacher shows his picture before every exam, and says..."
+ }
+]
