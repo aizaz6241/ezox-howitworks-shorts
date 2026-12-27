@@ -139,3 +139,9 @@ From the older styles (Dec 2026, about 25 videos):
 - Render: 57 jobs took 93 minutes, 25 of them for one slow machine (job of 42 frames, 50 minutes instead of 20). The queue cost another 55 minutes because torre was rendering.
 - YouTube through Zapier: 'throttled without retry' at 10:21 PKT, although only one upload was inside the last 24 hours. Failed tries of other runs on the same morning may count too (not proven).
 - Public counters, 27 Dec 07:05 PKT: aviao 31,967, nariz 25,497, moeda 21,914, elevador 17,407, livro 3,257 after 9 hours.
+
+2026-12-27, YouTube upload refusals, looked up again at Aizaz's request (help pages + one empty upload session at 11:05 PKT, no file sent):
+- Reading is not the cause. YouTube counts uploads in their own daily bucket (default 100 a day for the whole app, not for our channel), separate from searches and all other reads; it opens again at midnight Pacific = 13:00 PKT. https://developers.google.com/youtube/v3/determine_quota_cost . At 11:05 PKT the uploads list answered normally while an upload session got 429 in the same minute.
+- 429 came only before 13:00 PKT (24 and 27 Dec); every upload that went through Zapier with a known time was between 13:00 PKT and midnight. Likely reason: the app of Zapier, shared by all its customers, has no uploads left (the full error text is hidden by Zapier, so not proven).
+- FAILED upload tries very likely use up the 5 places of a free Zapier plan: livro 1 + bode 2 + dedo 1 + torre 1 = 5 calls since 26 Dec 21:48, only one of them a real upload, and the sixth call (rampa, 27 Dec 10:21) was 'throttled without retry'. So: never call youtube_upload_video before 13:00 PKT, and never try again soon after a refusal.
+- Lasting way out: YouTube connected in Buffer (own app, no Zapier upload limit). A paid Zapier plan removes only the 5 a day, not the 429.
