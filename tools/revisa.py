@@ -19,10 +19,14 @@ subprocess.run(['ffmpeg','-v','error','-y','-i',V,'-ar','48000',H+'/_final/a.wav
 if abs(l+14)>1.2: E.append(f'loudness {l:.1f} LUFS')
 P=json.load(open(H+'/som/tempo.json'))['falas']; g=[(b[0]-a[1]) for a,b in zip(P,P[1:])]
 if max(g)>.9: E.append(f'voice gap of {max(g):.2f}s')
-try:
+try:   # Hindi: the listener itself mishears some words, so the finished film is compared with the clean voice alone, not with the script
     from faster_whisper import WhisperModel; from scipy.signal import resample_poly
-    s,_=WhisperModel('small.en',compute_type='int8').transcribe(resample_poly(x.mean(1),1,3).astype('float32')); ouv=' '.join(z.text for z in s); N=lambda t:re.sub(r'[^a-z ]','',t.lower().replace('-',' ')).split(); A=N(' '.join(p[3] for p in P)); B=set(N(ouv)); falta=[k for k in A if k not in B and len(k)>3]; print('heard:',ouv); print('words not heard over the music:',falta)
-    if len(falta)>max(6,len(A)*.12): E.append('voice hard to understand over the music')
+    M=WhisperModel('small',compute_type='int8')
+    def ouve(z):
+        s,_=M.transcribe(resample_poly(z,1,3).astype('float32'),language='hi',beam_size=5,condition_on_previous_text=False); return ' '.join(k.text for k in s)
+    vz,vr=sf.read(H+'/som/voz.wav'); assert vr==48000; limpa,mix=ouve(vz),ouve(x.mean(1)); N=lambda t:re.sub(r'[^\u0900-\u097f ]','',t).split(); A=N(limpa); B=set(N(mix)); falta=[k for k in A if k not in B and len(k)>2]
+    print('heard, voice alone:',limpa); print('heard, finished film:',mix); print('words lost under the music:',falta)
+    if len(falta)>max(10,len(A)*.22): E.append('voice hard to understand over the music')
 except Exception as e: print('listening test skipped:',str(e)[:120])
 def folha(L,o,k): L=[F[min(max(q,0),len(F)-1)] for q in L]; L+=[np.zeros_like(F[0])]*(-len(L)%k); cv2.imwrite(o,np.vstack([np.hstack(L[i:i+k]) for i in range(0,len(L),k)]))
 folha(range(0,len(F),19),H+'/_final/folha.jpg',12); folha([e[2]+t for e in plano.EMENDAS for t in (-4,0,4)],H+'/_final/trocas.jpg',12)

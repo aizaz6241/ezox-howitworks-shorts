@@ -1,92 +1,100 @@
 [
-{
-"id": "A",
-"say": "Four flight attendants walked into this tiny closet, and nobody came back out.",
-"pausa": 0.38
-},
-{
-"id": "B",
-"say": "This guy has the last seat on a fifteen-hour flight, and all he wants is a blanket."
-},
-{
-"id": "C",
-"say": "He presses the call button, but nobody comes.",
-"pausa": 0.3
-},
-{
-"id": "C2",
-"say": "So he knocks on the closet, and finds out it's locked with a secret code."
-},
-{
-"id": "D",
-"say": "The lady in front tells him it's just a toilet."
-},
-{
-"id": "D2",
-"say": "The man across the aisle swears they all jumped.",
-"pausa": 0.24
-},
-{
-"id": "E",
-"say": "But the kid next to him knows exactly what happened.",
-"pausa": 0.16
-},
-{
-"id": "E2",
-"who": "kid",
-"say": "It ate them.",
-"pausa": 0.36
-},
-{
-"id": "F",
-"say": "He laughs, until he hears somebody snoring, right above his head.",
-"pausa": 0.3
-},
-{
-"id": "G",
-"say": "He looks up and sees that every bin has a handle, except the one over his seat.",
-"pausa": 0.36
-},
-{
-"id": "H",
-"say": "Then that one slowly starts to open.",
-"pausa": 0.46
-},
-{
-"id": "I",
-"say": "Out comes a foot, and then a whole flight attendant in pajamas.",
-"pausa": 0.34
-},
-{
-"id": "J",
-"say": "You see, on a flight this long, the crew needs to sleep too."
-},
-{
-"id": "J2",
-"say": "So some big planes hide a bedroom right above the passengers."
-},
-{
-"id": "K",
-"say": "That closet is really a staircase, and at the top there are eight little beds.",
-"pausa": 0.26
-},
-{
-"id": "L",
-"say": "One of the beds has a trapdoor under it, in case the stairs get blocked."
-},
-{
-"id": "L2",
-"say": "And it opens through a bin that was never a bin.",
-"pausa": 0.38
-},
-{
-"id": "M",
-"who": "EXAVITQu4vr4xnSDxMaL",
-"say": "Blanket, sir?",
-"pausa": 0.36
-},
-{
-"id": "N",
-"say": "So he finally gets his blanket, and for the rest of the flight, he keeps one eye on the ceiling."
-}
+ {
+  "id": "A",
+  "say": "Char air hostess is chhoti si almari mein gayin, aur koi wapas bahar nahi aayi.",
+  "tts": "चार एयर होस्टेस इस छोटी सी अलमारी में गईं, और कोई वापस बाहर नहीं आई।",
+  "pausa": 0.38
+ },
+ {
+  "id": "B",
+  "say": "Is bhai ko lambi flight mein aakhri seat mili hai, aur ise bas ek kambal chahiye.",
+  "tts": "इस भाई को लंबी फ्लाइट में आख़िरी सीट मिली है, और इसे बस एक कंबल चाहिए।"
+ },
+ {
+  "id": "C",
+  "say": "Ye baar baar button dabata hai, lekin koi nahi aata.",
+  "tts": "ये बार बार बटन दबाता है, लेकिन कोई नहीं आता।",
+  "pausa": 0.3
+ },
+ {
+  "id": "C2",
+  "say": "To ye almari khatkhatata hai, magar us par secret code laga hai.",
+  "tts": "तो ये अलमारी खटखटाता है, मगर उस पर सीक्रेट कोड लगा है।"
+ },
+ {
+  "id": "D",
+  "say": "Agli seat wali aunty kehti hain ke wo to bas toilet hai.",
+  "tts": "अगली सीट वाली आंटी कहती हैं कि वो तो बस टॉयलेट है।"
+ },
+ {
+  "id": "E",
+  "say": "Lekin barabar mein baitha bachcha jaanta hai ke asal mein kya hua.",
+  "tts": "लेकिन बराबर में बैठा बच्चा जानता है कि असल में क्या हुआ।",
+  "pausa": 0.16
+ },
+ {
+  "id": "E2",
+  "say": "Almari kha gayi.",
+  "tts": "अलमारी खा गई।",
+  "who": "kid",
+  "pausa": 0.36
+ },
+ {
+  "id": "F",
+  "say": "Ye hansta hai, jab tak ise apne sar ke upar kharraton ki awaz nahi aati.",
+  "tts": "ये हँसता है, जब तक इसे अपने सर के ऊपर ख़र्राटों की आवाज़ नहीं आती।",
+  "pausa": 0.3
+ },
+ {
+  "id": "G",
+  "say": "Ye upar dekhta hai, to har dabbe par handle hai, siwaye is ke apne dabbe ke.",
+  "tts": "ये ऊपर देखता है, तो हर डब्बे पर हैंडल है, सिवाए इस के अपने डब्बे के।",
+  "pausa": 0.36
+ },
+ {
+  "id": "H",
+  "say": "Phir wohi dabba dheere dheere khulne lagta hai.",
+  "tts": "फिर वही डब्बा धीरे धीरे खुलने लगता है।",
+  "pausa": 0.46
+ },
+ {
+  "id": "I",
+  "say": "Andar se ek paon nikalta hai, aur phir poori air hostess, raat ke kapron mein.",
+  "tts": "अंदर से एक पाँव निकलता है, और फिर पूरी एयर होस्टेस, रात के कपड़ों में।",
+  "pausa": 0.34
+ },
+ {
+  "id": "J",
+  "say": "Itni lambi flight par crew ko bhi sona parta hai.",
+  "tts": "इतनी लंबी फ्लाइट पर क्रू को भी सोना पड़ता है।"
+ },
+ {
+  "id": "J2",
+  "say": "Is liye kuch jahazon mein musafiron ke upar ek kamra chhupa hota hai.",
+  "tts": "इस लिए कुछ जहाज़ों में मुसाफ़िरों के ऊपर एक कमरा छुपा होता है।"
+ },
+ {
+  "id": "K",
+  "say": "Wo almari asal mein seerhiyan hain, aur upar aath chhote bistar lage hain.",
+  "tts": "वो अलमारी असल में सीढ़ियाँ हैं, और ऊपर आठ छोटे बिस्तर लगे हैं।",
+  "pausa": 0.26
+ },
+ {
+  "id": "L2",
+  "say": "Wahan ek khufiya raasta bhi hai, jo usi naqli dabbe se khulta hai.",
+  "tts": "वहाँ एक ख़ुफ़िया रास्ता भी है, जो उसी नक़ली डब्बे से खुलता है।",
+  "pausa": 0.38
+ },
+ {
+  "id": "M",
+  "say": "Kambal chahiye, sir?",
+  "tts": "कंबल चाहिए, सर?",
+  "who": "EXAVITQu4vr4xnSDxMaL",
+  "pausa": 0.36
+ },
+ {
+  "id": "N",
+  "say": "Aakhir ise kambal mil gaya, lekin baqi flight ye ek aankh chhat par rakhta hai.",
+  "tts": "आख़िर इसे कंबल मिल गया, लेकिन बाक़ी फ्लाइट ये एक आँख छत पर रखता है।"
+ }
 ]

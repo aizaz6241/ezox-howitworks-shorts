@@ -1,7 +1,7 @@
 name: render
-on: { push: { branches: [historias], paths: ['trabalho.json'] } }
+on: { push: { branches: [doodlix], paths: ['trabalho.json'] } }
 permissions: { contents: read }
-concurrency: { group: render, cancel-in-progress: true }
+concurrency: { group: render-doodlix, cancel-in-progress: true }
 jobs:
   plano:
     runs-on: ubuntu-latest
