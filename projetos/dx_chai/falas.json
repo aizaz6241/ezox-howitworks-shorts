@@ -1,0 +1,119 @@
+[
+ {
+  "id": "A",
+  "say": "Ye aadmi har raat chai chhor kar bhaagta hai, sirf train ki peeth dekhne ke liye.",
+  "tts": "ये आदमी हर रात चाय छोड़ कर भागता है, सिर्फ़ ट्रेन की पीठ देखने के लिए।",
+  "pausa": 0.3
+ },
+ {
+  "id": "B",
+  "say": "Ise bas garam chai chahiye, lekin train hamesha pehle aa jaati hai.",
+  "tts": "इसे बस गरम चाय चाहिए, लेकिन ट्रेन हमेशा पहले आ जाती है।"
+ },
+ {
+  "id": "C",
+  "say": "Aur ye sirf aakhri dabbe ka bada X dekhta hai.",
+  "tts": "और ये सिर्फ़ आख़िरी डब्बे का बड़ा एक्स देखता है।",
+  "pausa": 0.28
+ },
+ {
+  "id": "D",
+  "say": "Chai wala kehta hai, us dabbe mein iski mehbooba baithi hai.",
+  "tts": "चाय वाला कहता है, उस डब्बे में इसकी महबूबा बैठी है।",
+  "pausa": 0.16
+ },
+ {
+  "id": "D2",
+  "say": "Phir chala aashiq!",
+  "tts": "फिर चला आशिक़!",
+  "who": "boss",
+  "pausa": 0.34
+ },
+ {
+  "id": "E",
+  "say": "Ye muskura kar thandi chai pee leta hai.",
+  "tts": "ये मुस्कुरा कर ठंडी चाय पी लेता है।",
+  "pausa": 0.34
+ },
+ {
+  "id": "F",
+  "say": "Phir ek raat station dhund mein doob jaata hai.",
+  "tts": "फिर एक रात स्टेशन धुंध में डूब जाता है।"
+ },
+ {
+  "id": "G",
+  "say": "Train guzarti hai, aur iske haath se glass gir jaata hai.",
+  "tts": "ट्रेन गुज़रती है, और इसके हाथ से गिलास गिर जाता है।",
+  "pausa": 0.36
+ },
+ {
+  "id": "H",
+  "say": "Aaj aakhri dabbe par X hai hi nahi.",
+  "tts": "आज आख़िरी डब्बे पर एक्स है ही नहीं।",
+  "pausa": 0.42
+ },
+ {
+  "id": "I",
+  "say": "Ye bhaag kar lever dabata hai, aur signal laal ho jaata hai.",
+  "tts": "ये भाग कर लीवर दबाता है, और सिग्नल लाल हो जाता है।"
+ },
+ {
+  "id": "J",
+  "say": "Peeche aati express cheekhti hui raaste mein ruk jaati hai.",
+  "tts": "पीछे आती एक्सप्रेस चीख़ती हुई रास्ते में रुक जाती है।",
+  "pausa": 0.24
+ },
+ {
+  "id": "L",
+  "say": "Driver aur saare musafir is par chillate hain.",
+  "tts": "ड्राइवर और सारे मुसाफ़िर इस पर चिल्लाते हैं।",
+  "pausa": 0.16
+ },
+ {
+  "id": "K",
+  "say": "Pagal ho gaye ho?",
+  "tts": "पागल हो गए हो?",
+  "who": "miner",
+  "pausa": 0.32
+ },
+ {
+  "id": "M",
+  "say": "Lekin ye laltain uthata hai, aur dhund mein chal parta hai.",
+  "tts": "लेकिन ये लालटेन उठाता है, और धुंध में चल पड़ता है।",
+  "pausa": 0.4
+ },
+ {
+  "id": "N",
+  "say": "Engine se das qadam aage, andhere mein wohi X chamakta hai.",
+  "tts": "इंजन से दस क़दम आगे, अंधेरे में वही एक्स चमकता है।",
+  "pausa": 0.46
+ },
+ {
+  "id": "O",
+  "say": "Wahan aadhi train khari hai, aur andar sab so rahe hain.",
+  "tts": "वहाँ आधी ट्रेन खड़ी है, और अंदर सब सो रहे हैं।",
+  "pausa": 0.34
+ },
+ {
+  "id": "P",
+  "say": "Raaste mein dabbon ka jor toota, aur engine aadhi train le gaya.",
+  "tts": "रास्ते में डब्बों का जोड़ टूटा, और इंजन आधी ट्रेन ले गया।"
+ },
+ {
+  "id": "Q",
+  "say": "X sirf aakhri dabbe par hota hai, X dikha matlab poori train aa gayi.",
+  "tts": "एक्स सिर्फ़ आख़िरी डब्बे पर होता है, एक्स दिखा मतलब पूरी ट्रेन आ गई।",
+  "pausa": 0.34
+ },
+ {
+  "id": "R",
+  "say": "Us raat sab ise garam chai pilana chahte hain.",
+  "tts": "उस रात सब इसे गरम चाय पिलाना चाहते हैं।",
+  "pausa": 0.26
+ },
+ {
+  "id": "S",
+  "say": "Lekin pehle ghoont se pehle, agli train aa jaati hai.",
+  "tts": "लेकिन पहले घूँट से पहले, अगली ट्रेन आ जाती है।"
+ }
+]
