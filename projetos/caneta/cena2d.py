@@ -25,7 +25,7 @@ MA = (HX_, HY_ - .12, 1.36)
 @uma
 def _A1():
     h = heroi({-30: dict(E=(.62, .34, -.10), D=(.60, .34, -.02), r=-5, inc=-2, cab=5), 14: dict(cab=-5, inc=2), 33: dict(D=(.66, .34, .16), ramp=5), 60: dict(D=(.58, .36, -.06)), 74: dict(cab=4), 80: dict(E=(.30, .56, -.30)), 96: dict(ag=.10, inc=5, cab=-7, E=(.66, .34, .10), ramp=3), 110: dict(ag=0, inc=0, cab=3), 138: dict(ag=.12, inc=-5, cab=8, ramp=3), 153: dict(ag=0, inc=0)},
-              [(-30, CALA), (28, 'medo'), (58, CALA), (95, BIC), (110, 'susto'), (126, CALA), (137, BIC), (155, 'medo')], -30, 164, rx=lambda q: 1., ry=.335, boch=lambda q: .55 * (1 - min(1, sopro(q) * 2)), can=caneta_m('D', lambda q: 24 + 6 * math.sin(q * .2)), olhar=[(-30, None), (30, lambda q: (.30, .2, 1.2)), (58, None), (112, (-1.4, 1.9, 1.3)), (136, None)])
+              [(-30, CALA), (28, 'medo'), (58, CALA), (95, BIC), (110, 'susto'), (126, CALA), (137, BIC), (155, 'medo')], -30, 164, rx=lambda q: 1., ry=.335, boch=lambda q: .55 * (1 - min(1, sopro(q) * 2)), can=caneta_m('D', lambda q: 24 + 6 * math.sin(q * .2)), olhar=[(-30, None), (30, lambda q: (.22, -1.3, 1.15)), (58, None), (112, (-1.4, 1.9, 1.3)), (136, None)])
     return [h] + classe(-30, 164, viram=100, olha=MA)
 def A1(Q, q):
     T = _A1(); ordena(Q, q, T[1:]); T[0].desenha(Q, q); ondas_b(Q, q, T[0], sopro(q) * 1.3)
