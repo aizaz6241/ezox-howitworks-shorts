@@ -132,10 +132,10 @@ From the older styles (Dec 2026, about 25 videos):
 - YouTube refused with 429 again in the morning (08:48 PKT), the third day with this in the morning: plan uploads for the afternoon.
 - Public counters, 27 Dec 07:45 PKT: aviao 31,970, nariz 25,496, moeda 21,914, elevador 17,410, livro 4,026 after 10 hours.
 
-2026-12-27, rampa (hidden_reason, `on_purpose`, ending loop; TikTok and Instagram 27 Dec 10:30 PKT):
+2026-12-27, rampa (hidden_reason, `on_purpose`, ending loop; TikTok and Instagram 27 Dec 10:21 PKT):
 - Demand can be found outside the bank: runaway truck ramps gave 12 of 12 Shorts over 77,000 (best 4,507,780, six over 750,000), far above every topic checked so far. Give one or two of the searches of every run to a brand-new idea. Dead ones: trap in castle stairs (0 of 6 over 4,000), hidden vault (0 of 2 over 5,000).
 - Let the vehicle really drive through a big world and let the lens ride with it (`segue` + keys in truck coordinates, `chao=None` when the road goes below z = 0): speed, smoke and passing trees come for free, and the last frame of the loop is exactly frame 1. One truck, one road and one stone bed gave 13 of 18 scenes; from the voice to the end of the test pictures about 45 minutes, no scene rendered twice.
 - Look at the first picture of every flying object at real size: the first stones thrown by the wheels were 4 pixels wide and nobody saw them, the next ones flew over the old man's face. Size .06 to .17 m and a border (`ymax`) solved it.
 - Render: 57 jobs took 93 minutes, 25 of them for one slow machine (job of 42 frames, 50 minutes instead of 20). The queue cost another 55 minutes because torre was rendering.
-- YouTube through Zapier: 'throttled without retry' at 10:29 PKT, although only one upload was inside the last 24 hours. Failed tries of other runs on the same morning may count too (not proven).
+- YouTube through Zapier: 'throttled without retry' at 10:21 PKT, although only one upload was inside the last 24 hours. Failed tries of other runs on the same morning may count too (not proven).
 - Public counters, 27 Dec 07:05 PKT: aviao 31,967, nariz 25,497, moeda 21,914, elevador 17,407, livro 3,257 after 9 hours.
