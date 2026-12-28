@@ -1,0 +1,102 @@
+[
+ {
+  "id": "A",
+  "say": "This mayor hates circles, so he made the manhole covers square, and now somebody is stealing them.",
+  "pausa": 0.34
+ },
+ {
+  "id": "B",
+  "say": "Every morning, there's one more hole in his street."
+ },
+ {
+  "id": "C",
+  "say": "So he hires a guard, and in the morning the guard is gone too.",
+  "pausa": 0.36
+ },
+ {
+  "id": "D",
+  "say": "Each cover weighs two hundred pounds, so the police arrest the strongest man in town.",
+  "pausa": 0.16,
+  "vel": 0.98
+ },
+ {
+  "id": "D2",
+  "say": "I skipped arm day.",
+  "pausa": 0.32,
+  "who": "miner"
+ },
+ {
+  "id": "E",
+  "say": "But that night another one disappears, so he chains the next one to his statue.",
+  "pausa": 0.22,
+  "vel": 0.98
+ },
+ {
+  "id": "F",
+  "say": "By sunrise, the statue is gone too.",
+  "pausa": 0.36
+ },
+ {
+  "id": "G",
+  "say": "Now only one is left, so he sits down on it himself."
+ },
+ {
+  "id": "H",
+  "say": "Nobody can steal it now without stealing him.",
+  "pausa": 0.28
+ },
+ {
+  "id": "I",
+  "say": "At midnight a garbage truck drives by, the cover jumps, and the mayor disappears.",
+  "pausa": 0.42,
+  "vel": 0.98
+ },
+ {
+  "id": "J",
+  "say": "He lands on something soft, and it's the guard.",
+  "pausa": 0.18
+ },
+ {
+  "id": "K",
+  "say": "You're late, sir.",
+  "pausa": 0.36,
+  "who": "boss"
+ },
+ {
+  "id": "L",
+  "say": "Behind him are all the covers, the statue, and no thief.",
+  "pausa": 0.36
+ },
+ {
+  "id": "M",
+  "say": "You see, a square is widest from corner to corner."
+ },
+ {
+  "id": "N",
+  "say": "So when a truck knocks it loose, it can turn and fall through its own hole.",
+  "pausa": 0.22
+ },
+ {
+  "id": "P",
+  "say": "Ever tried to drop a pot lid into its own pot?",
+  "pausa": 0.2
+ },
+ {
+  "id": "Q",
+  "say": "It can't, because a circle is the same width every way."
+ },
+ {
+  "id": "R",
+  "say": "That's why most manhole covers are round.",
+  "pausa": 0.28
+ },
+ {
+  "id": "S",
+  "say": "So the circles come back, and the mayor even orders a round pizza.",
+  "pausa": 0.32
+ },
+ {
+  "id": "T",
+  "say": "It comes in a square box."
+ }
+]
