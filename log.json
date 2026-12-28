@@ -538,5 +538,24 @@
   "review": "REVIEW OK",
   "run": "automatic, started 2026-12-27 18:49 PKT, TikTok and Instagram posted 2026-12-27 21:00 PKT",
   "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/26a5a7617cdeb3ee520730b9ab39a0e255299801/short.mp4"
+ },
+ {
+  "date": "2026-12-28",
+  "slug": "cinzeiro",
+  "story": "Invented story: a groom steals the little ashtray from the door of an airplane bathroom as a souvenir, and the plane may not leave, because a vital part is missing. The bride swears that the idiot is walking home, so he hides it under his top hat, crawls on the floor with everybody who searches, and a second plane flies in with a spare that wears a seat belt. He feels terrible and hangs the old one back, then the captain comes with the new one: 'Folks, now we have two.' The bride lifts his hat and finds the ashes in his hair. Real: the law wants an ashtray at every airplane bathroom door, because rule breakers panic and drop the cigarette into a bin full of paper towels; a missing one kept a plane on the ground for nine hours (Jazz Air, 2011)",
+  "style": "historias",
+  "title": "This Plane Won't Fly Without an Ashtray",
+  "youtube": "not yet: 429 (Too Many Requests) at 21:15 PKT, one retry planned 2026-12-29 13:20 PKT",
+  "tiktok": "ok (Buffer sent)",
+  "instagram": "ok (Buffer sent)",
+  "duration": 67.8,
+  "bucket": "hidden_reason",
+  "shape": "guilty_secret",
+  "ending": "clean",
+  "hook": "This man is about to miss his own wedding, because he stole an ashtray from an airplane bathroom.",
+  "experiment": "new shape guilty_secret: everybody hunts for the culprit and only the viewer knows that he sits next to his own angry bride; his panic is the same panic that explains the rule; one object (the ashtray) in almost every scene and under the hat; 20 scenes in 4 places; demand 12 of 12 rivals over 38,000, best 593,167",
+  "review": "REVIEW OK (listening test: every word heard)",
+  "run": "automatic, started 2026-12-28 18:49 PKT",
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/c6e8935a363ad6cf52beba6c6e5a21712e2e3ba6/short.mp4"
  }
 ]

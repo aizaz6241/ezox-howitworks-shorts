@@ -75,7 +75,7 @@ def _F1():
     return [senta_n('gnv', GX, HY, {534: dict(SEG2, r=0), 543: dict(r=-24, cab=-4), 552: dict(r=20, cab=4), S0 - 8: dict(D=(.62, -.40), wD=1, ramp=6, r=2, cab=0), P0 - 9: dict(E=(.52, .16, .46), ramp=6), P0 + 6: dict(E=(-.44, .62), ramp=6), B0 + 4: dict(wD=0, D=(.42, .62), ag=.10, ramp=4), B0 + 12: dict(ag=0), 606: dict(cab=-5)}, [(534, 'medo'), (556, 'foco'), (P0, 'medo'), (B0, dict(o='xis', b='o', s=(.02, 12))), (B0 + 8, 'esperto'), (609, 'sorri')], 534, 618, chap=chap_F, sem=2, liD=aba_, meio=cinz_mao1, frente=lambda c, s, q: cinz_sobe(c, s, q), olhar=[(534, (-.3, .5, 1.3)), (542, (-2., 1.6, 1.3)), (552, (.8, .9, 1.3)), (S0, (-.45, 1., 1.6)), (B0 + 6, (-.3, .5, 1.3))], extra=dict(zD=2)), noiva_s(BX, HY, {534: dict(CRZ, r=-60, cab=-4)}, [(534, 'bravo')], 534, 618, olhar=[(534, (-2.6, 1.6, 1.25))])]
 def por_cima(c, s):
     """the hat once more, over the thing on his head"""
-    c.save(); c.rotate(s.p.ang or 0); B.chapeu(c, EL[s.nome], s.p); c.restore()
+    r = s.p.reb[3] if s.p.reb else 1.; c.save(); c.rotate(s.p.ang or 0); c.translate(0, .46); c.scale(2 - r, r); c.translate(0, -.46); B.chapeu(c, EL[s.nome], s.p); c.restore()   # the same squash as the head
 def cinz_mao1(c, s, q):
     """both hands first, then only the left hand carries the ashtray"""
     if q >= P0 - 9: return
