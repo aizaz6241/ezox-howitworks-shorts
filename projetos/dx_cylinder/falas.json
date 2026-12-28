@@ -1,0 +1,107 @@
+[
+ {
+  "id": "A",
+  "say": "Is aadmi ko gas cylinder par ek khufiya code mila, aur ye use khazane ka pata samajh baitha.",
+  "tts": "इस आदमी को गैस सिलेंडर पर एक ख़ुफ़िया कोड मिला, और ये उसे ख़ज़ाने का पता समझ बैठा।",
+  "pausa": 0.3
+ },
+ {
+  "id": "B",
+  "say": "Biwi ko roti banani hai, lekin ye cylinder utha kar nikal parta hai.",
+  "tts": "बीवी को रोटी बनानी है, लेकिन ये सिलेंडर उठा कर निकल पड़ता है।"
+ },
+ {
+  "id": "C",
+  "say": "Pehle ye cinema jaata hai, aur C-25 wali seat phaar deta hai.",
+  "tts": "पहले ये सिनेमा जाता है, और सी-पच्चीस वाली सीट फाड़ देता है।",
+  "pausa": 0.26
+ },
+ {
+  "id": "D",
+  "say": "Andar se sirf purana popcorn nikalta hai.",
+  "tts": "अंदर से सिर्फ़ पुराना पॉपकॉर्न निकलता है।",
+  "pausa": 0.34
+ },
+ {
+  "id": "E",
+  "say": "Phir ye hotel ka kamra C-25 kholta hai, jahan ek pehelwan naha raha hai.",
+  "tts": "फिर ये होटल का कमरा सी-पच्चीस खोलता है, जहाँ एक पहलवान नहा रहा है।",
+  "pausa": 0.16
+ },
+ {
+  "id": "F",
+  "say": "Nikal yahan se!",
+  "tts": "निकल यहाँ से!",
+  "who": "miner",
+  "pausa": 0.36
+ },
+ {
+  "id": "G",
+  "say": "Raat tak aankh kaali hai, lekin cylinder ab bhi bahon mein hai.",
+  "tts": "रात तक आँख काली है, लेकिन सिलेंडर अब भी बाहों में है।"
+ },
+ {
+  "id": "H",
+  "say": "Tabhi ek andheri gali mein ise ghar number C-25 dikhta hai.",
+  "tts": "तभी एक अंधेरी गली में इसे घर नंबर सी-पच्चीस दिखता है।",
+  "pausa": 0.36
+ },
+ {
+  "id": "I",
+  "say": "Ye ghanti bajata hai, aur darwaza kholne wale baba cylinder dekh kar kaanp jaate hain.",
+  "tts": "ये घंटी बजाता है, और दरवाज़ा खोलने वाले बाबा सिलेंडर देख कर काँप जाते हैं।",
+  "pausa": 0.2
+ },
+ {
+  "id": "J",
+  "say": "Ise neeche rakho!",
+  "tts": "इसे नीचे रखो!",
+  "who": "boss",
+  "pausa": 0.4
+ },
+ {
+  "id": "K",
+  "say": "Baba ne saari umar cylinder hi check kiye hain.",
+  "tts": "बाबा ने सारी उमर सिलेंडर ही चेक किए हैं।"
+ },
+ {
+  "id": "L",
+  "say": "Wo batate hain ke ye khazana nahi, agle test ki tareekh hai.",
+  "tts": "वो बताते हैं कि ये ख़ज़ाना नहीं, अगले टेस्ट की तारीख़ है।",
+  "pausa": 0.32
+ },
+ {
+  "id": "M",
+  "say": "A se D tak har letter teen mahine hain, aur number saal hai.",
+  "tts": "ए से डी तक हर लेटर तीन महीने हैं, और नंबर साल है।"
+ },
+ {
+  "id": "N",
+  "say": "Yani is cylinder ka test September 2025 tak hona tha.",
+  "tts": "यानी इस सिलेंडर का टेस्ट सितंबर दो-हज़ार-पच्चीस तक होना था।",
+  "pausa": 0.3
+ },
+ {
+  "id": "O",
+  "say": "Test mein dekhte hain ke cylinder kamzor ya leak to nahi.",
+  "tts": "टेस्ट में देखते हैं कि सिलेंडर कमज़ोर या लीक तो नहीं।",
+  "pausa": 0.34
+ },
+ {
+  "id": "P",
+  "say": "Aur ye subah se usi ko gale laga kar ghoom raha hai.",
+  "tts": "और ये सुबह से उसी को गले लगा कर घूम रहा है।",
+  "pausa": 0.42
+ },
+ {
+  "id": "Q",
+  "say": "Ab ye har cylinder ka code parhta hai, aur tareekh guzri ho to wapas karta hai.",
+  "tts": "अब ये हर सिलेंडर का कोड पढ़ता है, और तारीख़ गुज़री हो तो वापस करता है।",
+  "pausa": 0.3
+ },
+ {
+  "id": "R",
+  "say": "Lekin biwi aaj bhi sab ko batati hai ke...",
+  "tts": "लेकिन बीवी आज भी सब को बताती है कि..."
+ }
+]
