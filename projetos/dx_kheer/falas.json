@@ -1,0 +1,101 @@
+[
+ {
+  "id": "A",
+  "say": "Is larke ki gaari ke brake fail hain, aur peeche iski hone wali saas baithi hai.",
+  "tts": "इस लड़के की गाड़ी के ब्रेक फ़ेल हैं, और पीछे इसकी होने वाली सास बैठी है।",
+  "pausa": 0.3
+ },
+ {
+  "id": "B",
+  "say": "Saas ki god mein kheer ka pateela hai, aur shart bilkul saaf hai.",
+  "tts": "सास की गोद में खीर का पतीला है, और शर्त बिल्कुल साफ़ है।",
+  "pausa": 0.2
+ },
+ {
+  "id": "C",
+  "say": "Ek boond giri, to rishta khatam!",
+  "tts": "एक बूँद गिरी, तो रिश्ता ख़त्म!",
+  "who": "XrExE9yKIg1WjnnlVkGX",
+  "pausa": 0.36
+ },
+ {
+  "id": "D",
+  "say": "Ab gaari flyover se neeche bhaag rahi hai, aur aage sadak par bhains baithi hai.",
+  "tts": "अब गाड़ी फ़्लाईओवर से नीचे भाग रही है, और आगे सड़क पर भैंस बैठी है।",
+  "pausa": 0.3
+ },
+ {
+  "id": "E",
+  "say": "Ye pedal baar baar dabata hai, lekin brake wapas nahi aate.",
+  "tts": "ये पैडल बार बार दबाता है, लेकिन ब्रेक वापस नहीं आते।"
+ },
+ {
+  "id": "F",
+  "say": "Peeche saas ko lagta hai ke ye naach raha hai.",
+  "tts": "पीछे सास को लगता है कि ये नाच रहा है।",
+  "pausa": 0.36
+ },
+ {
+  "id": "G",
+  "say": "Phir iska haath handbrake par jaata hai, lekin kheer dekh kar ruk jaata hai.",
+  "tts": "फिर इसका हाथ हैंडब्रेक पर जाता है, लेकिन खीर देख कर रुक जाता है।",
+  "pausa": 0.26
+ },
+ {
+  "id": "H",
+  "say": "Zor se kheencha, to kheer sadak par, aur dulhan kisi aur ke ghar.",
+  "tts": "ज़ोर से खींचा, तो खीर सड़क पर, और दुल्हन किसी और के घर।",
+  "pausa": 0.38
+ },
+ {
+  "id": "I",
+  "say": "To ye ek ek kar ke chhote gear lagata hai, aur engine gaari ko rokne lagta hai.",
+  "tts": "तो ये एक एक कर के छोटे गियर लगाता है, और इंजन गाड़ी को रोकने लगता है।"
+ },
+ {
+  "id": "J",
+  "say": "Bhains bohot qareeb hai, phir bhi ye handbrake aahista aahista kheenchta hai.",
+  "tts": "भैंस बहुत क़रीब है, फिर भी ये हैंडब्रेक आहिस्ता आहिस्ता खींचता है।",
+  "pausa": 0.4
+ },
+ {
+  "id": "K",
+  "say": "Gaari bhains ki naak se ek ungli pehle ruk jaati hai.",
+  "tts": "गाड़ी भैंस की नाक से एक उँगली पहले रुक जाती है।"
+ },
+ {
+  "id": "L",
+  "say": "Aur kheer ki ek boond bhi nahi giri.",
+  "tts": "और खीर की एक बूँद भी नहीं गिरी।",
+  "pausa": 0.38
+ },
+ {
+  "id": "M",
+  "say": "Asal mein kheer ke isi dar ne dono ki jaan bachayi.",
+  "tts": "असल में खीर के इसी डर ने दोनों की जान बचाई।"
+ },
+ {
+  "id": "N",
+  "say": "Handbrake zor se kheencho, to pichhle pahiye jam ho jaate hain, aur gaari cycle ki tarah phisalti hai.",
+  "tts": "हैंडब्रेक ज़ोर से खींचो, तो पिछले पहिये जाम हो जाते हैं, और गाड़ी साइकिल की तरह फिसलती है।",
+  "pausa": 0.36
+ },
+ {
+  "id": "P",
+  "say": "Rishta pakka, beta!",
+  "tts": "रिश्ता पक्का, बेटा!",
+  "who": "XrExE9yKIg1WjnnlVkGX",
+  "pausa": 0.3
+ },
+ {
+  "id": "Q",
+  "say": "Khushi mein ye bata deta hai ke brake to fail hain.",
+  "tts": "ख़ुशी में ये बता देता है कि ब्रेक तो फ़ेल हैं।",
+  "pausa": 0.44
+ },
+ {
+  "id": "R",
+  "say": "Saas kaanp uthti hai, aur poora pateela iske sar par aa girta hai.",
+  "tts": "सास काँप उठती है, और पूरा पतीला इसके सर पर आ गिरता है।"
+ }
+]
