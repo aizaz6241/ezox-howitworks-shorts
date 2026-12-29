@@ -125,10 +125,15 @@ def K1(Q, q):
 # ---------------------------------------------------------------- L1: the last drop
 @uma
 def _L1():
-    P = plano.pos_S; return [saas(P, {1258: dict(fr=14, cab=0), 1284: dict(fr=20, cab=5), 1316: dict(fr=8, cab=-3)}, [(1258, dict(o='anel', b='linha', s=(-.03, -8), pu=.028, g=(-.1, .9))), (1284, dict(o='anel', b='bico', s=(-.06, -10), pu=.034, g=(-.1, .95))), (1322, 'feliz')], 1258, 1348, olhar=[(1258, (.0, .42, .72)), (1322, FRENTE)])]
+    P = plano.pos_S; de = (-.40, -.33, .30); h = Ator('larka', [(1258, (0, 0, 0))], {1258: dict(E=(.16, .52, -.55), D=(.16, .52, -.55), r=-22, fr=4, cab=3), 1286: dict(fr=10, cab=-4), 1318: dict(fr=0, cab=5)}, [(1258, 'medo')], 1258, 1348, U=.62, sem=2, sombra=0, anda=False, base=lambda q: no_carro(P(q), de), extra=dict(pernas=[], zE=-1, zD=-1))
+    return [h, saas(P, {1258: dict(fr=14, cab=0), 1284: dict(fr=20, cab=5), 1316: dict(fr=8, cab=-3)}, [(1258, dict(o='anel', b='linha', s=(-.03, -8), pu=.028, g=(-.1, .9))), (1284, dict(o='anel', b='bico', s=(-.06, -10), pu=.034, g=(-.1, .95))), (1322, 'feliz')], 1258, 1348, olhar=[(1258, (.0, .42, .72)), (1322, FRENTE)])]
 def L1(Q, q):
     P = plano.pos_S; pinta2(Q, q, _L1()); u = lisa((q - 1284) / 16.) * (1 - lisa((q - 1313) / 9.))
-    if u > .03: b = no_carro(P(q), (POTE[0] + RP * 1.12, POTE[1] - .03, POTE[2] + HP + .012)); p, z, f = proj(q, b); k = f / z; r = k * .034 * u; Q.pinta(lambda c: (c.drawPath(cur([(float(p[0]) - r * 2.0, float(p[1]) - k * .012), (float(p[0]) - r * .8, float(p[1]) + r * .7), (float(p[0]) + r * .8, float(p[1]) + r * .7), (float(p[0]) + r * 2.0, float(p[1]) - k * .012)], True, .6), F('#FFFFFF')), gota_k(c, float(p[0]), float(p[1]) + r * (1.1 + .5 * u) + 3 * math.sin(q * 1.3) * u, r, 1.1 + .5 * u)))
+    if u > .03:
+        b = no_carro(P(q), (POTE[0] + RP * 1.10, POTE[1] - .02, POTE[2] + HP + .010)); p, z, f = proj(q, b); k = f / z; r = k * .030 * u; x, y = map(float, p); x += 2.5 * math.sin(q * 1.3) * u
+        def lagrima(c):
+            y0 = y - k * .034; g = cur([(x - r * 2.2, y0), (x - r * 1.15, y0 + k * .016), (x - r * .85, y + r * .9), (x - r * 1.08, y + r * 2.5), (x, y + r * 3.6), (x + r * 1.08, y + r * 2.5), (x + r * .85, y + r * .9), (x + r * 1.15, y0 + k * .016), (x + r * 2.2, y0)], True, .75); c.save(); c.clipRect(skia.Rect.MakeLTRB(x - 400, y0 + k * .012, x + 400, y + 400), doAntiAlias=True); c.drawPath(g, S(r * .40, '#6E5230')); c.restore(); c.drawPath(g, F('#FFFFFF', 1, gl((x, y0), (x, y + r * 3.6), ['#FFFFFF', '#FFFDF6', '#F6E6C4'], None))); c.drawPath(el(x - r * .38, y + r * 2.3, r * .20, r * .42), F('#FFFFFF'))
+        Q.pinta(lagrima)
     if 1322 <= q: cintila(Q, q, no_carro(P(q), (POTE[0] + .2, POTE[1], POTE[2] + .2)), 1322, 1348, .30, 5, 3, .06)
 # ---------------------------------------------------------------- M1: the kheer saved them
 @uma
