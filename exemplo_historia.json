@@ -1,0 +1,54 @@
+{
+ "shape": "on_purpose",
+ "strange_act": "Station wala har raat garam chai chhor kar train ki peeth dekhne bhaagta hai",
+ "big_question": "Aakhri dabbe ke X mein aisa kya hai?",
+ "doubter": "Chai wala hansta hai, phir driver aur musafir chillate hain, aakhir mein sab chai pilana chahte hain",
+ "stake_kind": "life",
+ "stake": "Peeche se express aa rahi hai aur patri par kuch ghalat hai",
+ "object": "Aakhri dabbe ka bada X",
+ "new_thing_learned": "X sirf aakhri dabbe par hota hai: X dikha to poori train aa gayi",
+ "note": "The questions, the plan and the other nine first lines were written on 2026-12-29, after the film, to show how the file is filled in.",
+ "hooks": [
+  "Ye aadmi har raat chai chhor kar bhaagta hai, sirf train ki peeth dekhne ke liye.",
+  "Roz raat ko ye aadmi garam chai phenk kar train ke peeche bhaagta hai.",
+  "Is station wale ne ek X ke liye poori express rok di.",
+  "Har train guzarti hai, aur ye sirf uska aakhri dabba dekhta hai.",
+  "Is aadmi ne bees saal se garam chai nahi pi.",
+  "Us raat ek nishaan gayab tha, aur isne laal batti jala di.",
+  "Sab train mein charhte hain, ye sirf uski peeth dekhta hai.",
+  "Do sau log is par chilla rahe hain, aur ye muskura raha hai.",
+  "Ye aadmi train ko salaam karta hai, lekin sirf peeche se.",
+  "Ek X nahi dikha, aur ye andhere mein patri par chal para."
+ ],
+ "questions": {
+  "A": "Train ki peeth mein kya hai?",
+  "B": "Roz roz kyun?",
+  "C": "X mein aisa kya hai?",
+  "D": "Kya sach mein mehbooba hai?",
+  "D2": "Ye jawab kyun nahi deta?",
+  "E": "Ye chup kyun hai?",
+  "F": "Aaj kya hoga?",
+  "G": "Usne kya dekh liya?",
+  "H": "X gayab, to kya hua?",
+  "I": "Signal laal kyun kiya?",
+  "J": "Kya ab iski naukri gayi?",
+  "L": "Kya ye pagal hai?",
+  "K": "Ye chup kyun hai?",
+  "M": "Kahan ja raha hai?",
+  "N": "X yahan kaise aaya?",
+  "O": "Aadhi train yahan kyun hai?",
+  "P": "Baqi aadhi kahan gayi?",
+  "Q": "X ka matlab kya tha?"
+ },
+ "lines": {
+  "doubt": "D",
+  "stake": "J",
+  "plant": "C",
+  "proof": "O",
+  "reason": [
+   "P",
+   "Q"
+  ],
+  "payoff": "S"
+ }
+}
