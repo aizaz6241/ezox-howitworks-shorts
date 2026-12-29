@@ -1,0 +1,21 @@
+[
+ {"id": "A", "say": "This man is about to miss his own wedding, because he stole an ashtray from an airplane bathroom.", "pausa": 0.34},
+ {"id": "B", "say": "Nobody can smoke on a plane, so he thought nobody would miss it."},
+ {"id": "C", "say": "But the captain says they can't leave, because a vital part is missing.", "pausa": 0.3},
+ {"id": "D", "say": "The man behind them thinks it's a wing.", "pausa": 0.3},
+ {"id": "E", "say": "And the bride has plans for the idiot who took it.", "pausa": 0.16},
+ {"id": "E2", "who": "EXAVITQu4vr4xnSDxMaL", "say": "He's walking home.", "pausa": 0.38},
+ {"id": "F", "say": "So the groom hides it under his hat.", "pausa": 0.3},
+ {"id": "G", "say": "After three hours, the whole plane is crawling on the floor, and so is he."},
+ {"id": "H", "say": "The only spare is in another city, so a second plane has to bring it.", "pausa": 0.38},
+ {"id": "J", "say": "But why does a plane need an ashtray, if nobody can smoke?", "pausa": 0.42},
+ {"id": "K", "say": "Because somebody always breaks the rule, hears a knock, and panics."},
+ {"id": "L", "say": "And the fastest place to hide a cigarette is a trash can full of paper towels.", "pausa": 0.3},
+ {"id": "M", "say": "Up there, one small fire can bring down the whole plane.", "pausa": 0.38},
+ {"id": "N", "say": "So the law puts an ashtray in every airplane bathroom, right by the no smoking sign."},
+ {"id": "O", "say": "One missing ashtray really kept a plane on the ground for nine hours.", "pausa": 0.3},
+ {"id": "P", "say": "Now the groom feels terrible, so he sneaks back and returns it.", "pausa": 0.26},
+ {"id": "Q", "say": "Then the new one arrives, and the captain carries it in himself.", "pausa": 0.2},
+ {"id": "R", "who": "boss", "say": "Folks, now we have two.", "pausa": 0.42},
+ {"id": "S", "say": "The bride lifts the groom's hat, and finds ashes in his hair."}
+]
