@@ -1,5 +1,12 @@
 # Lessons (newest last). Add 1-3 per video, with numbers when there are any
 **READ FIRST (2026-12-25): lessons below that praise very short hooks, fragments, many places or many words on the screen are out of date. RUNBOOK section 2 and tools/regras.py win.** Why: against 8 viral Shorts our films started 6.8 sentences in the first 10 s (they 2.8), had 5.8 words a sentence (they 10.4), spoke 264 words a minute (they 228) and kept the voice only 10 dB above the music (they 18). Our two best films so far had the longest sentences of the six on YouTube that were measured (6.1 and 6.9 words; only a hint).
+2026-12-29, comparison with 22 Shorts that Aizaz collected (18 hits of 0.9 to 40 million, 4 weak ones of one airplane channel). **READ FIRST: the shapes and hooks of older lessons are out of date where they differ from "The story engine" in RUNBOOK section 2.**
+- We lose people in the middle, not at the start. Stayed to watch (engagedViews / views): our hits 51-58 %, our flops 47-60 %, the same. Watched to the end: hits 89-95 %, eight of nine flops 56-82 % (exception: tunel 92 % and still 1,848 views).
+- Speed, sentence length and breaths are now like the hits (they: median 10 words a sentence, about 210 words a minute with the breaths). Leave them alone.
+- Loop endings: 1 of the 18 hits has one. But our four best English films loop too, so this proves nothing; the test goes on.
+- Same airplane channel, same look: "a nail becomes a rivet" 40.4 million (six problems, six fixes), "where does your dog sit" 1,862 after a day (only information, nothing goes wrong). One pair, and the second is very young, so only a hint.
+- Not only the script: 11 films went up in two blocks (25 and 27 Dec), 10 of them stayed under 3,500. One upload a day.
+
 From the older styles (Dec 2026, about 25 videos):
 - Almost every Short stopped at 870-1,350 views whatever the topic or retention. The only one that broke out (Popsicle kid, 2,139) had a giant strange OBJECT filling frame 1.
 - Statement hooks beat question hooks. Hooks under 3 s. A loop line gave the best retention (Tama 197 % watched).

@@ -1,6 +1,7 @@
 """regras.py : the rules of 2026-12-25 (Aizaz: "our narrator is too fast, the story does not settle"), measured on 8 viral Shorts against 12 of ours.
 regras.py texto PROJECT : checks falas.json BEFORE the voice is paid for.   regras.py voz PROJECT : checks speed, breaths, first 10 s, length AFTER narra.py.
 regras.py fim          : which ending the next video gets (clean or loop), so that both get the same number of videos.
+Since 2026-12-29 `texto` also checks historia.json, the story engine of RUNBOOK section 2.
 All of them print RULES OK or the problems (exit code 1). Films started before the rules (ANTIGOS) keep their old settings and are not checked."""
 import json,os,re,sys
 R=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
@@ -9,6 +10,48 @@ VEL=.93; PAUSA=.22; GRANDE=.38; MAX=.22; PISO=15.            # narrator speed; p
 def novo(H): return os.path.basename(os.path.abspath(H).rstrip('/')) not in ANTIGOS
 def falas(H): return json.load(open(H+'/falas.json'))
 def fim(L): return 'loop' if L[-1]['say'].rstrip().endswith(('...','…')) else 'clean'
+PROIBIDO=r"^(have you )?ever\b.*\?|here'?s the trick|think about it|fun fact|did you know"
+SEM_HISTORIA=set('aviao bode caneta carro cinzeiro coelho dedo elevador escada galinha hotel lago livro lixeira moeda nariz nessie pato rampa tampa torre tunel vaca dx_chai dx_cylinder dx_kheer'.split())   # films made before the story engine of 2026-12-29: no historia.json needed
+FORMAS='on_purpose clever_plan trick_falls chain you_are_there lucky_fear mystery guilty_secret'.split(); PERDA='life job money freedom home family'.split()
+def historia(H,L):
+    """The story engine (RUNBOOK section 2, 2026-12-29): checks projetos/<slug>/historia.json against falas.json. It only counts; a good story still needs the ten hooks and the bored-stranger reading."""
+    if os.path.basename(os.path.abspath(H).rstrip('/')) in SEM_HISTORIA: return []
+    if not os.path.exists(H+'/historia.json'): return ['historia.json is missing: write the story plan first (model: exemplo_historia.json)']
+    try: S=json.load(open(H+'/historia.json',encoding='utf-8'))
+    except ValueError as e: return [f'historia.json cannot be read: {e}']
+    P=[]; I=[l['id'] for l in L]; n=len(I); W=[len(l['say'].split()) for l in L]; G=S.get('lines',{}); f=S.get('shape'); cad=f=='chain'
+    if f not in FORMAS: P.append(f'shape {f!r}: one of '+', '.join(FORMAS))
+    for k in ['strange_act','big_question','new_thing_learned']+([] if cad else ['doubter','stake','object']):
+        if len(str(S.get(k,'')).split())<3: P.append(f'historia.json: `{k}` is empty or too short')
+    if not cad and S.get('stake_kind') not in PERDA: P.append('stake_kind: one of '+', '.join(PERDA)+' (a blanket or a TV is not enough)')
+    h=[x for x in S.get('hooks',[]) if str(x).strip()]
+    if len(set(h))<10: P.append(f'{len(set(h))} different first lines in `hooks`: write 10')
+    if L[0]['say'] not in h: P.append('line 1 is not one of the `hooks`')
+    Q=S.get('questions',{}); m=[i for i in I[:-2] if len(str(Q.get(i,'')).split())<2]
+    if m: P.append(f'no viewer question under line(s) {m}: a line that leaves no question is cut or rewritten')
+    ok=lambda k: G.get(k) in I
+    for k in (['steps'] if cad else ['doubt','stake','plant','proof','reason','payoff']):
+        if k in('steps','reason'):
+            if not G.get(k) or [x for x in G[k] if x not in I]: P.append(f'lines.{k}: list of line ids from falas.json')
+        elif not ok(k): P.append(f'lines.{k}: id of the line in falas.json')
+    if P: return P
+    z=lambda k: I.index(G[k])/(n-1)
+    if cad:
+        if not 5<=len(G['steps'])<=8: P.append(f"{len(G['steps'])} problems in lines.steps: 5 to 8")
+    else:
+        if z('doubt')>.40: P.append('the doubter comes too late: first 40% of the lines')
+        if z('stake')>.55: P.append('what he can lose comes too late: first half')
+        if z('plant')>.50: P.append('the object is planted too late: first half')
+        if z('payoff')<.70: P.append('the payoff comes too early: last 30% of the lines')
+        R=sorted(I.index(x) for x in G['reason']); w=100*sum(W[i] for i in R)/sum(W); q=100*sum(W[:R[0]])/sum(W)
+        if I.index(G['proof'])>=R[0]: P.append('the reason comes before the proof: first show who is right, then say why')
+        if len(R)>3 or w>20: P.append(f'the reason has {len(R)} sentences and {w:.0f}% of the words: 3 sentences and 20% at most')
+        if q<60: P.append(f'the reason starts at {q:.0f}% of the words: not before 60%')
+        if R[-1]==n-1: P.append('the last line is an explanation: the story must move once more after the reason')
+        print(f'story: {f}, reason {w:.0f}% of the words, starts at {q:.0f}%')
+    for l in L:
+        if re.search(PROIBIDO,l['say'],re.I): P.append(f"line {l['id']}: question or lecture that stops the story ({l['say'][:40]})")
+    return P
 def texto(H):
     L=falas(H); P=[]; W=[len(l['say'].split()) for l in L]; n=len(L); m=sum(W)/n; c=100*sum(w<=4 for w in W)/n
     for l,w in zip(L,W):
@@ -20,7 +63,7 @@ def texto(H):
     if not 8.5<=m<=12.5: P.append(f'{m:.1f} words a sentence on average: 8.5 to 12.5')
     if c>25: P.append(f'{c:.0f}% of the sentences have 4 words or fewer: 25% at most')
     if not 8<=W[0]<=18: P.append(f'line 1 has {W[0]} words: 8 to 18, with WHO, WHAT and the PROBLEM inside it')
-    print(f'{n} sentences, {sum(W)} words, {m:.1f} words a sentence, {c:.0f}% very short, ending: {fim(L)}'); return P
+    print(f'{n} sentences, {sum(W)} words, {m:.1f} words a sentence, {c:.0f}% very short, ending: {fim(L)}'); return P+historia(H,L)
 def voz(H):
     P=[]; v=json.load(open(H+'/som/voz_medida.json')); print('speed inside sentences {speed:.0f} words/min | breath {gap:.2f}s | sentences in the first 10 s: {first10} | length {dur:.1f}s | sentence ends that fall {fall:.0f}%'.format(**v))
     if not 205<=v['speed']<=245: P.append(f"speed {v['speed']:.0f}: 205 to 245 words a minute (change `vel`, .90 to 1.0)")

@@ -1,0 +1,51 @@
+{
+ "shape": "on_purpose",
+ "strange_act": "A street worker saws the corners off two hundred new square manhole covers",
+ "big_question": "Why does he ruin his own covers, and why does he leave a rope on the other street?",
+ "doubter": "The boss shouts, the mayor laughs at the 'pizzas', and in the end he falls through a square one himself",
+ "stake_kind": "job",
+ "stake": "Two workers, two streets, only one keeps his job",
+ "object": "A rope that he leaves on his rival's street every evening",
+ "new_thing_learned": "A square can slip through its own hole when it turns, a circle never can",
+ "hooks": [
+  "He cut the corners off two hundred brand-new manhole covers, on purpose.",
+  "This man was paid to make squares, and he made two hundred circles.",
+  "He cut a brand-new street full of iron covers into pizzas, right in front of his boss.",
+  "Every night, this worker leaves a rope next to a hole, and he won't say why.",
+  "He ruined two hundred iron covers with a saw, one day before the big test.",
+  "The mayor ordered squares, so he sawed off every corner and smiled.",
+  "This man destroys his own work every morning, and he calls it finished.",
+  "He threw eight hundred iron corners in the trash, and his boss threw his hat.",
+  "He was the only man in the city who refused to make a square.",
+  "His rival finished a week early, because he didn't saw off a single corner."
+ ],
+ "questions": {
+  "A": "Why would he do that?",
+  "B": "Is he fired now?",
+  "C": "Who will keep the job?",
+  "D": "Has he already lost?",
+  "E": "How will he prove it?",
+  "F": "What does he know?",
+  "G": "What is the rope for?",
+  "H": "Who takes it?",
+  "I": "Who steals iron covers?",
+  "J": "What happened to the guard?",
+  "K": "Will the mayor catch the thief?",
+  "L": "Is that the thief?",
+  "M": "Where does he land?",
+  "N": "So who was right?",
+  "O": "Why do the round ones stay?",
+  "P": "Do they ever get out?",
+  "Q": "He planned that?"
+ },
+ "lines": {
+  "doubt": "B",
+  "stake": "C",
+  "plant": "G",
+  "proof": "O",
+  "reason": [
+   "P"
+  ],
+  "payoff": "Q"
+ }
+}
