@@ -185,3 +185,4 @@ From the older styles (Dec 2026, about 25 videos):
 - YouTube through Zapier: 429 at 21:20 PKT with only one upload in the last 24 hours, the same as on 28 Dec at 21:15 PKT; the retry of 29 Dec at 13:21 PKT went through at once. Three evenings now: 27 Dec 21:54 ok, 28 and 29 Dec refused. An upload shortly after 13:00 PKT is the safe time.
 - Buffer through Zapier: `attachment` now takes only the word "video" (the link goes into dynamic_properties.video); a link there is refused before anything is sent.
 - Public counters, 29 Dec 18:55 PKT: tampa 1,207 after two days, cinzeiro 1,216 after 5.5 hours. Both were uploaded alone, so a single upload is no guarantee either.
+- Retry of vaca on 30 Dec 13:21 PKT: accepted at once, the second day in a row that the evening try got 429 and the try 20 minutes after 13:00 PKT worked. Best plan for now: finish and post to TikTok and Instagram in the evening, upload to YouTube the next day at 13:20 PKT.
