@@ -29,15 +29,15 @@
  },
  {
   "id": "G",
-  "say": "It leaves first, and soon it's three miles ahead."
+  "say": "Soon it's three miles ahead."
  },
  {
   "id": "H",
-  "say": "Then a green cloud comes down, and a million grasshoppers cover the rails."
+  "say": "Then a million grasshoppers land on the rails."
  },
  {
   "id": "I",
-  "say": "The wheels crush them into green soap, so the shiny train slips, spins, and stops.",
+  "say": "The wheels crush them into green soap, until the shiny train spins and stops.",
   "pausa": 0.36
  },
  {
@@ -75,11 +75,11 @@
  },
  {
   "id": "Q",
-  "say": "Steel wheels on slippery rails are like shoes on ice, until a little sand gives them grip."
+  "say": "Steel wheels slip like shoes on ice, until a little sand gives them grip."
  },
  {
   "id": "R",
-  "say": "Real steam trains carry that hump too, and it's called a sandbox.",
+  "say": "Real steam trains have that hump too, and it's called a sandbox.",
   "pausa": 0.4
  },
  {
