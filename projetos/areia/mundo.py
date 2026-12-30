@@ -15,7 +15,7 @@ def pico(c=(170., 18.), H=78., R=105., seed=3, giro=0.):
 def A1():
     q0, q1 = Q_('A1'); parquinho(q0, q1, furo=.7); loco('velha', q0, q1, pos=plano.pos_A, farol=3.); balde3((-1.05, 1.75, .16), None, 1., True, (0, 0, .4), '#3E8AE0'); P = plano.pt_A((-2.3, 1.6, 2.7)); luz(tuple(P), 60, '#FFC67E', .3)
 def B1():
-    q0, q1 = Q_('B1'); estacao(40); loco('velha', q0, q1, pos=plano.parado(2.05)); monte_a((-.32, -2.25, .92), 1.42, lambda q: .12 + .88 * lisa((q - plano.AVAL) / 15.), seed=2); jato_a((-.35, -1.05, 2.34), (-.34, -1.95, 1.60), q0, q1, 128, 184, .50, .36, nome='jatoB', vel=.30); caixa('cheia', (1.3, 1.9, .62), (-.3, 0, 1.92), areia_m('tr_areia4'), bis=.1)
+    q0, q1 = Q_('B1'); estacao(40); loco('velha', q0, q1, pos=plano.parado(2.05)); monte_a((-.32, -2.25, .92), 1.42, lambda q: .12 + .88 * lisa((q - plano.AVAL) / 15.), seed=2); jato_a((-.35, -1.05, 2.34), (-.34, -1.95, 1.60), q0, q1, 128, 184, .50, .36, nome='jatoB', vel=.30); caixa('cheia', (1.3, 1.9, .62), (-.3, 0, 1.92), areia_m('tr_areia4', emi=.02, cores=('#D9AC62', '#EBC683', '#B98842')), bis=.1)
 def C1():
     q0, q1 = Q_('C1'); estacao(150, plat=False, predio=False, festa=False); loco('velha', q0, q1, pos=plano.parado(0.), farol=1.2); loco('nova', q0, q1, pos=plano.parado(0., 4.2), farol=2.6); pico((-150., 2.1), 86., 100., giro=PI)[0].location.__setitem__(2, -16.); PR_bandeiras((-1.2, -2.6, 5.3), (-1.2, 6.9, 5.3), 17); [cil('mst', .07, 6., (-1.2, y, 2.5), mat('tr_fv', '#2E8C7A', rug=.5, esp=.5), n=14) for y in (-2.7, 7.)]
     r = rg(2); [N.arvore((-22 - 9 * i, y, -.5), 2.0, i) for i, y in enumerate((-9, 14, -15, 19))]

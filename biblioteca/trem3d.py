@@ -19,14 +19,14 @@ VMR = lambda: _um('vmr', lambda: _fer('tr_verm', '#C23A2C', '#DE5440', '#7E2A24'
 ACOV = lambda: mat('tr_aco', '#B4BCCB', rug=.26, met=.7, esp=.8)
 PAU = lambda: mtex_('tr_dorm', 'dormente', (1, 1), alt='dormente_alt', fb=.6, rug=.92, tinta='#A87858', cor_mul=1.25)
 AREIA_C = ('#F2CE86', '#FFE4A6', '#D8A85E')
-def areia_m(nome='tr_areia', vel=0., q0=0, q1=1):
+def areia_m(nome='tr_areia', vel=0., q0=0, q1=1, emi=.20, cores=None):
     """yellow sand; vel = it falls (metres per frame)"""
-    s = No(nome); v = s.tc.outputs['Object']; n1 = s.ru(v, (9., 9., 2.2) if vel else 2.2, 4, .6); mp = s.mp; n2 = s.ru(v, 42., 3, .7)
+    C_ = cores or AREIA_C; s = No(nome); v = s.tc.outputs['Object']; n1 = s.ru(v, (9., 9., 2.2) if vel else 2.2, 4, .6); mp = s.mp; n2 = s.ru(v, 42., 3, .7)
     if vel:
         i = mp.inputs['Location']
         for q in (q0 - 2, q1 + 2): i.default_value = (0, 0, vel * 2.2 * (q - q0)); i.keyframe_insert('default_value', frame=q)
         reta(s.m.node_tree)
-    c = s.mi(s.fx(n1, .32, .68), AREIA_C[2], AREIA_C[0]); c = s.mi(s.fx(n2, .48, .66, 0, .75), c, AREIA_C[1]); s.relevo(n2, .4, .01); s.b.inputs['Emission Color'].default_value = cor4('#F2CE86'); s.b.inputs['Emission Strength'].default_value = .20; return s.fim(c, .92, .15)
+    c = s.mi(s.fx(n1, .32, .68), C_[2], C_[0]); c = s.mi(s.fx(n2, .48, .66, 0, .75), c, C_[1]); s.relevo(n2, .4, .01); s.b.inputs['Emission Color'].default_value = cor4('#F2CE86'); s.b.inputs['Emission Strength'].default_value = emi; return s.fim(c, .92, .15)
 # ---------------------------------------------------------------- wheels and rods
 def roda_t(p, pai, R=RM, s=1, cor=None, aro=None, raios=12, peso=True, larg=.15):
     """spoked iron wheel in the xz plane; s = side of the outside (-1 = towards the lens)"""
@@ -220,7 +220,7 @@ def jato_a(P0, P1, q0, q1, a, b, r0=.05, r1=.10, pai=None, nome='jato', vel=.22)
     PC3.EXTRA.append(ac); return o
 def monte_a(p, raio, f, pai=None, seed=2, nome='monte_a', achata=1.):
     """heap of sand whose size follows f(q) (0..1)"""
-    r = rg(seed); n, k = 22, 48; T = np.linspace(0, 1, n); A = np.linspace(0, 2 * PI, k, endpoint=False); V = np.array([(raio * t * math.cos(a) * (1 + .10 * math.sin(3 * a + 1) + .05 * math.sin(7 * a)), achata * raio * t * math.sin(a) * (1 + .10 * math.sin(3 * a + 1)), raio * .74 * ((1 - t) ** 1.05 * (1 + .06 * math.sin(5 * a + t * 8)) + .04 * (1 - t))) for t in T for a in A], np.float32); o = malha(nome, V, np.array([(j * k + i, (j + 1) * k + i, (j + 1) * k + (i + 1) % k, j * k + (i + 1) % k) for j in range(n - 1) for i in range(k)]), areia_m('tr_monte'), liso=True, pai=pai); o.location = p
+    r = rg(seed); n, k = 22, 48; T = np.linspace(0, 1, n); A = np.linspace(0, 2 * PI, k, endpoint=False); V = np.array([(raio * t * math.cos(a) * (1 + .10 * math.sin(3 * a + 1) + .05 * math.sin(7 * a)), achata * raio * t * math.sin(a) * (1 + .10 * math.sin(3 * a + 1)), raio * .74 * ((1 - t) ** 1.05 * (1 + .06 * math.sin(5 * a + t * 8)) + .04 * (1 - t))) for t in T for a in A], np.float32); o = malha(nome, V, np.array([(j * k + i, (j + 1) * k + i, (j + 1) * k + (i + 1) % k, j * k + (i + 1) % k) for j in range(n - 1) for i in range(k)]), areia_m('tr_monte', emi=.02, cores=('#D9AC62', '#EBC683', '#B98842')), liso=True, pai=pai); o.location = p
     PC3.EXTRA.append(lambda q: (setattr(o, 'scale', (max(.001, f(q)) ** .6, max(.001, f(q)) ** .6, max(.001, f(q)))),)); return o
 def balde3(p=(0, 0, 0), pai=None, s=1., cheio_=True, rot=(0, 0, 0), cor='#E8302E'):
     """red toy bucket with a yellow handle"""

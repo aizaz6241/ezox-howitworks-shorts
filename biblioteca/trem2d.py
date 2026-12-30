@@ -20,10 +20,8 @@ def jardineira(c, w, h, t, k):
     for s in (-1, 1): c.drawLine(x + s * .14, .17 * h, x + s * .19, -.1, S(.066)); c.drawLine(x + s * .14, .17 * h, x + s * .19, -.1, S(.042, AZJ[1])); (botao(c, x + s * .13, .19 * h, .024, '#FFD04A') if not k else None)
     g = pol([(x - .20, -.06), (x + .20, -.06), (x + .05, .10), (x, .17), (x - .05, .10)]) if not k else ret(-.2, -.08, .2, .02, .02); c.drawPath(g, F('#FFC22E')); c.drawPath(g, S(.018))
 def bone_m(c, p):
-    """engineer's cap with blue and white stripes"""
+    """engineer's cap (the engine draws its stripes)"""
     B.bone(c, p, ('#5C86CC', '#F6F9FF', '#33559A'))
-    if p.nuca: return
-    x = (p.vira or 0) * .8; c.save(); c.clipPath(cur([(-.42, -.02), (-.40, -.22), (-.20, -.33), (.20, -.33), (.40, -.22), (.42, -.02)], True, .6), doAntiAlias=True); [c.drawPath(cur([(x + u * .92, -.02), (x * .7 + u, -.18), (x * .3 + u * .6, -.36)]), S(.030, '#F6F9FF', .95)) for u in np.arange(-.40, .41, .10)]; c.restore()
 B.HAT['bone_m'] = bone_m; B.YH['bone_m'] = -.285
 def corrida(c, w, h, t, k):
     """white racing jacket with gold buttons and a red sash"""
