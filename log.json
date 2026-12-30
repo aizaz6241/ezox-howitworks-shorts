@@ -58,5 +58,26 @@
   "review": "REVIEW OK (second mix; the first one failed the listening test)",
   "run": "automatic run of 29 Dec 13:46 PKT, posted 17:23 PKT",
   "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/1ba45152e391800a907008a9a8766ea2db9f8ba7/short.mp4"
+ },
+ {
+  "date": "2026-12-30",
+  "slug": "dx_khirki",
+  "story": "Invented story: on snowy nights the watchman of a mountain hotel opens the windows of the sleeping guests, on purpose, and only listens to his little bird. The owner shouts (hotel or freezer?), nails the windows shut and fires him; the bird stays inside. For the first time everybody sleeps warm. Outside he stops, because the song has stopped, takes a shovel and smashes every window. The owner wants him caught, gets up and falls after two steps, no guest can stand. He drags them into the fresh air. Coal burning in a closed room makes a poisonous gas that nobody can see or smell; the small bird falls first. She wakes up and sings on the owner's head. Now the fire burns outside only, but old habits ... Real: carbon monoxide from coal in closed rooms; small birds as gas warning in mines",
+  "style": "historias",
+  "title": "Ye Barf Mein Khirkiyan Kyun Khol Raha Hai?",
+  "video_id": "Q26GelpzSqk",
+  "duration": 65.3,
+  "youtube": "ok, public 2026-12-30 16:31 PKT, first try, no thumbnail parameter (channel not phone-verified)",
+  "tiktok": "ok (Buffer sent)",
+  "instagram": "ok (Buffer sent)",
+  "bucket": "dont_do_it",
+  "shape": "on_purpose",
+  "ending": "loop",
+  "rules": "2026-12-29",
+  "hook": "Bahar barf gir rahi hai, aur ye chowkidar sote logon ki khirkiyan khol raha hai.",
+  "experiment": "first Doodlix film made with the story engine (historia.json); winter danger that is in the news now; the planted object is a SOUND (bird song) and its silence is the turn; reason 13 % of the words, from 70 % on; demand: 8 channels over 20,000 (best 17,762,757 and 609,470); 17 scenes in 2 places",
+  "review": "REVIEW OK",
+  "run": "automatic run of 30 Dec 13:46 PKT, posted 16:31 PKT",
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/be704cef02cc939fb86ffcd8bcaf68614cf1e5e7/short.mp4"
  }
 ]
