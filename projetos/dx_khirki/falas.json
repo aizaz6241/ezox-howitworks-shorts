@@ -1,0 +1,117 @@
+[
+ {
+  "id": "A",
+  "say": "Bahar barf gir rahi hai, aur ye chowkidar sote logon ki khirkiyan khol raha hai.",
+  "tts": "बाहर बर्फ़ गिर रही है, और ये चौकीदार सोते लोगों की खिड़कियाँ खोल रहा है।",
+  "pausa": 0.3
+ },
+ {
+  "id": "B",
+  "say": "Angeethi ki saari garmi bhi bahar bhaag rahi hai.",
+  "tts": "अँगीठी की सारी गर्मी भी बाहर भाग रही है।",
+  "pausa": 0.24
+ },
+ {
+  "id": "C",
+  "say": "Sab wajah poochhte hain, lekin ye bas chiriya ka gaana sunta hai.",
+  "tts": "सब वजह पूछते हैं, लेकिन ये बस चिड़िया का गाना सुनता है।",
+  "pausa": 0.24
+ },
+ {
+  "id": "D",
+  "say": "Hotel ka seth is par roz chillata hai.",
+  "tts": "होटल का सेठ इस पर रोज़ चिल्लाता है।",
+  "pausa": 0.16
+ },
+ {
+  "id": "D2",
+  "say": "Hotel hai ya freezer?",
+  "tts": "होटल है या फ़्रीज़र?",
+  "who": "boss",
+  "pausa": 0.34
+ },
+ {
+  "id": "E",
+  "say": "Ek raat wo khirkiyan keelon se band karke ise naukri se nikaal deta hai.",
+  "tts": "एक रात वो खिड़कियाँ कीलों से बंद करके इसे नौकरी से निकाल देता है।",
+  "pausa": 0.3
+ },
+ {
+  "id": "F",
+  "say": "Ye barf mein chal parta hai, lekin chiriya andar reh jaati hai.",
+  "tts": "ये बर्फ़ में चल पड़ता है, लेकिन चिड़िया अंदर रह जाती है।",
+  "pausa": 0.24
+ },
+ {
+  "id": "G",
+  "say": "Kamra pehli baar garam hai, aur sab meethi neend sote hain.",
+  "tts": "कमरा पहली बार गरम है, और सब मीठी नींद सोते हैं।",
+  "pausa": 0.4
+ },
+ {
+  "id": "H",
+  "say": "Phir ye rukta hai, kyunki chiriya ka gaana band ho gaya hai.",
+  "tts": "फिर ये रुकता है, क्योंकि चिड़िया का गाना बंद हो गया है।",
+  "pausa": 0.44
+ },
+ {
+  "id": "I",
+  "say": "Ye belcha uthata hai, aur saari khirkiyan tor deta hai.",
+  "tts": "ये बेलचा उठाता है, और सारी खिड़कियाँ तोड़ देता है।",
+  "pausa": 0.22
+ },
+ {
+  "id": "J",
+  "say": "Pakro is pagal ko!",
+  "tts": "पकड़ो इस पागल को!",
+  "who": "boss",
+  "pausa": 0.3
+ },
+ {
+  "id": "K",
+  "say": "Seth uthta hai, aur do qadam mein gir jaata hai.",
+  "tts": "सेठ उठता है, और दो क़दम में गिर जाता है।",
+  "pausa": 0.36
+ },
+ {
+  "id": "L",
+  "say": "Koi mehman apne pairon par khara nahi ho paata.",
+  "tts": "कोई मेहमान अपने पैरों पर खड़ा नहीं हो पाता।",
+  "pausa": 0.3
+ },
+ {
+  "id": "M",
+  "say": "Chowkidar sab ko khuli hawa mein kheench laata hai.",
+  "tts": "चौकीदार सब को खुली हवा में खींच लाता है।",
+  "pausa": 0.36
+ },
+ {
+  "id": "N",
+  "say": "Band kamre mein jalta koyla zehreeli gas banata hai, jo dikhti nahi, mehakti nahi.",
+  "tts": "बंद कमरे में जलता कोयला ज़हरीली गैस बनाता है, जो दिखती नहीं, महकती नहीं।",
+  "pausa": 0.24
+ },
+ {
+  "id": "O",
+  "say": "Sote insaan ko pata nahi chalta, lekin nanhi chiriya pehle girti hai.",
+  "tts": "सोते इंसान को पता नहीं चलता, लेकिन नन्ही चिड़िया पहले गिरती है।",
+  "pausa": 0.34
+ },
+ {
+  "id": "P",
+  "say": "Barf mein chiriya aankh kholti hai, aur seth ke sar par gaati hai.",
+  "tts": "बर्फ़ में चिड़िया आँख खोलती है, और सेठ के सर पर गाती है।",
+  "pausa": 0.32
+ },
+ {
+  "id": "Q",
+  "say": "Ab angeethi sirf bahar jalti hai, aur sab se mota kambal chiriya ka hai.",
+  "tts": "अब अँगीठी सिर्फ़ बाहर जलती है, और सब से मोटा कंबल चिड़िया का है।",
+  "pausa": 0.36
+ },
+ {
+  "id": "R",
+  "say": "Lekin aadat to aadat hai, isliye aaj phir...",
+  "tts": "लेकिन आदत तो आदत है, इसलिए आज फिर..."
+ }
+]

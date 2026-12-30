@@ -1,0 +1,54 @@
+{
+ "shape": "on_purpose",
+ "strange_act": "Chowkidar barf ki raat mein sote mehmanon ki khirkiyan khol deta hai",
+ "big_question": "Itni thand mein ye khirkiyan kyun kholta hai?",
+ "doubter": "Hotel ka seth chillata hai aur ise nikaal deta hai, aakhir mein uski jaan isi ne bachayi",
+ "stake_kind": "job",
+ "stake": "Naukri jaati hai, aur band kamre mein sab ki jaan khatre mein hai",
+ "object": "Pinjre ki nanhi chiriya jo har raat gaati hai",
+ "new_thing_learned": "Band kamre mein jalta koyla (angeethi) aisi zehreeli gas banata hai jo na dikhti hai na mehakti hai",
+ "hooks": [
+  "Bahar barf gir rahi hai, aur ye chowkidar sote logon ki khirkiyan khol raha hai.",
+  "Ye chowkidar har raat sote mehmanon ko jaan boojh kar thand mein jama deta hai.",
+  "Is hotel mein raat ko koi aa kar sab ki khirkiyan khol jaata hai.",
+  "Barf ki raat mein is aadmi ne poore hotel ki khirkiyan tor deen.",
+  "Seth keelein thonk raha hai, aur chowkidar unhi khirkiyon ko khol raha hai.",
+  "Ye aadmi garam kamre se darta hai, aur khirki khol kar hi sota hai.",
+  "Sab kambal mein kaamp rahe hain, aur ye muskura kar ek aur khirki kholta hai.",
+  "Is chowkidar ki naukri sirf isliye gayi ke ye khirkiyan band nahi karta.",
+  "Chiriya chup hui, aur is aadmi ne belcha utha kar sheeshe tor diye.",
+  "Baarah mehman, ek angeethi, aur ek pagal jo sab khirkiyan khol deta hai."
+ ],
+ "questions": {
+  "A": "Itni thand mein ye khirkiyan kyun khol raha hai?",
+  "B": "Ye logon ko jama kyun raha hai?",
+  "C": "Chiriya ka is se kya lena dena?",
+  "D": "Ye jawab kyun nahi deta?",
+  "D2": "Kya seth ise nikaal dega?",
+  "E": "Ab ye kahan jaayega?",
+  "F": "Band kamre mein chiriya ka kya hoga?",
+  "G": "To kya seth hi sahi tha?",
+  "H": "Chiriya chup kyun ho gayi?",
+  "I": "Kya ye badla le raha hai?",
+  "J": "Kya ab ye jail jaayega?",
+  "K": "Seth ko kya hua?",
+  "L": "Sab ko ek saath kya hua?",
+  "M": "Is kamre mein tha kya?",
+  "N": "To chowkidar ko pata kaise chala?",
+  "O": "Kya chiriya bach gayi?",
+  "P": "Ab seth kya karega?",
+  "Q": "Aur chowkidar?",
+  "R": "Aaj phir kya?"
+ },
+ "lines": {
+  "doubt": "D",
+  "stake": "E",
+  "plant": "C",
+  "proof": "K",
+  "reason": [
+   "N",
+   "O"
+  ],
+  "payoff": "P"
+ }
+}
