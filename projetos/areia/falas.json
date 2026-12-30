@@ -1,0 +1,89 @@
+[
+ {
+  "id": "A",
+  "say": "Every night, this train driver steals sand from a playground and hides it in his engine.",
+  "pausa": 0.34
+ },
+ {
+  "id": "B",
+  "say": "You put sand in my engine?!",
+  "who": "boss",
+  "pausa": 0.34
+ },
+ {
+  "id": "C",
+  "say": "Tomorrow he races a brand-new train over the mountain, and the loser gets fired."
+ },
+ {
+  "id": "D",
+  "say": "His rival polishes his wheels like mirrors, so everybody bets on him."
+ },
+ {
+  "id": "E",
+  "say": "Our driver just bolts a strange hump onto his old engine, and he won't say why.",
+  "pausa": 0.34
+ },
+ {
+  "id": "F",
+  "say": "The boss laughs so hard, he buys a seat on the shiny train."
+ },
+ {
+  "id": "G",
+  "say": "It leaves first, and soon it's three miles ahead."
+ },
+ {
+  "id": "H",
+  "say": "Then a green cloud comes down, and a million grasshoppers cover the rails."
+ },
+ {
+  "id": "I",
+  "say": "The wheels crush them into green soap, so the shiny train slips, spins, and stops.",
+  "pausa": 0.36
+ },
+ {
+  "id": "J",
+  "say": "And then it rolls backwards.",
+  "pausa": 0.4
+ },
+ {
+  "id": "K",
+  "say": "The old train is coming up the same track."
+ },
+ {
+  "id": "L",
+  "say": "Get out of the way!",
+  "who": "boss",
+  "pausa": 0.26
+ },
+ {
+  "id": "M",
+  "say": "But he doesn't jump, he just pulls one small handle."
+ },
+ {
+  "id": "N",
+  "say": "Sand runs out of the hump, right in front of his wheels."
+ },
+ {
+  "id": "O",
+  "say": "The shiny train hits him, and the old engine slides, and slides, and holds.",
+  "pausa": 0.42
+ },
+ {
+  "id": "P",
+  "say": "Then it pushes both trains over the top.",
+  "pausa": 0.3
+ },
+ {
+  "id": "Q",
+  "say": "Steel wheels on slippery rails are like shoes on ice, until a little sand gives them grip."
+ },
+ {
+  "id": "R",
+  "say": "Real steam trains carry that hump too, and it's called a sandbox.",
+  "pausa": 0.4
+ },
+ {
+  "id": "S",
+  "say": "Nobody gets fired, but that night, three men are stealing sand from the playground."
+ }
+]

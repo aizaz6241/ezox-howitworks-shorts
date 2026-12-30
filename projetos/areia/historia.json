@@ -1,0 +1,51 @@
+{
+ "shape": "on_purpose",
+ "strange_act": "A train driver steals sand from a children's playground every night and puts it into his engine",
+ "big_question": "Why does he want sand in his engine, and what is the strange hump for?",
+ "doubter": "The boss shouts, laughs, and buys a seat on the rival's shiny train; that train rolls back and only the sand saves him",
+ "stake_kind": "job",
+ "stake": "Two drivers race over the mountain and the loser gets fired",
+ "object": "The red bucket of playground sand and the strange hump on the old engine",
+ "new_thing_learned": "Trains drop sand in front of their wheels for grip, and one hump on a steam engine is a sandbox",
+ "hooks": [
+  "Every night, this train driver steals sand from a playground and hides it in his engine.",
+  "This train driver pours beach sand into his own engine, one day before the big race.",
+  "He robs a sandbox every night, because his train is hungry.",
+  "A little girl catches a train driver with a bucket in her sandbox, again.",
+  "He put forty buckets of sand into a brand-clean engine, and he smiled.",
+  "This man fills his train with sand, and his boss is about to fire him.",
+  "Somebody empties the playground every night, and the footprints lead to a train.",
+  "He bolts a strange hump onto his engine and fills it with stolen sand.",
+  "Everybody cleans his train before the race, but this driver throws sand at it.",
+  "The night before the race, he steals a bucket of sand and not a drop of oil."
+ ],
+ "questions": {
+  "A": "Why would a train need sand?",
+  "B": "Is he fired now?",
+  "C": "How can he win with sand?",
+  "D": "Has he already lost?",
+  "E": "What is the hump for?",
+  "F": "Will the boss regret that?",
+  "G": "How can he still catch up?",
+  "H": "What do grasshoppers do to a train?",
+  "I": "Can it get moving again?",
+  "J": "How far will it roll?",
+  "K": "Will they crash?",
+  "L": "Will he jump?",
+  "M": "What does the handle do?",
+  "N": "Will that be enough?",
+  "O": "Who was right?",
+  "P": "Why did sand do that?",
+  "Q": "So was the hump a trick of his own?"
+ },
+ "lines": {
+  "doubt": "B",
+  "stake": "C",
+  "plant": "E",
+  "proof": "O",
+  "reason": [
+   "Q"
+  ],
+  "payoff": "R"
+ }
+}
