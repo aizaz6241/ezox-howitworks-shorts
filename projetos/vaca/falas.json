@@ -1,0 +1,94 @@
+[
+ {
+  "id": "A",
+  "say": "This guy has been lost all day, because his compass keeps pointing at a cow.",
+  "pausa": 0.28
+ },
+ {
+  "id": "B",
+  "say": "All he wants is the last bus home, and the bus stop is straight north."
+ },
+ {
+  "id": "C",
+  "say": "So he follows the needle, and bumps right into the cow.",
+  "pausa": 0.24
+ },
+ {
+  "id": "D",
+  "say": "He walks around her, but the needle turns right back."
+ },
+ {
+  "id": "E",
+  "say": "He shakes it, he kisses it, he turns it upside down.",
+  "pausa": 0.24
+ },
+ {
+  "id": "F",
+  "say": "Still the cow.",
+  "pausa": 0.36,
+  "who": "miner"
+ },
+ {
+  "id": "G",
+  "say": "So he runs, but she smells his sandwich, and runs right behind him."
+ },
+ {
+  "id": "H",
+  "say": "A treasure hunter comes by, and his metal detector screams at her belly.",
+  "pausa": 0.2
+ },
+ {
+  "id": "I",
+  "say": "She's full of gold!",
+  "pausa": 0.36,
+  "who": "boss"
+ },
+ {
+  "id": "K",
+  "say": "Then nine lost scouts come out of the fog, following their compasses.",
+  "pausa": 0.26
+ },
+ {
+  "id": "L",
+  "say": "At sunset the bus is gone, the sandwich is gone, and the cow walks home.",
+  "pausa": 0.24
+ },
+ {
+  "id": "M",
+  "say": "Everybody follows her to a farm, where the farmer laughs until he cries.",
+  "pausa": 0.32
+ },
+ {
+  "id": "N",
+  "say": "There's a magnet in her stomach, as big as a finger, and he put it there himself.",
+  "pausa": 0.38
+ },
+ {
+  "id": "P",
+  "say": "You see, cows swallow first and chew later, so nails and wire go down too."
+ },
+ {
+  "id": "Q",
+  "say": "They all land in one small stomach, right next to her heart.",
+  "pausa": 0.22
+ },
+ {
+  "id": "R",
+  "say": "But the magnet stays there for life, and grabs the nails before they can hurt her.",
+  "pausa": 0.28
+ },
+ {
+  "id": "S",
+  "say": "To check which cow already has one, farmers use a compass.",
+  "pausa": 0.34
+ },
+ {
+  "id": "U",
+  "say": "So he gives the guy a map, because nothing can go wrong with paper.",
+  "pausa": 0.38
+ },
+ {
+  "id": "V",
+  "say": "And the cow eats it."
+ }
+]
