@@ -1,0 +1,52 @@
+{
+ "shape": "on_purpose",
+ "strange_act": "Train ka driver poori baraat ko rok kar aaram se sweater bunta hai",
+ "big_question": "Lohe ke chhalle mein aisa kya hai ke iske bina train nahi chalti?",
+ "doubter": "Dulhe ke abba chillate hain, khud train chala dete hain, naukri se nikaalte hain, aakhir mein usi ka sweater pehente hain",
+ "stake_kind": "life",
+ "stake": "Pehle rishta aur naukri, phir do sau baraatiyon ki jaan",
+ "object": "Dulhe ki sone ki anguthi, jo driver ki jeb mein reh jaati hai",
+ "new_thing_learned": "Ek patri, ek chhalla: jis ke paas chhalla ho sirf wohi train andar ja sakti hai",
+ "hooks": [
+  "Ye driver poori baraat ki train rok kar baitha hai, sirf ek lohe ke chhalle ke liye.",
+  "Do sau log is driver par chilla rahe hain, aur ye engine par baith kar sweater bun raha hai.",
+  "Is driver ko sone ki anguthi mili, lekin ise lohe ka chhalla chahiye.",
+  "Signal khula hai, patri khaali hai, phir bhi ye driver train nahi chalata.",
+  "Ek lohe ke chhalle ne poori baraat ko jungle mein rok diya.",
+  "Dulhe ka baap khud train chalane laga, kyunki driver sweater bun raha tha.",
+  "Ye driver kehta hai, pehle mera chhalla lao, phir dulha aage jayega.",
+  "Baraat naach rahi hai, dulha ro raha hai, aur train ka driver hil nahi raha.",
+  "Is aadmi ne ek chhalle ke liye apni naukri daao par laga di.",
+  "Ye train tab tak nahi chalegi, jab tak is driver ko ek chhalla nahi milta."
+ ],
+ "questions": {
+  "A": "Lohe ke chhalle mein aisa kya hai?",
+  "B": "Kya ye waqt par pahunchenge?",
+  "C": "Patri khaali hai to rukna kyun?",
+  "C2": "Sach mein, itni si cheez ke liye?",
+  "D": "Ye batata kyun nahi?",
+  "E": "Kya sone se maan jayega?",
+  "F": "To phir kaun sa chhalla?",
+  "G": "Kya abba train chala lenge?",
+  "H": "Surang mein kya hai?",
+  "I": "Isne kyun roka?",
+  "I2": "Kya driver sach mein pagal tha?",
+  "J": "Ye roshni kis ki hai?",
+  "K": "Agar ye andar hote to?",
+  "L": "Chhalla uske paas kyun tha?",
+  "M": "Ek hone se kya hota hai?",
+  "N": "Ab chhalla ise kaise milega?",
+  "O": "Kya shaadi ho jayegi?"
+ },
+ "lines": {
+  "doubt": "C",
+  "stake": "B",
+  "plant": "F",
+  "proof": "K",
+  "reason": [
+   "M",
+   "N"
+  ],
+  "payoff": "Q"
+ }
+}

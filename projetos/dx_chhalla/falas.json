@@ -1,0 +1,118 @@
+[
+ {
+  "id": "A",
+  "say": "Ye driver poori baraat ki train rok kar baitha hai, sirf ek lohe ke chhalle ke liye.",
+  "tts": "ये ड्राइवर पूरी बारात की ट्रेन रोक कर बैठा है, सिर्फ़ एक लोहे के छल्ले के लिए।",
+  "pausa": 0.32
+ },
+ {
+  "id": "B",
+  "say": "Suraj doobne tak dulha nahi pahuncha, to rishta toot jayega.",
+  "tts": "सूरज डूबने तक दूल्हा नहीं पहुँचा, तो रिश्ता टूट जाएगा।",
+  "pausa": 0.26
+ },
+ {
+  "id": "C",
+  "say": "Dulhe ke abba chillate hain, kyunki saamne patri bilkul khaali hai.",
+  "tts": "दूल्हे के अब्बा चिल्लाते हैं, क्योंकि सामने पटरी बिल्कुल ख़ाली है।",
+  "pausa": 0.16
+ },
+ {
+  "id": "C2",
+  "say": "Ek chhalle ke liye!",
+  "tts": "एक छल्ले के लिए!",
+  "pausa": 0.34,
+  "who": "boss"
+ },
+ {
+  "id": "D",
+  "say": "Driver jawab nahi deta, bas apna sweater bunta rehta hai.",
+  "tts": "ड्राइवर जवाब नहीं देता, बस अपना स्वेटर बुनता रहता है।",
+  "pausa": 0.32
+ },
+ {
+  "id": "E",
+  "say": "Do ghante baad dulha use apni sone ki anguthi de deta hai.",
+  "tts": "दो घंटे बाद दूल्हा उसे अपनी सोने की अँगूठी दे देता है।",
+  "pausa": 0.24
+ },
+ {
+  "id": "F",
+  "say": "Driver anguthi jeb mein rakhta hai, aur kehta hai, ye wala nahi.",
+  "tts": "ड्राइवर अँगूठी जेब में रखता है, और कहता है, ये वाला नहीं।",
+  "pausa": 0.38
+ },
+ {
+  "id": "G",
+  "say": "Ab abba khud engine mein ghus kar lever kheench dete hain.",
+  "tts": "अब अब्बा ख़ुद इंजन में घुस कर लीवर खींच देते हैं।",
+  "pausa": 0.24
+ },
+ {
+  "id": "H",
+  "say": "Do sau baraati nachte hue andheri surang ki taraf chal parte hain.",
+  "tts": "दो सौ बाराती नाचते हुए अँधेरी सुरंग की तरफ़ चल पड़ते हैं।",
+  "pausa": 0.26
+ },
+ {
+  "id": "I",
+  "say": "Driver bhaag kar charhta hai, aur surang se zara pehle brake laga deta hai.",
+  "tts": "ड्राइवर भाग कर चढ़ता है, और सुरंग से ज़रा पहले ब्रेक लगा देता है।",
+  "pausa": 0.18
+ },
+ {
+  "id": "I2",
+  "say": "Teri naukri gayi!",
+  "tts": "तेरी नौकरी गई!",
+  "pausa": 0.42,
+  "who": "boss"
+ },
+ {
+  "id": "J",
+  "say": "Tabhi andheri surang mein ek roshni chamakti hai.",
+  "tts": "तभी अँधेरी सुरंग में एक रोशनी चमकती है।",
+  "pausa": 0.44
+ },
+ {
+  "id": "K",
+  "say": "Aur usi patri se doosri train garajti hui nikalti hai.",
+  "tts": "और उसी पटरी से दूसरी ट्रेन गरजती हुई निकलती है।",
+  "pausa": 0.36
+ },
+ {
+  "id": "L",
+  "say": "Aur uske driver ke baazu mein wohi lohe ka chhalla hai.",
+  "tts": "और उसके ड्राइवर के बाज़ू में वही लोहे का छल्ला है।",
+  "pausa": 0.36
+ },
+ {
+  "id": "M",
+  "say": "Surang mein patri ek hai, isliye chhalla bhi ek hai.",
+  "tts": "सुरंग में पटरी एक है, इसलिए छल्ला भी एक है।",
+  "pausa": 0.24
+ },
+ {
+  "id": "N",
+  "say": "Jis ke paas chhalla ho, sirf wohi train andar ja sakti hai.",
+  "tts": "जिस के पास छल्ला हो, सिर्फ़ वही ट्रेन अंदर जा सकती है।",
+  "pausa": 0.34
+ },
+ {
+  "id": "O",
+  "say": "Doosra driver chhalla phenkta hai, aur ye use hawa mein pakar leta hai.",
+  "tts": "दूसरा ड्राइवर छल्ला फेंकता है, और ये उसे हवा में पकड़ लेता है।",
+  "pausa": 0.28
+ },
+ {
+  "id": "P",
+  "say": "Baraat waqt par pahunchti hai, aur abba wohi sweater pehen kar naachte hain.",
+  "tts": "बारात वक़्त पर पहुँचती है, और अब्बा वही स्वेटर पहन कर नाचते हैं।",
+  "pausa": 0.32
+ },
+ {
+  "id": "Q",
+  "say": "Lekin dulhan uthti hi nahi, use bhi pehle chhalla chahiye.",
+  "tts": "लेकिन दुल्हन उठती ही नहीं, उसे भी पहले छल्ला चाहिए।",
+  "pausa": 0.2
+ }
+]
