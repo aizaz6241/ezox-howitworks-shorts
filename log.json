@@ -79,5 +79,26 @@
   "review": "REVIEW OK",
   "run": "automatic run of 30 Dec 13:46 PKT, posted 16:31 PKT",
   "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/be704cef02cc939fb86ffcd8bcaf68614cf1e5e7/short.mp4"
+ },
+ {
+  "date": "2026-12-31",
+  "slug": "dx_chhalla",
+  "story": "Invented story: an old driver sits on the nose of the wedding train and knits a sweater; he will not start without an iron ring. The bridegroom's father shouts (the line is empty!), after two hours the bridegroom gives his golden ring; the driver puts it into his pocket: not this one. The father climbs into the engine and drives two hundred dancing guests towards the dark tunnel; the driver jumps on and brakes just before it. You are fired! Then a light in the tunnel: another train roars out of the same line, and its driver wears the iron ring on his arm. One line in the tunnel, so one ring; only the train that has it may enter. The ring is thrown and caught, the guests arrive in time, the father dances in the sweater. But the bride does not get up, she wants a ring first too (the golden one is still in the driver's pocket). Real: token (hoop with a pouch) of single railway lines",
+  "style": "historias",
+  "title": "Ek Chhalle Ne Poori Baraat Kyun Rok Di?",
+  "video_id": "GSesYxUTKis",
+  "duration": 66.1,
+  "youtube": "ok, public 2026-12-31 16:13 PKT, first try, no thumbnail parameter (channel not phone-verified)",
+  "tiktok": "ok (Buffer sent)",
+  "instagram": "ok (Buffer sent)",
+  "bucket": "hidden_reason",
+  "shape": "on_purpose",
+  "ending": "clean",
+  "rules": "2026-12-29",
+  "hook": "Ye driver poori baraat ki train rok kar baitha hai, sirf ek lohe ke chhalle ke liye.",
+  "experiment": "back to trains after dx_chai (957,401 views) with another plot, daylight and comedy; the planted golden ring pays off in the last line, which mirrors line 1; reason 11 % of the words, from 71 % on; demand 12 of 12 rivals over 39,000 (best 854,712); 16 scenes in 5 places",
+  "review": "REVIEW OK",
+  "run": "automatic run of 31 Dec 13:46 PKT, posted 16:13 PKT",
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/47c9c94c85c5c1b81875b7f7b89e62212e90a77a/short.mp4"
  }
 ]
