@@ -598,7 +598,8 @@
   "experiment": "FIRST film made with the story engine of 29 Dec: strange act on purpose, a doubter who sits in the losing train and is saved by the thing he laughed at, job at stake, the hump planted at second 16 and explained at second 57, reason only 7 % of the words (one sentence, starts at 81 %), last line = line 1 with three thieves; 20 scenes in 3 places; demand 12 of 12 rivals over 28,000, best 515,468",
   "review": "REVIEW OK (listening test: every word heard)",
   "run": "automatic, started 2026-12-30 18:49 PKT",
-  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/7b2ad77172e3a6cb1a4f860a797869c5dcd0eaaf/short.mp4"
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/7b2ad77172e3a6cb1a4f860a797869c5dcd0eaaf/short.mp4",
+  "field": "everyday"
  },
  {
   "date": "2026-12-31",
@@ -619,6 +620,7 @@
   "experiment": "first clever_plan; second film with the story engine; the doubter himself pays for the plan (he buys the sugar) and takes the hero's place in the last picture, so the loop is also the punishment; a second secret is only on the screen (cream on the warden's mustache) and the description asks for it; reason 8 % of the words, one sentence, starts at 76 %; 20 scenes in 4 places; demand sugar in cement 12 of 12 rivals over 45,000, best 675,993 (prison escapes only 3 of 12 over 20,000)",
   "review": "REVIEW OK (listening test: every word heard)",
   "run": "automatic, started 2026-12-31 18:49 PKT",
-  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/db20987b3908a8de7734738544e6ca1d39adb0b8/short.mp4"
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/db20987b3908a8de7734738544e6ca1d39adb0b8/short.mp4",
+  "field": "jail"
  }
 ]
