@@ -1,0 +1,41 @@
+{
+ "shape": "clever_plan",
+ "strange_act": "A prisoner has to build his own prison wall and pours sugar into the cement",
+ "big_question": "Why does he put sugar in the cement, and what does he want with a door handle?",
+ "doubter": "The warden laughs at the cake baker, even buys him the sugar, tests the wall, and ends up in stripes himself",
+ "stake_kind": "freedom",
+ "stake": "Twenty years for a cake he never touched, and the wall closes the last way out",
+ "object": "An old door handle for a wall that has no door",
+ "new_thing_learned": "Cement hardens by reacting with water, and a little sugar wraps the grains and stops it",
+ "hooks": [
+  "This prisoner has to build his own prison wall, and he puts sugar in the cement.",
+  "Every morning, this prisoner drinks his coffee bitter and feeds the sugar to a wall.",
+  "He sold his bed and his shoes for sugar, and he poured it all into cement.",
+  "This man builds the wall that locks him in, and he bakes it like a cake.",
+  "A prisoner orders a door handle for a wall that has no door.",
+  "This prisoner gives his blanket away for a cup of sugar and a bucket of cement.",
+  "The warden bought his prisoner a hundred pounds of sugar, and it was a big mistake.",
+  "He pours sugar into the prison wall, right in front of the warden.",
+  "Nobody escapes from this prison, so one prisoner starts to bake the wall.",
+  "This prisoner stirs sugar into wet cement, and the whole prison calls him the baker."
+ ],
+ "questions": {
+  "A": "Why would he put sugar in cement?",
+  "B": "Is he crazy?",
+  "C": "Will he be locked in forever?",
+  "D": "What does the sugar do?",
+  "E": "Why does he need so much of it?",
+  "F": "Will the warden regret that?",
+  "G": "What does he want with a handle?",
+  "H": "Has he really lost his mind?",
+  "I": "Will the warden find it?",
+  "J": "So did the sugar do nothing?",
+  "K": "What is wrong with that corner?",
+  "L": "Did he see it?",
+  "M": "How can it go into a wall?",
+  "N": "Why did that work?",
+  "O": "Does he get away?",
+  "P": "Who will pay for this?"
+ },
+ "lines": {"doubt": "B", "stake": "C", "plant": "G", "proof": "N", "reason": ["O"], "payoff": "M"}
+}

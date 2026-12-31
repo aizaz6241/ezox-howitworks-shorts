@@ -1,0 +1,20 @@
+[
+ {"id": "A", "say": "This prisoner has to build his own prison wall, and he puts sugar in the cement.", "pausa": 0.34},
+ {"id": "B", "say": "Are you baking a cake?!", "who": "boss", "pausa": 0.36},
+ {"id": "C", "say": "He got twenty years for a cake he never touched, and this wall closes the last way out."},
+ {"id": "D", "say": "So he drinks his coffee bitter, and saves the sugar for the cement."},
+ {"id": "E", "say": "Then he trades away his blanket, his bed, and even his shoes for more."},
+ {"id": "F", "say": "The warden laughs so hard, he buys him a hundred pounds of it.", "pausa": 0.3},
+ {"id": "G", "say": "But the prisoner wants one more thing, an old door handle.", "pausa": 0.34},
+ {"id": "H", "say": "Now everybody laughs, because that wall doesn't have a door."},
+ {"id": "I", "say": "On Friday, the warden tests the finished wall with a hammer."},
+ {"id": "J", "say": "Every block is as hard as rock."},
+ {"id": "K", "say": "But at the last corner, the prisoner stops breathing.", "pausa": 0.42},
+ {"id": "L", "say": "Nobody gets out of here!", "who": "boss", "pausa": 0.4},
+ {"id": "M", "say": "That night, he pushes the handle into that corner, like a spoon into pudding.", "pausa": 0.38},
+ {"id": "N", "say": "He turns it, and a piece of the wall falls out, as big as a door.", "pausa": 0.42},
+ {"id": "O", "say": "Cement drinks water to turn into stone, but a little sugar wraps every grain, so it stays soft."},
+ {"id": "P", "say": "In the morning, the warden finds a door in his wall.", "pausa": 0.34},
+ {"id": "Q", "say": "Then the police ask who bought a hundred pounds of sugar.", "pausa": 0.42},
+ {"id": "R", "say": "Now there's a new warden, and he can't stop laughing, because..."}
+]
