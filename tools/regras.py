@@ -3,6 +3,7 @@ regras.py texto PROJECT : checks falas.json BEFORE the voice is paid for.   regr
 regras.py fim          : which ending the next video gets (clean or loop), so that both get the same number of videos.
 HINDI (branch doodlix): measured 2026-12-27 with the same narrator at the same speed: 217 words a minute inside a sentence, 3 words a second with the breaths. Hindi needs about 20 % more words than English for the same thought, so the story must be told more simply: 16-22 sentences, 155-205 words.
 Since 2026-12-29 `texto` also checks historia.json, the story engine of RUNBOOK section 2.
+regras.py campo        : which field (jail, space, plane, war, everyday) the next video plays in.
 All of them print RULES OK or the problems (exit code 1). Films started before the rules (ANTIGOS) keep their old settings and are not checked."""
 import json,os,re,sys
 R=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
@@ -14,6 +15,14 @@ def fim(L): return 'loop' if L[-1]['say'].rstrip().endswith(('...','…')) else 
 PROIBIDO=r"\b(aap ne|tum ne|kya) kabhi\b|kabhi socha|zara socho|kya aap jaante|kya aap ko pata"
 SEM_HISTORIA=set('aviao bode caneta carro cinzeiro coelho dedo elevador escada galinha hotel lago livro lixeira moeda nariz nessie pato rampa tampa torre tunel vaca dx_chai dx_cylinder dx_kheer'.split())   # films made before the story engine of 2026-12-29: no historia.json needed
 FORMAS='on_purpose clever_plan trick_falls chain you_are_there lucky_fear mystery guilty_secret'.split(); PERDA='life job money freedom home family'.split()
+CAMPOS={'doodlix':['plane','jail','space','war']}; SEM_CAMPO=SEM_HISTORIA|set('areia acucar dx_khirki dx_chhalla'.split())
+def campo():
+    """whose turn: two of three films in Aizaz's fields, the third everyday (2027-01-01); inside his fields the one that waited longest, war at most one in twelve here (weak in Hindi)."""
+    L=json.load(open(R+'/log.json')); L=L if isinstance(L,list) else L['videos']; F=[x.get('field') for x in L if x.get('field')]
+    if len(F)>=2 and 'everyday' not in F[-2:]: return 'everyday',F
+    O=list(CAMPOS.values())[0]; esp=lambda c: F[::-1].index(c) if c in F else 999
+    C=[c for c in O if not (c=='war' and (len(F)<8 or 'war' in F[-11:]))]
+    return max(C,key=lambda c:(esp(c),-O.index(c))),F
 def historia(H,L):
     """The story engine (RUNBOOK section 2, 2026-12-29): checks projetos/<slug>/historia.json against falas.json. It only counts; a good story still needs the ten hooks and the bored-stranger reading."""
     if os.path.basename(os.path.abspath(H).rstrip('/')) in SEM_HISTORIA: return []
@@ -25,6 +34,7 @@ def historia(H,L):
     for k in ['strange_act','big_question','new_thing_learned']+([] if cad else ['doubter','stake','object']):
         if len(str(S.get(k,'')).split())<3: P.append(f'historia.json: `{k}` is empty or too short')
     if not cad and S.get('stake_kind') not in PERDA: P.append('stake_kind: one of '+', '.join(PERDA)+' (a blanket or a TV is not enough)')
+    if os.path.basename(os.path.abspath(H).rstrip('/')) not in SEM_CAMPO and S.get('field') not in ('jail','space','plane','war','everyday'): P.append('historia.json: `field` must be jail, space, plane, war or everyday (tools/regras.py campo says which one)')
     h=[x for x in S.get('hooks',[]) if str(x).strip()]
     if len(set(h))<10: P.append(f'{len(set(h))} different first lines in `hooks`: write 10')
     if L[0]['say'] not in h: P.append('line 1 is not one of the `hooks`')
@@ -85,6 +95,7 @@ def proximo():
     L=json.load(open(R+'/log.json')); L=L if isinstance(L,list) else L['videos']; c=sum(x.get('ending')=='clean' for x in L); l=sum(x.get('ending')=='loop' for x in L); return ('clean' if c<=l else 'loop'),c,l
 if __name__=='__main__':
     a=sys.argv[1]
+    if a=='campo': c,F=campo(); print(f'FIELD FOR THIS VIDEO: {c}   (last ones: {F[-5:]})'); sys.exit(0)
     if a=='fim': f,c,l=proximo(); print(f'ENDING FOR THIS VIDEO: {f}   (so far {c} clean, {l} loop)'); sys.exit(0)
     H=os.path.abspath(sys.argv[2])
     if not novo(H): print('film from before the rules: not checked'); sys.exit(0)
