@@ -186,3 +186,12 @@ From the older styles (Dec 2026, about 25 videos):
 - Buffer through Zapier: `attachment` now takes only the word "video" (the link goes into dynamic_properties.video); a link there is refused before anything is sent.
 - Public counters, 29 Dec 18:55 PKT: tampa 1,207 after two days, cinzeiro 1,216 after 5.5 hours. Both were uploaded alone, so a single upload is no guarantee either.
 - Retry of vaca on 30 Dec 13:21 PKT: accepted at once, the second day in a row that the evening try got 429 and the try 20 minutes after 13:00 PKT worked. Best plan for now: finish and post to TikTok and Instagram in the evening, upload to YouTube the next day at 13:20 PKT.
+
+2026-12-30, areia (hidden_reason, `on_purpose`, FIRST film with the story engine of 29 Dec, ending clean; YouTube, TikTok and Instagram 30 Dec 22:28 PKT):
+- Put the doubter INTO the losing side: the boss buys a seat on the shiny train, so the disaster hits him and the laughed-at thing saves him. One character then carries doubt, danger and punchline, and the reason needs one sentence (7 % of the words).
+- Search the odd true detail for the disaster, not only for the reason: "crushed grasshoppers formed an oily, soapy substance, the wheels spun" stands in a university encyclopedia and is stranger than wet leaves, which the rivals use.
+- LOOK AT THE HERO AT FULL SIZE BEFORE THE FULL RENDER: my extra stripes stuck out above the driver's cap. The small test pictures did not show it, REVIEW OK did not either, and nine scenes were rendered a second time (31 jobs, 54 minutes). One 60 % frame of every main character costs one minute.
+- A hand on a thing inside a moving vehicle: with `base=` the targets `liE` / `liD` are counted from the base, so give world point minus base(q); otherwise the hand flies off beside the handle.
+- Length: this voice needs about 3.2 words a second with all breaths; 220 words were 71.8 s, 207 words 65.6 s. Plan 200 to 207 words.
+- Demand: fake town on the Boeing roof 4 of 12 over 20,000 (best 221,204), leaning houses of Amsterdam 3 of 12 (best 140,373). Both unused.
+- YouTube through Zapier: accepted on the first try at 22:28 PKT, 9 hours after the last upload. Evenings now: 27 and 30 Dec ok, 28 and 29 Dec 429. Try once in the evening; after a 429 retry shortly after 13:00 PKT.
