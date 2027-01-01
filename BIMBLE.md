@@ -43,7 +43,10 @@ Model: filmes/charger/som.py with tools/fx.py. Something audible on every event 
 Draft first: `N=5 ESC=.35 bash tools/envia.sh <slug>`, then `$PY tools/espera.py <slug>` in the foreground (10-minute timeout) until DONE, then `bash tools/final.sh <slug>` and look at _final/folha.jpg (one picture every half second) for faults in movement. Fix. Then the real one: `bash tools/envia.sh <slug>` (1080x1920, 14 sub-frames), wait, final. Parts that failed or changed: `bash tools/envia.sh <slug> 3,4`.
 final.sh must end with REVIEW OK. Then look at folha.jpg and at 4 full-size frames. Never post a film that failed the review.
 
+Times: 39 parts of 40 frames took 27 minutes on GitHub (1080p), the last parts need the longest. final.sh needs 6-8 minutes: start it alone, in the foreground, with a 10-minute timeout; if it is moved to the background, wait for it. Doodlix renders about 14:45-16:20 and Curiboo about 20:00-21:30 Pakistan time on the same machines: never cancel their runs.
+
 ## 7. Publish
+`log.json` entry with `status: "ready"` = a finished, reviewed film that is not online yet (its link is in `media`, its texts in filmes/<slug>/post.json). Post it first, set status "posted", date, video_id, tiktok, instagram. New films: write post.json (title, description, tags, caption) the same way.
 `bash tools/publica.sh <slug>` prints the public link of the film (must be 200). The accounts and the exact calls are in the scheduled task. YouTube's answer "doesn't have permissions to ... set custom video thumbnails" can come although the video IS online: never upload twice, look at the uploads list first. No `thumbnail` parameter until Aizaz has verified the phone number of the channel (youtube.com/verify).
 Title: Roman Urdu / Hinglish, 4-8 words, at most 45 characters, no emoji, no hashtag, an open question or contradiction, NOT the answer. Description: 2 teasing lines, 1 easy question for the comments, 3-5 hashtags with #shorts. TikTok / Instagram text: one teasing line, one question, 5-6 hashtags.
 
