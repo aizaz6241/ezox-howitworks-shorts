@@ -35,6 +35,7 @@ class Mesa:
         if i<0: x=x[-i:]; i=0
         x=x[:max(0,s.N-i)]*g; A=s.B if fundo else s.E; A[i:i+len(x),0]+=x*np.sqrt((1-pan)/2)*1.414; A[i:i+len(x),1]+=x*np.sqrt((1+pan)/2)*1.414
     def fecha(s,H,fx=.55,bed=.10):
+        os.makedirs(H+'/_final',exist_ok=True)
         v,_=sf.read(H+'/som/voz.wav'); V=np.zeros(s.N); m=min(len(v),s.N-int(.10*SR)); V[int(.10*SR):int(.10*SR)+m]=v[:m]; V/=np.abs(V).max(); e=np.sqrt(sosfilt(butter(1,7,'low',fs=SR,output='sos'),V**2).clip(0)); d=1-.55*np.clip(e/.10,0,1)
         x=np.tanh(1.05*((s.E*fx+s.B*bed)*d[:,None]+(V*.82)[:,None])); x[-1200:]*=np.linspace(1,0,1200)[:,None]; sf.write(H+'/_final/bruto.wav',x,SR)
         P=['-hide_banner','-nostats']; F='loudnorm=I=-14:TP=-1.3:LRA=9'; j=subprocess.run(['ffmpeg',*P,'-i',H+'/_final/bruto.wav','-af',F+':print_format=json','-f','null','-'],capture_output=True,text=True).stderr; j=json.loads(j[j.rindex('{'):j.rindex('}')+1]); subprocess.run(['ffmpeg','-v','error','-y','-i',H+'/_final/bruto.wav','-af',f"{F}:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,aresample=48000",H+'/_final/mix.wav'],check=True); print('mix.wav',round(s.N/SR,2),'s')
