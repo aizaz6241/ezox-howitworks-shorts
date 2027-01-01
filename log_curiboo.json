@@ -598,6 +598,29 @@
   "experiment": "FIRST film made with the story engine of 29 Dec: strange act on purpose, a doubter who sits in the losing train and is saved by the thing he laughed at, job at stake, the hump planted at second 16 and explained at second 57, reason only 7 % of the words (one sentence, starts at 81 %), last line = line 1 with three thieves; 20 scenes in 3 places; demand 12 of 12 rivals over 28,000, best 515,468",
   "review": "REVIEW OK (listening test: every word heard)",
   "run": "automatic, started 2026-12-30 18:49 PKT",
-  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/7b2ad77172e3a6cb1a4f860a797869c5dcd0eaaf/short.mp4"
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/7b2ad77172e3a6cb1a4f860a797869c5dcd0eaaf/short.mp4",
+  "field": "everyday"
+ },
+ {
+  "date": "2026-12-31",
+  "slug": "acucar",
+  "story": "Invented story: a prisoner has to build his own prison wall and puts sugar into the cement ('Are you baking a cake?!'). Twenty years for a cake he never touched (the cream is on the warden's mustache, nobody says it), and the wall closes the last way out. He drinks his coffee bitter, trades his blanket, his bed and his shoes for sugar; the warden laughs so hard that he buys him a hundred pounds. Then he wants an old door handle for a wall without a door. On Friday the warden's hammer breaks on the blocks, but at the last corner the prisoner holds his breath. At night the handle goes into the wall like a spoon into pudding, he turns it, and a piece as big as a door falls out. The police ask who bought the sugar, and the last picture is the first one again: the old warden in stripes pours sugar into the cement and the new warden laughs. Real: a little sugar sticks to the grains of cement and keeps water away, so it does not set for days or weeks",
+  "style": "historias",
+  "title": "The Prisoner Who Baked His Own Wall",
+  "video_id": "ujAtkBm47GU",
+  "youtube": "ok (public, uploaded 2026-12-31 21:29 PKT on the first try)",
+  "tiktok": "ok (Buffer sent)",
+  "instagram": "ok (Buffer sent)",
+  "duration": 63.8,
+  "bucket": "hidden_reason",
+  "shape": "clever_plan",
+  "ending": "loop",
+  "rules": "2026-12-29",
+  "hook": "This prisoner has to build his own prison wall, and he puts sugar in the cement.",
+  "experiment": "first clever_plan; second film with the story engine; the doubter himself pays for the plan (he buys the sugar) and takes the hero's place in the last picture, so the loop is also the punishment; a second secret is only on the screen (cream on the warden's mustache) and the description asks for it; reason 8 % of the words, one sentence, starts at 76 %; 20 scenes in 4 places; demand sugar in cement 12 of 12 rivals over 45,000, best 675,993 (prison escapes only 3 of 12 over 20,000)",
+  "review": "REVIEW OK (listening test: every word heard)",
+  "run": "automatic, started 2026-12-31 18:49 PKT",
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/db20987b3908a8de7734738544e6ca1d39adb0b8/short.mp4",
+  "field": "jail"
  }
 ]
