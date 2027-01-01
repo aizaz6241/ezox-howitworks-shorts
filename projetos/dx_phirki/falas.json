@@ -1,0 +1,115 @@
+[
+ {
+  "id": "A",
+  "say": "Ye pilot udte helicopter ka engine roz apne haath se band kar deta hai.",
+  "tts": "ये पायलट उड़ते हेलिकॉप्टर का इंजन रोज़ अपने हाथ से बंद कर देता है।",
+  "pausa": 0.3
+ },
+ {
+  "id": "B",
+  "say": "Saath baitha seth cheekhta hai, aur uske nakli baal chhat se chipak jaate hain.",
+  "tts": "साथ बैठा सेठ चीख़ता है, और उसके नक़ली बाल छत से चिपक जाते हैं।",
+  "pausa": 0.32
+ },
+ {
+  "id": "C",
+  "say": "Phir pilot engine chala deta hai, bina kuch kahe.",
+  "tts": "फिर पायलट इंजन चला देता है, बिना कुछ कहे।",
+  "pausa": 0.16
+ },
+ {
+  "id": "D",
+  "say": "Petrol bacha rahe ho?",
+  "tts": "पेट्रोल बचा रहे हो?",
+  "who": "boss",
+  "pausa": 0.34
+ },
+ {
+  "id": "E",
+  "say": "Seth kehta hai, ek baar aur kiya to naukri gayi.",
+  "tts": "सेठ कहता है, एक बार और किया तो नौकरी गई।",
+  "pausa": 0.28
+ },
+ {
+  "id": "F",
+  "say": "Pilot ek bachchi se kaghaz ki phirki khareedta hai.",
+  "tts": "पायलट एक बच्ची से काग़ज़ की फिरकी ख़रीदता है।"
+ },
+ {
+  "id": "G",
+  "say": "Wo use helicopter par laga deta hai, aur nahi batata kyun.",
+  "tts": "वो उसे हेलिकॉप्टर पर लगा देता है, और नहीं बताता क्यों।",
+  "pausa": 0.3
+ },
+ {
+  "id": "H",
+  "say": "Agle din seth engine ke button par taala laga deta hai.",
+  "tts": "अगले दिन सेठ इंजन के बटन पर ताला लगा देता है।"
+ },
+ {
+  "id": "I",
+  "say": "Chaabi wo apni jeb mein daal kar hansta hai.",
+  "tts": "चाबी वो अपनी जेब में डाल कर हँसता है।",
+  "pausa": 0.24
+ },
+ {
+  "id": "J",
+  "say": "Pilot bas muskura kar phirki par phoonk maarta hai.",
+  "tts": "पायलट बस मुस्कुरा कर फिरकी पर फूँक मारता है।",
+  "pausa": 0.32
+ },
+ {
+  "id": "K",
+  "say": "Phir oonche pahaaron par engine khaansta hai, aur khud band ho jaata hai.",
+  "tts": "फिर ऊँचे पहाड़ों पर इंजन खाँसता है, और ख़ुद बंद हो जाता है।",
+  "pausa": 0.42
+ },
+ {
+  "id": "M",
+  "say": "Chaabi kahan gayi?",
+  "tts": "चाबी कहाँ गई?",
+  "who": "boss",
+  "pausa": 0.28
+ },
+ {
+  "id": "N",
+  "say": "Pilot lever neeche dabata hai, aur helicopter patthar ki tarah girta hai.",
+  "tts": "पायलट लीवर नीचे दबाता है, और हेलिकॉप्टर पत्थर की तरह गिरता है।",
+  "pausa": 0.3
+ },
+ {
+  "id": "O",
+  "say": "Seth aankhen band kar leta hai, lekin upar pankha ghoomta rehta hai.",
+  "tts": "सेठ आँखें बंद कर लेता है, लेकिन ऊपर पंखा घूमता रहता है।",
+  "pausa": 0.34
+ },
+ {
+  "id": "P",
+  "say": "Zameen se zara pehle pilot lever kheenchta hai, aur helicopter phool ki tarah utarta hai.",
+  "tts": "ज़मीन से ज़रा पहले पायलट लीवर खींचता है, और हेलिकॉप्टर फूल की तरह उतरता है।",
+  "pausa": 0.44
+ },
+ {
+  "id": "R",
+  "say": "Girte waqt hawa neeche se aati hai, aur pankhe ko phirki ki tarah ghumati hai.",
+  "tts": "गिरते वक़्त हवा नीचे से आती है, और पंखे को फिरकी की तरह घुमाती है।",
+  "pausa": 0.26
+ },
+ {
+  "id": "S",
+  "say": "Wo petrol nahi bacha raha tha, roz girne ki practice kar raha tha.",
+  "tts": "वो पेट्रोल नहीं बचा रहा था, रोज़ गिरने की प्रैक्टिस कर रहा था।",
+  "pausa": 0.36
+ },
+ {
+  "id": "T",
+  "say": "Us shaam seth bachchi ki saari phirkiyan khareed leta hai.",
+  "tts": "उस शाम सेठ बच्ची की सारी फिरकियाँ ख़रीद लेता है।",
+  "pausa": 0.28
+ },
+ {
+  "id": "U",
+  "say": "Lekin agli subah wo phir cheekhta hai, kyunki...",
+  "tts": "लेकिन अगली सुबह वो फिर चीख़ता है, क्योंकि..."
+ }
+]

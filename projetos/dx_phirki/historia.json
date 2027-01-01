@@ -1,0 +1,53 @@
+{
+ "field": "plane",
+ "shape": "on_purpose",
+ "strange_act": "Pilot udte helicopter ka engine roz apne haath se band kar deta hai",
+ "big_question": "Wo apni hi jaan se kyun khelta hai, aur phirki ka kya kaam hai?",
+ "doubter": "Saath baitha seth cheekhta hai, petrol bachane ka ilzaam lagata hai, button par taala laga deta hai, aakhir mein saari phirkiyan khareed leta hai",
+ "stake_kind": "life",
+ "stake": "Pehle naukri, phir pahaaron ke upar dono ki jaan",
+ "object": "Kaghaz ki phirki jo pilot helicopter par lagata hai",
+ "new_thing_learned": "Engine band ho to bhi girte helicopter ka pankha neeche ki hawa se phirki ki tarah ghoomta hai, isliye wo utar sakta hai",
+ "hooks": [
+  "Ye pilot udte helicopter ka engine roz apne haath se band kar deta hai.",
+  "Hawa mein engine band, aur ye pilot muskura raha hai.",
+  "Is pilot ne seth ke saamne helicopter ka engine band kar diya, jaan boojh kar.",
+  "Roz subah nau baje ye pilot apne helicopter ko aasman se gira deta hai.",
+  "Ye seth roz helicopter se daftar jaata hai, aur roz raaste mein cheekhta hai.",
+  "Is pilot ke helicopter par engine se zyada zaroori ek kaghaz ki phirki hai.",
+  "Seth ne helicopter ke button par taala laga diya, kyunki pilot engine band kar deta tha.",
+  "Ye pilot do hazaar foot upar engine band kar ke haath chhor deta hai.",
+  "Is pilot ki naukri jaane wali hai, kyunki ye hawa mein engine band karta hai.",
+  "Sab pilot engine chalate hain, ye pilot udte udte use band kar deta hai."
+ ],
+ "questions": {
+  "A": "Kya ye pagal hai, kyun band karta hai?",
+  "B": "Ab dono girenge?",
+  "C": "Phir band kiya hi kyun?",
+  "D": "Sach mein petrol ke liye?",
+  "E": "Kya wo phir bhi karega?",
+  "F": "Pilot ko khilona kyun chahiye?",
+  "G": "Phirki se kya hoga?",
+  "H": "Ab pilot kya karega?",
+  "I": "Aur agar button ki zaroorat par gayi?",
+  "J": "Wo chup kyun hai, usay kya pata hai?",
+  "K": "Ab kaun bachayega?",
+  "M": "Chaabi mil bhi gayi to kya hoga?",
+  "N": "Lever neeche kyun, wo to aur gir raha hai?",
+  "O": "Engine band hai to pankha kaise ghoom raha hai?",
+  "P": "Ye kaise mumkin hua?",
+  "R": "To wo roz isi liye karta tha?",
+  "S": "Ab seth kya karega?"
+ },
+ "lines": {
+  "doubt": "D",
+  "stake": "E",
+  "plant": "F",
+  "proof": "P",
+  "reason": [
+   "R",
+   "S"
+  ],
+  "payoff": "T"
+ }
+}
