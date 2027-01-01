@@ -95,18 +95,18 @@ def F1(Q, q): amb(PADT); pinta2(Q, q, _F1())
 PW = np.array(plano.no_h(plano.P_G, PHI))
 @uma
 def _G1():
-    p = Ator('pilo', [(560, (-.98, 1.24))], {540: dict(r=44, E=(-.3, .9), D=(.5, .5, .1)), 574: dict(wD=1, fr=6, ramp=10), 622: dict(wD=0, D=(.62, .3, -.3), fr=0, ramp=7), 638: dict(r=14, wD=1, ramp=7), 664: dict(cab=4)}, [(540, 'foco'), (614, 'sorri'), (640, dict(o='lido', b='bico', s=(-.01, 0))), (664, PAZ)], 560, 681, U=.63, sem=2, meio=echarpe(), liD=lambda q: PW + [-.02, -.06, -.34] if q < 630 else np.array([-.93, .86, 1.37]), frente=tem_cata('D', .34, lambda q: q < 612, 3.), olhar=[(540, tuple(PW)), (634, (-.2, -1.5, 1.45))])
+    p = Ator('pilo', [(560, (-.98, 1.24))], {540: dict(r=44, E=(-.3, .9), D=(.5, .5, .1)), 574: dict(wD=1, fr=6, ramp=10), 622: dict(wD=0, D=(.62, .3, -.3), fr=0, ramp=7), 638: dict(r=14, wD=1, ramp=7), 664: dict(cab=4)}, [(540, 'foco'), (614, 'sorri'), (640, dict(o='lido', b='bico', s=(-.01, 0))), (664, PAZ)], 560, 681, U=.63, sem=2, meio=echarpe(), liD=lambda q: PW + [-.02, -.06, -.34] if q < 630 else np.array([-.93, .86, 1.37]), frente=tem_cata('D', .34, lambda q: q < 612, 3.), olhar=[(540, (-.5, -.4, 1.5)), (566, tuple(PW)), (634, (-.2, -1.5, 1.45))])
     g = Ator('gudiya', [(560, (-.04, .42))], {540: dict(r=10, E=(-.4, .8), D=(.4, .8)), 616: dict(E=(.20, .5, -.1), D=(.20, .5, -.1), pula=.08, ramp=5), 625: dict(pula=0, ramp=4), 642: dict(E=(.55, .25, -.35), D=(.55, .25, -.35), cab=10, r=-40, ramp=7)}, [(540, 'sorri'), (614, 'uau'), (640, 'confuso')], 560, 681, U=.47, sem=7, tras=marias, olhar=[(540, tuple(PW)), (638, (-.9, 1.0, 1.6))])
     s = Ator('sethp', [(560, (-1.25, 5.0))], {540: dict(r=18, E=(.10, .52, -.34), D=(.10, .52, -.28))}, [(540, 'bravo'), (620, 'duvida')], 560, 681, U=.63, sem=5, olhar=[(540, (-.5, 1.4, 1.5))]); return p, g, s
 def G1(Q, q): amb(PADT); p, g, s = _G1(); pinta2(Q, q, [s, p, g]); q >= 620 and sobe_ar(Q, q, lambda q_: .0, plano.parado(plano.P_G))
 # ---------------------------------------------------------------- H1: the padlock
 def _tala_H(q):
     """way of the padlock: in front of his chest, then up to the button"""
-    u = lisa((q - 706) / 28.); a = np.array([.30, -.52, 1.50]); b = np.array([.02, -.66, 2.00]); return a + (b - a) * u + [.012 * math.sin(q * .5), 0, .012 * math.sin(q * .37)]
+    u = lisa((q - 706) / 28.); a = np.array([.30, -.52, 1.50]); b = np.array([.0, -.70, 2.00]); return a + (b - a) * u + [.012 * math.sin(q * .5), 0, .012 * math.sin(q * .37)]
 @uma
 def _H1():
     Z = plano.parado(((0, 0, .05), (0, 0, 0))); f = lambda q: _tala_H(min(q, 740)) + [0, .05, .0 - .03 * (744 < q < 760) * math.sin(q * 1.5)]
-    s = seth_({640: dict(wE=1, wD=1), 706: dict(fr=3), 722: dict(fr=9, inc=-6, ramp=9), 738: dict(fr=12, ramp=3), 748: dict(fr=4, inc=0), 752: dict(wE=0, wD=0, E=(.5, .4, -.2), D=(.56, .30, .30), ramp=6)}, [(640, 'esperto'), (706, dict(o='lido', b='linha', s=(.0, 8))), (740, ZOMBA)], 663, 776, Z, liE=lambda q: f(q) + [-.05, 0, -.02], liD=lambda q: f(q) + [.10, 0, -.03], olhar=[(640, (.3, -.9, 1.6)), (700, (.0, -.8, 2.2)), (750, (-.45, -.2, 1.9))])
+    s = seth_({640: dict(wE=1, wD=1), 706: dict(fr=3), 722: dict(fr=3, inc=4, ramp=9), 738: dict(fr=5, ramp=3), 748: dict(fr=4, inc=0), 752: dict(wE=0, wD=0, E=(.5, .4, -.2), D=(.56, .30, .30), ramp=6)}, [(640, 'esperto'), (706, dict(o='lido', b='linha', s=(.0, 8))), (740, ZOMBA)], 663, 776, Z, liE=lambda q: f(q) + [.02 + .12 * lisa((q - 706) / 28.), 0, -.05], liD=lambda q: f(q) + [.10 + .14 * lisa((q - 706) / 28.), 0, -.07], olhar=[(640, (.3, -.9, 1.6)), (700, (.0, -.8, 2.2)), (750, (-.45, -.2, 1.9))])
     p = pil({}, [(640, 'duvida'), (742, 'confuso')], 663, 776, Z, lambda q: LEV_(1), olhar=[(640, (.3, -.8, 1.6)), (712, (.0, -.8, 2.3)), (756, (-.1, -6., 1.8))]); return p, s
 def H1(Q, q):
     amb(PADT); p, s = _H1(); p.desenha(Q, q); s.desenha(Q, q)
@@ -181,7 +181,7 @@ def S1(Q, q): amb(PADT); pinta2(Q, q, _S1())
 # ---------------------------------------------------------------- T1: every single pinwheel
 @uma
 def _T1():
-    s = Ator('sethp', [(1784, (.52, 1.15))], {1760: dict(r=-18, E=(.66, .34, -.46), D=(.66, .34, -.46)), 1820: dict(cab=6, ag=.05), 1846: dict(cab=-6, ag=-.03), 1872: dict(cab=5, ag=.05)}, [(1760, 'feliz'), (1850, ZOMBA)], 1784, 1906, U=.64, sem=5, olhar=[(1760, (-.5, 1., 1.0)), (1846, (.1, -3., 1.6))], frente=junta(buque('E', 8, .22, inc=-24), buque('D', 8, .22, inc=24)))
-    g = Ator('gudiya', [(1784, (-.56, .95))], {1760: dict(r=26, E=(.3, .5, .0), D=(.3, .5, -.1)), 1850: dict(E=(.5, .2, .5), D=(.5, .2, .4), pula=.12, ramp=5), 1859: dict(pula=0, ramp=4), 1868: dict(pula=.12, ramp=5), 1877: dict(pula=0, ramp=4)}, [(1760, 'uau'), (1848, ZOMBA)], 1784, 1906, U=.47, sem=7, tras=marias, frente=mao_notas('E', .8), olhar=[(1760, (.5, 1., 1.6))])
+    s = Ator('sethp', [(1784, (.60, 1.15))], {1760: dict(r=-4, E=(.84, .22, -.44), D=(.84, .22, -.44)), 1820: dict(cab=6, ag=.05), 1846: dict(cab=-6, ag=-.03), 1872: dict(cab=5, ag=.05)}, [(1760, 'feliz'), (1850, ZOMBA)], 1784, 1906, U=.64, sem=5, olhar=[(1760, (-.3, -3., 1.9)), (1846, (.1, -3., 1.7))], frente=junta(buque('E', 6, .205, inc=-14), buque('D', 8, .215, inc=24)))
+    g = Ator('gudiya', [(1784, (-.66, .95))], {1760: dict(r=26, E=(.34, .5, -.42), D=(.3, .5, -.3)), 1850: dict(E=(.62, .2, .1), D=(.5, .2, .4), pula=.12, ramp=5), 1859: dict(pula=0, ramp=4), 1868: dict(pula=.12, ramp=5), 1877: dict(pula=0, ramp=4)}, [(1760, 'uau'), (1848, ZOMBA)], 1784, 1906, U=.47, sem=7, tras=marias, frente=mao_notas('E', .8), olhar=[(1760, (.5, 1., 1.6))])
     p = Ator('pilo', [(1784, (-1.28, 2.55))], {1760: dict(r=26, E=(.10, .52, -.34), D=(.10, .52, -.28)), 1850: dict(cab=6)}, [(1760, CALMO), (1840, 'feliz')], 1784, 1906, U=.63, sem=2, meio=echarpe(), olhar=[(1760, (.5, 1., 1.6))]); return [s, g, p]
 def T1(Q, q): amb(TARDE); pinta2(Q, q, _T1())
