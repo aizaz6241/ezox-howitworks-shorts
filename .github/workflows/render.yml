@@ -27,6 +27,6 @@ jobs:
           cd ..; bash tools/usa.sh "$FILME"; IFS=_ read -r I A B <<< "$PARTE"; mkdir -p _p
           DE=$(python3 -c "print('%.6f'%($A/30))"); ATE=$(python3 -c "print('%.6f'%($B/30))")
           for v in 1 2; do node motor/render.mjs --de $DE --ate $ATE --fps 30 --n $N --escala $E --abas 1 --crf 12 --url legenda=0 --saida "$GITHUB_WORKSPACE/_p/$PARTE.mp4" && break; done
-          test "$(ffprobe -v error -count_frames -show_entries stream=nb_read_frames -of csv=p=0 _p/$PARTE.mp4)" = "$((B-A))"
+          F=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of default=nk=1:nw=1 _p/$PARTE.mp4 | head -1 | tr -dc 0-9); echo "frames $F of $((B-A))"; test "$F" = "$((B-A))"
       - uses: actions/upload-artifact@v4
         with: { name: "p_${{ matrix.parte }}", path: _p, retention-days: 2, compression-level: 0 }

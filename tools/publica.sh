@@ -1,0 +1,3 @@
+#!/bin/bash
+# publica.sh FILM : puts _final/short.mp4 on branch media-bimble and prints its public link for Zapier (must be 200)
+source "$(dirname "$0")/env.sh"; H="$ROOT/filmes/$1"; M=$(mktemp -d); cp "$H/_final/short.mp4" "$M/" || exit 1; cd "$M"; git init -q -b media-bimble .; git add short.mp4; git -c user.name=aizaz6241 -c user.email=aizaz6241@users.noreply.github.com commit -qm "media: $1"; git push -qf https://github.com/$REPO HEAD:media-bimble 2>&1 | grep -iE "error|reject"; S=$(git rev-parse HEAD); U=https://raw.githubusercontent.com/$REPO/$S/short.mp4; for i in 1 2 3 4; do K=$(curl -sIL $U | grep -i '^HTTP/' | tail -1); echo "$K" | grep -q 200 && break; sleep 5; done; echo "$U $K"

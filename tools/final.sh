@@ -1,0 +1,6 @@
+#!/bin/bash
+# final.sh FILM : joins the parts, adds captions + sound -> _final/short.mp4 (under 95 MB), then the automatic review
+source "$(dirname "$0")/env.sh"; H="$ROOT/filmes/$1"; mkdir -p "$H/_final"; bash "$ROOT/tools/usa.sh" "$1"; "$PY" "$H/som.py" || exit 1; cd "$H/_dl" || exit 1; ls [0-9]*.mp4 | sort | sed "s/.*/file '&'/" > l.txt; ffmpeg -v error -y -f concat -safe 0 -i l.txt -c copy "$H/_final/limpo0.mp4" || exit 1
+D=$(python3 -c "import json;print(json.load(open('$H/som/tempo.json'))['dur'])"); if [ "$(ffprobe -v error -select_streams v -show_entries stream=width -of default=nk=1:nw=1 "$H/_final/limpo0.mp4" | head -1)" = 1080 ]; then mv "$H/_final/limpo0.mp4" "$H/_final/limpo.mp4"; else echo "(draft size)"; ffmpeg -v error -y -i "$H/_final/limpo0.mp4" -vf scale=1080:1920:flags=lanczos -crf 14 -preset veryfast "$H/_final/limpo.mp4"; fi
+cd "$ROOT/motor"; node legendar.mjs --limpo "$H/_final/limpo.mp4" --saida "$H/_final/leg.mp4" --de 0 --ate $D --fps 30 || exit 1
+B=$(python3 -c "print(int(min(13000,80*8*1000/$D)))"); ffmpeg -v error -y -i "$H/_final/leg.mp4" -i "$H/_final/mix.wav" -map 0:v -map 1:a -c:v libx264 -preset medium -b:v ${B}k -maxrate $((B*3/2))k -bufsize $((B*2))k -pix_fmt yuv420p -c:a aac -b:a 256k -t $D -movflags +faststart "$H/_final/short.mp4"; "$PY" "$ROOT/tools/revisa.py" "$1"

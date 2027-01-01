@@ -87,8 +87,8 @@ const charger = uma(M => {
     { t: em('D') - .02, k: 'seco', az: 24, el: 5, d: 15.5, x: 0, y: 2.1, ab: .09 }, { t: W.chip - .55, k: 'suave', az: 16, el: 6, d: 13.2, y: 2.0 }, { t: W.chip + .10, k: 'freio', az: -18, el: 8, d: 7.2, x: -.42, y: 2.14, ab: .05 }, { t: W.setenta - .2, k: 'suave', az: -32, el: 11, d: 6.3, x: -.50, y: 2.34 }, { t: fim('D') + .3, k: 'suave', az: -36, el: 13, d: 6.0, x: -.46, y: 2.46 },
     { t: W.tuk + .35, k: 'freio', az: -6, el: 9, d: 7.6, x: -.1, y: 3.25, ab: .055 }, { t: W.ruk - .15, k: 'suave', az: 20, el: 5, d: 6.4, x: .05, y: 3.55 }, { t: W.ruk + .30, k: 'freio', az: 26, el: 3, d: 4.9, x: .05, y: 3.80 },
     { t: W.nahi - .25, k: 'freio', az: -4, el: 2, d: 7.4, x: 0, y: 3.95, ab: .06 }, { t: fim('F') + .35, k: 'suave', az: -14, el: 1, d: 6.9, x: 0, y: 3.98 },
-    { t: W.chum - .1, k: 'freio', az: 14, el: 6, d: 9.4, x: 0, y: 3.35 }, { t: W.paar - .2, k: 'suave', az: 26, el: 4, d: 8.6, y: 3.45 }, { t: W.paar + .5, k: 'freio', az: -12, el: 3, d: 6.6, x: .05, y: 3.80 }, { t: W.nayi - .2, k: 'suave', az: -24, el: 5, d: 6.3, y: 3.9 }, { t: W.nayi + .6, k: 'freio', az: 20, el: 8, d: 7.4, x: .2, y: 4.25 }, { t: fim('G') + .2, k: 'suave', az: 28, el: 9, d: 7.0, x: .25, y: 4.3 },
-    { t: W.chak - .1, k: 'freio', az: -16, el: 12, d: 5.2, x: .1, y: 4.18, ab: .045 }, { t: em('H', 'isliye') - .1, k: 'suave', az: -34, el: 8, d: 5.4, x: .1, y: 4.1 }, { t: W.gir - .15, k: 'freio', az: 10, el: 4, d: 9.6, x: 0, y: 3.5, ab: .065 }, { t: W.cinco + .2, k: 'suave', az: 24, el: 3, d: 8.8, x: .1, y: 4.5 },
+    { t: W.chum - .1, k: 'freio', az: 14, el: 6, d: 9.4, x: 0, y: 3.35 }, { t: W.paar - .2, k: 'suave', az: 26, el: 4, d: 8.6, y: 3.45 }, { t: W.paar + .5, k: 'freio', az: -14, el: 4, d: 3.7, x: .05, y: 3.90, ab: .035 }, { t: W.nayi - .2, k: 'suave', az: 16, el: 7, d: 3.3, y: 3.94 }, { t: W.nayi + .6, k: 'freio', az: 20, el: 8, d: 7.4, x: .2, y: 4.25, ab: .06 }, { t: fim('G') + .2, k: 'suave', az: 28, el: 9, d: 7.0, x: .25, y: 4.3 },
+    { t: em('H', 'isliye') - .2, k: 'suave', az: -26, el: 7, d: 6.0, x: .1, y: 3.5, ab: .05 }, { t: W.gir - .15, k: 'freio', az: 10, el: 4, d: 9.6, x: 0, y: 3.5, ab: .065 }, { t: W.cinco + .2, k: 'suave', az: 24, el: 3, d: 8.8, x: .1, y: 4.5 },
     { t: W.yani + .55, k: 'freio', az: 10, el: 3, d: 12.5, x: .05, y: 5.6, ab: .08 }, { t: W.fone + .05, k: 'freio', az: -8, el: 2, d: 22, x: 0, y: 14.6, fov: 33, ab: .13 }, { t: W.dee - .1, k: 'suave', az: -16, el: 4, d: 20.5, y: 15.2 }, { t: W.chhua + .1, k: 'freio', az: 8, el: 0, d: 41, x: 0, y: 13.2, fov: 34, ab: .16 }, { t: fim('I') + .9, k: 'suave', az: 16, el: 0, d: 38.5, x: 0, y: 13.4 },
     { t: em('K') - .2, k: 'suave', az: 22, el: 9, d: 17, x: 0, y: 2.2, fov: 32, ab: .12 }, { t: DUR + .1, k: 'suave', az: -6, el: 10, d: 21, x: 0, y: 1.9 }]);
   return { quadro(t) {
@@ -116,7 +116,7 @@ const charger = uma(M => {
     return { cena: C, camera: cam(t), sol: { ...SOL, centro: [0, 3 + 10 * alto, 0], raio: 9 + 5 * alto }, ceu: { ...CEU, centro: [0, 3 + 10 * alto, 0], raio: 9 + 5 * alto }, amb: .34, ...reflexo(e),
       tranco: [[W.plug, 1.7], [W.mm, .8], [W.corta, .8], [W.ruk, 1.1], [W.nahi, .9], [W.nayi, .8], [W.cinco, .7]],
       rotulos: [{ txt: '230V', p: [-.95, .55, .2], dx: -70, dy: -330, tam: 96, de: W.sobe + .1, ate: W.sobe + 1.05 }, { txt: '4 mm', fixo: [540, 300], placa: 1, tam: 130, de: W.mm + .02, ate: em('B') + .1 },
-        { txt: '70,000 baar / second', fixo: [540, 320], tam: 70, placa: 1, de: W.setenta, ate: em('E') }, { txt: '15 guna kam', fixo: [540, 320], tam: 78, placa: 1, de: W.quinze, ate: em('H', 'isliye') + .1 }, { txt: v + 'V', fixo: [540, 350], tam: 150, placa: 1, cor: v > 60 ? '#ffb070' : '#8fd0ff', de: em('H', '230') - .05, ate: W.yani + .3 }],
+        { txt: '70,000 baar / second', fixo: [540, 320], tam: 70, placa: 1, de: W.setenta, ate: em('E') }, { txt: v + 'V', fixo: [540, 350], tam: 150, placa: 1, cor: v > 60 ? '#ffb070' : '#8fd0ff', de: em('H', '230') - .05, ate: W.yani + .3 }],
       look: { ...LOOK, exp: (1.0 - .12 * perto) * (1 - .42 * K) } };
   } };
 });
@@ -151,6 +151,17 @@ const queima = uma(M => {
   } };
 });
 
+// ======================================================= 2b. THE TWO WIRES SIDE BY SIDE: 90 turns against 6
+const molas = uma(M => {
+  const { C, P, reflexo } = mundo(M), t0 = em('H'), W = { chak: em('H', 'chakkar'), q: em('H', '15') }, X = [-2.2, 2.3], u = [{ uA: { value: 0 }, uK: { value: 1 } }, { uA: { value: 0 }, uK: { value: 1 } }];
+  const fio = (k, cor, glow, H, n, r, e) => { C.add(malha(torno([[0, 0], [1.75, 0], [1.75, .25], [1.5, .4], [0, .4]], { c: .07 }), P.aco, { p: [X[k], 0, 0] }), malha(new THREE.CylinderGeometry(.82, .82, k ? 1.2 : 11.6, 48), mat({ color: '#c9b27a', roughness: .5 }), { p: [X[k], .4 + (k ? .6 : 5.8), 0] }));
+    C.add(malha(new THREE.TubeGeometry(new Helice(1.0, .55, .55 + H, n), n * 56, e, 9), mat({ color: cor, metalness: 1, roughness: .25, clearcoat: .6, clearcoatRoughness: .1 }, { uniforms: u[k], vDecl: 'varying vec2 vUv0;', vertice: 'vUv0=uv;', decl: 'varying vec2 vUv0;', emissao: `{ float d=uA-vUv0.x; totalEmissiveRadiance+=vec3(${glow})*(step(0.,d)*(.16+.35*pow(.5+.5*sin(vUv0.x*${(n * 1.6).toFixed(1)}-uT*26.),3.))+2.2*exp(-abs(d)*${k ? 14 : 60}.))*uK; }` }), { p: [X[k], 0, 0] })); };
+  fio(0, '#c4602a', '2.6,.48,.03', 11.2, 90, 0, .052); fio(1, '#c9ccd2', '.05,.55,2.6', .95, 6, 0, .075);
+  const luz = new THREE.PointLight('#ff8a3a', 60, 40, 1.5); luz.position.set(-1, 6, 5); C.add(luz); const po = poeira(C, 60, [14, 14, 9], [0, 6, 1], .02, [.34, .32, .28]);
+  const cam = orbita([{ t: t0 - .3, k: 'suave', az: 26, el: 3, d: 13, x: -1.9, y: 1.4, fov: 32, ab: .09 }, { t: W.chak + .45, k: 'freio', az: 6, el: 8, d: 30, x: 0, y: 4.1 }, { t: W.q + .30, k: 'suave', az: -2, el: 9, d: 28, x: .1, y: 3.9 }, { t: em('H', 'isliye') + .1, k: 'suave', az: -12, el: 10, d: 22, x: .8, y: 2.8 }]);
+  return { quadro(t) { po(t); u[0].uA.value = rampa(t0 - .25, W.chak + .55, t) * 1.05; u[1].uA.value = rampa(W.q - .08, W.q + .30, t) * 1.1; return { cena: C, camera: cam(t), sol: { ...SOL, centro: [0, 5, 0], raio: 11, forca: 3.8 }, ceu: { ...CEU, centro: [0, 5, 0], raio: 11 }, amb: .32, ...reflexo(1), tranco: [[W.q, .9]], rotulos: [{ txt: '15 guna kam', fixo: [540, 300], tam: 84, placa: 1, de: W.q, ate: em('H', 'isliye') - .05 }], look: LOOK }; } };
+});
+
 // ======================================================= 3. 400 FAKE CHARGERS
 const quatrocentos = uma(M => {
   const { C, reflexo } = mundo(M, { calor: .6 }), N = 20, DX = 7, DZ = 6.2, VIVO = [[8, 9], [10, 11], [9, 13]], ids = VIVO.map(([a, b]) => b * N + a + 1), ALVO = [10, 15], ps = (a, b) => [(a - 9.5) * DX, 0, (b - 9.5) * DZ], W = { q: em('J', '400'), test: em('J', 'test'), teen: em('J', 'teen'), ab: em('K'), apna: em('K', 'apna') };
@@ -172,4 +183,4 @@ const quatrocentos = uma(M => {
       rotulos: [{ txt: '400', fixo: [540, 380], tam: 230, de: W.q, ate: W.test + .25 }, { txt: '3 paas', fixo: [540, 300], placa: 1, tam: 130, cor: '#8fd0ff', de: W.teen, ate: W.ab - .12 }], look: { ...LOOK, exp: .98, vin: .5 } };
   } };
 });
-export const CENAS = [[0, charger], [em('B') - .22, queima], [em('D') - .22, charger], [em('J') - .14, quatrocentos], [em('K') - .22, charger]], FUSOES = CENAS.slice(1).map(c => [c[0] - .05, c[0] + .05]);
+export const CENAS = [[0, charger], [em('B') - .22, queima], [em('D') - .22, charger], [em('H') - .20, molas], [em('H', 'isliye') - .12, charger], [em('J') - .14, quatrocentos], [em('K') - .22, charger]], FUSOES = CENAS.slice(1).map(c => [c[0] - .05, c[0] + .05]);
