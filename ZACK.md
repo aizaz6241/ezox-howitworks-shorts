@@ -10,7 +10,7 @@ Method: word times with Whisper, pitch and loudness with Praat. Learn the SHAPE.
 | searching the unknown | 47.7 | 136 | 10 | 173 | 14 |
 | bats in the golf net | 38.8 | 121 | 7 | 190 | 17 |
 | pyramid ball drop | 66.5 | 171 | 9 | 161 | 19 |
-Our model film `charger`: 52 s, 156 Hindi words, 11 sentences, 182 words a minute, pitch 93 / 144 / 235 Hz.
+Our model film `charger`: 53 s, 156 Hindi words, 11 sentences, about 175 words a minute, pitch 89 / 138 / 235 Hz.
 
 ## The voice: why it never sounds flat
 1. **Every sentence starts high and comes down.** Start about +4 to +6 semitones above his middle, end about -4. So every sentence sounds finished and the next one sounds like news.
@@ -18,7 +18,7 @@ Our model film `charger`: 52 s, 156 Hindi words, 11 sentences, 182 words a minut
 3. **Fast on what is easy, slow on what matters.** Inside one sentence he goes from 6-9 syllables a second (linking words: "while the others became", "but you don't even") down to 2-3.5 on the number, the danger or the new thing ("floor 68, you might", "says it's yours if").
 4. **Breaths.** .30-.45 s between sentences, .20-.30 at a comma, and ONE or TWO long ones of .5-.75 s just before the payoff ("And somewhere around floor 68, [.74] you might actually stop falling").
 5. No shouting, no "wow", no questions to the audience like a teacher. He tells it as if it is happening now.
-How we get it: ElevenLabs model eleven_v3, the WHOLE script in one request (melody runs through), 3 seeds, tools/voz.py measures each take against these numbers and keeps the best. Directions in square brackets ([curious], [surprised], [serious], [whispers]) at most 5 times.
+How we get it: ElevenLabs model eleven_v4 (NEVER eleven_v3, see BIMBLE.md 3), the WHOLE script in one request (melody runs through), 3 seeds, tools/voz.py measures each take against these numbers and keeps the best. Directions in square brackets ([curious], [surprised], [serious], [whispers]) at most 5 times.
 
 ## The script
 **Hook (first sentence, 3.5-5.5 s, 11-17 words).** No greeting, no topic, no "did you know". The film is already running. Four kinds that he uses:

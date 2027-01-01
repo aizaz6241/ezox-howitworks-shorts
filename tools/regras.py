@@ -30,6 +30,7 @@ def texto(L):
     return E
 def voz(T,L):
     m=T['medida']; E=[]
+    if m.get('aarush',0)<.80: E.append(f"this is not Aarush (likeness {m.get('aarush',0):.2f}, want .80): wrong ElevenLabs model or voice")
     if not 32<=T['dur']<=56: E.append(f"{T['dur']:.1f} s long, want 32-56")
     if m['desce']<.55: E.append(f"only {m['desce']*100:.0f}% of the sentences come down at the end (Zack 85%)")
     if m['sobe']<.5: E.append(f"only {m['sobe']*100:.0f}% of the sentences start high (Zack 75%)")

@@ -1,11 +1,12 @@
-"""voz.py FILM [--takes N] [--so SEED] : the narration, in ONE continuous ElevenLabs v3 request (that is what makes the melody natural), N seeds, the best take wins.
+"""voz.py FILM [--takes N] [--so SEED] : the narration, in ONE continuous ElevenLabs v4 request (that is what makes the melody natural), N seeds, the best take wins.
 filmes/FILM/falas.json = [{"id","say","tts","tag","pausa"}]
   say = Roman Urdu caption words. *word* or *two words* = key word (gets the orange box). tts = the same words in Devanagari, same count; numbers joined with _ (230 <-> दो_सौ_तीस)
-  tag = optional v3 direction before the sentence: curious, surprised, impressed, serious, whispers, excited (at most 5 in a film). pausa = silence after the sentence in s (default .40; .55-.75 before the big reveal)
+  tag = optional direction before the sentence: curious, surprised, impressed, serious, whispers, excited (at most 5 in a film). pausa = silence after the sentence in s (default .40; .55-.75 before the big reveal)
 Writes filmes/FILM/som/{voz.wav,tempo.json} and motor/legenda.json. Needs ELEVEN_API_KEY. Prints the measured melody next to Zack D. Films' numbers (ZACK.md)."""
 import json,os,sys,re,base64,subprocess,urllib.request,urllib.error,numpy as np,soundfile as sf,parselmouth
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); F=sys.argv[1]; H=f'{R}/filmes/{F}'; os.makedirs(H+'/som',exist_ok=True); os.makedirs(H+'/_voz',exist_ok=True); opt=lambda k,d:type(d)(sys.argv[sys.argv.index(k)+1]) if k in sys.argv else d
-V='PGnJCOJM679NpBwi71JI'; L=json.load(open(H+'/falas.json')); sys.path.insert(0,R+'/tools'); import regras; SR=48000; TEMPO=1.07; FPS=30
+V='PGnJCOJM679NpBwi71JI'; L=json.load(open(H+'/falas.json')); sys.path.insert(0,R+'/tools'); import regras,quem; SR=48000; TEMPO=1.07; MODELO='eleven_v4'   # never eleven_v3: this voice is not trained for it and another person comes out (tools/quem.py)
+FPS=30
 E=regras.texto(L)
 if E: sys.exit('The script breaks the rules, no voice made:\n- '+'\n- '.join(E))
 def api(u,b=None):
@@ -15,10 +16,10 @@ def credito():
 T=' '.join((f"[{l['tag']}] " if l.get('tag') else '')+l['tts'].replace('_',' ') for l in L)
 def take(sd):
     f=f'{H}/_voz/{sd}'; 
-    if not(os.path.exists(f+'.json') and json.load(open(f+'.json'))['t']==T):
-        try: d=api(f'/v1/text-to-speech/{V}/with-timestamps?output_format=mp3_44100_128',dict(text=T,model_id='eleven_v3',voice_settings=dict(stability=.5),seed=sd))
+    if not(os.path.exists(f+'.json') and json.load(open(f+'.json')).get('m')==MODELO and json.load(open(f+'.json'))['t']==T):
+        try: d=api(f'/v1/text-to-speech/{V}/with-timestamps?output_format=mp3_44100_128',dict(text=T,model_id=MODELO,voice_settings=dict(stability=.5,similarity_boost=.8,use_speaker_boost=True),seed=sd))
         except urllib.error.HTTPError as e: sys.exit(f'ElevenLabs refused: {e.code} {e.read()[:300]!r}')
-        open(f+'.mp3','wb').write(base64.b64decode(d['audio_base64'])); json.dump(dict(t=T,a=d['alignment']),open(f+'.json','w'))
+        open(f+'.mp3','wb').write(base64.b64decode(d['audio_base64'])); json.dump(dict(t=T,m=MODELO,a=d['alignment']),open(f+'.json','w'))
     subprocess.run(['ffmpeg','-v','error','-y','-i',f+'.mp3','-ar',str(SR),'-ac','1',f+'.wav'],check=True); x,_=sf.read(f+'.wav'); a=json.load(open(f+'.json'))['a']; W=[]; on=True; w=''
     for c,s,e in zip(a['characters'],a['character_start_times_seconds'],a['character_end_times_seconds']):
         if c=='[': on=False
@@ -46,16 +47,28 @@ if 'ELEVEN_API_KEY' in os.environ:
     c,d=credito(); print(f'ElevenLabs credits left: {c}, {d:.0f} days to the reset')
 SD=[opt('--so',0)] if '--so' in sys.argv else [11,23,37,51,68][:opt('--takes',3)]; B=None
 for sd in SD:
-    x,S=take(sd); m=mede(x,S); n=nota(m); print(f"take {sd}: score {n:.2f} pitch {m['pitch']} starts high {m['sobe']*100:.0f}% comes down {m['desce']*100:.0f}% range {m['faixa']:.0f} st")
+    x,S=take(sd); m=mede(x,S); m['aarush']=quem.aarush(x,SR); n=nota(m)+4*(m['aarush']-.85)-(9 if m['aarush']<quem.LIM else 0); print(f"take {sd}: score {n:.2f} Aarush {m['aarush']:.2f} pitch {m['pitch']} starts high {m['sobe']*100:.0f}% comes down {m['desce']*100:.0f}% range {m['faixa']:.0f} st")
     if B is None or n>B[0]: B=(n,sd,x,S,m)
 n,sd,x,S,m=B; A=ativo(x)
 # tighten: silence inside a sentence at most .30 (.50 after ...), between sentences = pausa
 on=lambda a,b:(lambda z:(a+z[0]/100,a+(z[-1]+1)/100) if len(z) else (a,b))(np.flatnonzero(A[int(a*100):max(int(a*100)+1,int(b*100))]))
+# where one sentence really ends and the next begins: the middle of the longest silence near the time that ElevenLabs reports (its times can be off by .2 s)
+def corte(e,b):
+    i,j=int(max(0,e-.45)*100),int((b+.45)*100); m=(0,int((e+b)*50)); k=i
+    while k<min(j,len(A)):
+        if not A[k]:
+            z=k
+            while z<min(j,len(A)) and not A[z]: z+=1
+            m=max(m,(z-k,(z+k)//2)); k=z
+        else: k+=1
+    if m[0]<8: print(f'careful: almost no silence near {e:.2f} s')
+    return m[1]/100
+CT=[0.]+[corte(S[i][-1][2],S[i+1][0][1]) for i in range(len(S)-1)]+[len(x)/SR]
 Y=[];T0=0.;P=[];I=[]
 def poe(a,b): global T0; y=x[int(a*SR):int(b*SR)].copy(); k=min(240,len(y)//2); y[:k]*=np.linspace(0,1,k); y[-k:]*=np.linspace(1,0,k); Y.append(y); T0+=len(y)/SR
 def cala(s): global T0; k=int(s*SR); Y.append(np.zeros(k)); T0+=k/SR
 for i,(l,q) in enumerate(zip(L,S)):
-    nx=S[i+1][0][1] if i+1<len(S) else len(x)/SR; a,b=on(max(0,q[0][1]-.05),min(nx,q[-1][2]+.25)); a=max(0,a-.03); b=min(len(x)/SR,b+.07); sg=[];k=int(a*100); z=int(b*100); c0=a
+    a,b=on(CT[i],CT[i+1]); a=max(CT[i],a-.03); b=min(CT[i+1],b+.07); sg=[];k=int(a*100); z=int(b*100); c0=a
     while k<z:
         if not A[min(k,len(A)-1)]:
             j=k
@@ -71,7 +84,7 @@ for i,(l,q) in enumerate(zip(L,S)):
     if i+1<len(L): cala(l.get('pausa',.40)*TEMPO)
 y=np.concatenate(Y); sf.write(H+'/_voz/j.wav',y,SR); subprocess.run(['ffmpeg','-v','error','-y','-i',H+'/_voz/j.wav','-af',f'atempo={TEMPO},highpass=f=75,acompressor=threshold=-20dB:ratio=2.2:attack=8:release=120,alimiter=limit=.9',H+'/som/voz.wav'],check=True)
 ENT=.10; k=1/TEMPO; fr=[dict(id=l['id'],de=round(ENT+a*k,3),ate=round(ENT+b*k,3),w=[[w.replace('*',''),round(ENT+s*k,3)] for w,s,e in p]) for l,(a,b),p in zip(L,I,P)]; dur=float(np.ceil((ENT+T0*k+opt('--cauda',.55))*FPS)/FPS)
-json.dump(dict(dur=dur,entrada=ENT,take=sd,medida=m,frases=fr),open(H+'/som/tempo.json','w'),ensure_ascii=False,indent=0)
+v_,sv=sf.read(H+'/som/voz.wav'); m['aarush']=quem.aarush(v_,sv); print(f"finished voice: likeness to Aarush {m['aarush']:.2f}"); json.dump(dict(dur=dur,entrada=ENT,take=sd,medida=m,frases=fr),open(H+'/som/tempo.json','w'),ensure_ascii=False,indent=0)
 # captions: cards of at most 2 lines, a line at most 17 letters
 C=[]
 for l,p,f in zip(L,P,fr):
