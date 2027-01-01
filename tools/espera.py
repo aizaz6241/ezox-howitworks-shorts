@@ -1,4 +1,4 @@
-"""espera.py FILM : waits up to 9 minutes and downloads finished parts. DONE = all here; WAIT = call again; FAILED = run tools/envia.sh FILM <part numbers>"""
+"""espera.py FILM : waits up to 9 minutes and downloads finished parts. DONE = all here; WAIT (exit 3) = call again, NEVER start final.sh yet; FAILED = run tools/envia.sh FILM <part numbers>"""
 import sys,os,json,subprocess as sp,time,shutil
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); f=sys.argv[1]; D=f'{R}/filmes/{f}/_dl'; ID=open(D+'/id').read().strip(); REPO='aizaz6241/ezox-howitworks-shorts'; P=json.load(open(R+'/trabalho.json'))['partes']; t0=time.time(); tem=lambda p:os.path.exists(f'{D}/{p}.mp4')
 while True:
@@ -14,5 +14,5 @@ while True:
         falta=[p for p in P if not tem(p)]
         if not falta: print('DONE'); sys.exit(0)
         if d['status']=='completed': print('FAILED parts:',','.join(p.split('_')[0] for p in falta),{p:S.get(p) for p in falta}); sys.exit(1)
-    if time.time()-t0>520: print('WAIT',sum(map(tem,P)),'of',len(P),'parts here'); sys.exit(0)
+    if time.time()-t0>520: print('WAIT',sum(map(tem,P)),'of',len(P),'parts here'); sys.exit(3)
     time.sleep(15)

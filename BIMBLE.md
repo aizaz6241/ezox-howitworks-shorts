@@ -20,7 +20,7 @@ Write 6 candidates with their hook sentence and choose the best hook, not the be
 ZACK.md is the law. 9-12 sentences, 100-160 words. Write the hook ten times, keep one. `*stars*` = key words (orange box). Numbers in tts as words joined by _ . Read it aloud: is there any sentence after which a person could scroll away? Then rewrite it. `$PY tools/regras.py <slug>` must say RULES OK. (`source tools/env.sh` gives $PY.)
 
 ## 3. Voice
-`ELEVEN_API_KEY=... $PY tools/voz.py <slug>` : 3 takes (about 200 credits each), measured against Zack, best one kept; prints the second of every word and writes the captions. Must end with VOICE OK.
+`ELEVEN_API_KEY=... $PY tools/voz.py <slug>` : 1-3 takes (about 330 credits each; it decides by itself how many the month allows, three channels share the credits), measured against Zack, best one kept; prints the second of every word and writes the captions. Must end with VOICE OK.
 **It must be Aarush himself (Aizaz, 2027-01-01: "this is not the voice I gave you").** The voice PGnJCOJM679NpBwi71JI is a trained professional voice and is only real on the models in its `high_quality_base_model_ids`: eleven_v4 (.88-.90 likeness to the official sample), eleven_multilingual_v2 (.80). On eleven_v3 the same ID gives ANOTHER PERSON (.53). tools/quem.py measures this for every take and for the finished voice; below .80 there is no film. Never change the model without this test. More takes: `--takes 5`; the same take again: `--so SEED`. Refused (401/402/quota) = no film today, post nothing, tell Aizaz exactly that.
 Read the caption line by line once: no odd spelling.
 

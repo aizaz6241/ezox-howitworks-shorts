@@ -1,20 +1,22 @@
 [
  {
-  "date": null,
-  "status": "ready",
+  "date": "2027-01-01",
+  "status": "posted",
   "slug": "charger",
   "title": "Tumhare Charger Ke Andar Chhupa 4 mm",
   "field": "phone and city",
   "gancho": "you_in_danger",
   "secret": "the two coils never touch, only a magnet crosses the gap",
   "hook": "Charger lagate hi, tumhare aur 230 volt ke beech sirf chaar millimeter bachte hain.",
-  "seconds": 52.1,
+  "seconds": 53.7,
   "words": 156,
-  "take": 11,
+  "take": 23,
   "review": "REVIEW OK",
-  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/57781eadb27717b63420b20e46710c7444abe0e8/short.mp4",
-  "video_id": null,
-  "tiktok": null,
-  "instagram": null
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/96217893f5149f7500a39fd6e37d8bdcb8edcda8/short.mp4",
+  "video_id": "2EdUnJLI680",
+  "tiktok": "ok (Buffer sent)",
+  "instagram": "ok (Buffer sent, Reel)",
+  "voice": "eleven_v4, likeness to Aarush .89 (finished film .87)",
+  "youtube": "ok, public 2027-01-01 18:37 PKT, first try, no thumbnail parameter"
  }
 ]

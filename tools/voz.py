@@ -43,9 +43,11 @@ def mede(x,S):
         u=h[ok&(t>=q[0][1])&(t<=q[-1][2])]; n=len(u); r.append((st(np.median(u[:max(3,n//4)])),st(np.median(u[-max(3,n//5):])),st(np.percentile(u,95))-st(np.percentile(u,5))) if n>12 else (0,0,0))
     r=np.array(r); return dict(pitch=[int(np.percentile(h[ok],k)) for k in (10,50,90)],sobe=float(np.mean(r[:,0]>1)),desce=float(np.mean(r[:,1]<-1.5)),faixa=float(np.mean(r[:,2])),frases=r.round(1).tolist())
 nota=lambda m:m['sobe']*1.2+m['desce']*1.5+min(1,m['faixa']/18)-abs(m['pitch'][1]-147)/150
+NT=3
 if 'ELEVEN_API_KEY' in os.environ:
-    c,d=credito(); print(f'ElevenLabs credits left: {c}, {d:.0f} days to the reset')
-SD=[opt('--so',0)] if '--so' in sys.argv else [11,23,37,51,68][:opt('--takes',3)]; B=None
+    c,d=credito(); NT=3 if c/max(d,1)>2200 else 2 if c/max(d,1)>1250 else 1   # a take costs about 330 credits; the other two channels need about 800 a day
+    print(f'ElevenLabs credits left: {c}, {d:.0f} days to the reset')
+SD=[opt('--so',0)] if '--so' in sys.argv else [11,23,37,51,68][:opt('--takes',NT)]; B=None
 for sd in SD:
     x,S=take(sd); m=mede(x,S); m['aarush']=quem.aarush(x,SR); n=nota(m)+4*(m['aarush']-.85)-(9 if m['aarush']<quem.LIM else 0); print(f"take {sd}: score {n:.2f} Aarush {m['aarush']:.2f} pitch {m['pitch']} starts high {m['sobe']*100:.0f}% comes down {m['desce']*100:.0f}% range {m['faixa']:.0f} st")
     if B is None or n>B[0]: B=(n,sd,x,S,m)
