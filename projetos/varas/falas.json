@@ -1,0 +1,21 @@
+[
+ {"id": "A", "say": "This man steals four fishing rods from his boss, because he has to save a space station.", "pausa": 0.3},
+ {"id": "B", "say": "It lost its sun shield, and now the sun cooks it like a chicken."},
+ {"id": "C", "say": "If nobody fixes it in ten days, they all lose their jobs."},
+ {"id": "D", "say": "The boss wants a robot, but the only hatch is as small as a plate."},
+ {"id": "E", "say": "So the man sits down and sews a huge orange blanket.", "pausa": 0.3},
+ {"id": "F", "say": "Are you making a dress?!", "who": "boss", "pausa": 0.38},
+ {"id": "G", "say": "He won't say, and the boss looks for his rods everywhere."},
+ {"id": "H", "say": "Then he folds it all into a thin box, and it flies up with three astronauts."},
+ {"id": "I", "say": "Inside the station, it's a hundred and thirty degrees."},
+ {"id": "J", "say": "Even their chocolate is soup.", "pausa": 0.38},
+ {"id": "K", "say": "So they push the rods out through the hatch, one piece at a time.", "pausa": 0.34},
+ {"id": "L", "say": "Nothing happens, and the boss watches the thermometer climb."},
+ {"id": "M", "say": "You're fired!", "who": "boss", "pausa": 0.46},
+ {"id": "N", "say": "But then the rods swing open, and a giant umbrella stands in space.", "pausa": 0.42},
+ {"id": "O", "say": "The heat falls, and soon they all sleep like babies."},
+ {"id": "P", "say": "Space has no hot air, so the heat comes straight from the sun, and a thin cloth can stop it."},
+ {"id": "Q", "say": "The boss cries, and gives the man his job back.", "pausa": 0.34},
+ {"id": "R", "say": "Then he looks again, and counts four very familiar rods.", "pausa": 0.42},
+ {"id": "S", "say": "Now, every Sunday, the boss goes fishing with an umbrella."}
+]
