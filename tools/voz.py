@@ -11,14 +11,29 @@ for l in L: assert len(l.get('tts',l['say']).split())==len(l['say'].split()),('t
 if NV:
     P=RG.texto(H)
     if P: sys.exit('The script breaks the rules, no voice was made:\n- '+'\n- '.join(P))
+# Aizaz, 2027-01-01: the narrator must sound exactly like Aarush on ElevenLabs, as on Bimble. Engine eleven_v4 is clearly closer to his official sample than multilingual_v2
+# (Hindi .87 against .79, English .71 against .60) and NEVER eleven_v3 (.53, another person). v4 ignores `speed` and talks at about 186 words a minute, so the take is quickened
+# afterwards without changing the pitch: RITMO 1.16 = the same 205-245 words a minute as before. Counts from 2 Jan 2027. If v4 is ever refused (not 401/402), the old engine speaks.
+import datetime; V4=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5))).date()>=datetime.date(2027,1,2) or os.environ.get('V4')=='1'; RITMO=1.16
+def acelera(d,k):
+    open(D+'/r.mp3','wb').write(base64.b64decode(d['audio_base64'])); subprocess.run(['ffmpeg','-v','error','-y','-i',D+'/r.mp3','-af',f'atempo={k:.4f}','-b:a','192k',D+'/r2.mp3'],check=True); a=d['alignment']
+    for q in ('character_start_times_seconds','character_end_times_seconds'): a[q]=[t/k for t in a[q]]
+    return dict(audio_base64=base64.b64encode(open(D+'/r2.mp3','rb').read()).decode(),alignment=a)
 def eleven(i,l,seed=None):
+    global V4
     w=l.get('who') or 'narr'; c=NV and w=='narr'; b=dict(text=l.get('tts',l['say']),model_id='eleven_multilingual_v2',voice_settings=dict(stability=.55 if c else .42,similarity_boost=.8,style=.15 if c else .3,speed=l.get('vel',(RG.VEL if NV else 1.12) if w=='narr' else (1. if NV else 1.05)),use_speaker_boost=True))
     if seed: b['seed']=seed
     if w=='narr':
         P=[x for x in L[:i] if not x.get('who')][-1:]; N=[x for x in L[i+1:] if not x.get('who')][:1]
         if P: b['previous_text']=P[0].get('tts',P[0]['say'])
         if N and not NV: b['next_text']=N[0].get('tts',N[0]['say'])
-    r=urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{CAST.get(w,w)}/with-timestamps?output_format=mp3_44100_128",data=json.dumps(b).encode(),headers={'xi-api-key':os.environ['ELEVEN_API_KEY'],'Content-Type':'application/json'}); return json.load(urllib.request.urlopen(r,timeout=120))
+    pede=lambda c:json.load(urllib.request.urlopen(urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{CAST.get(w,w)}/with-timestamps?output_format=mp3_44100_128",data=json.dumps(c).encode(),headers={'xi-api-key':os.environ['ELEVEN_API_KEY'],'Content-Type':'application/json'}),timeout=120))
+    if w=='narr' and V4:
+        try: return acelera(pede({**b,'model_id':'eleven_v4','voice_settings':dict(stability=.5,similarity_boost=.8,use_speaker_boost=True)}),RITMO*b['voice_settings']['speed']/RG.VEL)
+        except urllib.error.HTTPError as e:
+            if e.code in (401,402): raise
+            print('eleven_v4 refused:',e.code,e.read()[:160],'-> the old engine speaks'); V4=False
+    return pede(b)
 def queda(d):
     """how far the last word ends below the rest of the sentence, in semitones (negative = it comes down)"""
     import numpy as np,parselmouth
