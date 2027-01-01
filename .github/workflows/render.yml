@@ -1,0 +1,32 @@
+name: bimble
+on: { push: { branches: [bimble], paths: ['trabalho.json'] } }
+permissions: { contents: read }
+concurrency: { group: render-bimble, cancel-in-progress: true }
+jobs:
+  plano:
+    runs-on: ubuntu-latest
+    outputs: { m: "${{ steps.p.outputs.m }}", filme: "${{ steps.p.outputs.filme }}", n: "${{ steps.p.outputs.n }}", e: "${{ steps.p.outputs.e }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 -c "import json;t=json.load(open('trabalho.json'));print('m='+json.dumps(t['partes']));print('filme='+t['filme']);print('n=%d'%t['n']);print('e=%s'%t['escala'])" >> $GITHUB_OUTPUT
+  quadros:
+    needs: plano
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { parte: "${{ fromJSON(needs.plano.outputs.m) }}" } }
+    env: { FILME: "${{ needs.plano.outputs.filme }}", N: "${{ needs.plano.outputs.n }}", E: "${{ needs.plano.outputs.e }}", PARTE: "${{ matrix.parte }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: chromium-pw-1.66.0 }
+      - run: |
+          set -e
+          sudo apt-get update -qq; sudo apt-get install -y -qq mesa-vulkan-drivers libvulkan1 ffmpeg >/dev/null
+          cd motor; npm i --silent --no-audit --no-fund; npx playwright-core install chromium >/dev/null; sudo npx playwright-core install-deps chromium >/dev/null 2>&1 || true
+          cd ..; bash tools/usa.sh "$FILME"; IFS=_ read -r I A B <<< "$PARTE"; mkdir -p _p
+          DE=$(python3 -c "print('%.6f'%($A/30))"); ATE=$(python3 -c "print('%.6f'%($B/30))")
+          for v in 1 2; do node motor/render.mjs --de $DE --ate $ATE --fps 30 --n $N --escala $E --abas 1 --crf 12 --url legenda=0 --saida "$GITHUB_WORKSPACE/_p/$PARTE.mp4" && break; done
+          test "$(ffprobe -v error -count_frames -show_entries stream=nb_read_frames -of csv=p=0 _p/$PARTE.mp4)" = "$((B-A))"
+      - uses: actions/upload-artifact@v4
+        with: { name: "p_${{ matrix.parte }}", path: _p, retention-days: 2, compression-level: 0 }

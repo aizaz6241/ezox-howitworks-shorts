@@ -1,0 +1,13 @@
+_voz/
+_final/
+_k/
+_dl/
+node_modules/
+motor/saida/
+motor/cenas/atual.js
+motor/legenda.json
+__pycache__/
+*.pyc
+motor/tempo.json
+*.wav
+.ek

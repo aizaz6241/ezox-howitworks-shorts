@@ -1,0 +1,12 @@
+{
+ "nome": "Bimble",
+ "logo": "marca/logo.svg",
+ "cor1": "#ff3d17",
+ "cor2": "#ffb21a",
+ "cor_destaque": "#ff8a2a",
+ "cor_legenda": "#ffffff",
+ "cor_ditas": "#cbc9c7",
+ "fonte": "Inter, Arial",
+ "arquivo_fonte": "marca/Inter-Bold.otf",
+ "rodape": ""
+}

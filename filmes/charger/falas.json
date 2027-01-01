@@ -1,0 +1,13 @@
+[
+{"id":"A","say":"Charger lagate hi, tumhare aur 230 volt ke beech... sirf *chaar millimeter* bachte hain.","tts":"चार्जर लगाते ही, तुम्हारे और दो_सौ_तीस वोल्ट के बीच... सिर्फ़ चार मिलीमीटर बचते हैं।","pausa":0.5},
+{"id":"B","say":"Kyunki deewar se aate hain 230 volt, aur phone ko chahiye *sirf 5.*","tts":"क्योंकि दीवार से आते हैं दो_सौ_तीस वोल्ट, और फ़ोन को चाहिए सिर्फ़ पाँच।"},
+{"id":"C","say":"Itni bijli seedhi andar jaaye, to phone usi pal *jal jaayega.*","tts":"इतनी बिजली सीधी अंदर जाए, तो फ़ोन उसी पल जल जाएगा।","pausa":0.5},
+{"id":"D","tag":"curious","say":"Isliye charger ke andar ek chhoti si chip is bijli ko kaatne lagti hai, ek second mein *70,000* baar.","tts":"इसलिए चार्जर के अंदर एक छोटी सी चिप इस बिजली को काटने लगती है, एक सेकंड में सत्तर_हज़ार बार।"},
+{"id":"E","say":"Phir ye tukde taambe ki is coil mein ghoomte hain, aur yahin ruk jaate hain.","tts":"फिर ये टुकड़े तांबे की इस कॉइल में घूमते हैं, और यहीं रुक जाते हैं।"},
+{"id":"F","tag":"surprised","say":"Kyunki agli coil is se judi hui *hai hi nahi!*","tts":"क्योंकि अगली कॉइल इस से जुड़ी हुई है ही नहीं!","pausa":0.5},
+{"id":"G","say":"Lekin har tukda ek *chumbak* jagata hai, aur wo chumbak khaali jagah paar karke doosri coil mein nayi bijli bana deta hai.","tts":"लेकिन हर टुकड़ा एक चुंबक जगाता है, और वो चुंबक ख़ाली जगह पार करके दूसरी कॉइल में नई बिजली बना देता है।"},
+{"id":"H","say":"Is coil ke chakkar *15 guna* kam hain, isliye 230 volt gir kar reh jaate hain *sirf 5.*","tts":"इस कॉइल के चक्कर पंद्रह गुना कम हैं, इसलिए दो_सौ_तीस वोल्ट गिर कर रह जाते हैं सिर्फ़ पाँच।","pausa":0.45},
+{"id":"I","tag":"impressed","say":"Yani jo bijli tumhare phone mein jaati hai, us ne deewar ko kabhi *chhua hi nahi.*","tts":"यानी जो बिजली तुम्हारे फ़ोन में जाती है, उस ने दीवार को कभी छुआ ही नहीं।","pausa":0.65},
+{"id":"J","tag":"serious","say":"Lekin jab *400* nakli charger test kiye gaye... to sirf *teen* paas hue.","tts":"लेकिन जब चार_सौ नक़ली चार्जर टेस्ट किए गए... तो सिर्फ़ तीन पास हुए।","pausa":0.6},
+{"id":"K","tag":"whispers","say":"Ab zara *apna charger* dekho.","tts":"अब ज़रा अपना चार्जर देखो।"}
+]
