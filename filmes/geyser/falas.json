@@ -1,0 +1,13 @@
+[
+{"id":"A","say":"Tumhare geyser aur ek bomb mein... sirf *ek spring* ka farq hai.","tts":"तुम्हारे गीज़र और एक बम में... सिर्फ़ एक स्प्रिंग का फ़र्क़ है।","pausa":0.5},
+{"id":"B","say":"Kyunki garam paani phailta hai, aur geyser ki tanki har taraf se *band* hai.","tts":"क्योंकि गरम पानी फैलता है, और गीज़र की टंकी हर तरफ़ से बंद है।"},
+{"id":"C","tag":"serious","say":"Aur jab ek test mein aisi tanki phati, to chhat cheer kar *150 metre* upar gayi.","tts":"और जब एक टेस्ट में ऐसी टंकी फटी, तो छत चीर कर डेढ़_सौ मीटर ऊपर गई।","pausa":0.5},
+{"id":"D","tag":"curious","say":"Isliye andar ek *pehredaar* baitha hai, jo kareeb 75 degree par heater band kar deta hai.","tts":"इसलिए अंदर एक पहरेदार बैठा है, जो क़रीब पचहत्तर डिग्री पर हीटर बंद कर देता है।"},
+{"id":"E","say":"Lekin wo kharab ho jaaye, to paani 100 degree paar kar jaata hai, aur *ubalta bhi nahi!*","tts":"लेकिन वो ख़राब हो जाए, तो पानी सौ डिग्री पार कर जाता है, और उबलता भी नहीं!"},
+{"id":"F","say":"Kyunki bhaap ko jagah nahi milti, aur nakhun jitni deewar par *8 kilo* ka zor aa jaata hai.","tts":"क्योंकि भाप को जगह नहीं मिलती, और नाख़ून जितनी दीवार पर आठ किलो का ज़ोर आ जाता है।"},
+{"id":"G","say":"Ab ek daraar aayi, to ye paani usi pal bhaap ban kar *1,600 guna* phail jaayega.","tts":"अब एक दरार आई, तो ये पानी उसी पल भाप बन कर सोलह_सौ गुना फैल जाएगा।","pausa":0.6},
+{"id":"H","tag":"surprised","say":"Magar tabhi, neeche lagi wo *chhoti si spring* dab jaati hai.","tts":"मगर तभी, नीचे लगी वो छोटी सी स्प्रिंग दब जाती है।"},
+{"id":"I","say":"Aur sara khatra is nali se *bahar* nikal jaata hai.","tts":"और सारा ख़तरा इस नली से बाहर निकल जाता है।","pausa":0.5},
+{"id":"J","tag":"impressed","say":"Yani garam hote geyser se jo boond tapakti hai, wo kharabi nahi... wo tumhari *jaan bacha rahi hai.*","tts":"यानी गरम होते गीज़र से जो बूँद टपकती है, वो ख़राबी नहीं... वो तुम्हारी जान बचा रही है।","pausa":0.65},
+{"id":"K","tag":"whispers","say":"Lekin log use leak samajh kar... *band kar dete hain.*","tts":"लेकिन लोग उसे लीक समझ कर... बंद कर देते हैं।"}
+]
