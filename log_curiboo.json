@@ -622,5 +622,27 @@
   "run": "automatic, started 2026-12-31 18:49 PKT",
   "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/db20987b3908a8de7734738544e6ca1d39adb0b8/short.mp4",
   "field": "jail"
+ },
+ {
+  "date": "2027-01-01",
+  "slug": "varas",
+  "story": "Invented story: a space station loses its sun shield and the sun cooks it like a chicken. A quiet engineer steals four fishing rods from his sleeping boss and sews a huge orange blanket ('Are you making a dress?!'), while the boss looks for his rods everywhere. Ten days, or they all lose their jobs; the boss wants a robot, but the only hatch is as small as a plate. Three astronauts fly up with a long thin box, inside it is 130 degrees and even their chocolate is soup. They push the rods out, nothing happens, 'You're fired!', and then the rods swing open and a giant umbrella stands in space. The boss gives him his job back, looks again with a magnifier, counts four very familiar rods, and now he goes fishing with an umbrella. Real: Skylab, May 1973, lost its sun shield (130 F inside) and was cooled by a cloth on four telescoping poles pushed through a small hatch; the first model was built with four real fishing rods",
+  "style": "historias",
+  "title": "Why Did He Send Fishing Rods to Space?",
+  "video_id": "6d9yHCITQRg",
+  "youtube": "ok (public, uploaded 2027-01-01 21:29 PKT on the first try)",
+  "tiktok": "ok (Buffer sent)",
+  "instagram": "ok (Buffer sent)",
+  "duration": 67.7,
+  "bucket": "hidden_reason",
+  "shape": "on_purpose",
+  "ending": "clean",
+  "rules": "2026-12-29",
+  "hook": "This man steals four fishing rods from his boss, because he has to save a space station.",
+  "experiment": "first film in the field space; third with the story engine; the doubter pays twice (fires the man one second too early, loses his rods); last picture swaps the two objects (rods became an umbrella, so the umbrella becomes a rod); the umbrella stays hidden until second 44; reason 9 % of the words, one sentence, starts at 77 %; 22 scenes in 5 places; demand 3 of 12 rivals over 20,000 (a fourth 19,575), best 5,967,273",
+  "review": "REVIEW OK (listening test by hand: every word heard)",
+  "run": "automatic, started 2027-01-01 18:49 PKT",
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/b5fce177a880da3d0e9844127c4a2ba2fc2609f2/short.mp4",
+  "field": "space"
  }
 ]

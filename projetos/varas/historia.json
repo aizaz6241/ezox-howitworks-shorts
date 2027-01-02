@@ -1,0 +1,43 @@
+{
+ "field": "space",
+ "shape": "on_purpose",
+ "strange_act": "A man steals four fishing rods from his own boss to save a space station, and sews an orange blanket",
+ "big_question": "How can fishing rods and a blanket save a space station?",
+ "doubter": "The boss laughs at the sewing, looks for his rods everywhere, fires the man one second too early, and ends up without rods",
+ "stake_kind": "job",
+ "stake": "Ten days to fix the station, or they all lose their jobs",
+ "object": "The boss's four fishing rods, missing from the wall",
+ "new_thing_learned": "Space has no air that carries heat: it comes straight from the sun as light, so a thin cloth that makes shade is enough",
+ "hooks": [
+  "This man steals four fishing rods from his boss, because he has to save a space station.",
+  "This man sews a giant orange blanket for a space station, and his boss thinks it's a dress.",
+  "He packs fishing rods for a flight to space, and there isn't a single fish up there.",
+  "A space station is burning up, so this man starts to sew.",
+  "He robs his own boss at night, and all he takes is four fishing rods.",
+  "Everybody at the space center builds a robot, except the man with the needle and thread.",
+  "The boss has ten days to save his space station, and somebody stole his fishing rods.",
+  "This man sends his boss's fishing rods into space, and he won't say why.",
+  "He hides four stolen fishing rods under his bed, right next to a space suit.",
+  "This space station costs two billion dollars, and he wants to fix it with a blanket."
+ ],
+ "questions": {
+  "A": "How can fishing rods save a space station?",
+  "B": "Can they still save it?",
+  "C": "Who will fix it in time?",
+  "D": "What fits through such a small hole?",
+  "E": "What is the blanket for?",
+  "F": "What is he really making?",
+  "G": "Will the boss catch him?",
+  "H": "What will the astronauts do with it?",
+  "I": "Can they survive in there?",
+  "J": "How much hotter will it get?",
+  "K": "What happens outside now?",
+  "L": "Was he wrong?",
+  "M": "Is it all over?",
+  "N": "Will an umbrella be enough?",
+  "O": "Why does that work?",
+  "P": "What does the boss say now?",
+  "Q": "Does he know about the rods?"
+ },
+ "lines": {"doubt": "F", "stake": "C", "plant": "G", "proof": "N", "reason": ["P"], "payoff": "R"}
+}
