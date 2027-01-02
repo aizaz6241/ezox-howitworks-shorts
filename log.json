@@ -644,5 +644,27 @@
   "run": "automatic, started 2027-01-01 18:49 PKT",
   "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/b5fce177a880da3d0e9844127c4a2ba2fc2609f2/short.mp4",
   "field": "space"
+ },
+ {
+  "date": "2027-01-02",
+  "slug": "macieira",
+  "story": "Invented story: a man gets white paint for the house and paints two hundred apple trees with it ('That's not my house!'). Last winter ruined half the trees, and if it happens again his mother-in-law throws him out, suitcase included. He only looks at the sun and paints faster; one tree stays brown, her favorite, with a red bow. Winter: one bang at midnight, four the next night, then twenty, so somebody must be shooting. She hunts him with a soup pot on her head and a frying pan, and at midnight her own tree bursts right behind her ('I've been shot!'). In the morning all dark trees of the neighbor are cracked and the white ones are perfect. Now she wants to be painted too. Last picture = first picture: she buys him new paint every fall, and he paints the trees again. Real: the low winter sun warms dark bark, the frosty night splits it, sometimes with a bang like a gunshot, and white paint throws the sunlight back",
+  "style": "historias",
+  "title": "Why Did He Paint the Trees Instead?",
+  "video_id": "7L9nJh7Fi38",
+  "youtube": "ok (public, uploaded 2027-01-02 21:32 PKT on the first try)",
+  "tiktok": "ok (Buffer sent)",
+  "instagram": "ok (Buffer sent)",
+  "duration": 64.9,
+  "bucket": "hidden_reason",
+  "shape": "on_purpose",
+  "ending": "loop",
+  "rules": "2026-12-29",
+  "hook": "This man gets white paint for the house, and he paints two hundred apple trees instead.",
+  "experiment": "fourth film with the story engine; a second mystery (who is shooting every night?) grows 1, 4, 20 and hides the reason until 76 % of the words; the doubter protects the one tree that proves her wrong; first woman as doubter with her own voice; the loop line 'the house is still brown, because...' runs into line 1; reason 13 % of the words in two sentences, compared with tight pants; 20 scenes in only 3 places; demand 12 of 12 rivals over 50,000, best 5,405,600",
+  "review": "REVIEW OK (listening test: every word heard)",
+  "run": "automatic, started 2027-01-02 18:49 PKT",
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/323e33a0562c8e5cb9c5181f6856b9f1ba467bc5/short.mp4",
+  "field": "everyday"
  }
 ]
