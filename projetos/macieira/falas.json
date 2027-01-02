@@ -1,0 +1,20 @@
+[
+ {"id": "A", "say": "This man gets white paint for the house, and he paints two hundred apple trees instead.", "pausa": 0.3},
+ {"id": "B", "say": "That's not my house!", "who": "sogra", "pausa": 0.36},
+ {"id": "C", "say": "Last winter ruined half the trees, and if it happens again, his mother-in-law throws him out."},
+ {"id": "D", "say": "He won't say why, he just looks at the sun and paints faster."},
+ {"id": "E", "say": "Only one tree stays brown, her favorite, and nobody may touch it."},
+ {"id": "F", "say": "Then winter comes, with sunny days and freezing nights.", "pausa": 0.34},
+ {"id": "G", "say": "At midnight, there's a loud bang, and she falls out of bed.", "pausa": 0.34},
+ {"id": "H", "say": "The next night, it bangs four times at the neighbor's farm."},
+ {"id": "I", "say": "The night after, it's twenty, so somebody must be shooting."},
+ {"id": "J", "say": "So she puts a pot on her head, and hides behind her tree with a frying pan.", "pausa": 0.4},
+ {"id": "K", "say": "At midnight, it goes bang, right behind her.", "pausa": 0.3},
+ {"id": "L", "say": "I've been shot!", "who": "sogra", "pausa": 0.42},
+ {"id": "M", "say": "He runs out with a lamp, and finds only her tree, split wide open.", "pausa": 0.36},
+ {"id": "N", "say": "By morning, the neighbor's trees are all cracked, but the white ones are perfect.", "pausa": 0.3},
+ {"id": "O", "say": "The winter sun warms dark bark, then the cold night hits it, and it rips like tight pants.", "pausa": 0.34},
+ {"id": "P", "say": "White paint throws the sun back, so nothing rips."},
+ {"id": "Q", "say": "So now she wants to be painted too.", "pausa": 0.38},
+ {"id": "R", "say": "Every fall, she buys him new paint, and the house is still brown, because..."}
+]

@@ -1,0 +1,42 @@
+{
+ "field": "everyday",
+ "shape": "on_purpose",
+ "strange_act": "A man gets a bucket of white paint for the house and paints two hundred apple trees with it",
+ "big_question": "Why does he paint the trees, and who is shooting every night?",
+ "doubter": "His mother-in-law shouts, protects her favorite tree from his brush, hunts a shooter with a frying pan, and it is her own tree that bursts",
+ "stake_kind": "home",
+ "stake": "If the winter ruins the trees again, his mother-in-law throws him out",
+ "object": "Her favorite tree, the only brown one, that nobody may paint",
+ "new_thing_learned": "Trees get sunburn in winter: the sun warms the dark bark, the frosty night rips it open with a bang, and white paint throws the sun back",
+ "hooks": [
+  "This man gets white paint for the house, and he paints two hundred apple trees instead.",
+  "He was told to paint the house, so he painted every tree around it.",
+  "This man paints two hundred trees white, one week before the snow comes.",
+  "He spends all the paint for the house on trees, and his mother-in-law watches.",
+  "Every fall, this man paints his trees like a fence, and nobody knows why.",
+  "This farmer gives two hundred trees white socks, and he won't say why.",
+  "His mother-in-law wants a white house, and she gets a white forest.",
+  "He paints the trees white and leaves only one brown, and that one explodes.",
+  "This man has one bucket of paint, a brown house, and he walks right past it.",
+  "Every night something goes bang in the orchard, but never near the white trees."
+ ],
+ "questions": {
+  "A": "Why would he paint trees?",
+  "B": "What will she do to him?",
+  "C": "How can paint save the trees?",
+  "D": "What does the sun have to do with it?",
+  "E": "What will happen to the brown one?",
+  "F": "Will the paint help?",
+  "G": "What was that bang?",
+  "H": "Who is doing that over there?",
+  "I": "Who is shooting, and at what?",
+  "J": "Will she catch him?",
+  "K": "Is she hurt?",
+  "L": "Was she really hit?",
+  "M": "What broke the tree?",
+  "N": "Why only the brown ones?",
+  "O": "And what does the paint do?",
+  "P": "What does she say now?"
+ },
+ "lines": {"doubt": "B", "stake": "C", "plant": "E", "proof": "N", "reason": ["O", "P"], "payoff": "M"}
+}

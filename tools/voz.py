@@ -3,7 +3,7 @@ falas.json = [{"id","say", "tts" (optional spelling for the voice, SAME number o
 New films (rules of 2026-12-25, tools/regras.py): the text is checked first; calmer voice at a natural speed; a line whose last word does not come down is spoken again (up to 3 takes, only while the month's ElevenLabs credits allow it) and the best take is kept.
 --kokoro : free voice when ElevenLabs refuses (401/402)."""
 import json,os,sys,re,urllib.request,urllib.error,base64,subprocess,soundfile as sf
-CAST=dict(narr='PGnJCOJM679NpBwi71JI',boss='pqHfZKP75CvOlQylNhV4',miner='TX3LPaxmHKxFdv7VOQHJ',kid='FGY2WhTYpPnrIDTdsKH5')   # narr = Aarush, chosen by Aizaz
+CAST=dict(narr='PGnJCOJM679NpBwi71JI',boss='pqHfZKP75CvOlQylNhV4',miner='TX3LPaxmHKxFdv7VOQHJ',kid='FGY2WhTYpPnrIDTdsKH5',sogra='XrExE9yKIg1WjnnlVkGX')   # narr = Aarush, chosen by Aizaz
 A=[a for a in sys.argv[1:] if not a.startswith('--')]; H=os.path.abspath(A[0]); so=A[1:]; livre='--kokoro' in sys.argv; L=json.load(open(H+'/falas.json')); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import regras as RG; NV=RG.novo(H); D=H+'/_voz'; os.makedirs(D,exist_ok=True)
 for l in L: assert len(l.get('tts',l['say']).split())==len(l['say'].split()),('tts and say need the same number of words',l['id'])
 if NV:
