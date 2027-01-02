@@ -18,5 +18,25 @@
   "instagram": "ok (Buffer sent, Reel)",
   "voice": "eleven_v4, likeness to Aarush .89 (finished film .87)",
   "youtube": "ok, public 2027-01-01 18:37 PKT, first try, no thumbnail parameter"
+ },
+ {
+  "date": "2027-01-02",
+  "status": "ready",
+  "todo": "ONLY YouTube is missing. Upload this film to YouTube only. TikTok and Instagram ALREADY have it: do NOT post it there again.",
+  "slug": "geyser",
+  "title": "Geyser Ki Ye Boond Kabhi Mat Rokna",
+  "field": "things at home",
+  "gancho": "one_part_from_disaster",
+  "secret": "the drop that falls from a geyser is the safety spring at work",
+  "hook": "Tumhare geyser aur ek bomb mein... sirf ek spring ka farq hai.",
+  "seconds": 52.3,
+  "words": 158,
+  "take": 23,
+  "review": "REVIEW OK",
+  "media": "https://raw.githubusercontent.com/aizaz6241/ezox-howitworks-shorts/022914666414505ce0d95dbb23eb1d857e28bae9/short.mp4",
+  "tiktok": "ok (Buffer sent 10:35 PKT)",
+  "instagram": "ok (Buffer sent 10:36 PKT, Reel)",
+  "voice": "eleven_v4, likeness to Aarush .91 (finished film .91)",
+  "youtube": "NOT online: upload call refused twice with 429 Too Many Requests (10:35 and 10:41 PKT); uploads list checked at 10:44, film is not there"
  }
 ]
