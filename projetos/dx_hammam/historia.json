@@ -1,0 +1,54 @@
+{
+ "field": "jail",
+ "shape": "on_purpose",
+ "strange_act": "Jailer khatarnak qaidiyon ko roz khud garam paani se nehlata hai aur raat ko samundar kinare tauliya rakhta hai",
+ "big_question": "Jailer itna pyaar kyun karta hai, aur samundar par tauliya kis ke liye hai?",
+ "doubter": "Naya sahab sar pakar leta hai, jail ko hotel kehta hai, hansta hai, hathkari nikaalta hai, aakhir mein khud nahane ki line mein sab se aage hai",
+ "stake_kind": "freedom",
+ "stake": "Ek bhi qaidi bhaaga to jailer khud jail mein baithega",
+ "object": "Tauliya jo jailer har raat samundar kinare rakhta hai",
+ "new_thing_learned": "Jism ko thand ki aadat na ho to thande paani mein girte hi saans ukhar jaati hai, aur ye aadat thande paani mein baar baar jaane se hi banti hai",
+ "hooks": [
+  "Ye jailer khatarnak qaidiyon ko roz garam paani se nehlata hai, bachchon ki tarah.",
+  "Ye jailer har raat samundar ke kinare ek garam tauliya rakh kar so jaata hai.",
+  "Is jail mein thanda paani maangna sab se bara jurm hai.",
+  "Qaidi bhaag gaya, aur ye jailer bistar mein chai pi raha hai.",
+  "Is jail mein roz subah chor aur daaku jhaag wale tub mein baithte hain.",
+  "Jail toot gayi, siren baj raha hai, aur jailer sirf ghari dekh raha hai.",
+  "Sab se sakht jail ka jailer apne qaidiyon ki peeth khud malta hai.",
+  "Ye chor samundar ke raaste jail se bhaaga, aur paanch minute baad khud wapas aa gaya.",
+  "Is jail ki deewar chhoti hai, lekin paani bohot garam hai.",
+  "Ye jailer chor ko pakarne nahi jaata, bas ek tauliya rakh deta hai."
+ ],
+ "questions": {
+  "A": "Jailer daakuon ko kyun nehla raha hai?",
+  "B": "Ab jailer ka kya hoga?",
+  "C": "Sach mein, itna aaraam kyun?",
+  "D": "Kya koi bhaagega?",
+  "E": "Wo darta kyun nahi?",
+  "F": "Thanda paani kyun nahi rakha?",
+  "G": "Tauliya kis ke liye hai?",
+  "H": "Jailer pagal hai ya chalaak?",
+  "I": "Kya wo bach kar nikal jayega?",
+  "K": "Wo uthta kyun nahi?",
+  "L": "Ab jailer jail jayega?",
+  "M": "Usay itna yaqeen kyun hai?",
+  "N": "Kya paanch minute mein koi aayega?",
+  "O": "Darwaze par kaun hai?",
+  "P": "Wo khud wapas kyun aaya?",
+  "Q": "Samundar mein kya hua?",
+  "R": "Aur garam paani ka is se kya taalluq?",
+  "S": "Ab sahab kya karega?"
+ },
+ "lines": {
+  "doubt": "C",
+  "stake": "D",
+  "plant": "G",
+  "proof": "P",
+  "reason": [
+   "R",
+   "S"
+  ],
+  "payoff": "U"
+ }
+}

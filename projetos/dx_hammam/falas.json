@@ -1,0 +1,123 @@
+[
+ {
+  "id": "A",
+  "say": "Ye jailer khatarnak qaidiyon ko roz garam paani se nehlata hai, bachchon ki tarah.",
+  "tts": "ये जेलर ख़तरनाक क़ैदियों को रोज़ गरम पानी से नहलाता है, बच्चों की तरह।",
+  "pausa": 0.3
+ },
+ {
+  "id": "B",
+  "say": "Naya sahab ye dekh kar apna sar pakar leta hai.",
+  "tts": "नया साहब ये देख कर अपना सर पकड़ लेता है।",
+  "pausa": 0.16
+ },
+ {
+  "id": "C",
+  "say": "Ye jail hai ya hotel?",
+  "tts": "ये जेल है या होटल?",
+  "who": "boss",
+  "pausa": 0.34
+ },
+ {
+  "id": "D",
+  "say": "Ek bhi qaidi bhaaga, to jailer khud jail mein baithega.",
+  "tts": "एक भी क़ैदी भागा, तो जेलर ख़ुद जेल में बैठेगा।",
+  "pausa": 0.3
+ },
+ {
+  "id": "E",
+  "say": "Jailer muskura kar aur garam paani daal deta hai.",
+  "tts": "जेलर मुस्कुरा कर और गरम पानी डाल देता है।"
+ },
+ {
+  "id": "F",
+  "say": "Poori jail mein thande paani ka nal hi nahi hai.",
+  "tts": "पूरी जेल में ठंडे पानी का नल ही नहीं है।",
+  "pausa": 0.28
+ },
+ {
+  "id": "G",
+  "say": "Aur har raat wo samundar kinare ek tauliya rakh deta hai.",
+  "tts": "और हर रात वो समंदर किनारे एक तौलिया रख देता है।",
+  "pausa": 0.26
+ },
+ {
+  "id": "H",
+  "say": "Sahab hansta hai, shayad machhliyan bhi nahati hain.",
+  "tts": "साहब हँसता है, शायद मछलियाँ भी नहाती हैं।",
+  "pausa": 0.36
+ },
+ {
+  "id": "I",
+  "say": "Phir ek raat sab se chalaak chor khidki se samundar mein kood jaata hai.",
+  "tts": "फिर एक रात सब से चालाक चोर खिड़की से समंदर में कूद जाता है।",
+  "pausa": 0.34
+ },
+ {
+  "id": "K",
+  "say": "Siren bajta hai, lekin jailer bistar se uthta hi nahi.",
+  "tts": "सायरन बजता है, लेकिन जेलर बिस्तर से उठता ही नहीं।",
+  "pausa": 0.16
+ },
+ {
+  "id": "L",
+  "say": "Wo bhaag gaya!",
+  "tts": "वो भाग गया!",
+  "who": "boss",
+  "pausa": 0.34
+ },
+ {
+  "id": "M",
+  "say": "Jailer kehta hai, chai pi lo, wo paanch minute mein wapas aayega.",
+  "tts": "जेलर कहता है, चाय पी लो, वो पाँच मिनट में वापस आएगा।",
+  "pausa": 0.28
+ },
+ {
+  "id": "N",
+  "say": "Sahab ghari dekhta hai, aur hathkari nikaal leta hai.",
+  "tts": "साहब घड़ी देखता है, और हथकड़ी निकाल लेता है।",
+  "pausa": 0.42
+ },
+ {
+  "id": "O",
+  "say": "Paanchve minute par koi zor se darwaza bajata hai.",
+  "tts": "पाँचवें मिनट पर कोई ज़ोर से दरवाज़ा बजाता है।",
+  "pausa": 0.36
+ },
+ {
+  "id": "P",
+  "say": "Bahar wohi chor tauliye mein lipta kaanp raha hai.",
+  "tts": "बाहर वही चोर तौलिए में लिपटा काँप रहा है।",
+  "pausa": 0.16
+ },
+ {
+  "id": "Q",
+  "say": "Mujhe andar aane do!",
+  "tts": "मुझे अंदर आने दो!",
+  "who": "miner",
+  "pausa": 0.36
+ },
+ {
+  "id": "R",
+  "say": "Jism ko thand ki aadat na ho, to thande paani mein girte hi saans ukhar jaati hai.",
+  "tts": "जिस्म को ठंड की आदत न हो, तो ठंडे पानी में गिरते ही साँस उखड़ जाती है।",
+  "pausa": 0.28
+ },
+ {
+  "id": "S",
+  "say": "Isliye jailer ne kisi ko wo aadat parne hi nahi di.",
+  "tts": "इसलिए जेलर ने किसी को वो आदत पड़ने ही नहीं दी।",
+  "pausa": 0.36
+ },
+ {
+  "id": "T",
+  "say": "Agli subah nahane ki line mein sab se aage sahab hai.",
+  "tts": "अगली सुबह नहाने की लाइन में सब से आगे साहब है।",
+  "pausa": 0.36
+ },
+ {
+  "id": "U",
+  "say": "Lekin kone mein ek boorha qaidi chupke se apne tub mein baraf daal raha hai.",
+  "tts": "लेकिन कोने में एक बूढ़ा क़ैदी चुपके से अपने टब में बर्फ़ डाल रहा है।"
+ }
+]
